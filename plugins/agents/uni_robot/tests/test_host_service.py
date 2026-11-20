@@ -22,6 +22,9 @@ for _dir in (str(_TESTS_DIR), str(_CORE_DIR)):
         sys.path.insert(0, _dir)
 
 
+pytest.importorskip(
+    "uni_robot_agent", reason="agent extra not installed (uni-robot-agent)"
+)
 from uni_robot_agent.artifacts.store import ArtifactStore  # noqa: E402
 from uni_robot_agent.services.environment.client import (  # noqa: E402
     EnvironmentClient,

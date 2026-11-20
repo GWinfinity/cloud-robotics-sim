@@ -32,6 +32,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+import genesis as gs
+import quadrants as qd
 from genesis.engine.solvers.base_solver import Solver
 
 from plugins.solvers.nozzle_coupling.core import (
@@ -51,6 +53,9 @@ if TYPE_CHECKING:
 class _MarkerEntity:
     """Dummy marker so ``n_entities > 0`` and Simulator.reset() restores state."""
 
+    def _destroy(self) -> None:
+        pass
+
 
 class _PluginSolverBase:
     """Lifecycle surface the genesis 1.4.6 Simulator expects of active solvers.
@@ -64,7 +69,7 @@ class _PluginSolverBase:
     protocols of the base class never fire for them.
     """
 
-    def substep_post_coupling(self, f: int) -> None:
+    def substep_post_coupling(self) -> None:
         pass
 
 
@@ -121,7 +126,7 @@ class CoupledNozzleSolver(_PluginSolverBase, Solver):
     def __init__(
         self, scene: "Scene", sim: "Simulator", options: CoupledNozzleSolverOptions
     ):
-        super().__init__(scene, sim, options)
+        super().__init__(sim, options)
         self._options = options
         self._nozzle = Nozzle1D(options.nozzle)
         self._jet = Jet3D(options.jet)
@@ -144,8 +149,17 @@ class CoupledNozzleSolver(_PluginSolverBase, Solver):
     def jet(self) -> Jet3D:
         return self._jet
 
-    def build(self) -> None:
-        super().build()
+    def build(self, n_envs: int) -> None:
+        super().build(n_envs)
+        # genesis 1.4.7 renamed _B -> n_envs_ (#3831); keep the _B spelling.
+        self._B = self.n_envs_
+
+        # genesis 1.4.7: every active system must declare errno flags through
+        # register_errors (the simulator merges them at build; these solvers
+        # raise Python exceptions for their error paths, so no bits are used).
+        self._errno = qd.field(gs.qd_int, shape=(max(self.n_envs_, 1),))
+        self.register_errors(self._errno, {})
+
         # genesis 1.4 Solver no longer provides TimeBasedMixin's _substep_dt.
         self._substep_dt = self._sim.substep_dt
         # One genesis substep = one coupling macro step; snap the substep to
@@ -156,7 +170,9 @@ class CoupledNozzleSolver(_PluginSolverBase, Solver):
         self._substep_dt = n * self._coupler.o.macro_dt
         self._entities.append(_MarkerEntity())
 
-    def substep_pre_coupling(self, f: int) -> None:
+    def substep_pre_coupling(self) -> None:
+        # genesis 1.4.7 passes no frame index; the local substep is
+        # 'cur_substep_global % substeps' (1.4.6's 'f').
         for _ in range(self._n_sub):
             self._coupler.step()
 
@@ -188,7 +204,9 @@ class NozzleSolver(_PluginSolverBase, Solver):
     """Plugin solver wrapping the standalone quasi-1D nozzle core."""
 
     def __init__(self, scene: "Scene", sim: "Simulator", options: NozzleSolverOptions):
-        super().__init__(scene, sim, options)
+        super().__init__(sim, options)
+        # genesis 1.4.7: the base Solver no longer stores the scene (#3756).
+        self._scene = scene
         self._options = options
         self._nozzle = Nozzle1D(options.nozzle)
         self._substep_dt = 1.0e-4
@@ -202,14 +220,25 @@ class NozzleSolver(_PluginSolverBase, Solver):
     def nozzle(self) -> Nozzle1D:
         return self._nozzle
 
-    def build(self) -> None:
-        super().build()
+    def build(self, n_envs: int) -> None:
+        super().build(n_envs)
+        # genesis 1.4.7 renamed _B -> n_envs_ (#3831); keep the _B spelling.
+        self._B = self.n_envs_
+
+        # genesis 1.4.7: every active system must declare errno flags through
+        # register_errors (the simulator merges them at build; these solvers
+        # raise Python exceptions for their error paths, so no bits are used).
+        self._errno = qd.field(gs.qd_int, shape=(max(self.n_envs_, 1),))
+        self.register_errors(self._errno, {})
+
         self._substep_dt = self._sim.substep_dt
         self._n_sub = max(1, int(round(self._substep_dt / self._nozzle.dt)))
         self._substep_dt = self._n_sub * self._nozzle.dt
         self._entities.append(_MarkerEntity())
 
-    def substep_pre_coupling(self, f: int) -> None:
+    def substep_pre_coupling(self) -> None:
+        # genesis 1.4.7 passes no frame index; the local substep is
+        # 'cur_substep_global % substeps' (1.4.6's 'f').
         for _ in range(self._n_sub):
             self._nozzle.step(
                 backpressure_pa=self._options.backpressure_pa, dt=self._nozzle.dt
@@ -230,7 +259,7 @@ class JetSolver(_PluginSolverBase, Solver):
     """Plugin solver wrapping the standalone 3D jet core."""
 
     def __init__(self, scene: "Scene", sim: "Simulator", options: JetSolverOptions):
-        super().__init__(scene, sim, options)
+        super().__init__(sim, options)
         self._options = options
         self._jet = Jet3D(options.jet)
         self._jet.set_inlet(options.inlet_mass_flux)
@@ -244,12 +273,23 @@ class JetSolver(_PluginSolverBase, Solver):
     def jet(self) -> Jet3D:
         return self._jet
 
-    def build(self) -> None:
-        super().build()
+    def build(self, n_envs: int) -> None:
+        super().build(n_envs)
+        # genesis 1.4.7 renamed _B -> n_envs_ (#3831); keep the _B spelling.
+        self._B = self.n_envs_
+
+        # genesis 1.4.7: every active system must declare errno flags through
+        # register_errors (the simulator merges them at build; these solvers
+        # raise Python exceptions for their error paths, so no bits are used).
+        self._errno = qd.field(gs.qd_int, shape=(max(self.n_envs_, 1),))
+        self.register_errors(self._errno, {})
+
         self._substep_dt = self._sim.substep_dt
         self._entities.append(_MarkerEntity())
 
-    def substep_pre_coupling(self, f: int) -> None:
+    def substep_pre_coupling(self) -> None:
+        # genesis 1.4.7 passes no frame index; the local substep is
+        # 'cur_substep_global % substeps' (1.4.6's 'f').
         self._jet.step(self._substep_dt)
 
     def get_state(self, f: int):

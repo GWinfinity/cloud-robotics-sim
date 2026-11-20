@@ -41,6 +41,9 @@ REFERENCE_PRESSURE = 2e-5  # Pa, 0 dB SPL in air
 class _AcousticsEntityMarker:
     """Dummy marker making ``n_entities > 0`` so the simulator resets our field state."""
 
+    def _destroy(self) -> None:
+        pass
+
     pass
 
 
@@ -191,7 +194,9 @@ class AcousticsSolver(Solver):
     is_differentiable = True
 
     def __init__(self, scene: "Scene", sim: "Simulator", options: AcousticsOptions):
-        super().__init__(scene, sim, options)
+        super().__init__(sim, options)
+        # genesis 1.4.7: the base Solver no longer stores the scene (#3756).
+        self._scene = scene
         self._options = options
         self._dim = options.dim
         self._shape = tuple(int(r) for r in options.resolution)
@@ -290,8 +295,23 @@ class AcousticsSolver(Solver):
     # Build / allocation
     # ------------------------------------------------------------------
 
-    def build(self) -> None:
-        super().build()
+    def build(self, n_envs: int) -> None:
+        super().build(n_envs)
+        # genesis 1.4.7 renamed _B -> n_envs_ (#3831); keep the _B spelling.
+        self._B = self.n_envs_
+
+        # genesis 1.4.7: every active system must declare errno flags through
+        # register_errors (the simulator merges them at build; these solvers
+        # raise Python exceptions for their error paths, so no bits are used).
+        self._errno = qd.field(gs.qd_int, shape=(max(self.n_envs_, 1),))
+        self.register_errors(self._errno, {})
+
+        # genesis 1.4.7: every active system must declare errno flags through
+        # register_errors (the simulator merges them at build; these solvers
+        # raise Python exceptions for their error paths, so no bits are used).
+        self._errno = qd.field(gs.qd_int, shape=(max(self.n_envs_, 1),))
+        self.register_errors(self._errno, {})
+
         # genesis 1.4.6 Solver does not mix in TimeBasedMixin; the solver
         # advances at its own options.dt per substep.
         self._substep_dt = float(self._options.dt)
@@ -549,7 +569,10 @@ class AcousticsSolver(Solver):
     # process_input*/substep_*_grad/save_ckpt/load_ckpt hooks of genesis 1.4.5
     # no longer exist, and state checkpoints go through the 'data' protocol.
 
-    def substep_pre_coupling(self, f: int) -> None:
+    def substep_pre_coupling(self) -> None:
+        # genesis 1.4.7 passes no frame index; the local substep is
+        # 'cur_substep_global % substeps' (1.4.6's 'f').
+        f = self._sim.cur_substep_global % self._sim.substeps
         self._update_source_values()
         if self._dim == 2:
             self._step_leapfrog_2d_interior(f)
@@ -572,7 +595,7 @@ class AcousticsSolver(Solver):
                 self._record_probes_3d(f)
         self._time += self._substep_dt
 
-    def substep_post_coupling(self, f: int) -> None:
+    def substep_post_coupling(self) -> None:
         pass
 
     def reset_grad(self) -> None:

@@ -32,7 +32,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+import genesis as gs
 import numpy as np
+import quadrants as qd
 from genesis.engine.solvers.base_solver import Solver
 
 from plugins.solvers.cfd_coupling.core import (
@@ -84,6 +86,9 @@ if TYPE_CHECKING:
 
 class _MarkerEntity:
     """Dummy marker so ``n_entities > 0`` and Simulator.reset() restores state."""
+
+    def _destroy(self) -> None:
+        pass
 
 
 # --------------------------------------------------------------------- #
@@ -357,7 +362,7 @@ class _PluginSolverBase:
     (``add_grad_from_state``) protocols of the base class never fire for them.
     """
 
-    def substep_post_coupling(self, f: int) -> None:
+    def substep_post_coupling(self) -> None:
         pass
 
 
@@ -416,7 +421,9 @@ class CoupledCFDSolver(_ObstacleMixin, _PluginSolverBase, Solver):
     """
 
     def __init__(self, scene: "Scene", sim: "Simulator", options: CoupledSolverOptions):
-        super().__init__(scene, sim, options)
+        super().__init__(sim, options)
+        # genesis 1.4.7: the base Solver no longer stores the scene (#3756).
+        self._scene = scene
         self._options = options
         self._pipe = Pipe1D(options.pipe)
         self._cfd = _make_cfd_core(options.cfd, options.backend)
@@ -440,8 +447,17 @@ class CoupledCFDSolver(_ObstacleMixin, _PluginSolverBase, Solver):
     def cfd(self):
         return self._cfd
 
-    def build(self) -> None:
-        super().build()
+    def build(self, n_envs: int) -> None:
+        super().build(n_envs)
+        # genesis 1.4.7 renamed _B -> n_envs_ (#3831); keep the _B spelling.
+        self._B = self.n_envs_
+
+        # genesis 1.4.7: every active system must declare errno flags through
+        # register_errors (the simulator merges them at build; these solvers
+        # raise Python exceptions for their error paths, so no bits are used).
+        self._errno = qd.field(gs.qd_int, shape=(max(self.n_envs_, 1),))
+        self.register_errors(self._errno, {})
+
         # genesis 1.4 Solver no longer provides TimeBasedMixin's _substep_dt.
         self._substep_dt = self._sim.substep_dt
         # Snap the macro step to the 1D MOC step grid (Courant = 1 fixes
@@ -452,7 +468,9 @@ class CoupledCFDSolver(_ObstacleMixin, _PluginSolverBase, Solver):
         self._substep_dt = self._coupler.macro_dt
         self._entities.append(_MarkerEntity())
 
-    def substep_pre_coupling(self, f: int) -> None:
+    def substep_pre_coupling(self) -> None:
+        # genesis 1.4.7 passes no frame index; the local substep is
+        # 'cur_substep_global % substeps' (1.4.6's 'f').
         self._sync_tracked_obstacles()
         self._coupler.step()
 
@@ -484,7 +502,7 @@ class PipeSolver(_PluginSolverBase, Solver):
     """Plugin solver wrapping the standalone 1D MOC pipe core."""
 
     def __init__(self, scene: "Scene", sim: "Simulator", options: PipeSolverOptions):
-        super().__init__(scene, sim, options)
+        super().__init__(sim, options)
         self._options = options
         self._pipe = Pipe1D(options.pipe)
         self._n_sub = 1
@@ -498,14 +516,25 @@ class PipeSolver(_PluginSolverBase, Solver):
     def pipe(self) -> Pipe1D:
         return self._pipe
 
-    def build(self) -> None:
-        super().build()
+    def build(self, n_envs: int) -> None:
+        super().build(n_envs)
+        # genesis 1.4.7 renamed _B -> n_envs_ (#3831); keep the _B spelling.
+        self._B = self.n_envs_
+
+        # genesis 1.4.7: every active system must declare errno flags through
+        # register_errors (the simulator merges them at build; these solvers
+        # raise Python exceptions for their error paths, so no bits are used).
+        self._errno = qd.field(gs.qd_int, shape=(max(self.n_envs_, 1),))
+        self.register_errors(self._errno, {})
+
         self._substep_dt = self._sim.substep_dt
         self._n_sub = max(1, int(round(self._substep_dt / self._pipe.dt)))
         self._substep_dt = self._n_sub * self._pipe.dt
         self._entities.append(_MarkerEntity())
 
-    def substep_pre_coupling(self, f: int) -> None:
+    def substep_pre_coupling(self) -> None:
+        # genesis 1.4.7 passes no frame index; the local substep is
+        # 'cur_substep_global % substeps' (1.4.6's 'f').
         for _ in range(self._n_sub):
             self._pipe.step()
 
@@ -524,7 +553,7 @@ class CFDSolver(_ObstacleMixin, _PluginSolverBase, Solver):
     """Plugin solver wrapping the standalone 3D projection CFD core."""
 
     def __init__(self, scene: "Scene", sim: "Simulator", options: CFDSolverOptions):
-        super().__init__(scene, sim, options)
+        super().__init__(sim, options)
         self._options = options
         self._cfd = _make_cfd_core(options.cfd, options.backend)
         self._cfd.set_inlet(options.inlet_velocity)
@@ -539,12 +568,23 @@ class CFDSolver(_ObstacleMixin, _PluginSolverBase, Solver):
     def cfd(self):
         return self._cfd
 
-    def build(self) -> None:
-        super().build()
+    def build(self, n_envs: int) -> None:
+        super().build(n_envs)
+        # genesis 1.4.7 renamed _B -> n_envs_ (#3831); keep the _B spelling.
+        self._B = self.n_envs_
+
+        # genesis 1.4.7: every active system must declare errno flags through
+        # register_errors (the simulator merges them at build; these solvers
+        # raise Python exceptions for their error paths, so no bits are used).
+        self._errno = qd.field(gs.qd_int, shape=(max(self.n_envs_, 1),))
+        self.register_errors(self._errno, {})
+
         self._substep_dt = self._sim.substep_dt
         self._entities.append(_MarkerEntity())
 
-    def substep_pre_coupling(self, f: int) -> None:
+    def substep_pre_coupling(self) -> None:
+        # genesis 1.4.7 passes no frame index; the local substep is
+        # 'cur_substep_global % substeps' (1.4.6's 'f').
         self._sync_tracked_obstacles()
         self._cfd.step(self._substep_dt)
 

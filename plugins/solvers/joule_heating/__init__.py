@@ -27,9 +27,7 @@ def install(scene, options=None):
     """
     options = options or JouleHeatingOptions()
     if options.dt is None:
-        options = JouleHeatingOptions(
-            **{**options.__dict__, "dt": scene._sim.dt}
-        )
+        options = JouleHeatingOptions(**{**options.__dict__, "dt": scene._sim.dt})
     solver = JouleHeatingSolver(scene, scene.sim, options)
     scene.sim.joule_heating_solver = solver
     scene.sim._solvers.append(solver)

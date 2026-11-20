@@ -233,9 +233,7 @@ class TestAcousticsSolver:
         scene.add_entity(gs.morphs.Plane())
         solver = install(
             scene,
-            AcousticsOptions(
-                dim=3, resolution=(32, 32, 32), dx=0.01, c=C, dt=DT
-            ),
+            AcousticsOptions(dim=3, resolution=(32, 32, 32), dx=0.01, c=C, dt=DT),
         )
         solver.add_source(
             position=(0.16, 0.16, 0.16),

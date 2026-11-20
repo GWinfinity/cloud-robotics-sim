@@ -18,6 +18,9 @@ for _dir in (str(_TESTS_DIR), str(_CORE_DIR)):
     if _dir not in sys.path:
         sys.path.insert(0, _dir)
 
+pytest.importorskip(
+    "uni_robot_agent", reason="agent extra not installed (uni-robot-agent)"
+)
 from uni_robot_agent.services.environment.contracts import (  # noqa: E402
     ArmCommand,
     JointCommand,

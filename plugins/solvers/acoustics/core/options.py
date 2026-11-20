@@ -108,4 +108,6 @@ class AcousticsOptions:
             )
         for name in ("max_sources", "max_bodies", "max_probes"):
             if getattr(self, name) < 0:
-                raise ValueError(f"{name} must be non-negative, got {getattr(self, name)}")
+                raise ValueError(
+                    f"{name} must be non-negative, got {getattr(self, name)}"
+                )

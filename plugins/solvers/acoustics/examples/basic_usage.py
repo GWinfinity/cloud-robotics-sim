@@ -83,7 +83,9 @@ def run(mode: str, out_dir: Path) -> dict[str, np.ndarray]:
             header="freq_hz,spl_db",
             comments="",
         )
-    print(f"[{mode}] near SPL = {near.spl(dt=DT):.1f} dB, wall SPL = {wall.spl(dt=DT):.1f} dB")
+    print(
+        f"[{mode}] near SPL = {near.spl(dt=DT):.1f} dB, wall SPL = {wall.spl(dt=DT):.1f} dB"
+    )
     return signals
 
 

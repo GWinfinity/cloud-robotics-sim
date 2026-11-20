@@ -23,6 +23,9 @@ if TYPE_CHECKING:
 class _JouleHeatingEntityMarker:
     """Dummy marker so the simulator resets our field state."""
 
+    def _destroy(self) -> None:
+        pass
+
     pass
 
 
@@ -52,7 +55,9 @@ class JouleHeatingSolver(Solver):
     """
 
     def __init__(self, scene: "Scene", sim: "Simulator", options: JouleHeatingOptions):
-        super().__init__(scene, sim, options)
+        super().__init__(sim, options)
+        # genesis 1.4.7: the base Solver no longer stores the scene (#3756).
+        self._scene = scene
         self._options = options
         self._dim = options.dim
         self._shape = tuple(options.resolution)
@@ -117,8 +122,22 @@ class JouleHeatingSolver(Solver):
     # Build / allocation
     # --------------------------------------------------------------------------
 
-    def build(self) -> None:
-        super().build()
+    def build(self, n_envs: int) -> None:
+        super().build(n_envs)
+        # genesis 1.4.7 renamed _B -> n_envs_ (#3831); keep the _B spelling.
+        self._B = self.n_envs_
+
+        # genesis 1.4.7: every active system must declare errno flags through
+        # register_errors (the simulator merges them at build; these solvers
+        # raise Python exceptions for their error paths, so no bits are used).
+        self._errno = qd.field(gs.qd_int, shape=(max(self.n_envs_, 1),))
+        self.register_errors(self._errno, {})
+
+        # genesis 1.4.7: every active system must declare errno flags through
+        # register_errors (the simulator merges them at build; these solvers
+        # raise Python exceptions for their error paths, so no bits are used).
+        self._errno = qd.field(gs.qd_int, shape=(max(self.n_envs_, 1),))
+        self.register_errors(self._errno, {})
 
         # genesis 1.4.6 Solver does not mix in TimeBasedMixin.
         self._substep_dt = self._sim.substep_dt
@@ -741,7 +760,10 @@ class JouleHeatingSolver(Solver):
     # plugin's manual gradient API (used by the tests to pull gradients into
     # material fields without a scene-level backward).
 
-    def substep_pre_coupling(self, f: int) -> None:
+    def substep_pre_coupling(self) -> None:
+        # genesis 1.4.7 passes no frame index; the local substep is
+        # 'cur_substep_global % substeps' (1.4.6's 'f').
+        f = self._sim.cur_substep_global % self._sim.substeps
         # Solve electric potential for frame f+1.
         direct_path = False
         if self._solver_type == "direct":
@@ -907,7 +929,7 @@ class JouleHeatingSolver(Solver):
             self._copy_tmp_to_v_3d.grad(f)
             self._copy_v_to_tmp_3d.grad(f)
 
-    def substep_post_coupling(self, f: int) -> None:
+    def substep_post_coupling(self) -> None:
         pass
 
     def substep_post_coupling_grad(self, f: int) -> None:
