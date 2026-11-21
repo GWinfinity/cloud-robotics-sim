@@ -168,3 +168,78 @@ def test_stable_window_counts_consecutive_steps() -> None:
     _, _, _, info = task.step(scene, None, np.zeros(14))
     assert info["ra"]["success"] is True
     assert info["ra"]["stable_steps"] == 20
+
+
+# --------------------------------------------------------------------------- cast-coil
+
+def _coil_ra() -> dict:
+    verts = [[sx * 0.03, sy * 0.03, sz * 0.03] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+    return {
+        "family": "cast-coil",
+        "control_hz": 40,
+        "coil": {
+            "pieces": ["coil_gold", "coil_silver"],
+            "local_vertices": {"coil_gold": verts, "coil_silver": verts},
+            "table_height_m": 0.46,
+            "objective": "assemble",
+            "pos_tol_m": 0.001,
+            "rot_tol_rad": 0.02,
+            "table_clearance_m": 0.003,
+            "released_force_n": 0.05,
+            "quiet_linear_m_s": 0.001,
+            "quiet_angular_rad_s": 0.02,
+        },
+    }
+
+
+def _coil_scene(separation_m: float, moving: bool = False):
+    base = np.array([0.0, 0.0, 0.49])
+    silver = base + np.array([separation_m, 0.0, 0.0])
+    poses = {
+        "coil_gold": (base, QUAT),
+        "coil_silver": (silver, QUAT),
+    }
+    lin = {"coil_gold": [0.002, 0, 0], "coil_silver": [0, 0, 0]} if moving else None
+    return _scene(poses, lin=lin)
+
+
+def test_cast_coil_assembly_verdict() -> None:
+    """Aligned quiet released pieces pass; offset or moving pieces fail."""
+    task = _task(_coil_ra())
+    apart = _coil_scene(0.05)
+    task.reset(apart, None, 0)
+    assert task._predicate(apart) is False
+    aligned = _coil_scene(0.0005)
+    task.reset(aligned, None, 0)
+    assert task._predicate(aligned) is True
+    moving = _coil_scene(0.0005, moving=True)
+    task.reset(moving, None, 0)
+    assert task._predicate(moving) is False
+
+
+def test_cast_coil_release_needs_contact_evidence() -> None:
+    """A robot-held piece (contact force above the release threshold) fails."""
+    ra = _coil_ra()
+    task = _task(ra)
+    aligned = _coil_scene(0.0005)
+    task.reset(aligned, None, 0)
+    assert task._predicate(aligned) is True
+    world = aligned.entities["world"]
+    # inject a robot<->gold contact pair (left/waist robot link)
+    held_poses = {**world._poses, "left/waist": (np.zeros(3), QUAT)}
+
+    class _ContactWorld(type(world)):
+        def get_self_contacts(self):
+            names = self.link_names()
+            return {
+                "link_a": np.array([[names.index("left/waist")]]),
+                "link_b": np.array([[names.index("coil_gold")]]),
+                "force_a": np.ones((1, 3)),
+                "force_b": np.ones((1, 3)),
+                "geom_a": np.zeros((1, 1), dtype=int),
+                "geom_b": np.zeros((1, 1), dtype=int),
+            }
+
+    scene = SimpleNamespace(entities={"world": _ContactWorld(held_poses, world._lin, world._ang)})
+    task.reset(scene, None, 0)
+    assert task._predicate(scene) is False

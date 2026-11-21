@@ -2,6 +2,14 @@
 version: 1
 name: efe-roboarc
 tasks:
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-coil-01-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-coil-02-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-coil-03-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-coil-04-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-coil-05-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-coil-06-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-coil-07-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-coil-08-i01.yaml
   - ../../configs/tasks/efe/roboarc/roboarc-cast-keyhole-01-i01.yaml
   - ../../configs/tasks/efe/roboarc/roboarc-cast-keyhole-02-i01.yaml
   - ../../configs/tasks/efe/roboarc/roboarc-cast-keyhole-03-i01.yaml

@@ -1,6 +1,6 @@
 # EFE 迁移编译物（roboarc）；由 tools/compile_efe_suite.py 生成，--check 门禁。
 # family: hedgehog_in_cage | goal: Separate and place the whole hedgehog ball, including every spike inside the green dashed goal region. Keep all cage components on the puzzle/system side.
-# fidelity: spec | notes: 判据逐字移植 topogym GoalRegion.contains/system_side + quiet（0.001 m/s、0.02 rad/s）+ stable_duration_s=2.0 确认窗；目标件=hedgehog_ball 其余件系统侧；目标角色=bodies[0]（topogym 约定，实例 revision 对账见 suite note）；weld 抓取辅助/CONTACT_RULE review/forcing 监测为服务端运行时策略，不进冻结判据
+# fidelity: spec | notes: 判据逐字移植 topogym GoalRegion.contains/system_side + quiet（0.001 m/s、0.02 rad/s）+ stable_duration_s=2.0 确认窗；目标件=hedgehog_ball 其余件系统侧；目标角色=bodies[0]（topogym 约定，实例 revision 对账见 suite note）
 version: 1
 
 task:

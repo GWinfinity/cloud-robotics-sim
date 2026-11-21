@@ -46,7 +46,6 @@ PLACEMENT_FAMILIES = (
 PENDING_REASONS = {
     "fiber-bundling": "特例判据：纤维穿环材料顺序追踪，待逐族移植",
     "buzz-wire-3d": "特例判据：环沿导线无接触遍历序列，待逐族移植",
-    "cast-coil": "特例判据：四层交错装配构型匹配，待逐族移植",
     "lock-picking": "特例判据：钥匙四孔插入几何，待逐族移植",
     "orbits": "软绳 cord（FEM/链式混合），判据含 cord 段，待软体方案",
     "blanket-flatten": "软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器",
@@ -66,6 +65,7 @@ _RA_KEYS = (
     "robot_id",
     "actuators",
     "placement",
+    "coil",
 )
 
 
@@ -127,8 +127,8 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
             robot = ROBOT_BY_ID.get(meta.get("robot_id", ""))
             if robot is None:
                 raise Reason(f"未注册的 roboarc 机器人: {meta.get('robot_id')!r}")
-            if not meta.get("placement"):
-                raise Reason(f"{family}: 世界包无 placement 几何（ra_worlds 重建失败）")
+            if not meta.get("placement") and not meta.get("coil"):
+                raise Reason(f"{family}: 世界包无判据几何（ra_worlds 重建失败）")
             base = _base_of(name)
             world_rel = f"assets/roboarc/worlds/{base}.xml"
             tasks[name] = {
@@ -155,13 +155,21 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                 "efe": {
                     "fidelity": "spec",
                     "notes": (
-                        f"判据逐字移植 topogym GoalRegion.contains/system_side + quiet"
-                        f"（{meta['placement']['linear_limit_m_s']} m/s、"
-                        f"{meta['placement']['angular_limit_rad_s']} rad/s）+ "
-                        f"stable_duration_s={meta['placement']['stable_duration_s']} 确认窗；"
-                        f"目标件={meta['placement']['target']} 其余件系统侧；"
-                        "目标角色=bodies[0]（topogym 约定，实例 revision 对账见 suite note）；"
-                        "weld 抓取辅助/CONTACT_RULE review/forcing 监测为服务端运行时策略，不进冻结判据"
+                        (
+                            f"判据逐字移植 topogym GoalRegion.contains/system_side + quiet"
+                            f"（{meta['placement']['linear_limit_m_s']} m/s、"
+                            f"{meta['placement']['angular_limit_rad_s']} rad/s）+ "
+                            f"stable_duration_s={meta['placement']['stable_duration_s']} 确认窗；"
+                            f"目标件={meta['placement']['target']} 其余件系统侧；"
+                            "目标角色=bodies[0]（topogym 约定，实例 revision 对账见 suite note）"
+                        )
+                        if meta.get("placement")
+                        else (
+                            "判据逐字移植 topogym CastCoilTask.evaluate_state：金/银件相对位姿"
+                            f"（{meta['coil']['pos_tol_m']} m / {meta['coil']['rot_tol_rad']} rad）+ "
+                            f"released（接触力>{meta['coil']['released_force_n']} N 视为未释放）+ "
+                            f"quiet + 桌面间隙 {meta['coil']['table_clearance_m']} m"
+                        )
                     ),
                 },
                 "assets_task_relevant": [

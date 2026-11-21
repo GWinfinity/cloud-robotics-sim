@@ -3600,6 +3600,9 @@ class EfeRaTask(EfeBaseTask):
         return True
 
     def _predicate(self, scene: Any) -> bool:
+        coil = self._ra.get("coil")
+        if coil:
+            return self._predicate_cast_coil(scene, coil)
         placement = self._ra.get("placement")
         if not placement:
             return False
@@ -3626,6 +3629,116 @@ class EfeRaTask(EfeBaseTask):
             float(placement.get("linear_limit_m_s", 0.001)),
             float(placement.get("angular_limit_rad_s", 0.02)),
         )
+
+    # -- cast-coil assembly verdict (topogym CastCoilTask.evaluate_state) ------
+
+    def _predicate_cast_coil(self, scene: Any, coil: dict) -> bool:
+        """Gold/silver relative pose (1 mm / 0.02 rad), released, quiet, on table."""
+        import math
+
+        names = list(coil.get("pieces") or ["coil_gold", "coil_silver"])
+        table_z = float(coil.get("table_height_m") or 0.0)
+        poses, bounds = {}, {}
+        for name in names:
+            pos, quat = self._body_pose(scene, name)
+            vel = self._body_velocity(scene, name)
+            lin = vel[0] if vel else np.zeros(3)
+            ang = vel[1] if vel else np.zeros(3)
+            if not np.isfinite(np.r_[pos, quat, lin, ang]).all():
+                return False
+            world = self._world_vertices(
+                pos, quat, (coil.get("local_vertices") or {}).get(name) or [[0, 0, 0]]
+            )
+            if world[:, 2].min() < table_z - 0.1:
+                return False  # a piece fell below the table
+            poses[name] = (pos, quat)
+            bounds[name] = (world.min(axis=0), world.max(axis=0))
+            if not (
+                float(np.linalg.norm(lin)) < float(coil.get("quiet_linear_m_s", 0.001))
+                and float(np.linalg.norm(ang))
+                < float(coil.get("quiet_angular_rad_s", 0.02))
+            ):
+                return False
+        gold, silver = names[0], names[1]
+        pg, qg = poses[gold]
+        ps, qs = poses[silver]
+        position_error = float(np.linalg.norm(ps - pg))
+        from cloud_robotics_sim.core.success import _quat_to_mat
+
+        rg, rs = _quat_to_mat(qg), _quat_to_mat(qs)
+        rotation_error = float(
+            math.acos(max(-1.0, min(1.0, (np.trace(rg.T @ rs) - 1.0) / 2.0)))
+        )
+        separation = float(
+            np.max(
+                np.maximum(
+                    bounds[silver][0] - bounds[gold][1],
+                    bounds[gold][0] - bounds[silver][1],
+                )
+            )
+        )
+        objective = coil.get("objective", "assemble")
+        reached = (
+            position_error < float(coil.get("pos_tol_m", 0.001))
+            and rotation_error < float(coil.get("rot_tol_rad", 0.02))
+            if objective == "assemble"
+            else separation > 0.01
+        )
+        if not reached:
+            return False
+        if not self._coil_released(
+            scene, names, float(coil.get("released_force_n", 0.05))
+        ):
+            return False
+        bottoms = [float(bounds[n][0][2] - table_z) for n in names]
+        clearance = float(coil.get("table_clearance_m", 0.003))
+        return (
+            min(bottoms) if objective == "assemble" else max(bottoms)
+        ) <= clearance and min(bottoms) >= -0.001
+
+    def _coil_released(
+        self, scene: Any, names: list[str], force_threshold: float
+    ) -> bool:
+        """No robot<->piece contact above the release force (topogym released())."""
+        world = self._world(scene)
+        contacts = world.get_self_contacts()
+        link_names = world.link_names()
+        la = np.asarray(contacts.get("link_a", [])).reshape(-1)
+        lb = np.asarray(contacts.get("link_b", [])).reshape(-1)
+        if la.size == 0:
+            return True  # no contacts at all: released
+        fa = np.asarray(
+            contacts.get("force_a", np.zeros(la.size)), dtype=float
+        ).reshape(-1, 3)
+        fb = np.asarray(
+            contacts.get("force_b", np.zeros(la.size)), dtype=float
+        ).reshape(-1, 3)
+        task = set()
+        for name in names:
+            if name in link_names:
+                task.add(link_names.index(name))
+        robot = (
+            set(range(len(link_names)))
+            - task
+            - {
+                link_names.index(n)
+                for n in ("table", "ground", "world")
+                if n in link_names
+            }
+        )
+        for i in range(la.size):
+            a, b = int(la[i]), int(lb[i])
+            if a in task and b in robot or b in task and a in robot:
+                force = max(
+                    float(np.linalg.norm(fa[i])) if i < fa.shape[0] else 0.0,
+                    float(np.linalg.norm(fb[i])) if i < fb.shape[0] else 0.0,
+                )
+                if force > force_threshold:
+                    return False
+                # Without force evidence (empty arrays), any contact counts as held.
+                if fa.size == 0:
+                    return False
+        return True
 
     # -- controls -------------------------------------------------------------
 

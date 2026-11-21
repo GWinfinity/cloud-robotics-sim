@@ -88,6 +88,9 @@ PLACEMENT_FAMILIES = (
     "slotted-post-ring",
 )
 
+#: Relative-pose assembly family (gold/silver into one cube, then release).
+ASSEMBLY_FAMILIES = ("cast-coil",)
+
 
 def _rewrite_xml(xml: str, instance_dir: Path) -> str:
     """Absolute mirror paths for @robot-assets@ and relative mesh refs."""
@@ -182,6 +185,36 @@ def compose_one(base: str) -> dict[str, Any]:
         if bid is not None:
             part_vertices[name] = _piece_vertices(model, data, bid)
 
+    # cast-coil assembly criterion geometry: mesh vertices per piece and the
+    # tabletop height from the static table body's topmost geom.
+    coil = None
+    if family in ASSEMBLY_FAMILIES and {"coil_gold", "coil_silver"} <= set(movable):
+        table_z = None
+        for b in range(model.nbody):
+            if model.body(b).name == "table":
+                tops = []
+                for g in range(model.ngeom):
+                    if model.geom_bodyid[g] == b:
+                        gpos = np.asarray(model.geom_pos[g], dtype=float)
+                        gsize = np.asarray(model.geom_size[g], dtype=float)
+                        tops.append(float(gpos[2] + gsize[2]))
+                if tops:
+                    table_z = max(tops)
+        coil = {
+            "pieces": ["coil_gold", "coil_silver"],
+            "local_vertices": {
+                n: part_vertices[n] for n in ("coil_gold", "coil_silver")
+            },
+            "table_height_m": table_z,
+            "objective": "assemble",
+            "pos_tol_m": 0.001,
+            "rot_tol_rad": 0.02,
+            "table_clearance_m": 0.003,
+            "released_force_n": 0.05,
+            "quiet_linear_m_s": 0.001,
+            "quiet_angular_rad_s": 0.02,
+        }
+
     # goal-region box (frozen ground truth from the instance) + placement
     # height and separator per topogym/tasks/placement.py's choose_region.
     goal = objects.get("goal_region")
@@ -265,6 +298,7 @@ def compose_one(base: str) -> dict[str, Any]:
             }
             for i in range(model.nu)
         ],
+        "coil": coil,
         "state_sha": inst.get("state_sha"),
         "upstream": {"release_commit": "7947eaa7b3a9533b7bfb29a8caad01899019272e"},
     }
