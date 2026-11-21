@@ -64,10 +64,20 @@ class _PluginSolverBase:
     each concrete solver); the coupling phase is inert. The remaining
     lifecycle hooks of genesis 1.4.5 (``process_input*``, ``substep_*_grad``,
     ``save_ckpt`` / ``load_ckpt``, ``collect_output_grads``) no longer exist
-    upstream, and these solvers hold no quadrants state, so the generic
-    checkpoint (``data``) and autograd-read (``add_grad_from_state``)
-    protocols of the base class never fire for them.
+    upstream, and these solvers hold no quadrants state. genesis 1.4.7
+    captures the scene state with ``Simulator.get_state()`` for every
+    ``is_checkpointable`` system, so the concrete solvers declare it and
+    implement the no-frame-argument ``get_state`` / ``set_state`` protocol:
+    ``Scene.build`` runs one warm-up step to compile kernels and then
+    restores the captured state, which would otherwise leave the warm-up
+    advance in the cores. The autograd-read protocol
+    (``add_grad_from_state``) never fires: these solvers are not
+    differentiable.
     """
+
+    # 1.4.7: declare the scene-state protocol so the build warm-up step is
+    # undone by the reset that follows it (see the class docstring).
+    is_checkpointable = True
 
     def substep_post_coupling(self) -> None:
         pass
@@ -176,7 +186,8 @@ class CoupledNozzleSolver(_PluginSolverBase, Solver):
         for _ in range(self._n_sub):
             self._coupler.step()
 
-    def get_state(self, f: int):
+    def get_state(self):
+        """State between two steps (1.4.7 'Solver.get_state': no frame)."""
         if not self.is_active:
             return None
         return (
@@ -186,7 +197,8 @@ class CoupledNozzleSolver(_PluginSolverBase, Solver):
             self._coupler._mdot_applied,
         )
 
-    def set_state(self, f: int, state, envs_idx=None) -> None:
+    def set_state(self, state, envs_idx=None) -> None:
+        """Write back what 'get_state' returned (1.4.7 'Solver.set_state')."""
         if state is None:
             return
         nozzle_state, jet_state, backpressure, mdot_applied = state
@@ -244,12 +256,14 @@ class NozzleSolver(_PluginSolverBase, Solver):
                 backpressure_pa=self._options.backpressure_pa, dt=self._nozzle.dt
             )
 
-    def get_state(self, f: int):
+    def get_state(self):
+        """State between two steps (1.4.7 'Solver.get_state': no frame)."""
         if not self.is_active:
             return None
         return self._nozzle.get_state()
 
-    def set_state(self, f: int, state, envs_idx=None) -> None:
+    def set_state(self, state, envs_idx=None) -> None:
+        """Write back what 'get_state' returned (1.4.7 'Solver.set_state')."""
         if state is None:
             return
         self._nozzle.set_state(state)
@@ -292,12 +306,14 @@ class JetSolver(_PluginSolverBase, Solver):
         # 'cur_substep_global % substeps' (1.4.6's 'f').
         self._jet.step(self._substep_dt)
 
-    def get_state(self, f: int):
+    def get_state(self):
+        """State between two steps (1.4.7 'Solver.get_state': no frame)."""
         if not self.is_active:
             return None
         return self._jet.get_state()
 
-    def set_state(self, f: int, state, envs_idx=None) -> None:
+    def set_state(self, state, envs_idx=None) -> None:
+        """Write back what 'get_state' returned (1.4.7 'Solver.set_state')."""
         if state is None:
             return
         self._jet.set_state(state)

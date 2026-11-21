@@ -4,12 +4,18 @@
 # To add a plugin: verify locally with `pytest <dir> -q -m "not slow"` against
 # core deps only (`pip install -e ".[dev]"`), then append its tests dir here.
 # See docs/guides/testing.md.
-# 2026-11-21 临时移出 CI 白名单（genesis-world 1.4.7 声明式 solver 重构 #3756 的
-# 迁移未完成，见 plugins/solvers/{thermal,acoustics,joule_heating,cfd_coupling,nozzle_coupling}
-# 与 plugins/agents/uni_robot（可选 uni-robot-agent 包缺失时的收集错误已修，但
-# genesis 1.4.7 迁移回归待做）：恢复前逐目录 `pytest <dir> -q -m "not slow"` 必须全绿。
-# 被移出目录：plugins/solvers/{thermal,joule_heating,acoustics,cfd_coupling,nozzle_coupling}/tests
-#             plugins/agents/uni_robot/tests
+# 2026-11-21 恢复目录（genesis-world 1.4.7 深度迁移完成，逐目录
+# `pytest <dir> -q -m "not slow"` 全绿）：帧窗口滚动改 solver 自管
+#（non-grad 每子步 0->1 滚回、grad 逐子步帧+末子步滚回 0，roll 位于
+# substep_post_coupling 以兼容跨 solver 写帧），CheckpointMixin
+# is_checkpointable + data 全量状态，get_state/set_state 去帧参对齐 1.4.7；
+# cfd_coupling/nozzle_coupling 纯主机核走 get/set_state 撤销 build 热起步。
+plugins/solvers/thermal/tests
+plugins/solvers/acoustics/tests
+plugins/solvers/joule_heating/tests
+plugins/solvers/cfd_coupling/tests
+plugins/solvers/nozzle_coupling/tests
+plugins/agents/uni_robot/tests
 plugins/predictors/articulation_gen/tests
 plugins/scenes/wfc_scenes/tests
 plugins/scenes/art_scenes/tests

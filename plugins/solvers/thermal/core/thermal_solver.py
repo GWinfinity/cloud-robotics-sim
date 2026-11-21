@@ -143,15 +143,26 @@ class ThermalSolver(Solver):
       machine precision via a deterministic energy-correction step.
     """
 
-    # The field holds the frames of one step in differentiable scenes and of
-    # one substep otherwise; the simulator rolls them generically (see
-    # 'Solver.has_frames' in genesis-world 1.4.6).
-    has_frames = True
+    # The field holds two frames: kernels read frame f and write frame f+1,
+    # the source coupling acts on the write frame, and the solver rolls the
+    # write frame back into the read frame itself. genesis-world 1.4.7
+    # removed the framework-level 'Solver.has_frames' rolling (declarative
+    # solver refactor #3756), so the roll below in
+    # 'substep_pre_coupling' is what keeps the protocol alive: non-grad
+    # scenes roll every substep (f is always 0); differentiable scenes keep
+    # one frame per substep (f = local substep, n_frames = substeps + 1) so
+    # the LaunchRecorder replay of a step re-executes each substep
+    # deterministically, and roll once at the last substep so the state sits
+    # in frame 0 between steps (what 'get_state' reads).
     # Gradients flow through the diffusion kernels; the source-coupling
     # kernels are declared gradient-free (see the @no_grad tags below): the
     # coupling is treated as constant during back-propagation, matching the
     # semantics this plugin has always documented.
     is_differentiable = True
+    # 1.4.7 CheckpointMixin: the solver declares its whole state through
+    # 'data' (thermal field + source temperatures), which the simulator's
+    # boundary checkpoints save and restore around the backward replay.
+    is_checkpointable = True
 
     def __init__(self, scene: "Scene", sim: "Simulator", options: ThermalOptions):
         super().__init__(sim, options)
@@ -297,9 +308,10 @@ class ThermalSolver(Solver):
         # differentiable scenes (the recorded tape must match the forward) and
         # in steady mode. The frozen-slot invariant relies on the non-grad
         # frame protocol: the local frame is always 0, frame 1 receives the
-        # write, and the simulator rolls frame 1 into frame 0 after every
-        # substep, so an env that skips the write already holds the
-        # rolled-forward value in its frame-1 slot.
+        # write, and 'substep_pre_coupling' rolls frame 1 into frame 0 after
+        # every substep (1.4.7 removed the framework-level rolling, #3756),
+        # so an env that skips the write already holds the rolled-forward
+        # value in its frame-1 slot.
         self._route_enabled = (
             self._dynamic_routing
             and not self._scene.requires_grad
@@ -722,9 +734,16 @@ class ThermalSolver(Solver):
     # no longer exist, and state checkpoints go through the 'data' protocol.
 
     def substep_pre_coupling(self) -> None:
-        # genesis 1.4.7 passes no frame index; the local substep is
-        # 'cur_substep_global % substeps' (1.4.6's 'f').
-        f = self._sim.cur_substep_global % self._sim.substeps
+        # genesis 1.4.7 passes no frame index and no longer rolls the frame
+        # window (the declarative solver refactor #3756 removed the
+        # framework-level 'has_frames' rolling), so the solver manages the
+        # frames itself: non-grad scenes always update frame 0 -> 1 and roll
+        # 1 -> 0 after every substep; differentiable scenes keep one frame
+        # per substep (f = local substep) for the LaunchRecorder replay and
+        # roll the last substep's write frame into frame 0, where the state
+        # sits between steps.
+        grad = self._scene.requires_grad
+        f = self._sim.cur_substep_global % self._sim.substeps if grad else 0
         if self._solver_type == "steady":
             return
         if self._dim == 2:
@@ -767,7 +786,18 @@ class ThermalSolver(Solver):
             self._update_route(f)
 
     def substep_post_coupling(self) -> None:
-        pass
+        # Self-managed frame roll (1.4.7 removed the framework rolling, see
+        # the note in 'substep_pre_coupling'). The roll runs in the POST
+        # coupling hook, after EVERY active system's pre-coupling update of
+        # the substep: 1.4.6 rolled there, and cross-solver writers (the
+        # joule-heating Q injection adds into this solver's write frame)
+        # must land before the roll to be carried into the read frame.
+        f = self._sim.cur_substep_global % self._sim.substeps
+        if self._scene.requires_grad:
+            if f == self._sim.substeps - 1:
+                self.copy_frame(f + 1, 0)
+        else:
+            self.copy_frame(1, 0)
 
     def reset_grad(self) -> None:
         if self._sim.requires_grad and self._T is not None:
@@ -779,16 +809,42 @@ class ThermalSolver(Solver):
 
     @property
     def data(self):
-        """Yield the thermal field for the generic checkpoint protocol."""
+        """Yield the thermal state for the 1.4.7 checkpoint protocol.
+
+        The boundary checkpoints the simulator saves around the backward
+        replay of a differentiable step must hold everything the replayed
+        kernels read before writing: the multi-frame temperature field and
+        the per-source body temperatures the coupling mutated. Static source
+        configuration (positions are re-uploaded from the host mirrors every
+        substep, radii/rates/capacities change only through the host-side
+        source API) travels as INFO for full checkpoints.
+        """
         if self._T is None:
             return
         yield ArrayItem("T", DataKind.STATE, self._T)
+        if self._source_temperatures is not None:
+            yield ArrayItem(
+                "source_temperatures", DataKind.STATE, self._source_temperatures
+            )
+        if self._source_active is not None:
+            yield ArrayItem("source_active", DataKind.INFO, self._source_active)
+        if self._source_radii is not None:
+            yield ArrayItem("source_radii", DataKind.INFO, self._source_radii)
+        if self._source_rates is not None:
+            yield ArrayItem("source_rates", DataKind.INFO, self._source_rates)
+        if self._source_heat_capacities is not None:
+            yield ArrayItem(
+                "source_heat_capacities", DataKind.INFO, self._source_heat_capacities
+            )
 
-    def get_state(self, f: int) -> ThermalSolverState | None:
+    def get_state(self) -> ThermalSolverState | None:
+        """State between two steps, for the simulator's reset restore (1.4.7
+        'Solver.get_state' protocol: no frame argument; the state sits in
+        frame 0, see 'substep_pre_coupling').
+        """
         if not self.is_active or self._T is None:
             return None
         state = ThermalSolverState(self._scene, self)
-        # Between two steps the state sits in frame 0 (see 'Solver.has_frames').
         self._kernel_get_state(0, state.T)
         # While a differentiable rollout is recorded, register the query with
         # the autograd bridge so 'scene.backward()' routes the tensor gradients
@@ -799,10 +855,10 @@ class ThermalSolver(Solver):
 
     def set_state(
         self,
-        f: int,
         state: ThermalSolverState | None,
         envs_idx: np.ndarray | None = None,
     ) -> None:
+        """Write back what 'get_state' returned (1.4.7 'Solver.set_state')."""
         if state is None or self._T is None:
             return
         # envs_idx could be supported later; for now we copy all envs.

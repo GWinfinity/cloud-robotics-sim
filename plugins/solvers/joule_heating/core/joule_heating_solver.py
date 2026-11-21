@@ -100,14 +100,25 @@ class JouleHeatingSolver(Solver):
         self._k_field: qd.Field | None = None
         self._n_frames: int = 1
 
-    # The fields hold the frames of one step in differentiable scenes and of
-    # one substep otherwise; the simulator rolls them generically (see
-    # 'Solver.has_frames' in genesis-world 1.4.6).
-    has_frames = True
+    # The framed fields (_V, _Q and the internal _T) hold two frames: kernels
+    # read frame f and write frame f+1, and the solver rolls the write frame
+    # back into the read frame itself. genesis-world 1.4.7 removed the
+    # framework-level 'Solver.has_frames' rolling (declarative solver refactor
+    # #3756), so the roll at the end of 'substep_pre_coupling' is what keeps
+    # the protocol alive: non-grad scenes always update frame 0 -> 1 and roll
+    # 1 -> 0 after every substep; differentiable scenes keep one frame per
+    # substep (f = local substep, n_frames = substeps + 1) so the
+    # LaunchRecorder replay of a step re-executes each substep
+    # deterministically, and roll the last substep's write frame into frame 0,
+    # where the state sits between steps (what 'get_state' reads).
     # Gradients flow through the Jacobi solve and the J/Q/thermal kernels (in
     # differentiable scenes the unfused kernels run so 'LaunchRecorder' can
     # reverse each launch; see 'substep_pre_coupling').
     is_differentiable = True
+    # 1.4.7 CheckpointMixin: the solver declares its whole state through
+    # 'data' (potential + internal temperature), which the simulator's
+    # boundary checkpoints save and restore around the backward replay.
+    is_checkpointable = True
 
     @property
     def is_active(self) -> bool:
@@ -126,12 +137,6 @@ class JouleHeatingSolver(Solver):
         super().build(n_envs)
         # genesis 1.4.7 renamed _B -> n_envs_ (#3831); keep the _B spelling.
         self._B = self.n_envs_
-
-        # genesis 1.4.7: every active system must declare errno flags through
-        # register_errors (the simulator merges them at build; these solvers
-        # raise Python exceptions for their error paths, so no bits are used).
-        self._errno = qd.field(gs.qd_int, shape=(max(self.n_envs_, 1),))
-        self.register_errors(self._errno, {})
 
         # genesis 1.4.7: every active system must declare errno flags through
         # register_errors (the simulator merges them at build; these solvers
@@ -761,9 +766,15 @@ class JouleHeatingSolver(Solver):
     # material fields without a scene-level backward).
 
     def substep_pre_coupling(self) -> None:
-        # genesis 1.4.7 passes no frame index; the local substep is
-        # 'cur_substep_global % substeps' (1.4.6's 'f').
-        f = self._sim.cur_substep_global % self._sim.substeps
+        # genesis 1.4.7 passes no frame index and no longer rolls the frame
+        # window (the declarative solver refactor #3756 removed the
+        # framework-level 'has_frames' rolling), so the solver manages the
+        # frames itself: non-grad scenes always update frame 0 -> 1 and roll
+        # 1 -> 0 after every substep; differentiable scenes keep one frame per
+        # substep (f = local substep) for the LaunchRecorder replay and roll
+        # the last substep's write frame into frame 0.
+        grad = self._sim.requires_grad
+        f = self._sim.cur_substep_global % self._sim.substeps if grad else 0
         # Solve electric potential for frame f+1.
         direct_path = False
         if self._solver_type == "direct":
@@ -930,7 +941,18 @@ class JouleHeatingSolver(Solver):
             self._copy_v_to_tmp_3d.grad(f)
 
     def substep_post_coupling(self) -> None:
-        pass
+        # Self-managed frame roll (1.4.7 removed the framework rolling, see
+        # the note in 'substep_pre_coupling'). The roll runs in the POST
+        # coupling hook, after EVERY active system's pre-coupling update of
+        # the substep: 1.4.6 rolled there, and this solver's cross-solver Q
+        # injection into the thermal solver's write frame must land before
+        # the thermal roll to be carried into its read frame.
+        f = self._sim.cur_substep_global % self._sim.substeps
+        if self._sim.requires_grad:
+            if f == self._sim.substeps - 1:
+                self.copy_frame(f + 1, 0)
+        else:
+            self.copy_frame(1, 0)
 
     def substep_post_coupling_grad(self, f: int) -> None:
         pass
@@ -977,7 +999,11 @@ class JouleHeatingSolver(Solver):
         if self._T is not None:
             yield ArrayItem("T", DataKind.STATE, self._T)
 
-    def get_state(self, f: int) -> dict | None:
+    def get_state(self) -> dict | None:
+        """State between two steps (1.4.7 'Solver.get_state' protocol: no
+        frame argument; the state sits in frame 0, see
+        'substep_pre_coupling').
+        """
         if not self.is_active or self._V is None:
             return None
         # Fields are (frames, *grid, B); state dicts keep the public (B, *grid).
@@ -990,14 +1016,14 @@ class JouleHeatingSolver(Solver):
 
     def set_state(
         self,
-        f: int,
         state: dict | None,
         envs_idx: np.ndarray | None = None,
     ) -> None:
+        """Write back what 'get_state' returned (1.4.7 'Solver.set_state')."""
         if state is None or self._V is None:
             return
-        # envs_idx could be supported later; for now we copy all envs. Between
-        # two steps the state sits in frame 0 (see 'Solver.has_frames').
+        # envs_idx could be supported later; for now we copy all envs. The
+        # state sits in frame 0 between two steps.
         arr = self._V.to_numpy()
         arr[0] = np.moveaxis(state["V"], 0, -1)
         self._V.from_numpy(arr)
@@ -1651,7 +1677,9 @@ class JouleHeatingSolver(Solver):
             self._V[target, i, j, k, i_b] = self._V[source, i, j, k, i_b]
 
     def copy_frame(self, source: int, target: int) -> None:
-        """Roll the framed fields (the simulator drives this generically)."""
+        """Roll the framed fields; called by 'substep_pre_coupling' (1.4.7
+        removed the framework-level rolling, see the note there).
+        """
         if self._V is None:
             return
         if self._dim == 2:

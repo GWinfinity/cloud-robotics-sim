@@ -496,15 +496,17 @@ class TestThermalSolver:
 
         scene.step()
 
-        # genesis-world 1.4.6 delivers gradients of the initial state through
-        # the field adjoint. Differentiate with torch.autograd.backward
-        # directly (scene.backward would snapshot-restore the physics state,
-        # which restarts the rollout and clears the adjoint buffers): the
-        # reverse pass then leaves d(loss)/d(T at step start) in _T.grad[0].
+        # genesis-world 1.4.7 delivers gradients of the initial state through
+        # the field adjoint: the recorded rollout reverses on the autograd
+        # backward, and the read query seeds its adjoint (see
+        # 'ThermalSolver.add_grad_from_state'). Differentiate with
+        # torch.autograd.backward directly (scene.backward would
+        # snapshot-restore the physics state, which restarts the rollout and
+        # clears the adjoint buffers): the reverse pass then leaves
+        # d(loss)/d(T at step start) in _T.grad[0].
         state1 = scene.get_state()
-        thermal_state1 = [
-            s for s in state1.solvers_state if isinstance(s, ThermalSolverState)
-        ][0]
+        thermal_state1 = state1.solvers["ThermalSolver"]
+        assert isinstance(thermal_state1, ThermalSolverState)
         loss = thermal_state1.T.sum()
         torch.autograd.backward(loss)
 
@@ -559,12 +561,11 @@ class TestThermalSolver:
         scene.step()
 
         # See test_gradient_flows_to_initial_temperature: on genesis-world
-        # 1.4.6 the initial-state gradient lands in the field adjoint, read
+        # 1.4.7 the initial-state gradient lands in the field adjoint, read
         # after a direct torch.autograd.backward (see the note there).
         state1 = scene.get_state()
-        thermal_state1 = [
-            s for s in state1.solvers_state if isinstance(s, ThermalSolverState)
-        ][0]
+        thermal_state1 = state1.solvers["ThermalSolver"]
+        assert isinstance(thermal_state1, ThermalSolverState)
         loss = thermal_state1.T.sum()
         torch.autograd.backward(loss)
 

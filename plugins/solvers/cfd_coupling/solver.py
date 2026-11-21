@@ -358,9 +358,19 @@ class _PluginSolverBase:
     The remaining lifecycle hooks of genesis 1.4.5 (``process_input*``,
     ``substep_*_grad``, ``save_ckpt`` / ``load_ckpt``,
     ``collect_output_grads``) no longer exist upstream, and these solvers hold
-    no quadrants state, so the generic checkpoint (``data``) and autograd-read
-    (``add_grad_from_state``) protocols of the base class never fire for them.
+    no quadrants state. genesis 1.4.7 captures the scene state with
+    ``Simulator.get_state()`` for every ``is_checkpointable`` system, so the
+    concrete solvers declare it and implement the no-frame-argument
+    ``get_state`` / ``set_state`` protocol: ``Scene.build`` runs one warm-up
+    step to compile kernels and then restores the captured state, which would
+    otherwise leave the warm-up advance in the cores (1D pipe time, CFD
+    fields). The autograd-read protocol (``add_grad_from_state``) never fires:
+    these solvers are not differentiable.
     """
+
+    # 1.4.7: declare the scene-state protocol so the build warm-up step is
+    # undone by the reset that follows it (see the class docstring).
+    is_checkpointable = True
 
     def substep_post_coupling(self) -> None:
         pass
@@ -474,7 +484,8 @@ class CoupledCFDSolver(_ObstacleMixin, _PluginSolverBase, Solver):
         self._sync_tracked_obstacles()
         self._coupler.step()
 
-    def get_state(self, f: int):
+    def get_state(self):
+        """State between two steps (1.4.7 'Solver.get_state': no frame)."""
         if not self.is_active:
             return None
         return (
@@ -484,7 +495,8 @@ class CoupledCFDSolver(_ObstacleMixin, _PluginSolverBase, Solver):
             self._coupler._last_q_mean,
         )
 
-    def set_state(self, f: int, state, envs_idx=None) -> None:
+    def set_state(self, state, envs_idx=None) -> None:
+        """Write back what 'get_state' returned (1.4.7 'Solver.set_state')."""
         if state is None:
             return
         pipe_state, cfd_state, plenum_head, last_q_mean = state
@@ -538,12 +550,14 @@ class PipeSolver(_PluginSolverBase, Solver):
         for _ in range(self._n_sub):
             self._pipe.step()
 
-    def get_state(self, f: int):
+    def get_state(self):
+        """State between two steps (1.4.7 'Solver.get_state': no frame)."""
         if not self.is_active:
             return None
         return self._pipe.get_state()
 
-    def set_state(self, f: int, state, envs_idx=None) -> None:
+    def set_state(self, state, envs_idx=None) -> None:
+        """Write back what 'get_state' returned (1.4.7 'Solver.set_state')."""
         if state is None:
             return
         self._pipe.set_state(state)
@@ -588,12 +602,14 @@ class CFDSolver(_ObstacleMixin, _PluginSolverBase, Solver):
         self._sync_tracked_obstacles()
         self._cfd.step(self._substep_dt)
 
-    def get_state(self, f: int):
+    def get_state(self):
+        """State between two steps (1.4.7 'Solver.get_state': no frame)."""
         if not self.is_active:
             return None
         return self._cfd.get_state()
 
-    def set_state(self, f: int, state, envs_idx=None) -> None:
+    def set_state(self, state, envs_idx=None) -> None:
+        """Write back what 'get_state' returned (1.4.7 'Solver.set_state')."""
         if state is None:
             return
         self._cfd.set_state(state)

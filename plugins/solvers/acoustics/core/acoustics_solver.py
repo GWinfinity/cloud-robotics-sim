@@ -183,15 +183,27 @@ class AcousticsSolver(Solver):
       cell contributions are added without atomics.
     """
 
-    # The fields hold the frames of one step in differentiable scenes and of
-    # one substep otherwise; the simulator rolls them generically (see
-    # 'Solver.has_frames' in genesis-world 1.4.6).
-    has_frames = True
+    # The fields hold two frames: kernels read frame f and write frame f+1,
+    # and the solver rolls the write frame back into the read frame itself.
+    # genesis-world 1.4.7 removed the framework-level 'Solver.has_frames'
+    # rolling (declarative solver refactor #3756), so the roll at the end of
+    # 'substep_pre_coupling' is what keeps the protocol alive: non-grad scenes
+    # always update frame 0 -> 1 and roll 1 -> 0 after every substep;
+    # differentiable scenes keep one frame per substep (f = local substep,
+    # n_frames = substeps + 1) so the LaunchRecorder replay of a step
+    # re-executes each substep deterministically, and roll the last substep's
+    # write frame into frame 0, where the state sits between steps (what
+    # 'get_state' reads). 'copy_frame' carries the probe-history harvest,
+    # guarded by the step clock.
     # Gradients flow through the leapfrog and boundary kernels; source/body
     # injection and probe recording are grouped into one gradient-free
     # recorded entry (see 'custom_backward' in substep_pre_coupling), matching
     # the forward-only coupling this plugin has always documented.
     is_differentiable = True
+    # 1.4.7 CheckpointMixin: the solver declares its whole state through
+    # 'data' (the two pressure time levels), which the simulator's boundary
+    # checkpoints save and restore around the backward replay.
+    is_checkpointable = True
 
     def __init__(self, scene: "Scene", sim: "Simulator", options: AcousticsOptions):
         super().__init__(sim, options)
@@ -570,9 +582,15 @@ class AcousticsSolver(Solver):
     # no longer exist, and state checkpoints go through the 'data' protocol.
 
     def substep_pre_coupling(self) -> None:
-        # genesis 1.4.7 passes no frame index; the local substep is
-        # 'cur_substep_global % substeps' (1.4.6's 'f').
-        f = self._sim.cur_substep_global % self._sim.substeps
+        # genesis 1.4.7 passes no frame index and no longer rolls the frame
+        # window (the declarative solver refactor #3756 removed the
+        # framework-level 'has_frames' rolling), so the solver manages the
+        # frames itself: non-grad scenes always update frame 0 -> 1 and roll
+        # 1 -> 0 after every substep; differentiable scenes keep one frame per
+        # substep (f = local substep) for the LaunchRecorder replay and roll
+        # the last substep's write frame into frame 0.
+        grad = self._scene.requires_grad
+        f = self._sim.cur_substep_global % self._sim.substeps if grad else 0
         self._update_source_values()
         if self._dim == 2:
             self._step_leapfrog_2d_interior(f)
@@ -596,7 +614,16 @@ class AcousticsSolver(Solver):
         self._time += self._substep_dt
 
     def substep_post_coupling(self) -> None:
-        pass
+        # Self-managed frame roll (1.4.7 removed the framework rolling, see
+        # the note in 'substep_pre_coupling'). The roll runs in the POST
+        # coupling hook, after EVERY active system's pre-coupling update of
+        # the substep, matching where 1.4.6 rolled.
+        f = self._sim.cur_substep_global % self._sim.substeps
+        if self._scene.requires_grad:
+            if f == self._sim.substeps - 1:
+                self.copy_frame(f + 1, 0)
+        else:
+            self.copy_frame(1, 0)
 
     def reset_grad(self) -> None:
         if self._sim.requires_grad and self._p is not None:
@@ -655,11 +682,14 @@ class AcousticsSolver(Solver):
         self._copy_frame_p_prev(source, target)
         self._copy_frame_sig(source, target)
 
-    def get_state(self, f: int) -> AcousticsSolverState | None:
+    def get_state(self) -> AcousticsSolverState | None:
+        """State between two steps (1.4.7 'Solver.get_state' protocol: no
+        frame argument; the state sits in frame 0, see
+        'substep_pre_coupling').
+        """
         if not self.is_active or self._p is None:
             return None
         state = AcousticsSolverState(self._scene, self)
-        # Between two steps the state sits in frame 0 (see 'Solver.has_frames').
         self._kernel_get_state(0, state.P, state.P_prev)
         # While a differentiable rollout is recorded, register the query with
         # the autograd bridge so the tensor gradients route back through
@@ -670,10 +700,10 @@ class AcousticsSolver(Solver):
 
     def set_state(
         self,
-        f: int,
         state: AcousticsSolverState | None,
         envs_idx: np.ndarray | None = None,
     ) -> None:
+        """Write back what 'get_state' returned (1.4.7 'Solver.set_state')."""
         if state is None or self._p is None:
             return
         self._kernel_set_state(0, state.P, state.P_prev)
