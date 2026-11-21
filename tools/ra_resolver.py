@@ -6,10 +6,12 @@ The eight MuJoCo rigid families resolve from the composed world packs
 (interlocked-claws / hedgehog-in-cage / cast-keyhole / horseshoe-ring /
 slotted-post-ring: topogym ``GoalRegion.contains`` / ``system_side`` /
 quiet / ``stable_duration_s`` window), cast-coil's assembly configuration,
-lock-picking's insertion geometry and buzz-wire-3d's ring traversal
-(``aperture_crossings`` cursor + deck finish pose, ported verbatim in
-``EfeRaTask``). The one remaining special family (fiber-bundling's material
-order) keeps its world packs but stays criteria-pending. The soft
+lock-picking's insertion geometry, buzz-wire-3d's ring traversal
+(``aperture_crossings`` cursor + deck finish pose) and fiber-bundling's
+ordered passage (``advance_passage`` tip-to-root state machine, criteria
+ported but the family is engine-pending like slotted-post-ring: the frozen
+birth contact NaNs Newton's reset stabilization at any tested dt/substeps).
+The soft
 families (blanket-flatten/fold, rope-threading, knot-untying) never get
 world packs here (Genesis has no MuJoCo-flex/UIPC equivalent) and stay
 pending with that reason. The IKEA suite is its own tooling
@@ -45,7 +47,6 @@ PLACEMENT_FAMILIES = (
 )
 
 PENDING_REASONS = {
-    "fiber-bundling": "特例判据：纤维穿环材料顺序追踪，待逐族移植",
     "orbits": "软绳 cord（FEM/链式混合），判据含 cord 段，待软体方案",
     "blanket-flatten": "软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器",
     "blanket-fold": "软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器",
@@ -67,6 +68,7 @@ _RA_KEYS = (
     "coil",
     "lock",
     "buzz",
+    "fiber",
     "joints",
 )
 
@@ -82,6 +84,13 @@ ENGINE_PENDING = {
         "（MuJoCo 求解器可解同一状态）；待引擎侧 settle/求解器调参，"
         "判据不放宽"
     ),
+    "fiber-bundling": (
+        "整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结"
+        "出生接触）在 Genesis Newton 复位稳定化时 NaN；dt=0.001/"
+        "substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧"
+        "接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎"
+        "侧 settle/求解器调参后放活"
+    ),
 }
 
 
@@ -94,7 +103,7 @@ Reason = RaBindingError
 
 def _family_of(name: str) -> str:
     base = name.removeprefix("roboarc-")
-    for fam in (*PLACEMENT_FAMILIES, *PENDING_REASONS):
+    for fam in (*PLACEMENT_FAMILIES, *PENDING_REASONS, *ENGINE_PENDING):
         if base.startswith(fam + "-"):
             return fam
     return base.rsplit("-", 1)[0]
@@ -134,6 +143,7 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                 and not meta.get("coil")
                 and not meta.get("lock")
                 and not meta.get("buzz")
+                and not meta.get("fiber")
             ):
                 raise Reason(f"{family}: 世界包无判据几何（ra_worlds 重建失败）")
             base = _base_of(name)

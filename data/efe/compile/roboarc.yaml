@@ -77,16 +77,36 @@ pending_reasons:
   roboarc-blanket-fold-03-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
   roboarc-blanket-fold-04-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
   roboarc-blanket-fold-05-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-fiber-bundling-01-i01: 特例判据：纤维穿环材料顺序追踪，待逐族移植
-  roboarc-fiber-bundling-02-i01: 特例判据：纤维穿环材料顺序追踪，待逐族移植
-  roboarc-fiber-bundling-03-i01: 特例判据：纤维穿环材料顺序追踪，待逐族移植
-  roboarc-fiber-bundling-04-i01: 特例判据：纤维穿环材料顺序追踪，待逐族移植
-  roboarc-fiber-bundling-05-i01: 特例判据：纤维穿环材料顺序追踪，待逐族移植
-  roboarc-fiber-bundling-06-i01: 特例判据：纤维穿环材料顺序追踪，待逐族移植
-  roboarc-fiber-bundling-07-i01: 特例判据：纤维穿环材料顺序追踪，待逐族移植
-  roboarc-fiber-bundling-08-i01: 特例判据：纤维穿环材料顺序追踪，待逐族移植
-  roboarc-fiber-bundling-09-i01: 特例判据：纤维穿环材料顺序追踪，待逐族移植
-  roboarc-fiber-bundling-10-i01: 特例判据：纤维穿环材料顺序追踪，待逐族移植
+  roboarc-fiber-bundling-01-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
+    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
+    settle/求解器调参后放活
+  roboarc-fiber-bundling-02-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
+    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
+    settle/求解器调参后放活
+  roboarc-fiber-bundling-03-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
+    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
+    settle/求解器调参后放活
+  roboarc-fiber-bundling-04-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
+    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
+    settle/求解器调参后放活
+  roboarc-fiber-bundling-05-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
+    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
+    settle/求解器调参后放活
+  roboarc-fiber-bundling-06-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
+    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
+    settle/求解器调参后放活
+  roboarc-fiber-bundling-07-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
+    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
+    settle/求解器调参后放活
+  roboarc-fiber-bundling-08-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
+    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
+    settle/求解器调参后放活
+  roboarc-fiber-bundling-09-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
+    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
+    settle/求解器调参后放活
+  roboarc-fiber-bundling-10-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
+    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
+    settle/求解器调参后放活
   roboarc-ikea-eket-i00: IKEA 套件独立工具链（rcb_ikea.py），另行排期
   roboarc-ikea-gladom-i00: IKEA 套件独立工具链（rcb_ikea.py），另行排期
   roboarc-ikea-ikea365-i00: IKEA 套件独立工具链（rcb_ikea.py），另行排期

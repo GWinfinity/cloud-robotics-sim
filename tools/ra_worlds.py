@@ -100,6 +100,7 @@ LOCK_FAMILIES = ("lock-picking",)
 #: Wire-traversal family: the rail polyline is the ordered wire-geom center
 #: line; the loop aperture is fitted from the wand's metal ring segments.
 BUZZ_FAMILIES = ("buzz-wire-3d",)
+FIBER_FAMILIES = ("fiber-bundling",)
 
 
 def _rewrite_xml(xml: str, instance_dir: Path) -> str:
@@ -294,6 +295,82 @@ def compose_one(base: str) -> dict[str, Any]:
                     (inst.get("public_goal") or {}).get("stable_duration_s", 0.5)
                 ),
             }
+    fiber = None
+    if family in FIBER_FAMILIES:
+        tp = inst.get("effective_task_parameters") or {}
+        geom_cfg = tp.get("geometry") or {}
+        import math
+
+        fib_bodies: dict[tuple[int, int], int] = {}
+        trunk_ids: list[int] = []
+        for b in range(model.nbody):
+            nm = model.body(b).name or ""
+            mf = re.match(r"fiber_bundle::fiber_(\d+)_(\d+)$", nm)
+            if mf:
+                fib_bodies[(int(mf.group(1)), int(mf.group(2)))] = b
+            mt = re.match(r"fiber_bundle::trunk_(\d+)$", nm)
+            if mt:
+                trunk_ids.append(b)
+        strands = sorted({k[0] for k in fib_bodies})
+        segs = sorted({k[1] for k in fib_bodies})
+        fiber_radius = None
+        station_len = None
+        for g in range(model.ngeom):
+            if int(model.geom_type[g]) != int(mujoco.mjtGeom.mjGEOM_CAPSULE):
+                continue
+            if int(model.geom_bodyid[g]) in set(fib_bodies.values()):
+                fiber_radius = float(model.geom_size[g][0])
+                break
+        # Station spacing is the upstream layout constant (fiber_length_m /
+        # fiber_segments); the first capsule is a visual half-segment, so the
+        # geom length is NOT the station length.
+        if segs:
+            station_len = 0.08 / len(segs)
+        ring_pos = None
+        ring_quat = None
+        table_z = None
+        for b in range(model.nbody):
+            nm = model.body(b).name or ""
+            if nm == "bundling_ring::ring":
+                ring_pos = [float(v) for v in data.xpos[b]]
+                ring_quat = [float(v) for v in data.xquat[b]]
+            elif nm == "table":
+                table_z = float(data.xpos[b][2])
+        tube = 0.004  # FiberLayout.ring_tube_radius_m (constant across instances)
+        inner = float(geom_cfg.get("ring_inner_radius_m", 0.0135))
+        ring_segments = 64  # FiberLayout.ring_segments (default everywhere)
+        min_aperture = (inner + tube) * math.cos(math.pi / ring_segments) - tube
+        trunk_length = float(geom_cfg.get("trunk_length_m", 0.24))
+        trunk_count = len(trunk_ids)
+        if (
+            strands
+            and segs == list(range(len(segs)))
+            and fiber_radius is not None
+            and station_len is not None
+            and ring_pos is not None
+            and ring_quat is not None
+            and table_z is not None
+            and trunk_count > 0
+        ):
+            fiber = {
+                "bundle_prefix": "fiber_bundle",
+                "strand_count": len(strands),
+                "strand_segments": len(segs),
+                "station_length_m": station_len,
+                "fiber_radius_m": fiber_radius,
+                "trunk_count": trunk_count,
+                "trunk_step_m": trunk_length / trunk_count,
+                "trunk_radius_m": 0.012,
+                "ring_center_m": ring_pos,
+                "ring_quat_wxyz": ring_quat,
+                "ring_tube_radius_m": tube,
+                "minimum_aperture_radius_m": min_aperture,
+                "table_height_m": table_z,
+                "terminal": dict(tp.get("terminal") or {}),
+                "stable_duration_s": float(
+                    (inst.get("public_goal") or {}).get("stable_duration_s", 0.5)
+                ),
+            }
     coil = None
     if family in ASSEMBLY_FAMILIES and {"coil_gold", "coil_silver"} <= set(movable):
         table_z = None
@@ -407,6 +484,7 @@ def compose_one(base: str) -> dict[str, Any]:
             for i in range(model.nu)
         ],
         "buzz": buzz,
+        "fiber": fiber,
         "coil": coil,
         "lock": lock,
         "state_sha": inst.get("state_sha"),

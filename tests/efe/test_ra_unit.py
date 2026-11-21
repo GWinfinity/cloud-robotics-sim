@@ -11,6 +11,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 
 import numpy as np
 
@@ -553,3 +554,137 @@ def test_buzz_wrong_finish_orientation_fails() -> None:
     bad = _quat_mul(q90, end_quat)
     scene = _buzz_scene(end_p, quat=bad, contacts=[("wand", "wire_base")])
     assert task._predicate(scene) is False
+
+
+# ---------------------------------------------------------------------------
+# fiber-bundling ordered passage (topogym FiberBundlingTask port)
+# ---------------------------------------------------------------------------
+
+#: Link quaternion mapping body x-axis to +z (the stub's passage direction).
+FIBER_QUAT_Z = np.array([np.cos(np.pi / 4), 0.0, -np.sin(np.pi / 4), 0.0])
+
+
+def _fiber_ra(strands: int = 2, segs: int = 3) -> dict:
+    return {
+        "family": "fiber-bundling",
+        "control_hz": 40,
+        "fiber": {
+            "bundle_prefix": "fiber_bundle",
+            "strand_count": strands,
+            "strand_segments": segs,
+            "station_length_m": 0.01,
+            "fiber_radius_m": 0.0012,
+            "trunk_count": 1,
+            "trunk_step_m": 0.04,
+            "trunk_radius_m": 0.012,
+            "ring_center_m": [0.0, 0.0, 0.0],
+            "ring_quat_wxyz": [1.0, 0.0, 0.0, 0.0],
+            "ring_tube_radius_m": 0.004,
+            "minimum_aperture_radius_m": 0.01348,
+            "table_height_m": -1.0,  # stub bundle lives at z=0
+            "terminal": {"maximum_bend_deg": 60.0},
+            "stable_duration_s": 0.5,
+        },
+    }
+
+
+def _fiber_scene(z: float, contacts=(), bend_kink: bool = False) -> Any:
+    """Bundle with the tip leading: stations tip-first at z, z-1cm, ..., z-3cm.
+
+    Link ``fiber_XX_00`` is the root-side capsule (upstream chain runs
+    root->tip along body x), so its origin sits deepest.
+    """
+    ra = _fiber_ra()
+    segs = ra["fiber"]["strand_segments"]
+    poses = {}
+    for s in range(ra["fiber"]["strand_count"]):
+        for j in range(segs):
+            pos = np.array([0.0, 0.0, z - 0.01 * (segs - j)])
+            if bend_kink and s == 0 and j == 1:
+                pos = pos + np.array([0.0, 0.02, 0.0])
+            poses[f"fiber_bundle::fiber_{s:02d}_{j:02d}"] = (pos, FIBER_QUAT_Z)
+    poses["fiber_bundle::trunk_00"] = (np.array([0.0, 0.0, z]), FIBER_QUAT_Z)
+    poses["left_finger"] = (np.array([1.0, 1.0, 1.0]), QUAT)
+    poses["right_finger"] = (np.array([1.0, -1.0, 1.0]), QUAT)
+    names = list(poses)
+
+    class _CWorld(_StubWorld):
+        def get_self_contacts(self):
+            return {
+                "geom_a": [],
+                "geom_b": [],
+                "link_a": [names.index(a) for a, _ in contacts],
+                "link_b": [names.index(b) for _, b in contacts],
+            }
+
+    return SimpleNamespace(entities={"world": _CWorld(poses)})
+
+
+def test_advance_passage_tip_first_then_root() -> None:
+    """The tip station leads; a root-first crossing gets no credit."""
+    from cloud_robotics_sim.runtime.efe import EfeRaTask
+
+    hist = EfeRaTask._passage_initial(
+        np.array([[0, 0, -0.02], [0, 0, -0.04], [0, 0, -0.06]])
+    )
+    radius, half = 0.01748, 0.0052
+    # root station jumps both planes alone: order violated, no credit
+    done, hist, info = EfeRaTask._advance_passage(
+        np.array([[0, 0, -0.02], [0, 0, -0.04], [0, 0, 0.02]]),
+        hist,
+        np.zeros(3),
+        np.array([0.0, 0.0, 1.0]),
+        radius,
+        half,
+    )
+    assert done is False and info["ordered_this_tick"] is False
+    assert np.all(hist["stages"] == 0)
+    # tip alone passes both planes: tip credited, others untouched
+    hist = EfeRaTask._passage_initial(
+        np.array([[0, 0, -0.02], [0, 0, -0.04], [0, 0, -0.06]])
+    )
+    done, hist, info = EfeRaTask._advance_passage(
+        np.array([[0, 0, 0.02], [0, 0, -0.04], [0, 0, -0.06]]),
+        hist,
+        np.zeros(3),
+        np.array([0.0, 0.0, 1.0]),
+        radius,
+        half,
+    )
+    assert done is False
+    assert list(hist["stages"]) == [2, 0, 0]
+
+
+def test_fiber_full_passage_succeeds() -> None:
+    """Walk the whole bundle past the ring: predicate completes at the end."""
+    task = _task(_fiber_ra())
+    zs = [-0.10 + 0.01 * k for k in range(21)]
+    for k, z in enumerate(zs):
+        scene = _fiber_scene(z)
+        if k == 0:
+            task.reset(scene, None, 0)
+        pred = task._predicate(scene)
+        if z < 0.03:
+            assert pred is False
+    assert task._predicate(_fiber_scene(zs[-1])) is True
+
+
+def test_fiber_gripper_contact_fails() -> None:
+    """Gripper x strand contact fails immediately, even before the ring."""
+    task = _task(_fiber_ra())
+    scene = _fiber_scene(-0.1, contacts=[("left_finger", "fiber_bundle::fiber_00_00")])
+    task.reset(scene, None, 0)
+    assert task._predicate(scene) is False
+
+
+def test_fiber_bend_limit_fails() -> None:
+    """A >60 deg kink keeps the predicate False even after full passage."""
+    task = _task(_fiber_ra())
+    zs = [-0.10 + 0.01 * k for k in range(21)]
+    for k, z in enumerate(zs):
+        scene = _fiber_scene(z)
+        if k == 0:
+            task.reset(scene, None, 0)
+        task._predicate(scene)
+    kinked = _fiber_scene(zs[-1], bend_kink=True)
+    assert task._predicate(kinked) is False

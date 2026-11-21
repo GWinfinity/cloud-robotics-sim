@@ -45,8 +45,12 @@ def test_compiled_ra_nop_fails() -> None:
         task = data.get("task") or {}
         ra = task.get("ra") or {}
         assert (
-            ra.get("placement") or ra.get("coil") or ra.get("lock") or ra.get("buzz")
-        ), f"{path.name}: no ra.placement / ra.coil / ra.lock / ra.buzz"
+            ra.get("placement")
+            or ra.get("coil")
+            or ra.get("lock")
+            or ra.get("buzz")
+            or ra.get("fiber")
+        ), f"{path.name}: no ra.placement / ra.coil / ra.lock / ra.buzz / ra.fiber"
         if ra.get("placement"):
             assert ra["placement"].get("goal_region"), f"{path.name}: no goal_region"
         elif ra.get("coil"):
@@ -54,9 +58,12 @@ def test_compiled_ra_nop_fails() -> None:
         elif ra.get("lock"):
             assert ra["lock"].get("geometry"), f"{path.name}: no lock geometry"
             assert ra["lock"].get("rotor_stops"), f"{path.name}: no rotor stops"
-        else:
+        elif ra.get("buzz"):
             assert ra["buzz"].get("rail"), f"{path.name}: no buzz rail"
             assert ra["buzz"].get("terminal"), f"{path.name}: no buzz terminal"
+        else:
+            assert ra["fiber"].get("ring_center_m"), f"{path.name}: no fiber ring"
+            assert ra["fiber"].get("terminal"), f"{path.name}: no fiber terminal"
         condition = create_success_condition(success)
         if condition.evaluate(None, None, None) is not False:
             failures.append(f"{path.name}: no-info verdict not False")

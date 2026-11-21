@@ -3459,11 +3459,11 @@ class EfeRaTask(EfeBaseTask):
     EFE task families). Weld grasp-assist dynamics, the CONTACT_RULE review
     layer and the forcing monitor are runtime-side policies of the upstream
     service and are not part of the frozen-instance criterion; they are
-    deferred with the suite note. cast-coil's assembly configuration,
-    lock-picking's insertion geometry and buzz-wire-3d's ring traversal are
-    ported (``_predicate_cast_coil`` / ``_predicate_lock`` /
-    ``_predicate_buzz``); only fiber-bundling's material order stays
-    criteria-pending.
+    deferred with the suite note. The special-family criteria are all
+    ported: cast-coil assembly, lock-picking insertion geometry,
+    buzz-wire-3d ring traversal (``aperture_crossings`` cursor) and
+    fiber-bundling ordered passage (``advance_passage`` tip-to-root state
+    machine).
     """
 
     def __init__(
@@ -3482,6 +3482,7 @@ class EfeRaTask(EfeBaseTask):
         self._servo_warned = False
         self._stable_count = 0
         self._buzz_state: dict[str, Any] | None = None
+        self._fiber_state: dict[str, Any] | None = None
 
     # -- world access -------------------------------------------------------
 
@@ -3602,6 +3603,9 @@ class EfeRaTask(EfeBaseTask):
         return True
 
     def _predicate(self, scene: Any) -> bool:
+        fiber = self._ra.get("fiber")
+        if fiber:
+            return self._predicate_fiber(scene, fiber)
         buzz = self._ra.get("buzz")
         if buzz:
             return self._predicate_buzz(scene, buzz)
@@ -4149,6 +4153,248 @@ class EfeRaTask(EfeBaseTask):
             and quiet
         )
 
+    # -- fiber-bundling passage verdict (topogym FiberBundlingTask.evaluate_transition)
+
+    @staticmethod
+    def _passage_initial(points: np.ndarray) -> dict[str, Any]:
+        """passage_initial: stations tracked tip-to-root (passage.py:47)."""
+        p = np.asarray(points, dtype=float).reshape(-1, 3)
+        return {"previous": p.copy(), "stages": np.zeros(len(p), dtype=np.int64)}
+
+    @staticmethod
+    def _advance_passage(
+        points: np.ndarray,
+        history: dict[str, Any],
+        center: np.ndarray,
+        normal: np.ndarray,
+        radius: float,
+        half_thickness: float,
+    ) -> tuple[bool, dict[str, Any], dict[str, Any]]:
+        """advance_passage, verbatim from topogym passage.py:53-96."""
+        p = np.asarray(points, dtype=float).reshape(-1, 3)
+        old = np.asarray(history["previous"], dtype=float).reshape(-1, 3)
+        stages = np.asarray(history["stages"]).copy()
+        if (
+            p.shape != old.shape
+            or stages.shape != (len(p),)
+            or stages.dtype.kind not in "iu"
+            or np.any((stages < 0) | (stages > 2))
+        ):
+            raise ValueError("Invalid passage history")
+        c, n = np.asarray(center, float), np.asarray(normal, float)
+        if (
+            c.shape != (3,)
+            or n.shape != (3,)
+            or not np.isfinite(np.r_[c, n, radius, half_thickness]).all()
+            or np.linalg.norm(n) < 1e-12
+            or radius <= 0
+            or half_thickness <= 0
+        ):
+            raise ValueError("Invalid passage aperture")
+        n = n / np.linalg.norm(n)
+        before, after = (old - c) @ n, (p - c) @ n
+        events: list[tuple[float, int, int, int, bool]] = []
+        crossed = any(
+            np.any(((before - plane) <= 0) & (0 < (after - plane)))
+            or np.any(((after - plane) <= 0) & (0 < (before - plane)))
+            for plane in (-half_thickness, half_thickness)
+        )
+        for station in range(len(p) if crossed else 0):
+            for boundary, plane in enumerate((-half_thickness, half_thickness)):
+                a, b = before[station] - plane, after[station] - plane
+                direction = 1 if a <= 0 < b else -1 if b <= 0 < a else 0
+                if direction:
+                    t = -a / (b - a)
+                    x = old[station] + t * (p[station] - old[station]) - c
+                    in_hole = np.linalg.norm(x - n * np.dot(x, n)) < radius
+                    events.append(
+                        (float(t), station, boundary, direction, bool(in_hole))
+                    )
+        ordered = True
+        # Simultaneous crossings are processed tip first forward, root first backward.
+        events.sort(
+            key=lambda e: (
+                e[0],
+                e[1] if e[3] > 0 else -e[1],
+                e[2] if e[3] > 0 else -e[2],
+            )
+        )
+        for _, i, boundary, direction, hole in events:
+            if direction < 0:
+                stages[i:] = np.minimum(stages[i:], boundary)
+            elif (
+                not hole
+                or stages[i] != boundary
+                or (i and stages[i - 1] < boundary + 1)
+            ):
+                stages[i:] = 0
+                ordered = False
+            else:
+                stages[i] = boundary + 1
+        # A prior completion cannot survive a retreat.
+        stages[after <= -half_thickness] = 0
+        complete = bool(np.all(stages == 2) and np.all(after > half_thickness))
+        return (
+            complete,
+            {"previous": p.copy(), "stages": stages},
+            {"ordered_this_tick": ordered, "crossing_events": len(events)},
+        )
+
+    def _ra_link(self, scene: Any, *candidates: str) -> str | None:
+        """First resolvable world link name among naming conventions."""
+        names = self._world(scene).link_names()
+        for cand in candidates:
+            if cand in names:
+                return cand
+        return None
+
+    def _fiber_paths(
+        self, scene: Any, fiber: dict
+    ) -> tuple[list[np.ndarray] | None, np.ndarray | None]:
+        """Per-strand station paths (tip first) + trunk front point."""
+        from cloud_robotics_sim.core.success import _quat_to_mat
+
+        count = int(fiber["strand_count"])
+        segments = int(fiber["strand_segments"])
+        step = float(fiber["station_length_m"])
+        pfx = str(fiber.get("bundle_prefix", "fiber_bundle"))
+        x_axis = np.array([1.0, 0.0, 0.0])
+        origins: dict[tuple[int, int], np.ndarray] = {}
+        tips: dict[tuple[int, int], np.ndarray] = {}
+        for strand in range(count):
+            for seg in range(segments):
+                name = self._ra_link(
+                    scene,
+                    f"{pfx}::fiber_{strand:02d}_{seg:02d}",
+                    f"fiber_{strand:02d}_{seg:02d}",
+                )
+                if name is None:
+                    return None, None
+                pos, quat = self._body_pose(scene, name)
+                pos = np.asarray(pos, dtype=float)
+                tip = pos + (_quat_to_mat(quat) @ x_axis) * step
+                origins[(strand, seg)] = pos
+                tips[(strand, seg)] = tip
+        paths = []
+        for strand in range(count):
+            s0 = np.array([origins[(strand, seg)] for seg in range(segments)])
+            paths.append(
+                np.vstack([s0, tips[(strand, segments - 1)][None, :]])[::-1].copy()
+            )
+        trunk_name = self._ra_link(
+            scene,
+            f"{pfx}::trunk_{int(fiber['trunk_count']) - 1:02d}",
+            f"trunk_{int(fiber['trunk_count']) - 1:02d}",
+        )
+        if trunk_name is None:
+            return paths, None
+        pos, quat = self._body_pose(scene, trunk_name)
+        front = np.asarray(pos, dtype=float) + (_quat_to_mat(quat) @ x_axis) * float(
+            fiber["trunk_step_m"]
+        )
+        return paths, front
+
+    RING_PLANE_M = 1e-6
+
+    def _predicate_fiber(self, scene: Any, fiber: dict) -> bool:
+        """Ordered fiber passage through the ring + sheath face + bend limit.
+
+        Ports topogym's ``FiberBundlingTask.evaluate_transition`` at
+        control-step granularity. Phase-1 adaptations (thresholds
+        unchanged): the substep contact-evidence summary becomes
+        ``contact_coverage=True`` (per-step granularity cannot reproduce
+        it) and the gripper-strand failure uses link-level contacts
+        (finger links x fiber links); robot *arm* contact only affected
+        upstream coverage, which is already approximated. The ring is a
+        fixed body in the frozen world, so its pose comes from the meta
+        constants (identical to a live read every step).
+        """
+        # gripper contact with any fine strand fails the task immediately
+        world = self._world(scene)
+        contacts = world.get_self_contacts()
+        la = np.asarray(contacts.get("link_a", [])).reshape(-1)
+        lb = np.asarray(contacts.get("link_b", [])).reshape(-1)
+        if la.size:
+            import re
+
+            names = world.link_names()
+            fiber_idx = {
+                i
+                for i, n in enumerate(names)
+                if re.match(r"fiber_\d+_\d+$", n.rsplit("::", 1)[-1])
+            }
+            gripper_idx = {i for i, n in enumerate(names) if "finger" in n}
+            for i in range(la.size):
+                a, b = int(la[i]), int(lb[i])
+                if (a in fiber_idx and b in gripper_idx) or (
+                    b in fiber_idx and a in gripper_idx
+                ):
+                    return False
+        paths, front = self._fiber_paths(scene, fiber)
+        if paths is None or front is None:
+            return False
+        all_points = np.vstack(paths + [front[None, :]])
+        if not np.isfinite(all_points).all():
+            return False
+        if float(all_points[:, 2].min()) < float(fiber["table_height_m"]) - 0.1:
+            return False
+        history = self._fiber_state
+        if history is None:
+            history = self._fiber_state = {
+                "strands": [self._passage_initial(p) for p in paths],
+                "front": self._passage_initial(np.asarray([front])),
+            }
+        center = np.asarray(fiber["ring_center_m"], dtype=float)
+        from cloud_robotics_sim.core.success import _quat_to_mat
+
+        normal = _quat_to_mat(np.asarray(fiber["ring_quat_wxyz"], dtype=float)) @ (
+            np.array([0.0, 0.0, 1.0])
+        )
+        radius = float(fiber["minimum_aperture_radius_m"]) + float(
+            fiber["ring_tube_radius_m"]
+        )
+        half = float(fiber["ring_tube_radius_m"]) + float(fiber["fiber_radius_m"])
+        completed: list[bool] = []
+        next_strands: list[dict[str, Any]] = []
+        bends: list[np.ndarray] = []
+        for path, old in zip(paths, history["strands"]):
+            done, new, _ = self._advance_passage(
+                path, old, center, normal, radius, self.RING_PLANE_M
+            )
+            # passed stations must also clear the tube on the exit side
+            completed.append(bool(done and np.all((path - center) @ normal > half)))
+            next_strands.append(new)
+            tangents = np.diff(path, axis=0)
+            lengths = np.linalg.norm(tangents, axis=1)
+            if np.any(lengths < 1e-10):
+                return False  # degenerate fiber segment
+            tangents = tangents / lengths[:, None]
+            bends.append(
+                np.degrees(
+                    np.arccos(
+                        np.clip(np.sum(tangents[:-1] * tangents[1:], axis=1), -1, 1)
+                    )
+                )
+            )
+        maximum = float(max((float(np.max(b)) for b in bends), default=0.0))
+        front_clear = float(np.dot(front - center, normal)) - float(
+            fiber["trunk_radius_m"]
+        ) > float(fiber["ring_tube_radius_m"])
+        front_passed, front_history, _ = self._advance_passage(
+            np.asarray([front]),
+            history["front"],
+            center,
+            normal,
+            radius,
+            self.RING_PLANE_M,
+        )
+        history["strands"] = next_strands
+        history["front"] = front_history
+        limit = float((fiber.get("terminal") or {}).get("maximum_bend_deg", 60.0))
+        return bool(
+            all(completed) and front_passed and front_clear and maximum <= limit
+        )
+
     # -- controls -------------------------------------------------------------
 
     def _apply_targets(self, scene: Any, action: np.ndarray) -> None:
@@ -4188,6 +4434,7 @@ class EfeRaTask(EfeBaseTask):
         self._stable_count = 0
         self._servo_warned = False
         self._buzz_state = None
+        self._fiber_state = None
         info["ra"] = {"success": False, "predicate": False, "stable_steps": 0}
         return info
 
