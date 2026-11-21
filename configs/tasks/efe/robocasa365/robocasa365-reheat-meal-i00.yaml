@@ -1,0 +1,143 @@
+# EFE 迁移编译物（robocasa365）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: robocasa365/ReheatMeal | goal: Place the tupperware containing the shrimp and carrot meal in the microwave. Close the microwave door and press the start button to reheat the meal.
+# fidelity: spec | notes: 判据逐字转写上游 ReheatMeal._check_success；instance_sha=af3075b2cc00
+version: 1
+
+task:
+  name: robocasa365-reheat-meal-i00
+  type: efe_robocasa
+  robot: franka_panda_omron
+  scene: efe_world
+  max_episode_steps: 9000
+  world:
+    mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-reheat-meal-i00.xml
+    qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-reheat-meal-i00.qpos.npy
+    qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-reheat-meal-i00.qvel.npy
+    meta_path: assets/robocasa/robocasa365/worlds/robocasa365-reheat-meal-i00.meta.json
+    extra_sites: {}
+    qpos_overrides: {}
+  appliances:
+    - name: microwave_left_group_1
+      door_joint: microwave_left_group_1_microjoint
+      door_range:
+      - -1.5708
+      - 0.0
+      start_button: microwave_left_group_1_start_button
+      stop_button: microwave_left_group_1_stop_button
+      gripper_body: gripper0_right
+      initial_on: false
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-reheat-meal-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: all
+  params:
+    conditions:
+    - type: rc_inside
+      params:
+        object: tupperware_main
+        fixture: microwave_left_group_1_main
+        regions:
+        - center:
+          - -0.088537
+          - 0.003589
+          - -7.4e-05
+          halfsize:
+          - 0.227869
+          - 0.175481
+          - 0.163787
+        - center:
+          - 0.0
+          - 0.021298
+          - -0.0
+          halfsize:
+          - 0.375
+          - 0.225
+          - 0.217168
+        - center:
+          - -0.091587
+          - 0.002189
+          - 0.00052
+          halfsize:
+          - 0.123601
+          - 0.123601
+          - 0.162007
+        object_bbox:
+        - - -0.0899
+          - -0.0658
+          - -0.02855
+        - - 0.0899
+          - -0.0658
+          - -0.02855
+        - - -0.0899
+          - 0.065799
+          - -0.02855
+        - - -0.0899
+          - -0.0658
+          - 0.02855
+        - - 0.0899
+          - 0.065799
+          - 0.02855
+        - - -0.0899
+          - 0.065799
+          - 0.02855
+        - - 0.0899
+          - -0.0658
+          - 0.02855
+        - - 0.0899
+          - 0.065799
+          - -0.02855
+        tolerance: 0.05
+    - type: rc_in_receptacle
+      params:
+        object: meat_main
+        receptacle: tupperware_main
+        radius: 0.0899
+        factor: 0.7
+    - type: rc_in_receptacle
+      params:
+        object: vegetable_main
+        receptacle: tupperware_main
+        radius: 0.0899
+        factor: 0.7
+    - type: rc_joint_state
+      params:
+        joint: microwave_left_group_1_microjoint
+        mode: normalized
+        range:
+        - 0.0
+        - 1.5708
+        sign: -1.0
+        max: 0.05
+    - type: rc_appliance
+      params:
+        name: microwave_left_group_1
+        state: 'on'
+    - type: rc_gripper_far
+      params:
+        target: tupperware_main
+        sites:
+        - gripper0_right_grip_site
+        threshold: 0.25
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

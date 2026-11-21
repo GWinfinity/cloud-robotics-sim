@@ -6,26 +6,8 @@ scene: efe_world
 source:
   suite: robocasa365
 pending_tasks:
-- robocasa365-candle-cleanup-i00
-- robocasa365-clear-food-waste-i00
-- robocasa365-divide-basins-i00
-- robocasa365-drain-veggies-i00
-- robocasa365-microwave-defrost-meat-i00
-- robocasa365-pack-dessert-i00
-- robocasa365-portion-in-tupperware-i00
-- robocasa365-pre-rinse-station-i00
-- robocasa365-reheat-meal-i00
 - robocasa365-turn-on-toaster-oven-i00
 pending_reasons:
-  robocasa365-candle-cleanup-i00: 物体 'obj2' 库 XML 缺失（bbox 站点）
-  robocasa365-clear-food-waste-i00: 物体 'colander' 库 XML 缺失（horizontal_radius_site）
-  robocasa365-divide-basins-i00: 物体 'obj_drying' 库 XML 缺失（bbox 站点）
-  robocasa365-drain-veggies-i00: 物体 'obj' 库 XML 缺失（bbox 站点）
-  robocasa365-microwave-defrost-meat-i00: 物体 'tupperware' 库 XML 缺失（bbox 站点）
-  robocasa365-pack-dessert-i00: 物体 'cooked_food_container' 库 XML 缺失（horizontal_radius_site）
-  robocasa365-portion-in-tupperware-i00: 物体 'tupperware1' 库 XML 缺失（horizontal_radius_site）
-  robocasa365-pre-rinse-station-i00: 物体 'stackable' 库 XML 缺失（bbox 站点）
-  robocasa365-reheat-meal-i00: 物体 'tupperware' 库 XML 缺失（bbox 站点）
   robocasa365-turn-on-toaster-oven-i00: TurnOnToasterOven：time 状态机（realtime 动态任务），本批挂起
 tasks:
   robocasa365-add-lemon-to-fish-i00:
@@ -654,6 +636,163 @@ tasks:
       - 0.0
       - 0.0
       static: true
+  robocasa365-candle-cleanup-i00:
+    family: robocasa365/CandleCleanup
+    goal: Pick the candle and jar from the dining table and place them in the open
+      cabinet. Close the cabinet after placing the objects.
+    robot: franka_panda_omron
+    scene: efe_world
+    task_type: efe_robocasa
+    world:
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-candle-cleanup-i00.xml
+      qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-candle-cleanup-i00.qpos.npy
+      qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-candle-cleanup-i00.qvel.npy
+      meta_path: assets/robocasa/robocasa365/worlds/robocasa365-candle-cleanup-i00.meta.json
+      extra_sites: {}
+      qpos_overrides: {}
+    appliances: []
+    timers: []
+    success:
+      type: all
+      params:
+        conditions:
+        - type: rc_inside
+          params:
+            object: obj1_main
+            fixture: hingecabinet_2_left_group_1_main
+            regions:
+            - center:
+              - 0.0
+              - 0.0
+              - -0.296667
+              halfsize:
+              - 0.497455
+              - 0.185808
+              - 0.133333
+            - center:
+              - 0.0
+              - 0.005
+              - 0.0
+              halfsize:
+              - 0.497455
+              - 0.180808
+              - 0.133333
+            - center:
+              - 0.0
+              - 0.005
+              - 0.296667
+              halfsize:
+              - 0.497455
+              - 0.180808
+              - 0.133333
+            object_bbox:
+            - - -0.029916
+              - -0.029889
+              - -0.029999
+            - - 0.029916
+              - -0.029889
+              - -0.029999
+            - - -0.029916
+              - 0.029888
+              - -0.029999
+            - - -0.029916
+              - -0.029889
+              - 0.029999
+            - - 0.029916
+              - 0.029888
+              - 0.029999
+            - - -0.029916
+              - 0.029888
+              - 0.029999
+            - - 0.029916
+              - -0.029889
+              - 0.029999
+            - - 0.029916
+              - 0.029888
+              - -0.029999
+            tolerance: 0.05
+        - type: rc_inside
+          params:
+            object: obj2_main
+            fixture: hingecabinet_2_left_group_1_main
+            regions:
+            - center:
+              - 0.0
+              - 0.0
+              - -0.296667
+              halfsize:
+              - 0.497455
+              - 0.185808
+              - 0.133333
+            - center:
+              - 0.0
+              - 0.005
+              - 0.0
+              halfsize:
+              - 0.497455
+              - 0.180808
+              - 0.133333
+            - center:
+              - 0.0
+              - 0.005
+              - 0.296667
+              halfsize:
+              - 0.497455
+              - 0.180808
+              - 0.133333
+            object_bbox:
+            - - -0.088501
+              - -0.088501
+              - -0.085066
+            - - 0.088501
+              - -0.088501
+              - -0.085066
+            - - -0.088501
+              - 0.088501
+              - -0.085066
+            - - -0.088501
+              - -0.088501
+              - 0.085066
+            - - 0.088501
+              - 0.088501
+              - 0.085066
+            - - -0.088501
+              - 0.088501
+              - 0.085066
+            - - 0.088501
+              - -0.088501
+              - 0.085066
+            - - 0.088501
+              - 0.088501
+              - -0.085066
+            tolerance: 0.05
+        - type: rc_joint_state
+          params:
+            joint: hingecabinet_2_left_group_1_leftdoorhinge
+            mode: normalized
+            range:
+            - 0.0
+            - 1.57
+            sign: -1.0
+            max: 0.05
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 判据逐字转写上游 CandleCleanup._check_success；instance_sha=309643d192c4
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-candle-cleanup-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
   robocasa365-cereal-and-bowl-i00:
     family: robocasa365/CerealAndBowl
     goal: Open the cabinet. Pick the cereal and bowl from the cabinet and place them
@@ -779,6 +918,67 @@ tasks:
     - name: world
       shape_type: mjcf
       mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-choose-measuring-cup-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+  robocasa365-clear-food-waste-i00:
+    family: robocasa365/ClearFoodWaste
+    goal: Move the food items out of the sink and into the colander.
+    robot: franka_panda_omron
+    scene: efe_world
+    task_type: efe_robocasa
+    world:
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-clear-food-waste-i00.xml
+      qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-clear-food-waste-i00.qpos.npy
+      qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-clear-food-waste-i00.qvel.npy
+      meta_path: assets/robocasa/robocasa365/worlds/robocasa365-clear-food-waste-i00.meta.json
+      extra_sites: {}
+      qpos_overrides: {}
+    appliances: []
+    timers: []
+    success:
+      type: all
+      params:
+        conditions:
+        - type: rc_in_receptacle
+          params:
+            object: food_0_main
+            receptacle: colander_main
+            radius: 0.118026
+            factor: 0.7
+        - type: rc_in_receptacle
+          params:
+            object: food_1_main
+            receptacle: colander_main
+            radius: 0.118026
+            factor: 0.7
+        - type: rc_gripper_far
+          params:
+            target: food_0_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+        - type: rc_gripper_far
+          params:
+            target: food_1_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 判据逐字转写上游 ClearFoodWaste._check_success；instance_sha=062241b0ab22
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-clear-food-waste-i00.xml
       position:
       - 0.0
       - 0.0
@@ -1382,6 +1582,245 @@ tasks:
       - 0.0
       - 0.0
       static: true
+  robocasa365-divide-basins-i00:
+    family: robocasa365/DivideBasins
+    goal: Move any existing items from the left basin to the right basin for drying.
+      Then move the cup from the counter to the left basin of the sink for washing.
+    robot: franka_panda_omron
+    scene: efe_world
+    task_type: efe_robocasa
+    world:
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-divide-basins-i00.xml
+      qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-divide-basins-i00.qpos.npy
+      qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-divide-basins-i00.qvel.npy
+      meta_path: assets/robocasa/robocasa365/worlds/robocasa365-divide-basins-i00.meta.json
+      extra_sites: {}
+      qpos_overrides: {}
+    appliances: []
+    timers: []
+    success:
+      type: all
+      params:
+        conditions:
+        - type: rc_basin
+          params:
+            object: obj_to_wash_main
+            fixture_body: sink_island_group_1_main
+            side: left
+            center_local:
+            - -0.227099
+            - -0.0373315
+            - -0.0462682
+            halfsize_local:
+            - 0.174344
+            - 0.187413
+            - 0.0600727
+            object_bbox:
+            - - -0.037218
+              - -0.037217
+              - -0.0575
+            - - 0.037218
+              - -0.037217
+              - -0.0575
+            - - -0.037218
+              - 0.037218
+              - -0.0575
+            - - -0.037218
+              - -0.037217
+              - 0.0575
+            - - 0.037218
+              - 0.037218
+              - 0.0575
+            - - -0.037218
+              - 0.037218
+              - 0.0575
+            - - 0.037218
+              - -0.037217
+              - 0.0575
+            - - 0.037218
+              - 0.037218
+              - -0.0575
+        - type: rc_basin
+          params:
+            object: obj_drying_main
+            fixture_body: sink_island_group_1_main
+            side: right
+            center_local:
+            - 0.226368
+            - -0.0373315
+            - -0.0463351
+            halfsize_local:
+            - 0.174344
+            - 0.187413
+            - 0.0600313
+            object_bbox:
+            - - -0.032654
+              - -0.066591
+              - -0.023318
+            - - 0.032655
+              - -0.066591
+              - -0.023318
+            - - -0.032654
+              - 0.066491
+              - -0.023318
+            - - -0.032654
+              - -0.066591
+              - 0.023318
+            - - 0.032655
+              - 0.066491
+              - 0.023318
+            - - -0.032654
+              - 0.066491
+              - 0.023318
+            - - 0.032655
+              - -0.066591
+              - 0.023318
+            - - 0.032655
+              - 0.066491
+              - -0.023318
+        - type: rc_gripper_far
+          params:
+            target: obj_to_wash_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+        - type: rc_gripper_far
+          params:
+            target: obj_drying_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 判据逐字转写上游 DivideBasins._check_success；instance_sha=fed4a1b61d19
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-divide-basins-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+  robocasa365-drain-veggies-i00:
+    family: robocasa365/DrainVeggies
+    goal: Dump the lettuce from the pot into the sink. Then turn on the water and
+      wash the lettuce. Then turn off the water and put the lettuce back in the pot.
+    robot: franka_panda_omron
+    scene: efe_world
+    task_type: efe_robocasa
+    world:
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-drain-veggies-i00.xml
+      qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-drain-veggies-i00.qpos.npy
+      qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-drain-veggies-i00.qvel.npy
+      meta_path: assets/robocasa/robocasa365/worlds/robocasa365-drain-veggies-i00.meta.json
+      extra_sites: {}
+      qpos_overrides: {}
+    appliances: []
+    timers:
+    - name: drain_veggies_washed
+      count: 11
+      conditions:
+      - type: rc_inside
+        params:
+          object: obj_main
+          fixture: sink_right_group_1_main
+          regions:
+          - center:
+            - -0.003811
+            - -0.024734
+            - -0.10688
+            halfsize:
+            - 0.323405
+            - 0.172772
+            - 0.10266
+          - center:
+            - -0.0
+            - 0.0
+            - -0.1289
+            halfsize:
+            - 0.390861
+            - 0.265
+            - 0.14138
+          object_bbox:
+          - - -0.056549
+            - -0.048496
+            - -0.069558
+          - - 0.056486
+            - -0.048496
+            - -0.069558
+          - - -0.056549
+            - 0.048504
+            - -0.069558
+          - - -0.056549
+            - -0.048496
+            - 0.06904
+          - - 0.056486
+            - 0.048504
+            - 0.06904
+          - - -0.056549
+            - 0.048504
+            - 0.06904
+          - - 0.056486
+            - -0.048496
+            - 0.06904
+          - - 0.056486
+            - 0.048504
+            - -0.069558
+          tolerance: 0.05
+      - type: rc_joint_state
+        params:
+          joint: sink_right_group_1_handle_joint
+          mode: mod2pi
+          min: 0.4
+          max: 3.141592653589793
+    success:
+      type: all
+      params:
+        conditions:
+        - type: rc_timer
+          params:
+            name: drain_veggies_washed
+            count: 11
+        - type: rc_in_receptacle
+          params:
+            object: obj_main
+            receptacle: obj_container_main
+            radius: 0.200226
+            factor: 0.7
+        - type: not
+          params:
+            condition:
+              type: rc_joint_state
+              params:
+                joint: sink_right_group_1_handle_joint
+                mode: mod2pi
+                min: 0.4
+                max: 3.141592653589793
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 判据逐字转写上游 DrainVeggies._check_success；instance_sha=59dae1f7b031
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-drain-veggies-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
   robocasa365-drinkware-consolidation-i00:
     family: robocasa365/DrinkwareConsolidation
     goal: Pick the bottled water from the counter and place it in the open cabinet.
@@ -1906,6 +2345,133 @@ tasks:
       - 0.0
       - 0.0
       static: true
+  robocasa365-microwave-defrost-meat-i00:
+    family: robocasa365/MicrowaveDefrostMeat
+    goal: Place the tupperware containing the frozen chicken drumstick in the microwave.
+      Close the microwave door and press the start button to defrost the meat.
+    robot: franka_panda_omron
+    scene: efe_world
+    task_type: efe_robocasa
+    world:
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-microwave-defrost-meat-i00.xml
+      qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-microwave-defrost-meat-i00.qpos.npy
+      qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-microwave-defrost-meat-i00.qvel.npy
+      meta_path: assets/robocasa/robocasa365/worlds/robocasa365-microwave-defrost-meat-i00.meta.json
+      extra_sites: {}
+      qpos_overrides: {}
+    appliances:
+    - name: microwave_main_group_1
+      door_joint: microwave_main_group_1_microjoint
+      door_range:
+      - -1.5708
+      - 0.0
+      start_button: microwave_main_group_1_start_button
+      stop_button: microwave_main_group_1_stop_button
+      gripper_body: gripper0_right
+      initial_on: false
+    timers: []
+    success:
+      type: all
+      params:
+        conditions:
+        - type: rc_inside
+          params:
+            object: tupperware_main
+            fixture: microwave_main_group_1_main
+            regions:
+            - center:
+              - -0.088311
+              - 0.037496
+              - 0.000261
+              halfsize:
+              - 0.232178
+              - 0.179859
+              - 0.197462
+            - center:
+              - 0.0
+              - 0.027342
+              - -0.0
+              halfsize:
+              - 0.38
+              - 0.225
+              - 0.214349
+            - center:
+              - -0.076598
+              - 0.03818
+              - 0.001035
+              halfsize:
+              - 0.169618
+              - 0.169618
+              - 0.19514
+            object_bbox:
+            - - -0.107883
+              - -0.070622
+              - -0.027623
+            - - 0.10788
+              - -0.070622
+              - -0.027623
+            - - -0.107883
+              - 0.070623
+              - -0.027623
+            - - -0.107883
+              - -0.070622
+              - 0.027623
+            - - 0.10788
+              - 0.070623
+              - 0.027623
+            - - -0.107883
+              - 0.070623
+              - 0.027623
+            - - 0.10788
+              - -0.070622
+              - 0.027623
+            - - 0.10788
+              - 0.070623
+              - -0.027623
+            tolerance: 0.05
+        - type: rc_in_receptacle
+          params:
+            object: meat_main
+            receptacle: tupperware_main
+            radius: 0.107882
+            factor: 0.7
+        - type: rc_joint_state
+          params:
+            joint: microwave_main_group_1_microjoint
+            mode: normalized
+            range:
+            - 0.0
+            - 1.5708
+            sign: -1.0
+            max: 0.05
+        - type: rc_appliance
+          params:
+            name: microwave_main_group_1
+            state: 'on'
+        - type: rc_gripper_far
+          params:
+            target: tupperware_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 判据逐字转写上游 MicrowaveDefrostMeat._check_success；instance_sha=b28d2ebaa0f2
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-microwave-defrost-meat-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
   robocasa365-open-dishwasher-i00:
     family: robocasa365/OpenDishwasher
     goal: Open the dishwasher door.
@@ -2070,6 +2636,61 @@ tasks:
     - name: world
       shape_type: mjcf
       mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-oven-broil-fish-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+  robocasa365-pack-dessert-i00:
+    family: robocasa365/PackDessert
+    goal: Add the marshmallow to the tupperware that contains the hot dog.
+    robot: franka_panda_omron
+    scene: efe_world
+    task_type: efe_robocasa
+    world:
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-pack-dessert-i00.xml
+      qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-pack-dessert-i00.qpos.npy
+      qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-pack-dessert-i00.qvel.npy
+      meta_path: assets/robocasa/robocasa365/worlds/robocasa365-pack-dessert-i00.meta.json
+      extra_sites: {}
+      qpos_overrides: {}
+    appliances: []
+    timers: []
+    success:
+      type: all
+      params:
+        conditions:
+        - type: rc_in_receptacle
+          params:
+            object: cooked_food_main
+            receptacle: cooked_food_container_main
+            radius: 0.0899
+            factor: 0.7
+        - type: rc_in_receptacle
+          params:
+            object: dessert_main
+            receptacle: cooked_food_container_main
+            radius: 0.0899
+            factor: 0.7
+        - type: rc_gripper_far
+          params:
+            target: dessert_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 判据逐字转写上游 PackDessert._check_success；instance_sha=f9b78ae012f2
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-pack-dessert-i00.xml
       position:
       - 0.0
       - 0.0
@@ -2265,6 +2886,260 @@ tasks:
       - 0.0
       - 0.0
       static: true
+  robocasa365-portion-in-tupperware-i00:
+    family: robocasa365/PortionInTupperware
+    goal: Place one cooked food and one vegetable from the large plate to each tupperware
+      container.
+    robot: franka_panda_omron
+    scene: efe_world
+    task_type: efe_robocasa
+    world:
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-portion-in-tupperware-i00.xml
+      qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-portion-in-tupperware-i00.qpos.npy
+      qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-portion-in-tupperware-i00.qvel.npy
+      meta_path: assets/robocasa/robocasa365/worlds/robocasa365-portion-in-tupperware-i00.meta.json
+      extra_sites: {}
+      qpos_overrides: {}
+    appliances: []
+    timers: []
+    success:
+      type: all
+      params:
+        conditions:
+        - type: any
+          params:
+            conditions:
+            - type: all
+              params:
+                conditions:
+                - type: rc_in_receptacle
+                  params:
+                    object: cooked_food1_main
+                    receptacle: tupperware1_main
+                    radius: 0.0891
+                    factor: 0.7
+                - type: rc_in_receptacle
+                  params:
+                    object: vegetable1_main
+                    receptacle: tupperware1_main
+                    radius: 0.0891
+                    factor: 0.7
+            - type: all
+              params:
+                conditions:
+                - type: rc_in_receptacle
+                  params:
+                    object: cooked_food2_main
+                    receptacle: tupperware1_main
+                    radius: 0.0891
+                    factor: 0.7
+                - type: rc_in_receptacle
+                  params:
+                    object: vegetable2_main
+                    receptacle: tupperware1_main
+                    radius: 0.0891
+                    factor: 0.7
+        - type: any
+          params:
+            conditions:
+            - type: all
+              params:
+                conditions:
+                - type: rc_in_receptacle
+                  params:
+                    object: cooked_food1_main
+                    receptacle: tupperware2_main
+                    radius: 0.160402
+                    factor: 0.7
+                - type: rc_in_receptacle
+                  params:
+                    object: vegetable1_main
+                    receptacle: tupperware2_main
+                    radius: 0.160402
+                    factor: 0.7
+            - type: all
+              params:
+                conditions:
+                - type: rc_in_receptacle
+                  params:
+                    object: cooked_food2_main
+                    receptacle: tupperware2_main
+                    radius: 0.160402
+                    factor: 0.7
+                - type: rc_in_receptacle
+                  params:
+                    object: vegetable2_main
+                    receptacle: tupperware2_main
+                    radius: 0.160402
+                    factor: 0.7
+        - type: rc_gripper_far
+          params:
+            target: cooked_food1_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+        - type: rc_gripper_far
+          params:
+            target: cooked_food2_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+        - type: rc_gripper_far
+          params:
+            target: vegetable1_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+        - type: rc_gripper_far
+          params:
+            target: vegetable2_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 判据逐字转写上游 PortionInTupperware._check_success；instance_sha=3506ddb8313e
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-portion-in-tupperware-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+  robocasa365-pre-rinse-station-i00:
+    family: robocasa365/PreRinseStation
+    goal: Place the glass cup in the left basin and the kettle in the right basin
+      of the sink.
+    robot: franka_panda_omron
+    scene: efe_world
+    task_type: efe_robocasa
+    world:
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-pre-rinse-station-i00.xml
+      qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-pre-rinse-station-i00.qpos.npy
+      qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-pre-rinse-station-i00.qvel.npy
+      meta_path: assets/robocasa/robocasa365/worlds/robocasa365-pre-rinse-station-i00.meta.json
+      extra_sites: {}
+      qpos_overrides: {}
+    appliances: []
+    timers: []
+    success:
+      type: all
+      params:
+        conditions:
+        - type: rc_basin
+          params:
+            object: stackable_main
+            fixture_body: sink_left_group_1_main
+            side: left
+            center_local:
+            - -0.240671
+            - -1.26443e-05
+            - -0.0880253
+            halfsize_local:
+            - 0.1831
+            - 0.203735
+            - 0.112155
+            object_bbox:
+            - - -0.037767
+              - -0.037768
+              - -0.060085
+            - - 0.037768
+              - -0.037768
+              - -0.060085
+            - - -0.037767
+              - 0.037768
+              - -0.060085
+            - - -0.037767
+              - -0.037768
+              - 0.060085
+            - - 0.037768
+              - 0.037768
+              - 0.060085
+            - - -0.037767
+              - 0.037768
+              - 0.060085
+            - - 0.037768
+              - -0.037768
+              - 0.060085
+            - - 0.037768
+              - 0.037768
+              - -0.060085
+        - type: rc_basin
+          params:
+            object: receptacle_main
+            fixture_body: sink_left_group_1_main
+            side: right
+            center_local:
+            - 0.157884
+            - 0.00109804
+            - -0.0882886
+            halfsize_local:
+            - 0.109145
+            - 0.202914
+            - 0.112158
+            object_bbox:
+            - - -0.095399
+              - -0.085672
+              - -0.012317
+            - - 0.109229
+              - -0.085672
+              - -0.012317
+            - - -0.095399
+              - 0.085672
+              - -0.012317
+            - - -0.095399
+              - -0.085672
+              - 0.187886
+            - - 0.109229
+              - 0.085672
+              - 0.187886
+            - - -0.095399
+              - 0.085672
+              - 0.187886
+            - - 0.109229
+              - -0.085672
+              - 0.187886
+            - - 0.109229
+              - 0.085672
+              - -0.012317
+        - type: rc_gripper_far
+          params:
+            target: stackable_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+        - type: rc_gripper_far
+          params:
+            target: receptacle_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 判据逐字转写上游 PreRinseStation._check_success；instance_sha=2bd852156d4d
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-pre-rinse-station-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
   robocasa365-prep-for-sanitizing-i00:
     family: robocasa365/PrepForSanitizing
     goal: Pick the bar soap and dish brush from the cabinet and place them on the
@@ -2399,6 +3274,139 @@ tasks:
     - name: world
       shape_type: mjcf
       mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-prep-marinating-meat-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+  robocasa365-reheat-meal-i00:
+    family: robocasa365/ReheatMeal
+    goal: Place the tupperware containing the shrimp and carrot meal in the microwave.
+      Close the microwave door and press the start button to reheat the meal.
+    robot: franka_panda_omron
+    scene: efe_world
+    task_type: efe_robocasa
+    world:
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-reheat-meal-i00.xml
+      qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-reheat-meal-i00.qpos.npy
+      qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-reheat-meal-i00.qvel.npy
+      meta_path: assets/robocasa/robocasa365/worlds/robocasa365-reheat-meal-i00.meta.json
+      extra_sites: {}
+      qpos_overrides: {}
+    appliances:
+    - name: microwave_left_group_1
+      door_joint: microwave_left_group_1_microjoint
+      door_range:
+      - -1.5708
+      - 0.0
+      start_button: microwave_left_group_1_start_button
+      stop_button: microwave_left_group_1_stop_button
+      gripper_body: gripper0_right
+      initial_on: false
+    timers: []
+    success:
+      type: all
+      params:
+        conditions:
+        - type: rc_inside
+          params:
+            object: tupperware_main
+            fixture: microwave_left_group_1_main
+            regions:
+            - center:
+              - -0.088537
+              - 0.003589
+              - -7.4e-05
+              halfsize:
+              - 0.227869
+              - 0.175481
+              - 0.163787
+            - center:
+              - 0.0
+              - 0.021298
+              - -0.0
+              halfsize:
+              - 0.375
+              - 0.225
+              - 0.217168
+            - center:
+              - -0.091587
+              - 0.002189
+              - 0.00052
+              halfsize:
+              - 0.123601
+              - 0.123601
+              - 0.162007
+            object_bbox:
+            - - -0.0899
+              - -0.0658
+              - -0.02855
+            - - 0.0899
+              - -0.0658
+              - -0.02855
+            - - -0.0899
+              - 0.065799
+              - -0.02855
+            - - -0.0899
+              - -0.0658
+              - 0.02855
+            - - 0.0899
+              - 0.065799
+              - 0.02855
+            - - -0.0899
+              - 0.065799
+              - 0.02855
+            - - 0.0899
+              - -0.0658
+              - 0.02855
+            - - 0.0899
+              - 0.065799
+              - -0.02855
+            tolerance: 0.05
+        - type: rc_in_receptacle
+          params:
+            object: meat_main
+            receptacle: tupperware_main
+            radius: 0.0899
+            factor: 0.7
+        - type: rc_in_receptacle
+          params:
+            object: vegetable_main
+            receptacle: tupperware_main
+            radius: 0.0899
+            factor: 0.7
+        - type: rc_joint_state
+          params:
+            joint: microwave_left_group_1_microjoint
+            mode: normalized
+            range:
+            - 0.0
+            - 1.5708
+            sign: -1.0
+            max: 0.05
+        - type: rc_appliance
+          params:
+            name: microwave_left_group_1
+            state: 'on'
+        - type: rc_gripper_far
+          params:
+            target: tupperware_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 判据逐字转写上游 ReheatMeal._check_success；instance_sha=af3075b2cc00
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-reheat-meal-i00.xml
       position:
       - 0.0
       - 0.0

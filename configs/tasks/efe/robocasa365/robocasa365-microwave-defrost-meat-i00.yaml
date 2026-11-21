@@ -1,0 +1,137 @@
+# EFE 迁移编译物（robocasa365）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: robocasa365/MicrowaveDefrostMeat | goal: Place the tupperware containing the frozen chicken drumstick in the microwave. Close the microwave door and press the start button to defrost the meat.
+# fidelity: spec | notes: 判据逐字转写上游 MicrowaveDefrostMeat._check_success；instance_sha=b28d2ebaa0f2
+version: 1
+
+task:
+  name: robocasa365-microwave-defrost-meat-i00
+  type: efe_robocasa
+  robot: franka_panda_omron
+  scene: efe_world
+  max_episode_steps: 9000
+  world:
+    mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-microwave-defrost-meat-i00.xml
+    qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-microwave-defrost-meat-i00.qpos.npy
+    qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-microwave-defrost-meat-i00.qvel.npy
+    meta_path: assets/robocasa/robocasa365/worlds/robocasa365-microwave-defrost-meat-i00.meta.json
+    extra_sites: {}
+    qpos_overrides: {}
+  appliances:
+    - name: microwave_main_group_1
+      door_joint: microwave_main_group_1_microjoint
+      door_range:
+      - -1.5708
+      - 0.0
+      start_button: microwave_main_group_1_start_button
+      stop_button: microwave_main_group_1_stop_button
+      gripper_body: gripper0_right
+      initial_on: false
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-microwave-defrost-meat-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: all
+  params:
+    conditions:
+    - type: rc_inside
+      params:
+        object: tupperware_main
+        fixture: microwave_main_group_1_main
+        regions:
+        - center:
+          - -0.088311
+          - 0.037496
+          - 0.000261
+          halfsize:
+          - 0.232178
+          - 0.179859
+          - 0.197462
+        - center:
+          - 0.0
+          - 0.027342
+          - -0.0
+          halfsize:
+          - 0.38
+          - 0.225
+          - 0.214349
+        - center:
+          - -0.076598
+          - 0.03818
+          - 0.001035
+          halfsize:
+          - 0.169618
+          - 0.169618
+          - 0.19514
+        object_bbox:
+        - - -0.107883
+          - -0.070622
+          - -0.027623
+        - - 0.10788
+          - -0.070622
+          - -0.027623
+        - - -0.107883
+          - 0.070623
+          - -0.027623
+        - - -0.107883
+          - -0.070622
+          - 0.027623
+        - - 0.10788
+          - 0.070623
+          - 0.027623
+        - - -0.107883
+          - 0.070623
+          - 0.027623
+        - - 0.10788
+          - -0.070622
+          - 0.027623
+        - - 0.10788
+          - 0.070623
+          - -0.027623
+        tolerance: 0.05
+    - type: rc_in_receptacle
+      params:
+        object: meat_main
+        receptacle: tupperware_main
+        radius: 0.107882
+        factor: 0.7
+    - type: rc_joint_state
+      params:
+        joint: microwave_main_group_1_microjoint
+        mode: normalized
+        range:
+        - 0.0
+        - 1.5708
+        sign: -1.0
+        max: 0.05
+    - type: rc_appliance
+      params:
+        name: microwave_main_group_1
+        state: 'on'
+    - type: rc_gripper_far
+      params:
+        target: tupperware_main
+        sites:
+        - gripper0_right_grip_site
+        threshold: 0.25
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

@@ -1,0 +1,166 @@
+# EFE 迁移编译物（robocasa365）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: robocasa365/CandleCleanup | goal: Pick the candle and jar from the dining table and place them in the open cabinet. Close the cabinet after placing the objects.
+# fidelity: spec | notes: 判据逐字转写上游 CandleCleanup._check_success；instance_sha=309643d192c4
+version: 1
+
+task:
+  name: robocasa365-candle-cleanup-i00
+  type: efe_robocasa
+  robot: franka_panda_omron
+  scene: efe_world
+  max_episode_steps: 9000
+  world:
+    mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-candle-cleanup-i00.xml
+    qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-candle-cleanup-i00.qpos.npy
+    qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-candle-cleanup-i00.qvel.npy
+    meta_path: assets/robocasa/robocasa365/worlds/robocasa365-candle-cleanup-i00.meta.json
+    extra_sites: {}
+    qpos_overrides: {}
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-candle-cleanup-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: all
+  params:
+    conditions:
+    - type: rc_inside
+      params:
+        object: obj1_main
+        fixture: hingecabinet_2_left_group_1_main
+        regions:
+        - center:
+          - 0.0
+          - 0.0
+          - -0.296667
+          halfsize:
+          - 0.497455
+          - 0.185808
+          - 0.133333
+        - center:
+          - 0.0
+          - 0.005
+          - 0.0
+          halfsize:
+          - 0.497455
+          - 0.180808
+          - 0.133333
+        - center:
+          - 0.0
+          - 0.005
+          - 0.296667
+          halfsize:
+          - 0.497455
+          - 0.180808
+          - 0.133333
+        object_bbox:
+        - - -0.029916
+          - -0.029889
+          - -0.029999
+        - - 0.029916
+          - -0.029889
+          - -0.029999
+        - - -0.029916
+          - 0.029888
+          - -0.029999
+        - - -0.029916
+          - -0.029889
+          - 0.029999
+        - - 0.029916
+          - 0.029888
+          - 0.029999
+        - - -0.029916
+          - 0.029888
+          - 0.029999
+        - - 0.029916
+          - -0.029889
+          - 0.029999
+        - - 0.029916
+          - 0.029888
+          - -0.029999
+        tolerance: 0.05
+    - type: rc_inside
+      params:
+        object: obj2_main
+        fixture: hingecabinet_2_left_group_1_main
+        regions:
+        - center:
+          - 0.0
+          - 0.0
+          - -0.296667
+          halfsize:
+          - 0.497455
+          - 0.185808
+          - 0.133333
+        - center:
+          - 0.0
+          - 0.005
+          - 0.0
+          halfsize:
+          - 0.497455
+          - 0.180808
+          - 0.133333
+        - center:
+          - 0.0
+          - 0.005
+          - 0.296667
+          halfsize:
+          - 0.497455
+          - 0.180808
+          - 0.133333
+        object_bbox:
+        - - -0.088501
+          - -0.088501
+          - -0.085066
+        - - 0.088501
+          - -0.088501
+          - -0.085066
+        - - -0.088501
+          - 0.088501
+          - -0.085066
+        - - -0.088501
+          - -0.088501
+          - 0.085066
+        - - 0.088501
+          - 0.088501
+          - 0.085066
+        - - -0.088501
+          - 0.088501
+          - 0.085066
+        - - 0.088501
+          - -0.088501
+          - 0.085066
+        - - 0.088501
+          - 0.088501
+          - -0.085066
+        tolerance: 0.05
+    - type: rc_joint_state
+      params:
+        joint: hingecabinet_2_left_group_1_leftdoorhinge
+        mode: normalized
+        range:
+        - 0.0
+        - 1.57
+        sign: -1.0
+        max: 0.05
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

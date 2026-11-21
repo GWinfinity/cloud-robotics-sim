@@ -1,0 +1,135 @@
+# EFE 迁移编译物（robocasa365）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: robocasa365/DivideBasins | goal: Move any existing items from the left basin to the right basin for drying. Then move the cup from the counter to the left basin of the sink for washing.
+# fidelity: spec | notes: 判据逐字转写上游 DivideBasins._check_success；instance_sha=fed4a1b61d19
+version: 1
+
+task:
+  name: robocasa365-divide-basins-i00
+  type: efe_robocasa
+  robot: franka_panda_omron
+  scene: efe_world
+  max_episode_steps: 9000
+  world:
+    mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-divide-basins-i00.xml
+    qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-divide-basins-i00.qpos.npy
+    qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-divide-basins-i00.qvel.npy
+    meta_path: assets/robocasa/robocasa365/worlds/robocasa365-divide-basins-i00.meta.json
+    extra_sites: {}
+    qpos_overrides: {}
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-divide-basins-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: all
+  params:
+    conditions:
+    - type: rc_basin
+      params:
+        object: obj_to_wash_main
+        fixture_body: sink_island_group_1_main
+        side: left
+        center_local:
+        - -0.227099
+        - -0.0373315
+        - -0.0462682
+        halfsize_local:
+        - 0.174344
+        - 0.187413
+        - 0.0600727
+        object_bbox:
+        - - -0.037218
+          - -0.037217
+          - -0.0575
+        - - 0.037218
+          - -0.037217
+          - -0.0575
+        - - -0.037218
+          - 0.037218
+          - -0.0575
+        - - -0.037218
+          - -0.037217
+          - 0.0575
+        - - 0.037218
+          - 0.037218
+          - 0.0575
+        - - -0.037218
+          - 0.037218
+          - 0.0575
+        - - 0.037218
+          - -0.037217
+          - 0.0575
+        - - 0.037218
+          - 0.037218
+          - -0.0575
+    - type: rc_basin
+      params:
+        object: obj_drying_main
+        fixture_body: sink_island_group_1_main
+        side: right
+        center_local:
+        - 0.226368
+        - -0.0373315
+        - -0.0463351
+        halfsize_local:
+        - 0.174344
+        - 0.187413
+        - 0.0600313
+        object_bbox:
+        - - -0.032654
+          - -0.066591
+          - -0.023318
+        - - 0.032655
+          - -0.066591
+          - -0.023318
+        - - -0.032654
+          - 0.066491
+          - -0.023318
+        - - -0.032654
+          - -0.066591
+          - 0.023318
+        - - 0.032655
+          - 0.066491
+          - 0.023318
+        - - -0.032654
+          - 0.066491
+          - 0.023318
+        - - 0.032655
+          - -0.066591
+          - 0.023318
+        - - 0.032655
+          - 0.066491
+          - -0.023318
+    - type: rc_gripper_far
+      params:
+        target: obj_to_wash_main
+        sites:
+        - gripper0_right_grip_site
+        threshold: 0.25
+    - type: rc_gripper_far
+      params:
+        target: obj_drying_main
+        sites:
+        - gripper0_right_grip_site
+        threshold: 0.25
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu
