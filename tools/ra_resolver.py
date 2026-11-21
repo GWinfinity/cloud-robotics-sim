@@ -5,10 +5,11 @@ The eight MuJoCo rigid families resolve from the composed world packs
 (``tools/ra_worlds.py``). Phase-1 criteria cover the five placement families
 (interlocked-claws / hedgehog-in-cage / cast-keyhole / horseshoe-ring /
 slotted-post-ring: topogym ``GoalRegion.contains`` / ``system_side`` /
-quiet / ``stable_duration_s`` window, ported verbatim in ``EfeRaTask``).
-The four special families (fiber-bundling's material order, buzz-wire-3d's
-traversal, cast-coil's assembly configuration, lock-picking's insertion
-geometry) keep their world packs but stay criteria-pending. The soft
+quiet / ``stable_duration_s`` window), cast-coil's assembly configuration,
+lock-picking's insertion geometry and buzz-wire-3d's ring traversal
+(``aperture_crossings`` cursor + deck finish pose, ported verbatim in
+``EfeRaTask``). The one remaining special family (fiber-bundling's material
+order) keeps its world packs but stays criteria-pending. The soft
 families (blanket-flatten/fold, rope-threading, knot-untying) never get
 world packs here (Genesis has no MuJoCo-flex/UIPC equivalent) and stay
 pending with that reason. The IKEA suite is its own tooling
@@ -45,7 +46,6 @@ PLACEMENT_FAMILIES = (
 
 PENDING_REASONS = {
     "fiber-bundling": "特例判据：纤维穿环材料顺序追踪，待逐族移植",
-    "buzz-wire-3d": "特例判据：环沿导线无接触遍历序列，待逐族移植",
     "orbits": "软绳 cord（FEM/链式混合），判据含 cord 段，待软体方案",
     "blanket-flatten": "软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器",
     "blanket-fold": "软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器",
@@ -66,6 +66,7 @@ _RA_KEYS = (
     "placement",
     "coil",
     "lock",
+    "buzz",
     "joints",
 )
 
@@ -132,6 +133,7 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                 not meta.get("placement")
                 and not meta.get("coil")
                 and not meta.get("lock")
+                and not meta.get("buzz")
             ):
                 raise Reason(f"{family}: 世界包无判据几何（ra_worlds 重建失败）")
             base = _base_of(name)

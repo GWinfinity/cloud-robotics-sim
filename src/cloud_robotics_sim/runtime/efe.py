@@ -3459,10 +3459,11 @@ class EfeRaTask(EfeBaseTask):
     EFE task families). Weld grasp-assist dynamics, the CONTACT_RULE review
     layer and the forcing monitor are runtime-side policies of the upstream
     service and are not part of the frozen-instance criterion; they are
-    deferred with the suite note. The special families (fiber-bundling's
-    material order, buzz-wire-3d's traversal, cast-coil's assembly
-    configuration, lock-picking's insertion geometry) keep their world packs
-    but stay criteria-pending.
+    deferred with the suite note. cast-coil's assembly configuration,
+    lock-picking's insertion geometry and buzz-wire-3d's ring traversal are
+    ported (``_predicate_cast_coil`` / ``_predicate_lock`` /
+    ``_predicate_buzz``); only fiber-bundling's material order stays
+    criteria-pending.
     """
 
     def __init__(
@@ -3480,6 +3481,7 @@ class EfeRaTask(EfeBaseTask):
         self._ra = ra or {}
         self._servo_warned = False
         self._stable_count = 0
+        self._buzz_state: dict[str, Any] | None = None
 
     # -- world access -------------------------------------------------------
 
@@ -3600,6 +3602,9 @@ class EfeRaTask(EfeBaseTask):
         return True
 
     def _predicate(self, scene: Any) -> bool:
+        buzz = self._ra.get("buzz")
+        if buzz:
+            return self._predicate_buzz(scene, buzz)
         lock = self._ra.get("lock")
         if lock:
             return self._predicate_lock(scene, lock)
@@ -3670,7 +3675,9 @@ class EfeRaTask(EfeBaseTask):
             angle = float(np.degrees(value))
             angles.append(angle)
             lo, hi = (float(v) for v in lock["rotor_stops"][i]["bounds_deg"])
-            if hi - lo < 360 - 1e-8 and not lo - float(cfg["rotor_tolerance_deg"]) <= angle <= hi + float(cfg["rotor_tolerance_deg"]):
+            if hi - lo < 360 - 1e-8 and not lo - float(
+                cfg["rotor_tolerance_deg"]
+            ) <= angle <= hi + float(cfg["rotor_tolerance_deg"]):
                 return False
         from cloud_robotics_sim.core.success import _quat_to_mat
 
@@ -3704,7 +3711,8 @@ class EfeRaTask(EfeBaseTask):
         def slot_margin(a: float, disc_angle: float, i: int) -> float:
             slots = g.get("slots") or [[]]
             candidates = [
-                self._angle_error_deg(a, disc_angle + float(sv)) for sv in (slots[i] or [0.0])
+                self._angle_error_deg(a, disc_angle + float(sv))
+                for sv in (slots[i] or [0.0])
             ]
             return slot_half - tab_half - min(candidates, default=0.0)
 
@@ -3724,9 +3732,7 @@ class EfeRaTask(EfeBaseTask):
                         float(np.linalg.norm(at[1:] - np.array([center_y, axis_z])))
                     )
             bore_excess = (
-                max(offsets) + shaft_radius / axis[0] - bore_radius
-                if offsets
-                else None
+                max(offsets) + shaft_radius / axis[0] - bore_radius if offsets else None
             )
             aligned = bool(
                 bore_excess is not None
@@ -3744,11 +3750,7 @@ class EfeRaTask(EfeBaseTask):
                 spans(shaft_coordinates[-2:]) if shaft_coordinates else False
             ) and (spans(shaft_coordinates) if shaft_coordinates else False)
         rot_row0_yz = np.linalg.norm(rot[0, 1:])
-        tab_back = (
-            p[0]
-            - tab_thickness / 2 * abs(axis[0])
-            - tab_radius * rot_row0_yz
-        )
+        tab_back = p[0] - tab_thickness / 2 * abs(axis[0]) - tab_radius * rot_row0_yz
         inserted = tab_back >= disc_x(disc_count) + disc_thickness / 2 + float(
             cfg["insertion_margin_m"]
         )
@@ -3762,15 +3764,14 @@ class EfeRaTask(EfeBaseTask):
                         issues.append(f"tab{tab}/disc{i}")
             if abs(x - disc_x(disc_count)) < (tab_thickness + disc_thickness) / 2:
                 if (
-                    slot_half
-                    - tab_half
-                    - self._angle_error_deg(angle, endpoint_deg)
+                    slot_half - tab_half - self._angle_error_deg(angle, endpoint_deg)
                     < 0
                 ):
                     issues.append(f"tab{tab}/endpoint")
         radial_error = max(offsets, default=bore_radius)
-        angular_allowance = float(
-            np.degrees(np.arcsin(min(1.0, radial_error / tab_radius)))) + tilt
+        angular_allowance = (
+            float(np.degrees(np.arcsin(min(1.0, radial_error / tab_radius)))) + tilt
+        )
         for tab in range(tab_count):
             tab_center = p + rot @ np.array([-tab * pitch, 0.0, 0.0])
             extent = tab_thickness / 2 * abs(axis[0]) + tab_radius * rot_row0_yz
@@ -3899,6 +3900,255 @@ class EfeRaTask(EfeBaseTask):
                     return False
         return True
 
+    def _link_contact(self, scene: Any, a: str, b: str) -> bool:
+        """Any current contact between the two named links."""
+        world = self._world(scene)
+        contacts = world.get_self_contacts()
+        link_names = world.link_names()
+        if a not in link_names or b not in link_names:
+            return False
+        ia, ib = link_names.index(a), link_names.index(b)
+        la = np.asarray(contacts.get("link_a", [])).reshape(-1)
+        lb = np.asarray(contacts.get("link_b", [])).reshape(-1)
+        return bool(np.any((la == ia) & (lb == ib)) or np.any((la == ib) & (lb == ia)))
+
+    # -- buzz-wire traversal verdict (topogym BuzzWireTask.evaluate_transition)
+
+    @staticmethod
+    def _aperture_crossings(
+        points: np.ndarray,
+        center: np.ndarray,
+        normal: np.ndarray,
+        radius: float,
+        *,
+        tolerance: float = 1e-9,
+    ) -> tuple[list[dict[str, Any]], bool]:
+        """Open polyline hits, verbatim from topogym passage.aperture_crossings."""
+        p = np.asarray(points, dtype=float).reshape(-1, 3)
+        c = np.asarray(center, dtype=float)
+        n = np.asarray(normal, dtype=float)
+        if (
+            len(p) < 2
+            or c.shape != (3,)
+            or n.shape != (3,)
+            or not np.isfinite(np.r_[c, n, radius, tolerance]).all()
+        ):
+            raise ValueError("Invalid aperture")
+        if radius <= 0 or tolerance <= 0 or np.linalg.norm(n) <= 1e-12:
+            raise ValueError("Invalid aperture dimensions")
+        n = n / np.linalg.norm(n)
+        d = (p - c) @ n
+        away = np.flatnonzero(abs(d) > tolerance)
+        hits: list[dict[str, Any]] = []
+        ambiguous = False
+        for i in np.flatnonzero(abs(d) <= tolerance):
+            if np.linalg.norm(p[i] - c) <= radius + tolerance:
+                if (
+                    i == 0
+                    or i == len(p) - 1
+                    or d[i - 1] * d[i + 1] >= 0
+                    or abs(d[i - 1]) <= tolerance
+                    or abs(d[i + 1]) <= tolerance
+                ):
+                    ambiguous = True
+        # Coplanar segments can span the disk even when both vertices are outside it.
+        for j in range(len(p) - 1):
+            if abs(d[j]) <= tolerance and abs(d[j + 1]) <= tolerance:
+                edge = p[j + 1] - p[j]
+                t = float(
+                    np.clip(
+                        np.dot(c - p[j], edge) / max(np.dot(edge, edge), 1e-30),
+                        0,
+                        1,
+                    )
+                )
+                ambiguous |= bool(
+                    np.linalg.norm(p[j] + t * edge - c) <= radius + tolerance
+                )
+        for left, right in zip(away[:-1], away[1:]):
+            if d[left] * d[right] >= 0 or right - left > 2:
+                continue
+            t = -d[left] / (d[left + 1] - d[left])
+            point = p[left] + t * (p[left + 1] - p[left])
+            distance = np.linalg.norm(point - c)
+            if abs(distance - radius) <= tolerance:
+                ambiguous = True
+            if distance < radius - tolerance:
+                hits.append(
+                    dict(
+                        material_coordinate=float(left + t),
+                        sign=1 if d[right] > 0 else -1,
+                        point_m=point.tolist(),
+                    )
+                )
+        return hits, bool(ambiguous)
+
+    @staticmethod
+    def _rot_angle(a: np.ndarray, b: np.ndarray) -> float:
+        """Geodesic angle (rad) between two rotation matrices."""
+        cos = (np.trace(np.asarray(a).T @ np.asarray(b)) - 1.0) / 2.0
+        return float(np.arccos(max(-1.0, min(1.0, cos))))
+
+    def _buzz_finish_pose(self, buzz: dict) -> tuple[np.ndarray, np.ndarray]:
+        """endpoint_pose(route, 1), deck variant (topogym lines 1107-1127)."""
+        import math
+
+        layout = buzz["layout"]
+        rail = np.asarray(buzz["rail"], dtype=float)
+        loop_r = float(layout["loop_radius_m"])
+        tube = float(layout["loop_tube_radius_m"])
+        span = 2 * loop_r + float(layout["stem_length_m"])
+        half = float(layout["grip_half_thickness_m"])
+        pitch = math.atan2(half, span) - math.asin(tube / math.hypot(span, half))
+        horizontal = -rail[-1].copy()
+        horizontal[2] = 0.0
+        norm = float(np.linalg.norm(horizontal))
+        horizontal = horizontal / norm if norm > 0 else np.array([1.0, 0.0, 0.0])
+        x = horizontal * math.cos(pitch) + np.array([0.0, 0.0, math.sin(pitch)])
+        z = -horizontal * math.sin(pitch) + np.array([0.0, 0.0, math.cos(pitch)])
+        rot = np.column_stack([x, np.cross(z, x), z])
+        pos = rail[-1].copy()
+        pos[2] = (
+            float(buzz["base_elevation_m"])
+            + float(layout["base_size_m"][2])
+            + loop_r * math.sin(pitch)
+            + tube
+            + 0.00005
+        )
+        return pos, rot
+
+    def _predicate_buzz(self, scene: Any, buzz: dict) -> bool:
+        """Ring traversal along the rail then quiet released deck finish.
+
+        Ports topogym's ``BuzzWireTask.evaluate_transition`` at control-step
+        granularity. Phase-1 adaptations (documented, thresholds unchanged):
+        upstream's substep contact summaries become per-step link contacts
+        (``coverage_complete`` is always True here; the wire-touch failure
+        uses the link-level wand x wire pair, the wand's only metal
+        neighbour); ``supported``/``held`` use link pairs wand x wire_base /
+        wand x robot links instead of geom role pairs; the grasp assist is
+        not part of the frozen instance, so ``released`` is ``not held``.
+        """
+        import math
+
+        from cloud_robotics_sim.core.success import _quat_to_mat
+
+        rail = np.asarray(buzz["rail"], dtype=float)
+        cfg = buzz["terminal"]
+        wand = str(buzz.get("wand_body", "wand"))
+        p, q = self._body_pose(scene, wand)
+        p = np.asarray(p, dtype=float)
+        q = np.asarray(q, dtype=float)
+        if not np.isfinite(p).all():
+            return False
+        if p[2] < float(buzz["table_height_m"]) - 0.1:
+            return False
+        if self._link_contact(scene, wand, "wire"):
+            return False  # wire_touched
+        r = _quat_to_mat(q)
+        history = self._buzz_state
+        if history is None:
+            history = self._buzz_state = {
+                "cursor_m": 0.0,
+                "started": False,
+                "traversal_complete": False,
+                "previous_position_m": p.copy(),
+                "previous_quaternion_wxyz": q.copy(),
+            }
+        coverage_complete = True  # phase-1: per-step granularity, see docstring
+        aperture = float(buzz["aperture_m"])
+        hits, ambiguous = self._aperture_crossings(
+            rail, p, r @ np.array([0.0, 0.0, 1.0]), aperture
+        )
+        arc = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(rail, axis=0), axis=1))]
+        cursor, started = history["cursor_m"], history["started"]
+        tracking = len(hits) == 1 and not ambiguous
+        if tracking:
+            candidate = float(
+                np.interp(hits[0]["material_coordinate"], np.arange(len(arc)), arc)
+            )
+            if not started:
+                started = candidate <= cfg["start_route_tolerance_m"] + 1e-12
+                if started:
+                    cursor = candidate
+            else:
+                old_r = _quat_to_mat(history["previous_quaternion_wxyz"])
+                movement = np.linalg.norm(
+                    p - history["previous_position_m"]
+                ) + aperture * self._rot_angle(r, old_r)
+                tracking = (
+                    abs(candidate - cursor)
+                    <= 2 * movement + cfg["route_progress_tolerance_m"]
+                )
+                if tracking:
+                    cursor = candidate
+                else:
+                    started = False  # branch jump needs a fresh traversal
+        else:
+            started = False
+        # Preserve only an already observed complete traversal.
+        complete = bool(
+            history["traversal_complete"]
+            or (
+                coverage_complete
+                and started
+                and tracking
+                and cursor >= arc[-1] - cfg["start_route_tolerance_m"] - 1e-12
+            )
+        )
+        history["cursor_m"] = cursor
+        history["started"] = bool(started)
+        history["traversal_complete"] = complete
+        history["previous_position_m"] = p.copy()
+        history["previous_quaternion_wxyz"] = q.copy()
+        end_p, end_r = self._buzz_finish_pose(buzz)
+        distance = float(np.linalg.norm(p - end_p))
+        # Half-turn symmetry about the handle axis (upstream lines 245-247).
+        symmetry = np.diag([1.0, -1.0, -1.0])
+        angle = float(
+            math.degrees(
+                min(
+                    self._rot_angle(r, end_r),
+                    self._rot_angle(r, end_r @ symmetry),
+                )
+            )
+        )
+        supported = self._link_contact(scene, wand, "wire_base")
+        world = self._world(scene)
+        link_names = world.link_names()
+        held = False
+        if wand in link_names:
+            iw = link_names.index(wand)
+            la = np.asarray(world.get_self_contacts().get("link_a", [])).reshape(-1)
+            lb = np.asarray(world.get_self_contacts().get("link_b", [])).reshape(-1)
+            task_links = {
+                link_names.index(n)
+                for n in ("wand", "wire", "wire_base", "table", "ground", "world")
+                if n in link_names
+            }
+            for i in range(la.size):
+                a, b = int(la[i]), int(lb[i])
+                other = b if a == iw else a if b == iw else None
+                if other is not None and other not in task_links:
+                    held = True
+                    break
+        released = not held  # phase-1: coverage/assist not ported
+        quiet = self._quiet(
+            scene,
+            [wand],
+            float(cfg["maximum_speed_m_s"]),
+            float(cfg["maximum_angular_speed_rad_s"]),
+        )
+        return bool(
+            coverage_complete
+            and complete
+            and distance <= float(cfg["finish_position_tolerance_m"])
+            and angle <= float(cfg["finish_angle_tolerance_deg"])
+            and supported
+            and released
+            and quiet
+        )
+
     # -- controls -------------------------------------------------------------
 
     def _apply_targets(self, scene: Any, action: np.ndarray) -> None:
@@ -3937,20 +4187,28 @@ class EfeRaTask(EfeBaseTask):
         self._apply_frozen_state(scene)
         self._stable_count = 0
         self._servo_warned = False
+        self._buzz_state = None
         info["ra"] = {"success": False, "predicate": False, "stable_steps": 0}
         return info
+
+    def _stable_duration_s(self) -> float:
+        """The active family's confirmation window (goal stable_duration_s)."""
+        placement = self._ra.get("placement") or {}
+        stable = placement.get("stable_duration_s", 0.5)
+        for key in ("buzz", "lock", "coil"):
+            block = self._ra.get(key)
+            if block:
+                stable = block.get("stable_duration_s", stable)
+                break
+        return float(stable)
 
     def step(self, scene: Any, robot: Any, action: np.ndarray):
         reward, terminated, truncated, info = super().step(scene, robot, action)
         self._apply_targets(scene, action)
-        placement = self._ra.get("placement") or {}
         stable_steps = max(
             1,
             int(
-                round(
-                    float(placement.get("stable_duration_s", 0.5))
-                    * float(self._ra.get("control_hz", 40))
-                )
+                round(self._stable_duration_s() * float(self._ra.get("control_hz", 40)))
             ),
         )
         predicate = self._predicate(scene)

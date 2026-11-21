@@ -172,8 +172,14 @@ def test_stable_window_counts_consecutive_steps() -> None:
 
 # --------------------------------------------------------------------------- cast-coil
 
+
 def _coil_ra() -> dict:
-    verts = [[sx * 0.03, sy * 0.03, sz * 0.03] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+    verts = [
+        [sx * 0.03, sy * 0.03, sz * 0.03]
+        for sx in (-1, 1)
+        for sy in (-1, 1)
+        for sz in (-1, 1)
+    ]
     return {
         "family": "cast-coil",
         "control_hz": 40,
@@ -240,12 +246,15 @@ def test_cast_coil_release_needs_contact_evidence() -> None:
                 "geom_b": np.zeros((1, 1), dtype=int),
             }
 
-    scene = SimpleNamespace(entities={"world": _ContactWorld(held_poses, world._lin, world._ang)})
+    scene = SimpleNamespace(
+        entities={"world": _ContactWorld(held_poses, world._lin, world._ang)}
+    )
     task.reset(scene, None, 0)
     assert task._predicate(scene) is False
 
 
 # --------------------------------------------------------------------------- lock-picking
+
 
 def _lock_ra() -> dict:
     return {
@@ -326,3 +335,221 @@ def test_lock_rotor_bounds_enforced() -> None:
     bad = _lock_scene(0.249, disc0_deg=30.0)
     task.reset(bad, None, 0)
     assert task._predicate(bad) is False
+
+
+# ---------------------------------------------------------------------------
+# buzz-wire-3d traversal (topogym BuzzWireTask.evaluate_transition port)
+# ---------------------------------------------------------------------------
+
+#: wand quaternion whose body z-axis (ring normal) points along +x.
+RING_QUAT_X = np.array([np.cos(np.pi / 4), 0.0, np.sin(np.pi / 4), 0.0])
+
+
+def _buzz_rail() -> list[list[float]]:
+    """Straight 1 m rail tilted in x (x = 0.05 y) so the ring plane pierces it."""
+    return [[0.05 * k * 0.01, k * 0.01, 0.0] for k in range(101)]
+
+
+def _buzz_ra() -> dict:
+    return {
+        "family": "buzz-wire-3d",
+        "control_hz": 40,
+        "buzz": {
+            "wand_body": "wand",
+            "rail": _buzz_rail(),
+            "aperture_m": 0.01,
+            "table_height_m": -1.0,  # synthetic rail lives at z=0
+            "base_elevation_m": 0.125,
+            "layout": {
+                "loop_radius_m": 0.0154,
+                "loop_tube_radius_m": 0.00126,
+                "wire_radius_m": 0.00147,
+                "stem_length_m": 0.01596,
+                "grip_half_thickness_m": 0.0035,
+                "base_size_m": [0.5201, 0.3689, 0.0175],
+            },
+            "terminal": {
+                "finish_position_tolerance_m": 0.005,
+                "finish_angle_tolerance_deg": 10.0,
+                "maximum_speed_m_s": 0.001,
+                "maximum_angular_speed_rad_s": 0.02,
+                "start_route_tolerance_m": 0.01,
+                "route_progress_tolerance_m": 0.003,
+            },
+            "stable_duration_s": 1.0,
+        },
+    }
+
+
+def _buzz_scene(wand_pos, quat=None, contacts=()):
+    poses = {
+        "wand": (
+            np.asarray(wand_pos, dtype=float),
+            quat if quat is not None else RING_QUAT_X,
+        ),
+        "wire": (np.zeros(3), QUAT),
+        "wire_base": (np.zeros(3), QUAT),
+        "panda_link": (np.zeros(3), QUAT),
+    }
+    names = list(poses)
+
+    class _CWorld(_StubWorld):
+        def get_self_contacts(self):
+            return {
+                "geom_a": [],
+                "geom_b": [],
+                "link_a": [names.index(a) for a, _ in contacts],
+                "link_b": [names.index(b) for _, b in contacts],
+            }
+
+    return SimpleNamespace(entities={"world": _CWorld(poses)})
+
+
+def _walk_y(task, ys) -> None:
+    """Advance the wand along the test rail one y position per control step."""
+    for k, y in enumerate(ys):
+        scene = _buzz_scene([0.05 * y, y, 0.0])
+        if k == 0:
+            task.reset(scene, None, 0)
+        task._predicate(scene)
+
+
+def _mat_to_quat(m: np.ndarray) -> np.ndarray:
+    """Rotation matrix -> (w, x, y, z), for composing finish-pose quaternions."""
+    t = float(np.trace(m))
+    if t > 0:
+        s = np.sqrt(t + 1.0) * 2.0
+        return np.array(
+            [
+                0.25 * s,
+                (m[2, 1] - m[1, 2]) / s,
+                (m[0, 2] - m[2, 0]) / s,
+                (m[1, 0] - m[0, 1]) / s,
+            ]
+        )
+    i = int(np.argmax(np.diag(m)))
+    j, k = (i + 1) % 3, (i + 2) % 3
+    s = np.sqrt(1.0 + m[i, i] - m[j, j] - m[k, k]) * 2.0
+    q = np.zeros(4)
+    q[0] = (m[k, j] - m[j, k]) / s
+    q[i + 1] = 0.25 * s
+    q[j + 1] = (m[j, i] + m[i, j]) / s
+    q[k + 1] = (m[k, i] + m[i, k]) / s
+    return q
+
+
+def _quat_mul(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """Hamilton product of two (w, x, y, z) quaternions."""
+    aw, ax, ay, az = a
+    bw, bx, by, bz = b
+    return np.array(
+        [
+            aw * bw - ax * bx - ay * by - az * bz,
+            aw * bx + ax * bw + ay * bz - az * by,
+            aw * by - ax * bz + ay * bw + az * bx,
+            aw * bz + ax * by - ay * bx + az * bw,
+        ]
+    )
+
+
+def test_aperture_crossings_clean_hit_and_miss() -> None:
+    """One pierce through the ring disk hits; a pierce outside the disk misses."""
+    from cloud_robotics_sim.runtime.efe import EfeRaTask
+
+    rail = np.array(
+        [[-1.0, 0.0, -1.0], [-0.5, 0.0, -0.5], [0.5, 0.0, 0.5], [1.0, 0.0, 1.0]]
+    )
+    hits, ambiguous = EfeRaTask._aperture_crossings(
+        rail, np.zeros(3), np.array([1.0, 0, 0]), 0.75
+    )
+    assert ambiguous is False
+    assert len(hits) == 1
+    assert abs(hits[0]["material_coordinate"] - 1.5) < 1e-9
+    # offset center: the pierce point lands outside the aperture disk
+    hits, ambiguous = EfeRaTask._aperture_crossings(
+        rail, np.array([0.0, 0.5, 0.0]), np.array([1.0, 0, 0]), 0.1
+    )
+    assert hits == [] and ambiguous is False
+
+
+def test_aperture_crossings_coplanar_vertex_is_ambiguous() -> None:
+    """A rail vertex sitting in the disk on the plane makes the sample ambiguous."""
+    from cloud_robotics_sim.runtime.efe import EfeRaTask
+
+    rail = np.array([[-1.0, 0.0, 0.0], [0.0, 0.0, 0.0], [1.0, 0.0, 0.0]])
+    hits, ambiguous = EfeRaTask._aperture_crossings(
+        rail, np.zeros(3), np.array([0.0, 0.0, 1.0]), 0.5
+    )
+    assert ambiguous is True
+
+
+def test_buzz_touching_wire_fails() -> None:
+    """Wand x wire contact is the immediate wire_touched failure."""
+    task = _task(_buzz_ra())
+    scene = _buzz_scene([0.025, 0.5, 0.0], contacts=[("wand", "wire")])
+    task.reset(scene, None, 0)
+    assert task._predicate(scene) is False
+
+
+def test_buzz_traversal_then_deck_finish() -> None:
+    """Cursor advances start->end; the deck finish pose then completes."""
+    ra = _buzz_ra()
+    task = _task(ra)
+    # start just inside the 10 mm start tolerance, then walk in 5 cm steps;
+    # the last sample lands between rail vertices 99 and 100 (cursor >= L-1cm)
+    ys = [0.005] + [0.005 + 0.05 * k for k in range(1, 20)] + [0.995]
+    for k, y in enumerate(ys):
+        scene = _buzz_scene([0.05 * y, y, 0.0])
+        if k == 0:
+            task.reset(scene, None, 0)
+        assert task._predicate(scene) is False
+        assert task._buzz_state["started"] is True
+    assert task._buzz_state["traversal_complete"] is True
+    # finish: rest pose on the deck, supported by wire_base, no robot contact
+    end_p, end_r = task._buzz_finish_pose(ra["buzz"])
+    end_quat = _mat_to_quat(end_r)
+    scene = _buzz_scene(end_p, quat=end_quat, contacts=[("wand", "wire_base")])
+    assert task._predicate(scene) is True
+
+
+def _buzz_rail_parallel_pass() -> list[list[float]]:
+    """Rail whose second half returns beside the first (x offset +0.02).
+
+    A wand threaded on the first pass sits 20 mm off the returning pass —
+    the ring plane pierces the neighbour, not the threaded wire.
+    """
+    rail = [[0.05 * k * 0.01, k * 0.01, 0.0] for k in range(51)]
+    rail += [[0.05 * y + 0.02, y, 0.0] for y in (0.5 - 0.01 * j for j in range(1, 51))]
+    return rail
+
+
+def test_buzz_branch_jump_resets_start() -> None:
+    """A pierce jump beyond 2x body movement loses started (maze ambiguity)."""
+    ra = _buzz_ra()
+    ra["buzz"]["rail"] = _buzz_rail_parallel_pass()
+    task = _task(ra)
+    # walk the first pass to mid-route: cursor ~0.455, started
+    ys = [0.005] + [0.005 + 0.05 * k for k in range(1, 10)]
+    _walk_y(task, ys)
+    assert task._buzz_state["started"] is True
+    # teleport 20 mm onto the returning pass: body moves 20 mm but the only
+    # pierce is the neighbour wire at material ~0.55 -> gate fails
+    jump = _buzz_scene([0.05 * 0.455 + 0.02, 0.455, 0.0])
+    assert task._predicate(jump) is False
+    assert task._buzz_state["started"] is False
+    assert task._buzz_state["traversal_complete"] is False
+
+
+def test_buzz_wrong_finish_orientation_fails() -> None:
+    """A finish pose 90 deg off the rest pose (both half-turn branches) fails."""
+    ra = _buzz_ra()
+    task = _task(ra)
+    ys = [0.005] + [0.005 + 0.05 * k for k in range(1, 20)] + [0.995]
+    _walk_y(task, ys)
+    assert task._buzz_state["traversal_complete"] is True
+    end_p, end_r = task._buzz_finish_pose(ra["buzz"])
+    end_quat = _mat_to_quat(end_r)
+    q90 = np.array([np.cos(np.pi / 4), 0.0, 0.0, np.sin(np.pi / 4)])
+    bad = _quat_mul(q90, end_quat)
+    scene = _buzz_scene(end_p, quat=bad, contacts=[("wand", "wire_base")])
+    assert task._predicate(scene) is False

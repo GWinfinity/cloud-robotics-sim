@@ -59,6 +59,8 @@ def _quat_to_mat(q: np.ndarray) -> np.ndarray:
 
 def _family_of(base: str) -> str | None:
     return next((f for f in FAMILIES if base.startswith(f + "-")), None)
+
+
 ROBOTS = ROOT / "assets" / "roboarc" / "robots"
 WORLDS = ROOT / "assets" / "roboarc" / "worlds"
 
@@ -108,12 +110,12 @@ def _rewrite_xml(xml: str, instance_dir: Path) -> str:
         ref = match.group(2)
         candidates: list[Path] = []
         if ref.startswith("@robot-assets@"):
-            rel = ref[len("@robot-assets@"):].lstrip("/")
+            rel = ref[len("@robot-assets@") :].lstrip("/")
             candidates.append(ROBOTS.parent / rel)
             candidates.append(ROBOTS / Path(rel).name)
         elif ref.startswith("@genesis-assets@"):
             # menagerie layout: @genesis-assets@/xml/<robot>/assets/x.stl
-            rel = re.sub(r"^xml/", "", ref[len("@genesis-assets@"):].lstrip("/"))
+            rel = re.sub(r"^xml/", "", ref[len("@genesis-assets@") :].lstrip("/"))
             menagerie = ROOT / "assets" / "playground" / "menagerie"
             candidates.append(menagerie / rel)
             candidates.append(menagerie / Path(rel).name)
@@ -124,7 +126,9 @@ def _rewrite_xml(xml: str, instance_dir: Path) -> str:
             raise SystemExit(f"asset not found: {ref} (instance {instance_dir.name})")
         return f'{match.group(1)}="{cand.as_posix()}"'
 
-    return re.sub(r'(\sfile(?:right|left|up|down|front|back)?)="([^"]+)"', _resolve, xml)
+    return re.sub(
+        r'(\sfile(?:right|left|up|down|front|back)?)="([^"]+)"', _resolve, xml
+    )
 
 
 def _piece_vertices(model: Any, data: Any, body_id: int) -> list[list[float]]:
@@ -149,12 +153,12 @@ def _piece_vertices(model: Any, data: Any, body_id: int) -> list[list[float]]:
             mesh_id = int(model.geom_dataid[g])
             vadr = int(model.mesh_vertadr[mesh_id])
             vnum = int(model.mesh_vertnum[mesh_id])
-            mv = np.asarray(model.mesh_vert[vadr: vadr + vnum], dtype=float) * float(
+            mv = np.asarray(model.mesh_vert[vadr : vadr + vnum], dtype=float) * float(
                 model.geom_size[g][0]
             )
             mv = mv @ _quat_to_mat(gquat_wxyz).T + gpos
             verts.extend(float(v) for row in mv for v in row)
-    return [verts[i: i + 3] for i in range(0, len(verts), 3)]
+    return [verts[i : i + 3] for i in range(0, len(verts), 3)]
 
 
 def compose_one(base: str) -> dict[str, Any]:
@@ -199,18 +203,16 @@ def compose_one(base: str) -> dict[str, Any]:
     if family in BUZZ_FAMILIES:
         tp = inst.get("effective_task_parameters") or {}
         terminal = dict(tp.get("terminal") or {})
-        wand_body = None
         wire_body = None
         base_body = None
         for b in range(model.nbody):
             nm = model.body(b).name
-            if nm == "wand::root" or nm == "wand":
-                wand_body = b
-            elif nm.startswith("wire::"):
+            if nm.startswith("wire::"):
                 wire_body = b
             elif nm.startswith("wire_base::"):
                 base_body = b
-        # rail: wire geom centers in index order (world frame at freeze)
+        # rail: wire geom centers in name-index order, world frame at freeze
+        # (geom_xpos after mj_forward — robust to body orientation)
         rail = []
         if wire_body is not None:
             entries = []
@@ -219,44 +221,48 @@ def compose_one(base: str) -> dict[str, Any]:
                     nm = model.geom(g).name or ""
                     m = re.search(r"__(\d+)$", nm)
                     if m:
-                        entries.append((int(m.group(1)), np.asarray(model.geom_pos[g], dtype=float)))
-            wire_pos = np.asarray(model.body_pos[wire_body], dtype=float)
-            rail = [
-                [float(v) for v in (wire_pos + pos)]
-                for _, pos in sorted(entries)
-            ]
-        # aperture: wire radius from wire capsule size; loop radius/tube from
-        # the wand ring segments (circle fit in the ring plane)
-        aperture = None
-        wire_radius = None
-        if rail and len(rail) >= 2:
-            for g in range(model.ngeom):
-                if model.geom_bodyid[g] == wire_body and wire_radius is None:
-                    if int(model.geom_type[g]) == int(mujoco.mjtGeom.mjGEOM_CAPSULE):
-                        wire_radius = float(model.geom_size[g][0])
-        if wand_body is not None and wire_radius is not None:
-            centers = []
-            for g in range(model.ngeom):
-                if model.geom_bodyid[g] == wand_body:
-                    nm = model.geom(g).name or ""
-                    if "wand_metal" in nm:
-                        centers.append(np.asarray(model.geom_pos[g], dtype=float))
-                        tube = float(model.geom_size[g][0])
-            if len(centers) >= 6:
-                c = np.asarray(centers, dtype=float)
-                # ring plane via PCA; circle radius = mean in-plane distance
-                mean = c.mean(axis=0)
-                u, sv, vt = np.linalg.svd(c - mean)
-                normal = vt[2]
-                inplane = c - mean - np.outer((c - mean) @ normal, normal)
-                radii = np.linalg.norm(inplane, axis=1)
-                aperture = float(radii.mean() - tube - wire_radius)
-        if rail and aperture:
+                        entries.append(
+                            (
+                                int(m.group(1)),
+                                np.asarray(data.geom_xpos[g], dtype=float),
+                            )
+                        )
+            rail = [[float(v) for v in pos] for _, pos in sorted(entries)]
+        # Frozen wand/deck constants: identical across every buzz_wire_3d
+        # layout resource (7 layout.json files) and the redesign Design
+        # defaults — topogym froze the whole family on one tool. A PCA fit
+        # on the wand ring capsules agrees with loop_radius within 0.1 mm.
+        layout_vals: dict[str, Any] = {
+            "loop_radius_m": 0.0154,
+            "loop_tube_radius_m": 0.00126,
+            "wire_radius_m": 0.00147,
+            "stem_length_m": 0.01596,
+            "grip_half_thickness_m": 0.0035,
+            "base_size_m": [0.5201, 0.3689, 0.0175],
+        }
+        base_elevation = float(tp.get("base_elevation_m", 0.125))
+        # table height = wire_base body z minus the stacked base thickness
+        table_height = None
+        if base_body is not None:
+            table_height = (
+                float(model.body_pos[base_body][2])
+                - base_elevation
+                - layout_vals["base_size_m"][2] / 2.0
+            )
+        aperture = (
+            layout_vals["loop_radius_m"]
+            - layout_vals["loop_tube_radius_m"]
+            - layout_vals["wire_radius_m"]
+        )
+        if rail and table_height is not None:
             buzz = {
                 "wand_body": "wand",
                 "rail": rail,
                 "aperture_m": aperture,
+                "table_height_m": table_height,
+                "base_elevation_m": base_elevation,
                 "terminal": terminal,
+                "layout": layout_vals,
                 "stable_duration_s": float(
                     (inst.get("public_goal") or {}).get("stable_duration_s", 0.5)
                 ),
@@ -273,13 +279,17 @@ def compose_one(base: str) -> dict[str, Any]:
                 "disc_count": len(geometry.get("slots") or []),
                 "geometry": geometry,
                 "rotor_stops": [
-                    {"bounds_deg": [float(v) for v in s0.get("bounds_deg", [-360, 360])]}
+                    {
+                        "bounds_deg": [
+                            float(v) for v in s0.get("bounds_deg", [-360, 360])
+                        ]
+                    }
                     for s0 in stops
                 ],
                 "terminal": terminal,
                 "table_height_m": float(
-                    (objects.get("lock_base") or {}).get("position", [0, 0, 0.46]
-                )[2]),
+                    (objects.get("lock_base") or {}).get("position", [0, 0, 0.46])[2]
+                ),
                 "stable_duration_s": float(
                     (inst.get("public_goal") or {}).get("stable_duration_s", 0.5)
                 ),
@@ -319,11 +329,7 @@ def compose_one(base: str) -> dict[str, Any]:
     if goal and family in PLACEMENT_FAMILIES:
         center = np.asarray(goal["position"], dtype=float)[:2]
         half = (np.asarray(goal["size"], dtype=float)[:2] / 2.0).tolist()
-        clouds = {
-            n: np.asarray(v, dtype=float)
-            for n, v in part_vertices.items()
-            if v
-        }
+        clouds = {n: np.asarray(v, dtype=float) for n, v in part_vertices.items() if v}
         target = movable[0]
         remainder = [n for n in movable if n != target]
         rigid = [
@@ -332,9 +338,7 @@ def compose_one(base: str) -> dict[str, Any]:
             if n in clouds
         ]
         height = max(0.15, (max(rigid) if rigid else 0.15) + 0.02)
-        parts_xy = np.array(
-            [objects[n]["position"][:2] for n in movable], dtype=float
-        )
+        parts_xy = np.array([objects[n]["position"][:2] for n in movable], dtype=float)
         delta = center - parts_xy.mean(axis=0)
         axis = int(np.argmax(np.abs(delta)))
         normal = np.zeros(2)
@@ -435,14 +439,10 @@ def main(argv: list[str] | None = None) -> int:
         names = [args.task]
     elif args.family:
         names = sorted(
-                p.name
-                for p in INSTANCES.iterdir()
-                if _family_of(p.name) == args.family
-            )
-    elif args.all:
-        names = sorted(
-            p.name for p in INSTANCES.iterdir() if _family_of(p.name)
+            p.name for p in INSTANCES.iterdir() if _family_of(p.name) == args.family
         )
+    elif args.all:
+        names = sorted(p.name for p in INSTANCES.iterdir() if _family_of(p.name))
     else:
         raise SystemExit("give --family <name>, --task <base> or --all")
     failures = 0

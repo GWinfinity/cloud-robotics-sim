@@ -2,6 +2,16 @@
 version: 1
 name: efe-roboarc
 tasks:
+  - ../../configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-01-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-02-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-03-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-04-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-05-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-06-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-07-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-08-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-09-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-10-i01.yaml
   - ../../configs/tasks/efe/roboarc/roboarc-cast-coil-01-i01.yaml
   - ../../configs/tasks/efe/roboarc/roboarc-cast-coil-02-i01.yaml
   - ../../configs/tasks/efe/roboarc/roboarc-cast-coil-03-i01.yaml

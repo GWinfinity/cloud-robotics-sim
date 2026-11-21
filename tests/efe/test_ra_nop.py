@@ -44,16 +44,19 @@ def test_compiled_ra_nop_fails() -> None:
         assert isinstance(success, dict), f"{path.name}: missing success block"
         task = data.get("task") or {}
         ra = task.get("ra") or {}
-        assert ra.get("placement") or ra.get("coil") or ra.get("lock"), (
-            f"{path.name}: no ra.placement / ra.coil / ra.lock"
-        )
+        assert (
+            ra.get("placement") or ra.get("coil") or ra.get("lock") or ra.get("buzz")
+        ), f"{path.name}: no ra.placement / ra.coil / ra.lock / ra.buzz"
         if ra.get("placement"):
             assert ra["placement"].get("goal_region"), f"{path.name}: no goal_region"
         elif ra.get("coil"):
             assert ra["coil"].get("local_vertices"), f"{path.name}: no coil vertices"
-        else:
+        elif ra.get("lock"):
             assert ra["lock"].get("geometry"), f"{path.name}: no lock geometry"
             assert ra["lock"].get("rotor_stops"), f"{path.name}: no rotor stops"
+        else:
+            assert ra["buzz"].get("rail"), f"{path.name}: no buzz rail"
+            assert ra["buzz"].get("terminal"), f"{path.name}: no buzz terminal"
         condition = create_success_condition(success)
         if condition.evaluate(None, None, None) is not False:
             failures.append(f"{path.name}: no-info verdict not False")
