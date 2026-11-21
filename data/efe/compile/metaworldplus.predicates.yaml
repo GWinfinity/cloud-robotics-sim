@@ -75,7 +75,11 @@ envs:
       |top−hole| 恒为 0.034 > EFE 判据 0.024（EFE instruction 逐字：
       "The button's top is within 2.4 cm of the target point in height;
       only z is compared"），几何结构性不可达，与 box z 随机化无关。
-      待查：EFE 冻结实例的 meta target_pos 究竟取 hole 还是 self.goal
+      2026-11-21 补证：v3 环境（assets/metaworld/envs/sawyer_button_press_topdown_v3.py）
+      第 92-93 行 _get_pos_objects = get_body_com("button") + [0,0,0.193]——
+      "按钮顶"=button 体 COM 上方 0.193m，目标确为 hole 站点 z（第 111/135/171 行），
+      非 self.goal（固定 [0,0.88,0.1]，仅 RL 用）。0.034 不可达结论早于该逐字口径
+      （此前按原始几何顶测量），需按 +0.193 口径用 .djxvenv 重测箱体孔深/滑程后定案
       [0,0.88,0.1]，或其 rcb grader 的 button top 定义（可能含
       box 下沉/其他帧）；原自由球体建模 nop 失败原因：z 是重力方向，
       悬空按钮落体穿过窗口（sibling button-press 的 y 向不受重力影响）。
