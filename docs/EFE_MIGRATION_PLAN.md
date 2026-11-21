@@ -119,7 +119,7 @@ tools/build_efe_registry.py     # 合并 + 校验；--check 为 CI 门
 | robolab | RoboLab | Isaac Lab | 单臂 | franka-robotiq-2f85 | 53/106/6 | T3 | planned |
 | labutopia | LabUtopia | Isaac Sim | 单臂 | franka-panda | 9/18/0 | T3 | planned |
 | ambench | AM-Bench | Isaac Lab | 空中 | ambench-fahexa | 9/17/2 | T3 | planned |
-| myosuite | MyoSuite | MuJoCo | 肌肉骨骼 | myo*×6 | 22/45/13 | TX | blocked |
+| myosuite | MyoSuite | MuJoCo | 肌肉骨骼 | myo*×6 | 22/45/13 | TX | excluded |
 | humanclaw | HumanCLAW | humanclaw | 人形 | smplx-human | 55/110/— | TX | excluded（论文外） |
 
 > 完整字段（source 论文引用、target 落点、note 风险）见
@@ -138,7 +138,7 @@ tools/build_efe_registry.py     # 合并 + 校验；--check 为 CI 门
 | 四足 quadruped | 43 | 2 | MuJoCo Playground、RoboEngineer |
 | 空中 aerial | 39 | 2 | AM-Bench、RoboEngineer |
 | 车 car | 30 | 1 | RoboEngineer |
-| 肌肉骨骼 musculoskeletal | 22 | 1 | MyoSuite（blocked） |
+| 肌肉骨骼 musculoskeletal | 22 | 1 | MyoSuite（excluded） |
 
 \* 多本体套件在其每个 kind 下重复计数，合计 >1,156。
 
@@ -151,7 +151,7 @@ tools/build_efe_registry.py     # 合并 + 校验；--check 为 CI 门
 | menagerie（Menagerie 可转） | 10 | unitree g1/h1/h1-2/go1/go2、spot、barkour 等，走 `tools/convert_assets.py` |
 | public（上游公开） | 7 | sawyer(MetaWorld MJCF)、aloha-2、GR1、RB-Y1、TidyBot++、Booster T1 |
 | efe_custom（需抽取/重建） | 14 | marvin、sharpa-wave、i2rt-yam、r1pro、omron 底座、RoboEngineer 平台等 |
-| blocked | 6 | myo*（Genesis 无肌肉肌腱模型） |
+| blocked | 6 | myo*（Genesis 无肌肉肌腱模型；迁移状态 excluded） |
 | out_of_paper | 1 | smplx-human（HumanCLAW） |
 
 组件机（robotiq-2f85、ur5e、kuka-iiwa14、sharpa-ha4、allegro-hand、ARX-X5）
@@ -221,7 +221,10 @@ tools/build_efe_registry.py     # 合并 + 校验；--check 为 CI 门
   作为 T3 首套件。
 
 **P× — 决策项**
-- MyoSuite：决策「自研肌肉肌腱 solver 插件」或「永久跳过并记录理由」。
+- MyoSuite：**已决策永久排除**（2026-11-19）。肌肉骨骼本体不属于五类，
+  Genesis 1.4.7 亦无 tendon/muscle 致动；保留论文登记，不生成执行配置。
+- MuJoCo Playground 四足：**已决策不放宽门禁**。go1 / spot / barkour 的
+  9 个 locomotion 任务永久排除；只迁移 4 个 aloha/panda 臂任务。
 - RoboEngineer：只移植公开半段需 EFE 协议许可评估；建议随 sim2real 插件
   路线一起走。
 - HumanCLAW：论文外，登记在册不投入。
@@ -269,3 +272,30 @@ tools/build_efe_registry.py     # 合并 + 校验；--check 为 CI 门
 
 本文档是上述各线的**总索引**：所有套件迁移的状态真相以
 `data/efe/registry.json` 与 `--check` 门为准。
+
+## 12. 五类本体批次闸门
+
+用户指定的 9 个待迁移套件（RoboARC 212 / Olympics-Fun 179 /
+MetaWorld+ 100 / Safety Exam 76 / DexHandExam 60 / MyoSuite 45 /
+BiGym 39 / HumanoidBench 30 / Playground 27，数字为测试数）在迁移前
+统一过五类本体闸门：单臂 / 双臂 / 灵巧手 / 人形 / 移动操作。
+
+结果：7 套 `pass`，Playground `partial`（9 个四足 locomotion 任务永久
+排除，仅 4 个臂任务入批次），MyoSuite `fail`（肌肉骨骼模型不属于五类，
+决定**不放宽门禁并永久排除**）。判定、每台机器人的 `kinds` 与
+in/out-of-scope 任务计数见
+[`docs/EFE_EMBODIMENT_GATE.md`](EFE_EMBODIMENT_GATE.md) 与机器可读产物
+`data/efe/embodiment_gate.json`；CI 门：
+
+```bash
+uv run python tools/build_efe_registry.py --check
+uv run python tools/audit_efe_embodiments.py --check
+uv run python tools/check_efe_execution_scope.py --check
+```
+
+`data/efe/exclusions.yaml` 是永久排除清单：MyoSuite 整套与 Playground 的
+9 个四足任务只保留论文/排除元数据，不得进入 `configs/tasks/efe/`、
+`data/suites/efe_*.yaml` 或知识库的可执行区；执行范围门禁会拦截回流。
+
+闸门只决定“本体是否可迁移”，不等于套件已 `ported`；实际编译进度仍以
+`configs/tasks/efe/`、`data/suites/efe_*.yaml` 与 §9 的 DoD 为准。

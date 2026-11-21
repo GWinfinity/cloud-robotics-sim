@@ -91,6 +91,14 @@ PLACEMENT_FAMILIES = (
 #: Relative-pose assembly family (gold/silver into one cube, then release).
 ASSEMBLY_FAMILIES = ("cast-coil",)
 
+#: Articulated insertion family (passive-disc lock; geometry and rotor stops
+#: ship verbatim in the instance's effective_task_parameters).
+LOCK_FAMILIES = ("lock-picking",)
+
+#: Wire-traversal family: the rail polyline is the ordered wire-geom center
+#: line; the loop aperture is fitted from the wand's metal ring segments.
+BUZZ_FAMILIES = ("buzz-wire-3d",)
+
 
 def _rewrite_xml(xml: str, instance_dir: Path) -> str:
     """Absolute mirror paths for @robot-assets@ and relative mesh refs."""
@@ -187,6 +195,95 @@ def compose_one(base: str) -> dict[str, Any]:
 
     # cast-coil assembly criterion geometry: mesh vertices per piece and the
     # tabletop height from the static table body's topmost geom.
+    buzz = None
+    if family in BUZZ_FAMILIES:
+        tp = inst.get("effective_task_parameters") or {}
+        terminal = dict(tp.get("terminal") or {})
+        wand_body = None
+        wire_body = None
+        base_body = None
+        for b in range(model.nbody):
+            nm = model.body(b).name
+            if nm == "wand::root" or nm == "wand":
+                wand_body = b
+            elif nm.startswith("wire::"):
+                wire_body = b
+            elif nm.startswith("wire_base::"):
+                base_body = b
+        # rail: wire geom centers in index order (world frame at freeze)
+        rail = []
+        if wire_body is not None:
+            entries = []
+            for g in range(model.ngeom):
+                if model.geom_bodyid[g] == wire_body:
+                    nm = model.geom(g).name or ""
+                    m = re.search(r"__(\d+)$", nm)
+                    if m:
+                        entries.append((int(m.group(1)), np.asarray(model.geom_pos[g], dtype=float)))
+            wire_pos = np.asarray(model.body_pos[wire_body], dtype=float)
+            rail = [
+                [float(v) for v in (wire_pos + pos)]
+                for _, pos in sorted(entries)
+            ]
+        # aperture: wire radius from wire capsule size; loop radius/tube from
+        # the wand ring segments (circle fit in the ring plane)
+        aperture = None
+        wire_radius = None
+        if rail and len(rail) >= 2:
+            for g in range(model.ngeom):
+                if model.geom_bodyid[g] == wire_body and wire_radius is None:
+                    if int(model.geom_type[g]) == int(mujoco.mjtGeom.mjGEOM_CAPSULE):
+                        wire_radius = float(model.geom_size[g][0])
+        if wand_body is not None and wire_radius is not None:
+            centers = []
+            for g in range(model.ngeom):
+                if model.geom_bodyid[g] == wand_body:
+                    nm = model.geom(g).name or ""
+                    if "wand_metal" in nm:
+                        centers.append(np.asarray(model.geom_pos[g], dtype=float))
+                        tube = float(model.geom_size[g][0])
+            if len(centers) >= 6:
+                c = np.asarray(centers, dtype=float)
+                # ring plane via PCA; circle radius = mean in-plane distance
+                mean = c.mean(axis=0)
+                u, sv, vt = np.linalg.svd(c - mean)
+                normal = vt[2]
+                inplane = c - mean - np.outer((c - mean) @ normal, normal)
+                radii = np.linalg.norm(inplane, axis=1)
+                aperture = float(radii.mean() - tube - wire_radius)
+        if rail and aperture:
+            buzz = {
+                "wand_body": "wand",
+                "rail": rail,
+                "aperture_m": aperture,
+                "terminal": terminal,
+                "stable_duration_s": float(
+                    (inst.get("public_goal") or {}).get("stable_duration_s", 0.5)
+                ),
+            }
+    lock = None
+    if family in LOCK_FAMILIES:
+        tp = inst.get("effective_task_parameters") or {}
+        geometry = dict(tp.get("geometry") or {})
+        stops = tp.get("rotor_stops") or []
+        terminal = dict(tp.get("terminal") or {})
+        if geometry and stops:
+            lock = {
+                "key_body": "lock_key",
+                "disc_count": len(geometry.get("slots") or []),
+                "geometry": geometry,
+                "rotor_stops": [
+                    {"bounds_deg": [float(v) for v in s0.get("bounds_deg", [-360, 360])]}
+                    for s0 in stops
+                ],
+                "terminal": terminal,
+                "table_height_m": float(
+                    (objects.get("lock_base") or {}).get("position", [0, 0, 0.46]
+                )[2]),
+                "stable_duration_s": float(
+                    (inst.get("public_goal") or {}).get("stable_duration_s", 0.5)
+                ),
+            }
     coil = None
     if family in ASSEMBLY_FAMILIES and {"coil_gold", "coil_silver"} <= set(movable):
         table_z = None
@@ -290,6 +387,13 @@ def compose_one(base: str) -> dict[str, Any]:
             if family in PLACEMENT_FAMILIES and region
             else None
         ),
+        "joints": [
+            {
+                "name": model.joint(i).name,
+                "qposadr": int(model.jnt_qposadr[i]),
+            }
+            for i in range(model.njnt)
+        ],
         "actuators": [
             {
                 "name": model.actuator(i).name,
@@ -298,7 +402,9 @@ def compose_one(base: str) -> dict[str, Any]:
             }
             for i in range(model.nu)
         ],
+        "buzz": buzz,
         "coil": coil,
+        "lock": lock,
         "state_sha": inst.get("state_sha"),
         "upstream": {"release_commit": "7947eaa7b3a9533b7bfb29a8caad01899019272e"},
     }

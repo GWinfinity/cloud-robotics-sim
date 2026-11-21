@@ -243,3 +243,86 @@ def test_cast_coil_release_needs_contact_evidence() -> None:
     scene = SimpleNamespace(entities={"world": _ContactWorld(held_poses, world._lin, world._ang)})
     task.reset(scene, None, 0)
     assert task._predicate(scene) is False
+
+
+# --------------------------------------------------------------------------- lock-picking
+
+def _lock_ra() -> dict:
+    return {
+        "family": "lock-picking",
+        "control_hz": 40,
+        "joints": [
+            {"name": "lock_disc_0::disc_hinge", "qposadr": 0},
+            {"name": "lock_disc_1::disc_hinge", "qposadr": 1},
+        ],
+        "lock": {
+            "key_body": "lock_key",
+            "disc_count": 2,
+            "geometry": {
+                "first_x": 0.0,
+                "center_y": -0.26,
+                "axis_z": 1.105,
+                "pitch": 0.12,
+                "grip_offset": 0.285,
+                "disc_radius": 0.08,
+                "disc_thickness": 0.01,
+                "bore_radius": 0.0075,
+                "slot_radius": 0.045,
+                "slot_half_deg": 8.0,
+                "tab_radius": 0.036,
+                "tab_half_deg": 4.0,
+                "tab_thickness": 0.005,
+                "shaft_radius": 0.0065,
+                "slots": [[0.0], [0.0]],
+                "initial_disc_deg": [0.0, 0.0],
+                "initial_key_deg": 0.0,
+                "endpoint_deg": 0.0,
+            },
+            "rotor_stops": [
+                {"bounds_deg": [-29.0, 24.0]},
+                {"bounds_deg": [-29.0, 4.0]},
+            ],
+            "terminal": {
+                "rotor_tolerance_deg": 0.5,
+                "insertion_margin_m": 0.001,
+                "shaft_contact_tolerance_m": 1e-05,
+            },
+            "table_height_m": 0.92,
+            "stable_duration_s": 0.5,
+        },
+    }
+
+
+def _lock_scene(key_x: float, disc0_deg: float = 0.0, disc1_deg: float = 0.0):
+    poses = {
+        "lock_key": (np.array([key_x, -0.26, 1.105]), QUAT),
+        "lock_disc_0": (np.zeros(3), QUAT),
+        "lock_disc_1": (np.zeros(3), QUAT),
+    }
+
+    class _QWorld(_StubWorld):
+        def get_qpos(self):
+            return np.radians([disc0_deg, disc1_deg])
+
+    return SimpleNamespace(entities={"world": _QWorld(poses)})
+
+
+def test_lock_insertion_verdict() -> None:
+    """A key whose leading tab clears the last plate passes; a resting key fails."""
+    task = _task(_lock_ra())
+    rest = _lock_scene(0.0)
+    task.reset(rest, None, 0)
+    assert task._predicate(rest) is False
+    # Tab back = x - tab_thickness/2*|axis_x| - tab_radius*norm(rot[0,1:])
+    # must clear disc_x(2)+t/2+margin = 0.246 -> x >= 0.2485
+    inserted = _lock_scene(0.249)
+    task.reset(inserted, None, 0)
+    assert task._predicate(inserted) is True
+
+
+def test_lock_rotor_bounds_enforced() -> None:
+    """A rotor angle outside its stop bounds fails even with a fully inserted key."""
+    task = _task(_lock_ra())
+    bad = _lock_scene(0.249, disc0_deg=30.0)
+    task.reset(bad, None, 0)
+    assert task._predicate(bad) is False

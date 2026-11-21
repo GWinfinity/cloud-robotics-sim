@@ -59,11 +59,6 @@ pending_tasks:
 - roboarc-knot-untying-05-i01
 - roboarc-knot-untying-06-i01
 - roboarc-knot-untying-09-i01
-- roboarc-lock-picking-01-i01
-- roboarc-lock-picking-02-i01
-- roboarc-lock-picking-03-i01
-- roboarc-lock-picking-04-i01
-- roboarc-lock-picking-05-i01
 - roboarc-orbits-01-i01
 - roboarc-rope-threading-01-i01
 - roboarc-rope-threading-02-i01
@@ -127,11 +122,6 @@ pending_reasons:
   roboarc-knot-untying-05-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
   roboarc-knot-untying-06-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
   roboarc-knot-untying-09-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-lock-picking-01-i01: 特例判据：钥匙四孔插入几何，待逐族移植
-  roboarc-lock-picking-02-i01: 特例判据：钥匙四孔插入几何，待逐族移植
-  roboarc-lock-picking-03-i01: 特例判据：钥匙四孔插入几何，待逐族移植
-  roboarc-lock-picking-04-i01: 特例判据：钥匙四孔插入几何，待逐族移植
-  roboarc-lock-picking-05-i01: 特例判据：钥匙四孔插入几何，待逐族移植
   roboarc-orbits-01-i01: 软绳 cord（FEM/链式混合），判据含 cord 段，待软体方案
   roboarc-rope-threading-01-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
   roboarc-rope-threading-02-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
@@ -994540,6 +994530,1295 @@ tasks:
     - name: world
       shape_type: mjcf
       mjcf_path: assets/roboarc/worlds/interlocked-claws-12-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+  roboarc-lock-picking-01-i01:
+    family: lock_picking
+    goal: Pick up the two-tab key from its rest. Insert the tabbed key through all
+      two rotor plates and the final END plate, while respecting their slots and stops.
+      The key's leading tab is longer than its second tab, which sits one plate spacing
+      behind it.
+    robot: panda_robotiq_embedded
+    scene: efe_world
+    task_type: efe_ra
+    world:
+      mjcf_path: assets/roboarc/worlds/lock-picking-01-i01.xml
+      qpos_path: assets/roboarc/worlds/lock-picking-01-i01.qpos.npy
+      qvel_path: assets/roboarc/worlds/lock-picking-01-i01.qvel.npy
+      meta_path: assets/roboarc/worlds/lock-picking-01-i01.meta.json
+    ra:
+      family: lock-picking
+      text: 'Pick up the two-tab key from its rest. Insert the tabbed key through
+        all two rotor plates and the final END plate, while respecting their slots
+        and stops. The key''s leading tab is longer than its second tab, which sits
+        one plate spacing behind it.
+
+
+        ## Success requirements
+
+
+        - Keep the finite-length shaft passing through the full thickness of all three
+        plates at once, facing the insertion direction. Reaching END with only the
+        shaft tip is insufficient.
+
+        - The rear edge of the leading tab must clear the outer face of END by at
+        least 1 mm.
+
+        - Normal contact with the bore wall and a small tilt are allowed when the
+        shaft still fits through all three bores. The radial numerical contact tolerance
+        is 0.01 mm; do not push the shaft through solid plate material.
+
+        - Keep every tab clear of solid plate material whenever it overlaps a plate;
+        account for the key''s offset and tilt, not just its rotation about the shaft.
+
+        - Keep limited-travel rotor pins within their physical slot bounds (angular
+        tolerance 0.5 degrees).
+
+        - You may keep holding the key. Release and zero velocity are not required;
+        all insertion and clearance conditions must remain satisfied throughout confirmation.
+
+        - Keep all final conditions satisfied together for at least 0.5 s of simulation
+        time. If any final condition stops holding, the confirmation interval starts
+        again. A brief qualifying pose is not enough; let the simulation advance through
+        the full interval.
+
+
+        ## Task failure conditions
+
+
+        - A limited-travel rotor exceeding its allowed bounds ends the episode in
+        failure.
+
+        - The key falling more than 100 mm below the tabletop ends the episode in
+        failure.'
+      public_goal:
+        failure_conditions:
+        - A limited-travel rotor exceeding its allowed bounds ends the episode in
+          failure.
+        - The key falling more than 100 mm below the tabletop ends the episode in
+          failure.
+        schema_version: 1
+        seed: 0
+        stable_duration_s: 0.5
+        success_conditions:
+        - Keep the finite-length shaft passing through the full thickness of all three
+          plates at once, facing the insertion direction. Reaching END with only the
+          shaft tip is insufficient.
+        - The rear edge of the leading tab must clear the outer face of END by at
+          least 1 mm.
+        - Normal contact with the bore wall and a small tilt are allowed when the
+          shaft still fits through all three bores. The radial numerical contact tolerance
+          is 0.01 mm; do not push the shaft through solid plate material.
+        - Keep every tab clear of solid plate material whenever it overlaps a plate;
+          account for the key's offset and tilt, not just its rotation about the shaft.
+        - Keep limited-travel rotor pins within their physical slot bounds (angular
+          tolerance 0.5 degrees).
+        - You may keep holding the key. Release and zero velocity are not required;
+          all insertion and clearance conditions must remain satisfied throughout
+          confirmation.
+        summary: Pick up the two-tab key from its rest. Insert the tabbed key through
+          all two rotor plates and the final END plate, while respecting their slots
+          and stops. The key's leading tab is longer than its second tab, which sits
+          one plate spacing behind it.
+        task_id: lock_picking
+        terminal_revision: terminal_v6_chain_lock
+        variation_id: lock_picking_very_easy
+      action_dim: 8
+      control_hz: 40.0
+      robot_id: panda_robotiq
+      actuators:
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint1
+        name: arm/drive/joint1
+      - ctrlrange:
+        - -1.7628
+        - 1.7628
+        joint: joint2
+        name: arm/drive/joint2
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint3
+        name: arm/drive/joint3
+      - ctrlrange:
+        - -3.0718
+        - -0.0698
+        joint: joint4
+        name: arm/drive/joint4
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint5
+        name: arm/drive/joint5
+      - ctrlrange:
+        - -0.0175
+        - 3.7525
+        joint: joint6
+        name: arm/drive/joint6
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint7
+        name: arm/drive/joint7
+      - ctrlrange:
+        - 0.0
+        - 0.8
+        joint: finger_joint1
+        name: arm/drive/finger_joint1
+      - ctrlrange:
+        - 0.0
+        - 0.8
+        joint: finger_joint2
+        name: arm/drive/finger_joint2
+      lock:
+        disc_count: 2
+        geometry:
+          bore_radius: 0.0075
+          center_y: -0.26
+          disc_radius: 0.08
+          disc_thickness: 0.01
+          endpoint_deg: 0.0
+          first_x: 0.0
+          grip_offset: 0.285
+          handle_radius: 0.018
+          initial_disc_deg:
+          - 20.0
+          - -25.0
+          initial_key_deg: 0.0
+          pitch: 0.12
+          second_tab_radius: 0.022
+          shaft_radius: 0.0065
+          shallow_radius: 0.028
+          shallow_slots:
+          - []
+          - []
+          slot_half_deg: 8.0
+          slot_radius: 0.045
+          slots:
+          - - 0.0
+          - - 0.0
+          tab_half_deg: 4.0
+          tab_radius: 0.036
+          tab_thickness: 0.005
+        key_body: lock_key
+        rotor_stops:
+        - bounds_deg:
+          - -29.0
+          - 24.0
+        - bounds_deg:
+          - -29.0
+          - 4.0
+        stable_duration_s: 0.5
+        table_height_m: 0.93364
+        terminal:
+          insertion_margin_m: 0.001
+          rotor_tolerance_deg: 0.5
+          shaft_contact_tolerance_m: 1.0e-05
+      joints:
+      - name: joint1
+        qposadr: 0
+      - name: joint2
+        qposadr: 1
+      - name: joint3
+        qposadr: 2
+      - name: joint4
+        qposadr: 3
+      - name: joint5
+        qposadr: 4
+      - name: joint6
+        qposadr: 5
+      - name: joint7
+        qposadr: 6
+      - name: finger_joint1
+        qposadr: 7
+      - name: r85_right_coupler_joint
+        qposadr: 8
+      - name: r85_right_spring_link_joint
+        qposadr: 9
+      - name: r85_right_follower_joint
+        qposadr: 10
+      - name: finger_joint2
+        qposadr: 11
+      - name: r85_left_coupler_joint
+        qposadr: 12
+      - name: r85_left_spring_link_joint
+        qposadr: 13
+      - name: r85_left_follower_joint
+        qposadr: 14
+      - name: lock_disc_0::disc_hinge
+        qposadr: 15
+      - name: lock_disc_1::disc_hinge
+        qposadr: 16
+      - name: lock_key::root
+        qposadr: 17
+    success:
+      type: ra_success
+      params: {}
+    simulation_overrides:
+      dt: 0.025
+      substeps: 10
+    max_episode_steps: 200000
+    efe:
+      fidelity: spec
+      notes: 判据逐字移植 topogym LockPickingTask.evaluate_state：转子角度界（rotor_stops + tolerance）+
+        钥匙轴对齐/孔轴偏差（shaft_contact_tolerance）+ 三 tab 与盘/端点槽 margin（slot_half-tab_half-angle_error）+
+        插入深度（tab_back ≥ 末盘后缘+margin）；几何与转子界逐字自实例 effective_task_parameters
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/roboarc/worlds/lock-picking-01-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+  roboarc-lock-picking-02-i01:
+    family: lock_picking
+    goal: Pick up the two-tab key from its rest. Insert the tabbed key through all
+      three rotor plates and the final END plate, while respecting their slots and
+      stops. The key's leading tab is longer than its second tab, which sits one plate
+      spacing behind it.
+    robot: panda_robotiq_embedded
+    scene: efe_world
+    task_type: efe_ra
+    world:
+      mjcf_path: assets/roboarc/worlds/lock-picking-02-i01.xml
+      qpos_path: assets/roboarc/worlds/lock-picking-02-i01.qpos.npy
+      qvel_path: assets/roboarc/worlds/lock-picking-02-i01.qvel.npy
+      meta_path: assets/roboarc/worlds/lock-picking-02-i01.meta.json
+    ra:
+      family: lock-picking
+      text: 'Pick up the two-tab key from its rest. Insert the tabbed key through
+        all three rotor plates and the final END plate, while respecting their slots
+        and stops. The key''s leading tab is longer than its second tab, which sits
+        one plate spacing behind it.
+
+
+        ## Success requirements
+
+
+        - Keep the finite-length shaft passing through the full thickness of all four
+        plates at once, facing the insertion direction. Reaching END with only the
+        shaft tip is insufficient.
+
+        - The rear edge of the leading tab must clear the outer face of END by at
+        least 1 mm.
+
+        - Normal contact with the bore wall and a small tilt are allowed when the
+        shaft still fits through all four bores. The radial numerical contact tolerance
+        is 0.01 mm; do not push the shaft through solid plate material.
+
+        - Keep every tab clear of solid plate material whenever it overlaps a plate;
+        account for the key''s offset and tilt, not just its rotation about the shaft.
+
+        - Keep limited-travel rotor pins within their physical slot bounds (angular
+        tolerance 0.5 degrees).
+
+        - You may keep holding the key. Release and zero velocity are not required;
+        all insertion and clearance conditions must remain satisfied throughout confirmation.
+
+        - Keep all final conditions satisfied together for at least 0.5 s of simulation
+        time. If any final condition stops holding, the confirmation interval starts
+        again. A brief qualifying pose is not enough; let the simulation advance through
+        the full interval.
+
+
+        ## Task failure conditions
+
+
+        - A limited-travel rotor exceeding its allowed bounds ends the episode in
+        failure.
+
+        - The key falling more than 100 mm below the tabletop ends the episode in
+        failure.'
+      public_goal:
+        failure_conditions:
+        - A limited-travel rotor exceeding its allowed bounds ends the episode in
+          failure.
+        - The key falling more than 100 mm below the tabletop ends the episode in
+          failure.
+        schema_version: 1
+        seed: 0
+        stable_duration_s: 0.5
+        success_conditions:
+        - Keep the finite-length shaft passing through the full thickness of all four
+          plates at once, facing the insertion direction. Reaching END with only the
+          shaft tip is insufficient.
+        - The rear edge of the leading tab must clear the outer face of END by at
+          least 1 mm.
+        - Normal contact with the bore wall and a small tilt are allowed when the
+          shaft still fits through all four bores. The radial numerical contact tolerance
+          is 0.01 mm; do not push the shaft through solid plate material.
+        - Keep every tab clear of solid plate material whenever it overlaps a plate;
+          account for the key's offset and tilt, not just its rotation about the shaft.
+        - Keep limited-travel rotor pins within their physical slot bounds (angular
+          tolerance 0.5 degrees).
+        - You may keep holding the key. Release and zero velocity are not required;
+          all insertion and clearance conditions must remain satisfied throughout
+          confirmation.
+        summary: Pick up the two-tab key from its rest. Insert the tabbed key through
+          all three rotor plates and the final END plate, while respecting their slots
+          and stops. The key's leading tab is longer than its second tab, which sits
+          one plate spacing behind it.
+        task_id: lock_picking
+        terminal_revision: terminal_v6_chain_lock
+        variation_id: lock_picking_easier
+      action_dim: 8
+      control_hz: 40.0
+      robot_id: panda_robotiq
+      actuators:
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint1
+        name: arm/drive/joint1
+      - ctrlrange:
+        - -1.7628
+        - 1.7628
+        joint: joint2
+        name: arm/drive/joint2
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint3
+        name: arm/drive/joint3
+      - ctrlrange:
+        - -3.0718
+        - -0.0698
+        joint: joint4
+        name: arm/drive/joint4
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint5
+        name: arm/drive/joint5
+      - ctrlrange:
+        - -0.0175
+        - 3.7525
+        joint: joint6
+        name: arm/drive/joint6
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint7
+        name: arm/drive/joint7
+      - ctrlrange:
+        - 0.0
+        - 0.8
+        joint: finger_joint1
+        name: arm/drive/finger_joint1
+      - ctrlrange:
+        - 0.0
+        - 0.8
+        joint: finger_joint2
+        name: arm/drive/finger_joint2
+      lock:
+        disc_count: 3
+        geometry:
+          bore_radius: 0.0075
+          center_y: -0.26
+          disc_radius: 0.08
+          disc_thickness: 0.01
+          endpoint_deg: 0.0
+          first_x: 0.0
+          grip_offset: 0.405
+          handle_radius: 0.018
+          initial_disc_deg:
+          - 15.0
+          - -15.0
+          - -50.0
+          initial_key_deg: 0.0
+          pitch: 0.12
+          second_tab_radius: 0.022
+          shaft_radius: 0.0065
+          shallow_radius: 0.028
+          shallow_slots:
+          - - -35.0
+          - - -35.0
+          - []
+          slot_half_deg: 8.0
+          slot_radius: 0.045
+          slots:
+          - - -5.0
+          - - -5.0
+          - - 0.0
+          tab_half_deg: 4.0
+          tab_radius: 0.036
+          tab_thickness: 0.005
+        key_body: lock_key
+        rotor_stops:
+        - bounds_deg:
+          - -17.0
+          - 17.0
+        - bounds_deg:
+          - -17.0
+          - 17.0
+        - bounds_deg:
+          - -57.0
+          - 7.0
+        stable_duration_s: 0.5
+        table_height_m: 0.93364
+        terminal:
+          insertion_margin_m: 0.001
+          rotor_tolerance_deg: 0.5
+          shaft_contact_tolerance_m: 1.0e-05
+      joints:
+      - name: joint1
+        qposadr: 0
+      - name: joint2
+        qposadr: 1
+      - name: joint3
+        qposadr: 2
+      - name: joint4
+        qposadr: 3
+      - name: joint5
+        qposadr: 4
+      - name: joint6
+        qposadr: 5
+      - name: joint7
+        qposadr: 6
+      - name: finger_joint1
+        qposadr: 7
+      - name: r85_right_coupler_joint
+        qposadr: 8
+      - name: r85_right_spring_link_joint
+        qposadr: 9
+      - name: r85_right_follower_joint
+        qposadr: 10
+      - name: finger_joint2
+        qposadr: 11
+      - name: r85_left_coupler_joint
+        qposadr: 12
+      - name: r85_left_spring_link_joint
+        qposadr: 13
+      - name: r85_left_follower_joint
+        qposadr: 14
+      - name: lock_disc_0::disc_hinge
+        qposadr: 15
+      - name: lock_disc_1::disc_hinge
+        qposadr: 16
+      - name: lock_disc_2::disc_hinge
+        qposadr: 17
+      - name: lock_key::root
+        qposadr: 18
+    success:
+      type: ra_success
+      params: {}
+    simulation_overrides:
+      dt: 0.025
+      substeps: 10
+    max_episode_steps: 200000
+    efe:
+      fidelity: spec
+      notes: 判据逐字移植 topogym LockPickingTask.evaluate_state：转子角度界（rotor_stops + tolerance）+
+        钥匙轴对齐/孔轴偏差（shaft_contact_tolerance）+ 三 tab 与盘/端点槽 margin（slot_half-tab_half-angle_error）+
+        插入深度（tab_back ≥ 末盘后缘+margin）；几何与转子界逐字自实例 effective_task_parameters
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/roboarc/worlds/lock-picking-02-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+  roboarc-lock-picking-03-i01:
+    family: lock_picking
+    goal: Pick up the two-tab key from its rest. Insert the tabbed key through all
+      three rotor plates and the final END plate, while respecting their slots and
+      stops. The key's leading tab is longer than its second tab, which sits one plate
+      spacing behind it.
+    robot: panda_robotiq_embedded
+    scene: efe_world
+    task_type: efe_ra
+    world:
+      mjcf_path: assets/roboarc/worlds/lock-picking-03-i01.xml
+      qpos_path: assets/roboarc/worlds/lock-picking-03-i01.qpos.npy
+      qvel_path: assets/roboarc/worlds/lock-picking-03-i01.qvel.npy
+      meta_path: assets/roboarc/worlds/lock-picking-03-i01.meta.json
+    ra:
+      family: lock-picking
+      text: 'Pick up the two-tab key from its rest. Insert the tabbed key through
+        all three rotor plates and the final END plate, while respecting their slots
+        and stops. The key''s leading tab is longer than its second tab, which sits
+        one plate spacing behind it.
+
+
+        ## Success requirements
+
+
+        - Keep the finite-length shaft passing through the full thickness of all four
+        plates at once, facing the insertion direction. Reaching END with only the
+        shaft tip is insufficient.
+
+        - The rear edge of the leading tab must clear the outer face of END by at
+        least 1 mm.
+
+        - Normal contact with the bore wall and a small tilt are allowed when the
+        shaft still fits through all four bores. The radial numerical contact tolerance
+        is 0.01 mm; do not push the shaft through solid plate material.
+
+        - Keep every tab clear of solid plate material whenever it overlaps a plate;
+        account for the key''s offset and tilt, not just its rotation about the shaft.
+
+        - Keep limited-travel rotor pins within their physical slot bounds (angular
+        tolerance 0.5 degrees).
+
+        - You may keep holding the key. Release and zero velocity are not required;
+        all insertion and clearance conditions must remain satisfied throughout confirmation.
+
+        - Keep all final conditions satisfied together for at least 0.5 s of simulation
+        time. If any final condition stops holding, the confirmation interval starts
+        again. A brief qualifying pose is not enough; let the simulation advance through
+        the full interval.
+
+
+        ## Task failure conditions
+
+
+        - A limited-travel rotor exceeding its allowed bounds ends the episode in
+        failure.
+
+        - The key falling more than 100 mm below the tabletop ends the episode in
+        failure.'
+      public_goal:
+        failure_conditions:
+        - A limited-travel rotor exceeding its allowed bounds ends the episode in
+          failure.
+        - The key falling more than 100 mm below the tabletop ends the episode in
+          failure.
+        schema_version: 1
+        seed: 0
+        stable_duration_s: 0.5
+        success_conditions:
+        - Keep the finite-length shaft passing through the full thickness of all four
+          plates at once, facing the insertion direction. Reaching END with only the
+          shaft tip is insufficient.
+        - The rear edge of the leading tab must clear the outer face of END by at
+          least 1 mm.
+        - Normal contact with the bore wall and a small tilt are allowed when the
+          shaft still fits through all four bores. The radial numerical contact tolerance
+          is 0.01 mm; do not push the shaft through solid plate material.
+        - Keep every tab clear of solid plate material whenever it overlaps a plate;
+          account for the key's offset and tilt, not just its rotation about the shaft.
+        - Keep limited-travel rotor pins within their physical slot bounds (angular
+          tolerance 0.5 degrees).
+        - You may keep holding the key. Release and zero velocity are not required;
+          all insertion and clearance conditions must remain satisfied throughout
+          confirmation.
+        summary: Pick up the two-tab key from its rest. Insert the tabbed key through
+          all three rotor plates and the final END plate, while respecting their slots
+          and stops. The key's leading tab is longer than its second tab, which sits
+          one plate spacing behind it.
+        task_id: lock_picking
+        terminal_revision: terminal_v6_chain_lock
+        variation_id: lock_picking_easy
+      action_dim: 8
+      control_hz: 40.0
+      robot_id: panda_robotiq
+      actuators:
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint1
+        name: arm/drive/joint1
+      - ctrlrange:
+        - -1.7628
+        - 1.7628
+        joint: joint2
+        name: arm/drive/joint2
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint3
+        name: arm/drive/joint3
+      - ctrlrange:
+        - -3.0718
+        - -0.0698
+        joint: joint4
+        name: arm/drive/joint4
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint5
+        name: arm/drive/joint5
+      - ctrlrange:
+        - -0.0175
+        - 3.7525
+        joint: joint6
+        name: arm/drive/joint6
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint7
+        name: arm/drive/joint7
+      - ctrlrange:
+        - 0.0
+        - 0.8
+        joint: finger_joint1
+        name: arm/drive/finger_joint1
+      - ctrlrange:
+        - 0.0
+        - 0.8
+        joint: finger_joint2
+        name: arm/drive/finger_joint2
+      lock:
+        disc_count: 3
+        geometry:
+          bore_radius: 0.0075
+          center_y: -0.26
+          disc_radius: 0.08
+          disc_thickness: 0.01
+          endpoint_deg: 0.0
+          first_x: 0.0
+          grip_offset: 0.405
+          handle_radius: 0.018
+          initial_disc_deg:
+          - -25.0
+          - -25.0
+          - -130.0
+          initial_key_deg: 0.0
+          pitch: 0.12
+          second_tab_radius: 0.022
+          shaft_radius: 0.0065
+          shallow_radius: 0.028
+          shallow_slots:
+          - - 45.0
+            - 16.0
+          - - -105.0
+            - -55.0
+            - -155.0
+            - 30.0
+          - []
+          slot_half_deg: 8.0
+          slot_radius: 0.045
+          slots:
+          - - -5.0
+          - - -5.0
+          - - 0.0
+          tab_half_deg: 4.0
+          tab_radius: 0.036
+          tab_thickness: 0.005
+        key_body: lock_key
+        rotor_stops:
+        - bounds_deg:
+          - -27.0
+          - 27.0
+        - bounds_deg:
+          - -27.0
+          - 27.0
+        - bounds_deg:
+          - -137.0
+          - 7.0
+        stable_duration_s: 0.5
+        table_height_m: 0.93364
+        terminal:
+          insertion_margin_m: 0.001
+          rotor_tolerance_deg: 0.5
+          shaft_contact_tolerance_m: 1.0e-05
+      joints:
+      - name: joint1
+        qposadr: 0
+      - name: joint2
+        qposadr: 1
+      - name: joint3
+        qposadr: 2
+      - name: joint4
+        qposadr: 3
+      - name: joint5
+        qposadr: 4
+      - name: joint6
+        qposadr: 5
+      - name: joint7
+        qposadr: 6
+      - name: finger_joint1
+        qposadr: 7
+      - name: r85_right_coupler_joint
+        qposadr: 8
+      - name: r85_right_spring_link_joint
+        qposadr: 9
+      - name: r85_right_follower_joint
+        qposadr: 10
+      - name: finger_joint2
+        qposadr: 11
+      - name: r85_left_coupler_joint
+        qposadr: 12
+      - name: r85_left_spring_link_joint
+        qposadr: 13
+      - name: r85_left_follower_joint
+        qposadr: 14
+      - name: lock_disc_0::disc_hinge
+        qposadr: 15
+      - name: lock_disc_1::disc_hinge
+        qposadr: 16
+      - name: lock_disc_2::disc_hinge
+        qposadr: 17
+      - name: lock_key::root
+        qposadr: 18
+    success:
+      type: ra_success
+      params: {}
+    simulation_overrides:
+      dt: 0.025
+      substeps: 10
+    max_episode_steps: 200000
+    efe:
+      fidelity: spec
+      notes: 判据逐字移植 topogym LockPickingTask.evaluate_state：转子角度界（rotor_stops + tolerance）+
+        钥匙轴对齐/孔轴偏差（shaft_contact_tolerance）+ 三 tab 与盘/端点槽 margin（slot_half-tab_half-angle_error）+
+        插入深度（tab_back ≥ 末盘后缘+margin）；几何与转子界逐字自实例 effective_task_parameters
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/roboarc/worlds/lock-picking-03-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+  roboarc-lock-picking-04-i01:
+    family: lock_picking
+    goal: Pick up the two-tab key from its rest. Insert the tabbed key through all
+      three rotor plates and the final END plate, while respecting their slots and
+      stops. The key's leading tab is longer than its second tab, which sits one plate
+      spacing behind it.
+    robot: panda_robotiq_embedded
+    scene: efe_world
+    task_type: efe_ra
+    world:
+      mjcf_path: assets/roboarc/worlds/lock-picking-04-i01.xml
+      qpos_path: assets/roboarc/worlds/lock-picking-04-i01.qpos.npy
+      qvel_path: assets/roboarc/worlds/lock-picking-04-i01.qvel.npy
+      meta_path: assets/roboarc/worlds/lock-picking-04-i01.meta.json
+    ra:
+      family: lock-picking
+      text: 'Pick up the two-tab key from its rest. Insert the tabbed key through
+        all three rotor plates and the final END plate, while respecting their slots
+        and stops. The key''s leading tab is longer than its second tab, which sits
+        one plate spacing behind it.
+
+
+        ## Success requirements
+
+
+        - Keep the finite-length shaft passing through the full thickness of all four
+        plates at once, facing the insertion direction. Reaching END with only the
+        shaft tip is insufficient.
+
+        - The rear edge of the leading tab must clear the outer face of END by at
+        least 1 mm.
+
+        - Normal contact with the bore wall and a small tilt are allowed when the
+        shaft still fits through all four bores. The radial numerical contact tolerance
+        is 0.01 mm; do not push the shaft through solid plate material.
+
+        - Keep every tab clear of solid plate material whenever it overlaps a plate;
+        account for the key''s offset and tilt, not just its rotation about the shaft.
+
+        - Keep limited-travel rotor pins within their physical slot bounds (angular
+        tolerance 0.5 degrees).
+
+        - You may keep holding the key. Release and zero velocity are not required;
+        all insertion and clearance conditions must remain satisfied throughout confirmation.
+
+        - Keep all final conditions satisfied together for at least 0.5 s of simulation
+        time. If any final condition stops holding, the confirmation interval starts
+        again. A brief qualifying pose is not enough; let the simulation advance through
+        the full interval.
+
+
+        ## Task failure conditions
+
+
+        - A limited-travel rotor exceeding its allowed bounds ends the episode in
+        failure.
+
+        - The key falling more than 100 mm below the tabletop ends the episode in
+        failure.'
+      public_goal:
+        failure_conditions:
+        - A limited-travel rotor exceeding its allowed bounds ends the episode in
+          failure.
+        - The key falling more than 100 mm below the tabletop ends the episode in
+          failure.
+        schema_version: 1
+        seed: 0
+        stable_duration_s: 0.5
+        success_conditions:
+        - Keep the finite-length shaft passing through the full thickness of all four
+          plates at once, facing the insertion direction. Reaching END with only the
+          shaft tip is insufficient.
+        - The rear edge of the leading tab must clear the outer face of END by at
+          least 1 mm.
+        - Normal contact with the bore wall and a small tilt are allowed when the
+          shaft still fits through all four bores. The radial numerical contact tolerance
+          is 0.01 mm; do not push the shaft through solid plate material.
+        - Keep every tab clear of solid plate material whenever it overlaps a plate;
+          account for the key's offset and tilt, not just its rotation about the shaft.
+        - Keep limited-travel rotor pins within their physical slot bounds (angular
+          tolerance 0.5 degrees).
+        - You may keep holding the key. Release and zero velocity are not required;
+          all insertion and clearance conditions must remain satisfied throughout
+          confirmation.
+        summary: Pick up the two-tab key from its rest. Insert the tabbed key through
+          all three rotor plates and the final END plate, while respecting their slots
+          and stops. The key's leading tab is longer than its second tab, which sits
+          one plate spacing behind it.
+        task_id: lock_picking
+        terminal_revision: terminal_v6_chain_lock
+        variation_id: lock_picking_medium
+      action_dim: 8
+      control_hz: 40.0
+      robot_id: panda_robotiq
+      actuators:
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint1
+        name: arm/drive/joint1
+      - ctrlrange:
+        - -1.7628
+        - 1.7628
+        joint: joint2
+        name: arm/drive/joint2
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint3
+        name: arm/drive/joint3
+      - ctrlrange:
+        - -3.0718
+        - -0.0698
+        joint: joint4
+        name: arm/drive/joint4
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint5
+        name: arm/drive/joint5
+      - ctrlrange:
+        - -0.0175
+        - 3.7525
+        joint: joint6
+        name: arm/drive/joint6
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint7
+        name: arm/drive/joint7
+      - ctrlrange:
+        - 0.0
+        - 0.8
+        joint: finger_joint1
+        name: arm/drive/finger_joint1
+      - ctrlrange:
+        - 0.0
+        - 0.8
+        joint: finger_joint2
+        name: arm/drive/finger_joint2
+      lock:
+        disc_count: 3
+        geometry:
+          bore_radius: 0.0075
+          center_y: -0.26
+          disc_radius: 0.08
+          disc_thickness: 0.01
+          endpoint_deg: 0.0
+          first_x: 0.0
+          grip_offset: 0.405
+          handle_radius: 0.018
+          initial_disc_deg:
+          - -18.0
+          - -18.0
+          - -120.0
+          initial_key_deg: 0.0
+          pitch: 0.12
+          second_tab_radius: 0.022
+          shaft_radius: 0.0065
+          shallow_radius: 0.028
+          shallow_slots:
+          - - 6.0
+            - -12.0
+          - - -102.0
+            - -66.0
+            - 6.0
+            - -138.0
+            - 24.0
+          - []
+          slot_half_deg: 6.0
+          slot_radius: 0.045
+          slots:
+          - - -30.0
+          - - -30.0
+          - - 0.0
+          tab_half_deg: 4.0
+          tab_radius: 0.036
+          tab_thickness: 0.005
+        key_body: lock_key
+        rotor_stops:
+        - bounds_deg:
+          - -20.0
+          - 20.0
+        - bounds_deg:
+          - -20.0
+          - 20.0
+        - bounds_deg:
+          - -127.0
+          - 7.0
+        stable_duration_s: 0.5
+        table_height_m: 0.93364
+        terminal:
+          insertion_margin_m: 0.001
+          rotor_tolerance_deg: 0.5
+          shaft_contact_tolerance_m: 1.0e-05
+      joints:
+      - name: joint1
+        qposadr: 0
+      - name: joint2
+        qposadr: 1
+      - name: joint3
+        qposadr: 2
+      - name: joint4
+        qposadr: 3
+      - name: joint5
+        qposadr: 4
+      - name: joint6
+        qposadr: 5
+      - name: joint7
+        qposadr: 6
+      - name: finger_joint1
+        qposadr: 7
+      - name: r85_right_coupler_joint
+        qposadr: 8
+      - name: r85_right_spring_link_joint
+        qposadr: 9
+      - name: r85_right_follower_joint
+        qposadr: 10
+      - name: finger_joint2
+        qposadr: 11
+      - name: r85_left_coupler_joint
+        qposadr: 12
+      - name: r85_left_spring_link_joint
+        qposadr: 13
+      - name: r85_left_follower_joint
+        qposadr: 14
+      - name: lock_disc_0::disc_hinge
+        qposadr: 15
+      - name: lock_disc_1::disc_hinge
+        qposadr: 16
+      - name: lock_disc_2::disc_hinge
+        qposadr: 17
+      - name: lock_key::root
+        qposadr: 18
+    success:
+      type: ra_success
+      params: {}
+    simulation_overrides:
+      dt: 0.025
+      substeps: 10
+    max_episode_steps: 200000
+    efe:
+      fidelity: spec
+      notes: 判据逐字移植 topogym LockPickingTask.evaluate_state：转子角度界（rotor_stops + tolerance）+
+        钥匙轴对齐/孔轴偏差（shaft_contact_tolerance）+ 三 tab 与盘/端点槽 margin（slot_half-tab_half-angle_error）+
+        插入深度（tab_back ≥ 末盘后缘+margin）；几何与转子界逐字自实例 effective_task_parameters
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/roboarc/worlds/lock-picking-04-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+  roboarc-lock-picking-05-i01:
+    family: lock_picking
+    goal: Pick up the two-tab key from its rest. Insert the tabbed key through all
+      four rotor plates and the final END plate, while respecting their slots and
+      stops. The key's leading tab is longer than its second tab, which sits one plate
+      spacing behind it.
+    robot: panda_robotiq_embedded
+    scene: efe_world
+    task_type: efe_ra
+    world:
+      mjcf_path: assets/roboarc/worlds/lock-picking-05-i01.xml
+      qpos_path: assets/roboarc/worlds/lock-picking-05-i01.qpos.npy
+      qvel_path: assets/roboarc/worlds/lock-picking-05-i01.qvel.npy
+      meta_path: assets/roboarc/worlds/lock-picking-05-i01.meta.json
+    ra:
+      family: lock-picking
+      text: 'Pick up the two-tab key from its rest. Insert the tabbed key through
+        all four rotor plates and the final END plate, while respecting their slots
+        and stops. The key''s leading tab is longer than its second tab, which sits
+        one plate spacing behind it.
+
+
+        ## Success requirements
+
+
+        - Keep the finite-length shaft passing through the full thickness of all five
+        plates at once, facing the insertion direction. Reaching END with only the
+        shaft tip is insufficient.
+
+        - The rear edge of the leading tab must clear the outer face of END by at
+        least 1 mm.
+
+        - Normal contact with the bore wall and a small tilt are allowed when the
+        shaft still fits through all five bores. The radial numerical contact tolerance
+        is 0.01 mm; do not push the shaft through solid plate material.
+
+        - Keep every tab clear of solid plate material whenever it overlaps a plate;
+        account for the key''s offset and tilt, not just its rotation about the shaft.
+
+        - Keep limited-travel rotor pins within their physical slot bounds (angular
+        tolerance 0.5 degrees).
+
+        - You may keep holding the key. Release and zero velocity are not required;
+        all insertion and clearance conditions must remain satisfied throughout confirmation.
+
+        - Keep all final conditions satisfied together for at least 0.5 s of simulation
+        time. If any final condition stops holding, the confirmation interval starts
+        again. A brief qualifying pose is not enough; let the simulation advance through
+        the full interval.
+
+
+        ## Task failure conditions
+
+
+        - A limited-travel rotor exceeding its allowed bounds ends the episode in
+        failure.
+
+        - The key falling more than 100 mm below the tabletop ends the episode in
+        failure.'
+      public_goal:
+        failure_conditions:
+        - A limited-travel rotor exceeding its allowed bounds ends the episode in
+          failure.
+        - The key falling more than 100 mm below the tabletop ends the episode in
+          failure.
+        schema_version: 1
+        seed: 0
+        stable_duration_s: 0.5
+        success_conditions:
+        - Keep the finite-length shaft passing through the full thickness of all five
+          plates at once, facing the insertion direction. Reaching END with only the
+          shaft tip is insufficient.
+        - The rear edge of the leading tab must clear the outer face of END by at
+          least 1 mm.
+        - Normal contact with the bore wall and a small tilt are allowed when the
+          shaft still fits through all five bores. The radial numerical contact tolerance
+          is 0.01 mm; do not push the shaft through solid plate material.
+        - Keep every tab clear of solid plate material whenever it overlaps a plate;
+          account for the key's offset and tilt, not just its rotation about the shaft.
+        - Keep limited-travel rotor pins within their physical slot bounds (angular
+          tolerance 0.5 degrees).
+        - You may keep holding the key. Release and zero velocity are not required;
+          all insertion and clearance conditions must remain satisfied throughout
+          confirmation.
+        summary: Pick up the two-tab key from its rest. Insert the tabbed key through
+          all four rotor plates and the final END plate, while respecting their slots
+          and stops. The key's leading tab is longer than its second tab, which sits
+          one plate spacing behind it.
+        task_id: lock_picking
+        terminal_revision: terminal_v6_chain_lock
+        variation_id: lock_picking_hard
+      action_dim: 8
+      control_hz: 40.0
+      robot_id: panda_robotiq
+      actuators:
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint1
+        name: arm/drive/joint1
+      - ctrlrange:
+        - -1.7628
+        - 1.7628
+        joint: joint2
+        name: arm/drive/joint2
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint3
+        name: arm/drive/joint3
+      - ctrlrange:
+        - -3.0718
+        - -0.0698
+        joint: joint4
+        name: arm/drive/joint4
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint5
+        name: arm/drive/joint5
+      - ctrlrange:
+        - -0.0175
+        - 3.7525
+        joint: joint6
+        name: arm/drive/joint6
+      - ctrlrange:
+        - -2.8973
+        - 2.8973
+        joint: joint7
+        name: arm/drive/joint7
+      - ctrlrange:
+        - 0.0
+        - 0.8
+        joint: finger_joint1
+        name: arm/drive/finger_joint1
+      - ctrlrange:
+        - 0.0
+        - 0.8
+        joint: finger_joint2
+        name: arm/drive/finger_joint2
+      lock:
+        disc_count: 4
+        geometry:
+          bore_radius: 0.0075
+          center_y: -0.26
+          disc_radius: 0.08
+          disc_thickness: 0.01
+          endpoint_deg: 20.0
+          first_x: 0.0
+          grip_offset: 0.525
+          handle_radius: 0.018
+          initial_disc_deg:
+          - 15.0
+          - -15.0
+          - 15.0
+          - -150.0
+          initial_key_deg: 0.0
+          pitch: 0.12
+          second_tab_radius: 0.022
+          shaft_radius: 0.00675
+          shallow_radius: 0.028
+          shallow_slots:
+          - - -25.0
+          - - 35.0
+          - - -115.0
+            - -85.0
+            - -55.0
+            - -25.0
+            - 35.0
+            - -145.0
+          - []
+          slot_half_deg: 5.5
+          slot_radius: 0.045
+          slots:
+          - - 5.0
+          - - 5.0
+          - - 5.0
+          - - 20.0
+          tab_half_deg: 4.0
+          tab_radius: 0.036
+          tab_thickness: 0.005
+        key_body: lock_key
+        rotor_stops:
+        - bounds_deg:
+          - -17.0
+          - 17.0
+        - bounds_deg:
+          - -17.0
+          - 17.0
+        - bounds_deg:
+          - -17.0
+          - 17.0
+        - bounds_deg:
+          - -152.0
+          - 2.0
+        stable_duration_s: 0.5
+        table_height_m: 0.93364
+        terminal:
+          insertion_margin_m: 0.001
+          rotor_tolerance_deg: 0.5
+          shaft_contact_tolerance_m: 1.0e-05
+      joints:
+      - name: joint1
+        qposadr: 0
+      - name: joint2
+        qposadr: 1
+      - name: joint3
+        qposadr: 2
+      - name: joint4
+        qposadr: 3
+      - name: joint5
+        qposadr: 4
+      - name: joint6
+        qposadr: 5
+      - name: joint7
+        qposadr: 6
+      - name: finger_joint1
+        qposadr: 7
+      - name: r85_right_coupler_joint
+        qposadr: 8
+      - name: r85_right_spring_link_joint
+        qposadr: 9
+      - name: r85_right_follower_joint
+        qposadr: 10
+      - name: finger_joint2
+        qposadr: 11
+      - name: r85_left_coupler_joint
+        qposadr: 12
+      - name: r85_left_spring_link_joint
+        qposadr: 13
+      - name: r85_left_follower_joint
+        qposadr: 14
+      - name: lock_disc_0::disc_hinge
+        qposadr: 15
+      - name: lock_disc_1::disc_hinge
+        qposadr: 16
+      - name: lock_disc_2::disc_hinge
+        qposadr: 17
+      - name: lock_disc_3::disc_hinge
+        qposadr: 18
+      - name: lock_key::root
+        qposadr: 19
+    success:
+      type: ra_success
+      params: {}
+    simulation_overrides:
+      dt: 0.025
+      substeps: 10
+    max_episode_steps: 200000
+    efe:
+      fidelity: spec
+      notes: 判据逐字移植 topogym LockPickingTask.evaluate_state：转子角度界（rotor_stops + tolerance）+
+        钥匙轴对齐/孔轴偏差（shaft_contact_tolerance）+ 三 tab 与盘/端点槽 margin（slot_half-tab_half-angle_error）+
+        插入深度（tab_back ≥ 末盘后缘+margin）；几何与转子界逐字自实例 effective_task_parameters
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/roboarc/worlds/lock-picking-05-i01.xml
       position:
       - 0.0
       - 0.0

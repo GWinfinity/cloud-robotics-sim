@@ -46,7 +46,6 @@ PLACEMENT_FAMILIES = (
 PENDING_REASONS = {
     "fiber-bundling": "特例判据：纤维穿环材料顺序追踪，待逐族移植",
     "buzz-wire-3d": "特例判据：环沿导线无接触遍历序列，待逐族移植",
-    "lock-picking": "特例判据：钥匙四孔插入几何，待逐族移植",
     "orbits": "软绳 cord（FEM/链式混合），判据含 cord 段，待软体方案",
     "blanket-flatten": "软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器",
     "blanket-fold": "软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器",
@@ -66,6 +65,8 @@ _RA_KEYS = (
     "actuators",
     "placement",
     "coil",
+    "lock",
+    "joints",
 )
 
 
@@ -127,7 +128,11 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
             robot = ROBOT_BY_ID.get(meta.get("robot_id", ""))
             if robot is None:
                 raise Reason(f"未注册的 roboarc 机器人: {meta.get('robot_id')!r}")
-            if not meta.get("placement") and not meta.get("coil"):
+            if (
+                not meta.get("placement")
+                and not meta.get("coil")
+                and not meta.get("lock")
+            ):
                 raise Reason(f"{family}: 世界包无判据几何（ra_worlds 重建失败）")
             base = _base_of(name)
             world_rel = f"assets/roboarc/worlds/{base}.xml"
@@ -165,10 +170,21 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                         )
                         if meta.get("placement")
                         else (
-                            "判据逐字移植 topogym CastCoilTask.evaluate_state：金/银件相对位姿"
-                            f"（{meta['coil']['pos_tol_m']} m / {meta['coil']['rot_tol_rad']} rad）+ "
-                            f"released（接触力>{meta['coil']['released_force_n']} N 视为未释放）+ "
-                            f"quiet + 桌面间隙 {meta['coil']['table_clearance_m']} m"
+                            (
+                                "判据逐字移植 topogym CastCoilTask.evaluate_state：金/银件相对位姿"
+                                f"（{meta['coil']['pos_tol_m']} m / {meta['coil']['rot_tol_rad']} rad）+ "
+                                f"released（接触力>{meta['coil']['released_force_n']} N 视为未释放）+ "
+                                f"quiet + 桌面间隙 {meta['coil']['table_clearance_m']} m"
+                            )
+                            if meta.get("coil")
+                            else (
+                                "判据逐字移植 topogym LockPickingTask.evaluate_state：转子角度界"
+                                "（rotor_stops + tolerance）+ 钥匙轴对齐/孔轴偏差"
+                                "（shaft_contact_tolerance）+ 三 tab 与盘/端点槽 margin"
+                                "（slot_half-tab_half-angle_error）+ 插入深度"
+                                "（tab_back ≥ 末盘后缘+margin）；几何与转子界逐字自实例"
+                                " effective_task_parameters"
+                            )
                         )
                     ),
                 },

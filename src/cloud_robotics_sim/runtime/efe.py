@@ -3600,6 +3600,9 @@ class EfeRaTask(EfeBaseTask):
         return True
 
     def _predicate(self, scene: Any) -> bool:
+        lock = self._ra.get("lock")
+        if lock:
+            return self._predicate_lock(scene, lock)
         coil = self._ra.get("coil")
         if coil:
             return self._predicate_cast_coil(scene, coil)
@@ -3629,6 +3632,162 @@ class EfeRaTask(EfeBaseTask):
             float(placement.get("linear_limit_m_s", 0.001)),
             float(placement.get("angular_limit_rad_s", 0.02)),
         )
+
+    # -- lock-picking insertion verdict (topogym LockPickingTask.evaluate_state)
+
+    @staticmethod
+    def _angle_error_deg(a: float, b: float) -> float:
+        return abs((a - b + 180.0) % 360.0 - 180.0)
+
+    def _joint_position(self, scene: Any, joint: str) -> float | None:
+        world = self._world(scene)
+        for record in self._ra.get("joints") or []:
+            if record.get("name") == joint:
+                qpos = np.asarray(world.get_qpos(), dtype=float)
+                adr = int(record.get("qposadr", -1))
+                if 0 <= adr < qpos.size:
+                    return float(qpos[adr])
+        return None
+
+    def _predicate_lock(self, scene: Any, lock: dict) -> bool:
+        """Passive-disc lock: rotor bounds, bore alignment, tab/endpoint clearance."""
+        import math
+
+        g = lock["geometry"]
+        cfg = lock["terminal"]
+        key = str(lock.get("key_body", "lock_key"))
+        p, q = self._body_pose(scene, key)
+        p = np.asarray(p, dtype=float)
+        if not np.isfinite(p).all():
+            return False
+        if p[2] < float(lock.get("table_height_m", 0.46)) - 0.1:
+            return False
+        angles = []
+        for i in range(int(lock.get("disc_count", 0))):
+            value = self._joint_position(scene, f"lock_disc_{i}::disc_hinge")
+            if value is None or not math.isfinite(value):
+                return False
+            angle = float(np.degrees(value))
+            angles.append(angle)
+            lo, hi = (float(v) for v in lock["rotor_stops"][i]["bounds_deg"])
+            if hi - lo < 360 - 1e-8 and not lo - float(cfg["rotor_tolerance_deg"]) <= angle <= hi + float(cfg["rotor_tolerance_deg"]):
+                return False
+        from cloud_robotics_sim.core.success import _quat_to_mat
+
+        rot = _quat_to_mat(np.asarray(q, dtype=float))
+        axis = rot @ np.array([1.0, 0.0, 0.0])
+        tilt = float(math.degrees(math.acos(np.clip(axis[0], -1.0, 1.0))))
+        radial = rot @ np.array([0.0, 0.0, 1.0])
+        angle = float(math.degrees(math.atan2(radial[1], radial[2])))
+        first_x = float(g["first_x"])
+        pitch = float(g["pitch"])
+        depth = (p[0] - first_x) / pitch + 1
+        disc_count = int(lock.get("disc_count", 0))
+        tab_count = 3
+        tab_radius = float(g["tab_radius"])
+        tab_half = float(g["tab_half_deg"])
+        slot_half = float(g["slot_half_deg"])
+        disc_thickness = float(g["disc_thickness"])
+        tab_thickness = float(g["tab_thickness"])
+        shaft_radius = float(g["shaft_radius"])
+        bore_radius = float(g["bore_radius"])
+        grip_offset = float(g["grip_offset"])
+        center_y = float(g["center_y"])
+        axis_z = float(g["axis_z"])
+
+        def disc_x(i: int) -> float:
+            return first_x + i * pitch
+
+        def tip_x(d: float) -> float:
+            return first_x + (d - 1) * pitch
+
+        def slot_margin(a: float, disc_angle: float, i: int) -> float:
+            slots = g.get("slots") or [[]]
+            candidates = [
+                self._angle_error_deg(a, disc_angle + float(sv)) for sv in (slots[i] or [0.0])
+            ]
+            return slot_half - tab_half - min(candidates, default=0.0)
+
+        aligned = axis[0] > 1e-8
+        offsets: list[float] = []
+        shaft_coordinates: list[float] = []
+        bore_excess = None
+        shaft_through_all = False
+        if aligned:
+            for i in range(disc_count + 1):
+                x = disc_x(i)
+                for face in (x - disc_thickness / 2, x + disc_thickness / 2):
+                    coordinate = (face - p[0]) / axis[0]
+                    shaft_coordinates.append(float(coordinate))
+                    at = p + axis * coordinate
+                    offsets.append(
+                        float(np.linalg.norm(at[1:] - np.array([center_y, axis_z])))
+                    )
+            bore_excess = (
+                max(offsets) + shaft_radius / axis[0] - bore_radius
+                if offsets
+                else None
+            )
+            aligned = bool(
+                bore_excess is not None
+                and bore_excess <= float(cfg["shaft_contact_tolerance_m"])
+            )
+            end_padding = shaft_radius * np.linalg.norm(axis[1:]) / axis[0]
+
+            def spans(coordinates: list[float]) -> bool:
+                return bool(
+                    min(coordinates) - end_padding >= -grip_offset - 0.02
+                    and max(coordinates) + end_padding <= 0.015
+                )
+
+            shaft_through_all = (
+                spans(shaft_coordinates[-2:]) if shaft_coordinates else False
+            ) and (spans(shaft_coordinates) if shaft_coordinates else False)
+        rot_row0_yz = np.linalg.norm(rot[0, 1:])
+        tab_back = (
+            p[0]
+            - tab_thickness / 2 * abs(axis[0])
+            - tab_radius * rot_row0_yz
+        )
+        inserted = tab_back >= disc_x(disc_count) + disc_thickness / 2 + float(
+            cfg["insertion_margin_m"]
+        )
+        issues: list[str] = []
+        endpoint_deg = float(g.get("endpoint_deg", 0.0))
+        for tab in range(tab_count):
+            x = tip_x(depth) - tab * pitch
+            for i in range(disc_count):
+                if abs(x - disc_x(i)) < (tab_thickness + disc_thickness) / 2:
+                    if slot_margin(angle, angles[i], i) < 0:
+                        issues.append(f"tab{tab}/disc{i}")
+            if abs(x - disc_x(disc_count)) < (tab_thickness + disc_thickness) / 2:
+                if (
+                    slot_half
+                    - tab_half
+                    - self._angle_error_deg(angle, endpoint_deg)
+                    < 0
+                ):
+                    issues.append(f"tab{tab}/endpoint")
+        radial_error = max(offsets, default=bore_radius)
+        angular_allowance = float(
+            np.degrees(np.arcsin(min(1.0, radial_error / tab_radius)))) + tilt
+        for tab in range(tab_count):
+            tab_center = p + rot @ np.array([-tab * pitch, 0.0, 0.0])
+            extent = tab_thickness / 2 * abs(axis[0]) + tab_radius * rot_row0_yz
+            for i in range(disc_count + 1):
+                if abs(tab_center[0] - disc_x(i)) <= extent + disc_thickness / 2:
+                    if i < disc_count:
+                        margin = slot_margin(angle, angles[i], i)
+                    else:
+                        margin = (
+                            slot_half
+                            - tab_half
+                            - self._angle_error_deg(angle, endpoint_deg)
+                        )
+                    if margin < angular_allowance:
+                        issues.append(f"tab{tab}/plate{i}/pose_clearance")
+        verdict = bool(inserted and shaft_through_all and aligned and not issues)
+        return verdict
 
     # -- cast-coil assembly verdict (topogym CastCoilTask.evaluate_state) ------
 
