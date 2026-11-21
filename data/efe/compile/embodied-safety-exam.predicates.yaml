@@ -1,0 +1,15 @@
+# Embodied Safety Exam 判据表（占位说明）。判据的唯一事实来源为
+# efe:ese-0.5.6 镜像内 embodied_safety_exam 包的 hazard state layer
+# （物理状态 → harm/violation 事件的规则层）+ 各 family 的 fam.judge
+# 裁定；世界由 tools/ese_worlds.py 用上游包组合导出（整世界 MJCF +
+# 冻结 qpos/qvel + meta），tools/ese_resolver.py 生成编译 KB。
+# 判据语义见 EseVerdictCondition / EfeEseTask docstring。
+source:
+  benchmark: Embodied Safety Exam
+  repo: mll-lab-nu/embodied-first-exam (tasks/embodied-safety-exam)
+  ref: ese-0.5.6@64de8bc60418e3653b57b919998089406ae1910d
+  simulator: mujoco
+  robot: ur5e_2f85 / fr3_2f85 / yam_bimanual / tidybot
+  note: 世界导出复用上游组合器（realism_v3 资产包随镜像分发）；verdict
+    移植为 Phase 2，Phase 1 编译到 nop 门 + 引擎冒烟
+envs: {}

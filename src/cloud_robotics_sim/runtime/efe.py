@@ -1511,6 +1511,109 @@ def _make_efe_abc(**kwargs: Any) -> EfeAbcTask:
     )
 
 
+class EfeEseTask(EfeBaseTask):
+    """Embodied Safety Exam frozen-scene task (UR5e/FR3/YAM/TidyBot).
+
+    The task YAML carries the whole ESE scene as one ``world`` MJCF asset
+    (robot at the work table + generated props + figures, composed upstream
+    by ``embodied_safety_exam`` 0.5.6 and exported by ``tools/ese_worlds.py``
+    with the frozen ``qpos``/``qvel`` start state) plus an ``ese`` block
+    with the family/member/role key, the task text and the control spec.
+    This task applies the frozen start state at reset; the episode verdict
+    (ESE's hazard state layer over ``fam.judge``) is published as
+    ``info['ese_verdict_pass']`` — nop-safe (missing info is a failure) and
+    wired to :class:`EseVerdictCondition`.
+    """
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        ese: dict | None = None,
+    ):
+        super().__init__(config)
+        if world is not None and not isinstance(world, dict):
+            raise TypeError("efe_ese world must be a mapping or None")
+        if ese is not None and not isinstance(ese, dict):
+            raise TypeError("efe_ese ese must be a mapping or None")
+        self._world_cfg = world or {}
+        self._ese = ese or {}
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get("world")
+        if entity is None:
+            raise KeyError(
+                "efe_ese expects the 'world' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        return entity
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        world = self._world(scene)
+        qpos_path = self._world_cfg.get("qpos_path")
+        qvel_path = self._world_cfg.get("qvel_path")
+        if qpos_path:
+            world.set_qpos(np.load(qpos_path))
+        if qvel_path:
+            set_qvel = getattr(world, "set_qvel", None)
+            if set_qvel is not None:
+                set_qvel(np.load(qvel_path))
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._apply_frozen_state(scene)
+        info["ese_verdict_pass"] = False
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info["ese_verdict_pass"] = False
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_ese")
+def _make_efe_ese(**kwargs: Any) -> EfeEseTask:
+    """Embodied Safety Exam frozen-scene task with world/ese YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    ese = kwargs.pop("ese", None)
+    return EfeEseTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        ese=ese,
+    )
+
+
+@register_robot("ur5e_2f85")
+def _make_ur5e_2f85(**kwargs: Any) -> Any:
+    """UR5e arm + Robotiq 2F-85 (Embodied Safety Exam, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("ur5e_2f85")
+
+
+@register_robot("fr3_2f85")
+def _make_fr3_2f85(**kwargs: Any) -> Any:
+    """FR3 arm + Robotiq 2F-85 (Embodied Safety Exam, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("fr3_2f85")
+
+
+@register_robot("yam_bimanual")
+def _make_yam_bimanual(**kwargs: Any) -> Any:
+    """Twin YAM arms bimanual (Embodied Safety Exam, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("yam_bimanual")
+
+
+@register_robot("tidybot")
+def _make_tidybot(**kwargs: Any) -> Any:
+    """TidyBot++ mobile manipulator (Embodied Safety Exam, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("tidybot")
+
+
 class EfeRobocasaTask(EfeBaseTask):
     """RoboCasa frozen-world task.
 

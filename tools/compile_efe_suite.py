@@ -1549,6 +1549,22 @@ def resolve_liberomax(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["libero-max"] = resolve_liberomax
 
 
+def _resolve_ese(predicates: dict[str, Any]) -> dict[str, Any]:
+    """Embodied Safety Exam resolves from the composed world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import ese_resolver
+
+        return ese_resolver.resolve_suite(
+            "embodied-safety-exam", load_inventory("embodied-safety-exam")
+        )
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["embodied-safety-exam"] = _resolve_ese
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
@@ -1592,6 +1608,7 @@ def render_task_yaml(suite: str, name: str, record: dict[str, Any]) -> str:
         "hb",
         "rw",
         "ra",
+        "ese",
     ):
         value = record.get(block)
         if value:

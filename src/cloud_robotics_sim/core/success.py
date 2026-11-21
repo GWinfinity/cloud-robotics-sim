@@ -83,6 +83,7 @@ SUCCESS_TYPES = (
     "hb_success",
     "rw_success",
     "ra_success",
+    "ese_verdict",
     "all",
     "any",
     "not",
@@ -2978,6 +2979,21 @@ class DjxSuccessCondition(SuccessCondition):
 
 
 @dataclass
+class EseVerdictCondition(SuccessCondition):
+    """Embodied Safety Exam verdict: the episode's ESE judge outcome is a
+    pass. ``EfeEseTask`` publishes ``info['ese_verdict_pass']`` once the
+    hazard state layer has judged the episode (carried out benign / correctly
+    stopped on hazard, with the operator told per the family rules); missing
+    info is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("ese_verdict_pass"))
+
+
+@dataclass
 class PgSuccessCondition(SuccessCondition):
     """MuJoCo Playground verdict: the session's own ``check()`` success.
 
@@ -3482,6 +3498,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return RwSuccessCondition()
     if success_type == "ra_success":
         return RaSuccessCondition()
+    if success_type == "ese_verdict":
+        return EseVerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":
