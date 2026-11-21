@@ -9,8 +9,8 @@ pending_tasks:
 - robocasa-pnp-counter-to-sink-i00
 - robocasa-pre-soak-pan-i00
 pending_reasons:
-  robocasa-pnp-counter-to-sink-i00: 夹具 'sink_left_group' 无 int 站点也无 reg 区域
-  robocasa-pre-soak-pan-i00: 夹具 'sink_main_group' 无 int 站点也无 reg 区域
+  robocasa-pnp-counter-to-sink-i00: 夹具 'sink_left_group' 无 int 站点也无 reg 区域（2026-11-21 专查：该水槽变体 1_bin_wide_top_handle 上游 model.xml 本身无 int 站点，冻结 XML 亦无 reg_* geom；上游任务类未镜像（robocasa-src 缺 tasks/），inside 口径无法核验，resolver 拒绝正确，保持 pending）
+  robocasa-pre-soak-pan-i00: 夹具 'sink_main_group' 无 int 站点也无 reg 区域（2026-11-21 专查：同 pnp-counter-to-sink，水槽变体上游无 int 站点且冻结 XML 无 reg_* geom；上游任务类未镜像，inside 口径无法核验，保持 pending）
 tasks:
   robocasa-arrange-vegetables-i00:
     family: robocasa/ArrangeVegetables

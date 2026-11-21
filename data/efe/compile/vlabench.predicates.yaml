@@ -113,7 +113,7 @@ tasks:
     note: "同 select_billiards（目标袋 container_mid_1）"
   select_drink:
     pending: true
-    note: "nop 门拦截（2026-11-18）：冻结初始态 juice_seen(-0.066,0.364,0.855) 已在 fridge_open keypoint bbox（世界 x∈[0.001,0.265]）之外，not_contain 起始为真；需人工核对上游初始布局/key_sites 构成后解锁"
+    note: "nop 门拦截（2026-11-18；2026-11-21 专查完成）：冻结初始态 juice_seen 世界(-0.066,0.364,0.855)，fridge 系局部(-0.066,-0.028,0.116)——在开门门架（铰链 x=-0.30，门开 ~90°）货架上，处于箱体 8 个 group-3 角点 bbox（模型帧 x∈[0.024,0.264]）之外。上游 Fridge→ContainerWithDoor 不重写 contain（common_containers.py:125），用 CommonContainer.contain=group-3 站点世界 xpos 的 bbox（container.py:46），mobility.xml 的 keypoint 全在箱体 body 上、门体无站点——即 upstream 运行时语义下 not_contain 起始亦为真，冻结实例本身 nop 空真。解锁需 EFE 上游重采集或明示偏离；保持 pending 不放宽"
   select_chemistry_tube:
     goal: "Take the CuCl2 tube out of the stand"
     note: "instance conditions=not_contain: chemistry_tube_stand ← CuCl2"
@@ -188,7 +188,7 @@ tasks:
     note: "instance conditions=not_contain: cabinet_seen ← apple；apple 经 cabinet subentities 展开"
   take_out_cool_drink:
     pending: true
-    note: "nop 门拦截（2026-11-18）：子体位姿合成后 juice 世界(-0.098,0.352,0.89) 在 small_fridge keypoint bbox（x∈[-0.038,0.346]）外，not_contain 起始为真；与 select_drink 同型的系统性疑问（待专查：上游冻结语义/attach 位姿口径）"
+    note: "nop 门拦截（2026-11-18；2026-11-21 专查完成）：与 select_drink 同型——juice 在 small_fridge 开门门架货架上，箱体 keypoint bbox 不含门体体积，upstream 语义（CommonContainer.contain，见 vlabench-src container.py:46）下 not_contain 起始同为真；冻结实例 nop 空真，保持 pending 不放宽"
   select_chemistry_tube_common_sense:
     goal: "Take the KMnO4 tube out of the stand"
     note: "instance conditions=not_contain: chemistry_tube_stand ← KMnO4；试管经 stand subentities 展开"
