@@ -1216,6 +1216,20 @@ def _resolve_rw(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["robowits"] = _resolve_rw
 
 
+def _resolve_ra(predicates: dict[str, Any]) -> dict[str, Any]:
+    """RoboARC resolves from the composed world packs, not a table."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import ra_resolver
+
+        return ra_resolver.resolve_suite("roboarc", load_inventory("roboarc"))
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["roboarc"] = _resolve_ra
+
+
 def _resolve_robocasa(suite: str):
     """RoboCasa suites share the family-check resolver in tools/."""
 
@@ -1577,6 +1591,7 @@ def render_task_yaml(suite: str, name: str, record: dict[str, Any]) -> str:
         "pg",
         "hb",
         "rw",
+        "ra",
     ):
         value = record.get(block)
         if value:
@@ -1627,6 +1642,8 @@ def render_task_yaml(suite: str, name: str, record: dict[str, Any]) -> str:
     lines.append("simulation:")
     lines.append("  headless: true")
     lines.append("  device: cpu")
+    for key, value in (record.get("simulation_overrides") or {}).items():
+        lines.append(f"  {key}: {value}")
     lines.append("")
     return "\n".join(lines)
 

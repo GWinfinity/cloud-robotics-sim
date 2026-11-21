@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Resolve the RoboARC EFE suite to the compile knowledge base.
+
+The eight MuJoCo rigid families resolve from the composed world packs
+(``tools/ra_worlds.py``). Phase-1 criteria cover the five placement families
+(interlocked-claws / hedgehog-in-cage / cast-keyhole / horseshoe-ring /
+slotted-post-ring: topogym ``GoalRegion.contains`` / ``system_side`` /
+quiet / ``stable_duration_s`` window, ported verbatim in ``EfeRaTask``).
+The four special families (fiber-bundling's material order, buzz-wire-3d's
+traversal, cast-coil's assembly configuration, lock-picking's insertion
+geometry) keep their world packs but stay criteria-pending. The soft
+families (blanket-flatten/fold, rope-threading, knot-untying) never get
+world packs here (Genesis has no MuJoCo-flex/UIPC equivalent) and stay
+pending with that reason. The IKEA suite is its own tooling
+(``rcb_ikea.py``) and stays pending.
+
+``max_episode_steps`` is the runaway guard (rcb_topogym MAX_STEPS).
+
+Usage::
+
+    uv run python tools/compile_efe_suite.py roboarc --resolve
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+WORLDS = ROOT / "assets" / "roboarc" / "worlds"
+
+ROBOT_BY_ID = {
+    "aloha": "aloha_embedded",
+    "panda_robotiq": "panda_robotiq_embedded",
+}
+
+PLACEMENT_FAMILIES = (
+    "interlocked-claws",
+    "hedgehog-in-cage",
+    "cast-keyhole",
+    "horseshoe-ring",
+    "slotted-post-ring",
+)
+
+PENDING_REASONS = {
+    "fiber-bundling": "特例判据：纤维穿环材料顺序追踪，待逐族移植",
+    "buzz-wire-3d": "特例判据：环沿导线无接触遍历序列，待逐族移植",
+    "cast-coil": "特例判据：四层交错装配构型匹配，待逐族移植",
+    "lock-picking": "特例判据：钥匙四孔插入几何，待逐族移植",
+    "orbits": "软绳 cord（FEM/链式混合），判据含 cord 段，待软体方案",
+    "blanket-flatten": "软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器",
+    "blanket-fold": "软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器",
+    "rope-threading": "软体族：MuJoCo flex 绳索，Genesis 无等价求解器",
+    "knot-untying": "软体族：MuJoCo flex 绳索，Genesis 无等价求解器",
+    "ikea": "IKEA 套件独立工具链（rcb_ikea.py），另行排期",
+}
+
+#: Meta fields inlined into the ra block of the compiled configs.
+_RA_KEYS = (
+    "family",
+    "text",
+    "public_goal",
+    "action_dim",
+    "control_hz",
+    "robot_id",
+    "actuators",
+    "placement",
+)
+
+
+#: Instances whose frozen birth contacts (ring threaded on the cord/post
+#: assembly) exceed what the Genesis Newton solver stabilizes (MuJoCo's
+#: solver converges on the same state). Criteria are untouched; the engine
+#: side needs a settle/solver-tuning pass before these can run.
+ENGINE_PENDING = {
+    "slotted-post-ring": (
+        "整族 5 实例：环穿在绳链/立柱装配件上的冻结出生接触"
+        "（深互锁）在 Genesis Newton 求解器复位稳定化时 NaN"
+        "（MuJoCo 求解器可解同一状态）；待引擎侧 settle/求解器调参，"
+        "判据不放宽"
+    ),
+}
+
+
+class RaBindingError(Exception):
+    """A task goes to ``pending_tasks`` with this human-readable reason."""
+
+
+Reason = RaBindingError
+
+
+def _family_of(name: str) -> str:
+    base = name.removeprefix("roboarc-")
+    for fam in (*PLACEMENT_FAMILIES, *PENDING_REASONS):
+        if base.startswith(fam + "-"):
+            return fam
+    return base.rsplit("-", 1)[0]
+
+
+def _base_of(name: str) -> str:
+    """World-pack base: drop the inventory's roboarc- prefix."""
+    return name.removeprefix("roboarc-")
+
+
+def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
+    """Resolve the RoboARC suite to the compile knowledge base."""
+    if suite != "roboarc":
+        raise Reason(f"ra_resolver 只服务 roboarc，收到 {suite!r}")
+    tasks: dict[str, Any] = {}
+    pending: list[str] = []
+    pending_reasons: dict[str, str] = {}
+    for entry in inventory["tasks"]:
+        name = entry["name"]
+        try:
+            family = _family_of(name)
+            if family in ENGINE_PENDING:
+                raise Reason(ENGINE_PENDING[family])
+            meta_path = WORLDS / f"{_base_of(name)}.meta.json"
+            if not meta_path.is_file():
+                raise Reason(
+                    PENDING_REASONS.get(family, "世界包缺失（先跑 tools/ra_worlds.py）")
+                )
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            if family in PENDING_REASONS:
+                raise Reason(PENDING_REASONS[family])
+            robot = ROBOT_BY_ID.get(meta.get("robot_id", ""))
+            if robot is None:
+                raise Reason(f"未注册的 roboarc 机器人: {meta.get('robot_id')!r}")
+            if not meta.get("placement"):
+                raise Reason(f"{family}: 世界包无 placement 几何（ra_worlds 重建失败）")
+            base = _base_of(name)
+            world_rel = f"assets/roboarc/worlds/{base}.xml"
+            tasks[name] = {
+                "family": entry["family"],
+                "goal": (meta.get("public_goal") or {}).get(
+                    "summary", meta.get("text", "")
+                ),
+                "robot": robot,
+                "scene": "efe_world",
+                "task_type": "efe_ra",
+                "world": {
+                    "mjcf_path": world_rel,
+                    "qpos_path": f"assets/roboarc/worlds/{base}.qpos.npy",
+                    "qvel_path": f"assets/roboarc/worlds/{base}.qvel.npy",
+                    "meta_path": f"assets/roboarc/worlds/{base}.meta.json",
+                },
+                "ra": {k: meta.get(k) for k in _RA_KEYS if meta.get(k) is not None},
+                "success": {"type": "ra_success", "params": {}},
+                # upstream: 40 Hz control, 2.5 ms MuJoCo physics ticks
+                # (10 substeps); matching them keeps the cord-chain scenes
+                # stable through the composer's reset stabilization.
+                "simulation_overrides": {"dt": 0.025, "substeps": 10},
+                "max_episode_steps": 200_000,
+                "efe": {
+                    "fidelity": "spec",
+                    "notes": (
+                        f"判据逐字移植 topogym GoalRegion.contains/system_side + quiet"
+                        f"（{meta['placement']['linear_limit_m_s']} m/s、"
+                        f"{meta['placement']['angular_limit_rad_s']} rad/s）+ "
+                        f"stable_duration_s={meta['placement']['stable_duration_s']} 确认窗；"
+                        f"目标件={meta['placement']['target']} 其余件系统侧；"
+                        "目标角色=bodies[0]（topogym 约定，实例 revision 对账见 suite note）；"
+                        "weld 抓取辅助/CONTACT_RULE review/forcing 监测为服务端运行时策略，不进冻结判据"
+                    ),
+                },
+                "assets_task_relevant": [
+                    {
+                        "name": "world",
+                        "shape_type": "mjcf",
+                        "mjcf_path": world_rel,
+                        "position": [0.0, 0.0, 0.0],
+                        "orientation": [1.0, 0.0, 0.0, 0.0],
+                        "static": True,
+                    }
+                ],
+            }
+        except Reason as exc:
+            pending.append(name)
+            pending_reasons[name] = str(exc)
+        except Exception as exc:  # noqa: BLE001 - one bad task must not kill the batch
+            pending.append(name)
+            pending_reasons[name] = f"{type(exc).__name__}: {exc}"
+    return {
+        "suite": suite,
+        "robot": "aloha_embedded",
+        "scene": "efe_world",
+        "source": {
+            "benchmark": "RoboARC",
+            "repo": "eai-v2-internal/robotangle-assets (image efe:roboarc-0.2.0)",
+            "ref": "7947eaa7b3a9533b7bfb29a8caad01899019272e",
+            "simulator": "mujoco",
+            "note": "场景唯一事实来源为实例 instance_assets/mujoco/scene.xml（镜像抽取，"
+            "21403 文件 sha256 锁校验）；判据逐字移植 topogym tasks/placement + "
+            "utils/geometry/regions",
+        },
+        "pending_tasks": sorted(pending),
+        "pending_reasons": pending_reasons,
+        "tasks": tasks,
+    }

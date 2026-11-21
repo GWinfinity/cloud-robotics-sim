@@ -22,6 +22,14 @@ efe:
   core: 58
 project:
   tier: T1
-  status: planned
-  target: plugins/envs 新增 + cable_sim 复用
-  note: 绳结/穿绳/金属环/IKEA 装配/buzz-wire；可变形体(MuJoCo rope/cloth)需 Genesis 等效或降级为刚体链方案。本体门通过（单臂 franka-robotiq + 双臂 aloha-2/franka-bimanual），见 data/efe/embodiment_gate.json
+  status: partial
+  target: src/cloud_robotics_sim/runtime registry 新 task 族（efe_ra）
+  note: 36/106 已编译（2026-11-21，spec 级：interlocked-claws 12 + hedgehog-in-cage 8 +
+    cast-keyhole 6 + horseshoe-ring 5 + slotted-post-ring 5；判据逐字移植 topogym
+    GoalRegion.contains/system_side + quiet(1mm/s,0.02rad/s) + stable 0.5s 确认窗；
+    世界包=镜像抽取实例 scene.xml 直接导入（ALOHA/Panda-Robotiq，引擎冒烟 3/3），
+    21403 文件 sha256 锁校验。70 pending：4 特例族判据待移植（fiber 顺序/buzz 遍历/
+    cast-coil 构型/lock 插入）+ 4 软体族无 Genesis 等价（blanket×2/rope/knot）+
+    IKEA 独立工具链 + orbits 软绳。注意：实例 success_rule 修订（placement_region_v3）
+    与 release commit 任务类（claws_separation_v1）存在漂移，目标角色按 bodies[0]
+    约定，逐族对账列入专项

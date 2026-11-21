@@ -1,0 +1,35 @@
+# EFE roboarc 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-roboarc
+tasks:
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-keyhole-01-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-keyhole-02-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-keyhole-03-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-keyhole-04-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-keyhole-05-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-cast-keyhole-06-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-01-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-02-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-03-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-04-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-05-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-06-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-07-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-08-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-horseshoe-ring-01-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-horseshoe-ring-02-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-horseshoe-ring-03-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-horseshoe-ring-04-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-horseshoe-ring-05-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-interlocked-claws-01-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-interlocked-claws-02-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-interlocked-claws-03-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-interlocked-claws-04-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-interlocked-claws-05-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-interlocked-claws-06-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-interlocked-claws-07-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-interlocked-claws-08-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-interlocked-claws-09-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-interlocked-claws-10-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-interlocked-claws-11-i01.yaml
+  - ../../configs/tasks/efe/roboarc/roboarc-interlocked-claws-12-i01.yaml

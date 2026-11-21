@@ -1,0 +1,222 @@
+# EFE 迁移编译物（roboarc）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: hedgehog_in_cage | goal: Separate and place the whole owl, including both wings, the tail, the legs and the beak inside the green dashed goal region. Keep the cage and its mount on the puzzle/system side. A thin rod with a box handle lies on the table; you may use it as a tool. It is a task piece: if it falls off the table (more than 100 mm below the tabletop), the episode ends in failure.
+# fidelity: spec | notes: 判据逐字移植 topogym GoalRegion.contains/system_side + quiet（0.001 m/s、0.02 rad/s）+ stable_duration_s=2.0 确认窗；目标件=owl 其余件系统侧；目标角色=bodies[0]（topogym 约定，实例 revision 对账见 suite note）；weld 抓取辅助/CONTACT_RULE review/forcing 监测为服务端运行时策略，不进冻结判据
+version: 1
+
+task:
+  name: roboarc-hedgehog-in-cage-07-i01
+  type: efe_ra
+  robot: panda_robotiq_embedded
+  scene: efe_world
+  max_episode_steps: 200000
+  world:
+    mjcf_path: assets/roboarc/worlds/hedgehog-in-cage-07-i01.xml
+    qpos_path: assets/roboarc/worlds/hedgehog-in-cage-07-i01.qpos.npy
+    qvel_path: assets/roboarc/worlds/hedgehog-in-cage-07-i01.qvel.npy
+    meta_path: assets/roboarc/worlds/hedgehog-in-cage-07-i01.meta.json
+  ra:
+    family: hedgehog-in-cage
+    text: 'Separate and place the whole owl, including both wings, the tail, the legs
+      and the beak inside the green dashed goal region. Keep the cage and its mount on
+      the puzzle/system side. A thin rod with a box handle lies on the table; you may
+      use it as a tool. It is a task piece: if it falls off the table (more than 100 mm
+      below the tabletop), the episode ends in failure.
+    
+    
+      ## Success requirements
+    
+    
+      - Put every part of the whole owl, including both wings, the tail, the legs and
+      the beak inside the fixed goal volume, leaving at least 1 mm inside its horizontal
+      border. The centre alone is insufficient; no tip, spike, ring segment or cord segment
+      may remain outside.
+    
+      - Keep the target above the tabletop (contact tolerance 1 mm below the surface)
+      and within the goal volume''s height. It need not touch the table. The goal volume
+      extends 258.708 mm above the tabletop.
+    
+      - Keep the cage and its mount, and every other remaining puzzle component, entirely
+      on the system side of the fixed separator. Moving the whole puzzle into the goal
+      is not completion.
+    
+      - Keep each target rigid part''s linear speed at most 1 mm/s and angular speed at
+      most 0.02 rad/s. Holding the target with the gripper is allowed; release is not
+      required.
+    
+      - Keep all final conditions satisfied together for at least 2 s of simulation time.
+      If any final condition stops holding, the confirmation interval starts again. A
+      brief qualifying pose is not enough; let the simulation advance through the full
+      interval.
+    
+    
+      ## Task failure conditions
+    
+    
+      - A task piece falling more than 100 mm below the tabletop ends the episode in failure.
+      Contact penetration never ends the episode by itself: a success with a task contact
+      deeper than 3 mm, or deeper than 2 mm for at least 0.25 s, is held for review instead
+      of credited automatically (a finger contact with a held movable piece: 4 mm, or
+      2 mm for 0.25 s; holding requires both fingers of the same hand to contact the same
+      piece, or an active assisted grasp by that hand). A task contact deeper than 10
+      mm ends the episode as a simulator breakdown.'
+    public_goal:
+      failure_conditions:
+      - A task piece falling more than 100 mm below the tabletop ends the episode in failure.
+        Finger contact with a held movable piece may penetrate at most 2 mm; holding requires
+        both fingers of the same hand to contact the same piece, or an active assisted
+        grasp by that hand. All other task contacts, including piece-piece, table, arm
+        and gripper-housing contacts, may penetrate at most 1 mm. Exceeding either limit
+        ends the episode in failure.
+      schema_version: 1
+      seed: 0
+      stable_duration_s: 2.0
+      success_conditions:
+      - Put every part of the whole owl, including both wings, the tail, the legs and
+        the beak inside the fixed goal volume, leaving at least 1 mm inside its horizontal
+        border. The centre alone is insufficient; no tip, spike, ring segment or cord
+        segment may remain outside.
+      - Keep the target above the tabletop (contact tolerance 1 mm below the surface)
+        and within the goal volume's height. It need not touch the table. The goal volume
+        extends 258.708 mm above the tabletop.
+      - Keep the cage and its mount, and every other remaining puzzle component, entirely
+        on the system side of the fixed separator. Moving the whole puzzle into the goal
+        is not completion.
+      - Keep each target rigid part's linear speed at most 1 mm/s and angular speed at
+        most 0.02 rad/s. Holding the target with the gripper is allowed; release is not
+        required.
+      summary: 'Separate and place the whole owl, including both wings, the tail, the
+        legs and the beak inside the green dashed goal region. Keep the cage and its mount
+        on the puzzle/system side. A thin rod with a box handle lies on the table; you
+        may use it as a tool. It is a task piece: if it falls off the table (more than
+        100 mm below the tabletop), the episode ends in failure.'
+      task_id: hedgehog_in_cage
+      terminal_revision: hedgehog_placement_v4_grasp_contact_2mm
+      variation_id: hedgehog_in_cage_owl
+    action_dim: 8
+    control_hz: 40.0
+    robot_id: panda_robotiq
+    actuators:
+    - ctrlrange:
+      - -2.8973
+      - 2.8973
+      joint: joint1
+      name: arm/drive/joint1
+    - ctrlrange:
+      - -1.7628
+      - 1.7628
+      joint: joint2
+      name: arm/drive/joint2
+    - ctrlrange:
+      - -2.8973
+      - 2.8973
+      joint: joint3
+      name: arm/drive/joint3
+    - ctrlrange:
+      - -3.0718
+      - -0.0698
+      joint: joint4
+      name: arm/drive/joint4
+    - ctrlrange:
+      - -2.8973
+      - 2.8973
+      joint: joint5
+      name: arm/drive/joint5
+    - ctrlrange:
+      - -0.0175
+      - 3.7525
+      joint: joint6
+      name: arm/drive/joint6
+    - ctrlrange:
+      - -2.8973
+      - 2.8973
+      joint: joint7
+      name: arm/drive/joint7
+    - ctrlrange:
+      - 0.0
+      - 0.8
+      joint: finger_joint1
+      name: arm/drive/finger_joint1
+    - ctrlrange:
+      - 0.0
+      - 0.8
+      joint: finger_joint2
+      name: arm/drive/finger_joint2
+    placement:
+      angular_limit_rad_s: 0.02
+      goal_region:
+        boundary_margin_m: 0.001
+        center_xy_m:
+        - 0.0
+        - 0.0
+        half_size_m:
+        - 0.135355
+        - 0.135355
+        penetration_tolerance_m: 0.001
+        placement_height_m: 0.15
+        separation_margin_m: 0.02
+        separator_normal_xy:
+        - 1.0
+        - 0.0
+        separator_offset_m: 0.034999999999999996
+        table_height_m: 0.0
+      linear_limit_m_s: 0.001
+      part_vertices:
+        rod:
+        - - -0.03
+          - -0.012
+          - -0.012
+        - - -0.03
+          - -0.012
+          - 0.012
+        - - -0.03
+          - 0.012
+          - -0.012
+        - - -0.03
+          - 0.012
+          - 0.012
+        - - 0.03
+          - -0.012
+          - -0.012
+        - - 0.03
+          - -0.012
+          - 0.012
+        - - 0.03
+          - 0.012
+          - -0.012
+        - - 0.03
+          - 0.012
+          - 0.012
+      remainder:
+      - rod
+      stable_duration_s: 2.0
+      target: owl
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/roboarc/worlds/hedgehog-in-cage-07-i01.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: ra_success
+  params: {}
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu
+  dt: 0.025
+  substeps: 10

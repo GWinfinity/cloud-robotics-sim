@@ -3435,3 +3435,286 @@ def _make_marvin_bimanual(**kwargs: Any) -> Any:
     """Tianji Marvin bimanual robot inside a whole-world MJCF (world-embedded)."""
     kwargs.pop("type", None)
     return _WorldEmbeddedRobot("marvin_bimanual")
+
+
+class EfeRaTask(EfeBaseTask):
+    """RoboARC frozen-scene task (topogym topological puzzles on MuJoCo).
+
+    The task YAML carries the composed world (``world`` block, see
+    ``tools/ra_worlds.py``) and an ``ra`` block with the frozen-instance
+    constants (public goal, placement geometry, actuators). Success for the
+    phase-1 placement families ports topogym's verdict verbatim:
+
+    * every collision vertex of the target piece lies inside the goal region
+      (rotated box, 1 mm border margin, z within [table, table + placement
+      height]) — ``GoalRegion.contains``;
+    * every collision vertex of each remainder piece stays on the system side
+      of the separator plane — ``GoalRegion.system_side``;
+    * every graded piece is quiet (<= 1 mm/s linear, <= 0.02 rad/s angular);
+    * the predicate holds for the goal's own ``stable_duration_s``
+      confirmation window (0.5 s at the instance control rate).
+
+    Controls are best-effort: action rows are servoed to the actuator ranges
+    with the world entity's dof-position control (same contract as the other
+    EFE task families). Weld grasp-assist dynamics, the CONTACT_RULE review
+    layer and the forcing monitor are runtime-side policies of the upstream
+    service and are not part of the frozen-instance criterion; they are
+    deferred with the suite note. The special families (fiber-bundling's
+    material order, buzz-wire-3d's traversal, cast-coil's assembly
+    configuration, lock-picking's insertion geometry) keep their world packs
+    but stay criteria-pending.
+    """
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        ra: dict | None = None,
+    ):
+        super().__init__(config)
+        if world is not None and not isinstance(world, dict):
+            raise TypeError("efe_ra world must be a mapping or None")
+        if ra is not None and not isinstance(ra, dict):
+            raise TypeError("efe_ra ra must be a mapping or None")
+        self._world_cfg = world or {}
+        self._ra = ra or {}
+        self._servo_warned = False
+        self._stable_count = 0
+
+    # -- world access -------------------------------------------------------
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get("world")
+        if entity is None:
+            raise KeyError(
+                "efe_ra expects the 'world' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        return entity
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        world = self._world(scene)
+        qpos_path = self._world_cfg.get("qpos_path")
+        qvel_path = self._world_cfg.get("qvel_path")
+        if qpos_path:
+            world.set_qpos(np.load(qpos_path))
+        if qvel_path:
+            set_qvel = getattr(world, "set_qvel", None)
+            if set_qvel is not None:
+                set_qvel(np.load(qvel_path))
+
+    # -- accessors -----------------------------------------------------------
+
+    def _body_pose(self, scene: Any, name: str) -> tuple[np.ndarray, np.ndarray]:
+        from cloud_robotics_sim.core.success import _abc_pos, _abc_quat
+
+        return _abc_pos(scene, name), _abc_quat(scene, name)
+
+    def _body_velocity(
+        self, scene: Any, name: str
+    ) -> tuple[np.ndarray, np.ndarray] | None:
+        world = self._world(scene)
+        resolver = getattr(world, "_resolve_entity", None)
+        if resolver is None:
+            return None
+        entity = resolver()
+        if not hasattr(entity, "links"):
+            return None
+        names = [link.name for link in entity.links]
+        if name not in names:
+            return None
+        idx = names.index(name)
+        try:
+            lin = np.asarray(
+                entity.get_links_vel(links_idx_local=[idx]), dtype=float
+            ).reshape(3)
+            ang = np.asarray(
+                entity.get_links_ang(links_idx_local=[idx]), dtype=float
+            ).reshape(3)
+        except Exception:  # noqa: BLE001 - velocity is best effort
+            return None
+        return lin, ang
+
+    @staticmethod
+    def _world_vertices(
+        pos: np.ndarray, quat: np.ndarray, local: list[list[float]]
+    ) -> np.ndarray:
+        from cloud_robotics_sim.core.success import _quat_to_mat
+
+        world = np.asarray(local, dtype=float) @ _quat_to_mat(quat).T + pos
+        return np.asarray(world, dtype=float)
+
+    # -- the placement verdict (topogym GoalRegion, verbatim formulas) --------
+
+    def _region_contains(self, region: dict, points: np.ndarray) -> bool:
+        center = np.asarray(region["center_xy_m"], dtype=float)
+        half = np.asarray(region["half_size_m"], dtype=float)
+        import math
+
+        angle = math.radians(float(region.get("yaw_deg", 0.0)))
+        c, s = math.cos(angle), math.sin(angle)
+        rot = np.array([[c, -s], [s, c]])
+        xy = (np.asarray(points, dtype=float)[:, :2] - center) @ rot
+        z = np.asarray(points, dtype=float)[:, 2]
+        return bool(
+            np.all(np.abs(xy) <= half - float(region["boundary_margin_m"]) + 1e-12)
+            and np.all(
+                z
+                >= float(region["table_height_m"])
+                - float(region["penetration_tolerance_m"])
+                - 1e-12
+            )
+            and np.all(
+                z
+                <= float(region["table_height_m"])
+                + float(region["placement_height_m"])
+                + 1e-12
+            )
+        )
+
+    def _region_system_side(self, region: dict, points: np.ndarray) -> bool:
+        normal = np.asarray(region["separator_normal_xy"], dtype=float)
+        return bool(
+            np.all(
+                np.asarray(points, dtype=float)[:, :2] @ normal
+                <= float(region["separator_offset_m"]) + 1e-12
+            )
+        )
+
+    def _quiet(
+        self, scene: Any, names: list[str], lin_limit: float, ang_limit: float
+    ) -> bool:
+        for name in names:
+            vel = self._body_velocity(scene, name)
+            if vel is None:
+                continue
+            lin, ang = vel
+            if not (
+                np.all(np.isfinite(lin))
+                and np.all(np.isfinite(ang))
+                and float(np.linalg.norm(lin)) <= lin_limit
+                and float(np.linalg.norm(ang)) <= ang_limit
+            ):
+                return False
+        return True
+
+    def _predicate(self, scene: Any) -> bool:
+        placement = self._ra.get("placement")
+        if not placement:
+            return False
+        region = placement.get("goal_region")
+        vertices = placement.get("part_vertices") or {}
+        if not region:
+            return False
+        target = str(placement.get("target"))
+        remainder = list(placement.get("remainder") or [])
+        pos, quat = self._body_pose(scene, target)
+        if not self._region_contains(
+            region, self._world_vertices(pos, quat, vertices[target])
+        ):
+            return False
+        for name in remainder:
+            p, q = self._body_pose(scene, name)
+            if not self._region_system_side(
+                region, self._world_vertices(p, q, vertices[name])
+            ):
+                return False
+        return self._quiet(
+            scene,
+            [target, *remainder],
+            float(placement.get("linear_limit_m_s", 0.001)),
+            float(placement.get("angular_limit_rad_s", 0.02)),
+        )
+
+    # -- controls -------------------------------------------------------------
+
+    def _apply_targets(self, scene: Any, action: np.ndarray) -> None:
+        actuated = self._ra.get("actuators") or []
+        if not actuated or action is None or len(action) < len(actuated):
+            return
+        rows = np.asarray(action, dtype=float).reshape(-1)[: len(actuated)]
+        world = self._world(scene)
+        control_fn = getattr(world, "control_dofs_position", None)
+        idx_fn = getattr(world, "get_joint_dofs_idx_local", None)
+        if control_fn is None or idx_fn is None:
+            if not self._servo_warned:
+                logger.info("efe_ra: no dof position control; actions not applied")
+                self._servo_warned = True
+            return
+        try:
+            targets = np.array(
+                [
+                    min(
+                        max(rows[i], float(a["ctrlrange"][0])), float(a["ctrlrange"][1])
+                    )
+                    for i, a in enumerate(actuated)
+                ]
+            )
+            dofs_idx = [i for a in actuated for i in idx_fn(a["joint"])]
+            control_fn(targets=targets, dofs_idx=dofs_idx)
+        except Exception as exc:  # noqa: BLE001 - servo is best effort
+            if not self._servo_warned:
+                logger.info(f"efe_ra: dof position control unavailable: {exc}")
+                self._servo_warned = True
+
+    # -- Task API ----------------------------------------------------------
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._apply_frozen_state(scene)
+        self._stable_count = 0
+        self._servo_warned = False
+        info["ra"] = {"success": False, "predicate": False, "stable_steps": 0}
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        self._apply_targets(scene, action)
+        placement = self._ra.get("placement") or {}
+        stable_steps = max(
+            1,
+            int(
+                round(
+                    float(placement.get("stable_duration_s", 0.5))
+                    * float(self._ra.get("control_hz", 40))
+                )
+            ),
+        )
+        predicate = self._predicate(scene)
+        self._stable_count = self._stable_count + 1 if predicate else 0
+        success = self._stable_count >= stable_steps
+        info["ra"] = {
+            "success": bool(success),
+            "predicate": bool(predicate),
+            "stable_steps": self._stable_count,
+        }
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_ra")
+def _make_efe_ra(**kwargs: Any) -> EfeRaTask:
+    """RoboARC frozen-scene task with world/ra YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 200_000))
+    world = kwargs.pop("world", None)
+    ra = kwargs.pop("ra", None)
+    return EfeRaTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        ra=ra,
+    )
+
+
+@register_robot("aloha_embedded")
+def _make_aloha_embedded(**kwargs: Any) -> Any:
+    """ALOHA bimanual arms inside a whole-world MJCF (RoboARC, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("aloha_embedded")
+
+
+@register_robot("panda_robotiq_embedded")
+def _make_panda_robotiq_embedded(**kwargs: Any) -> Any:
+    """Franka Panda + Robotiq 2F-85 inside a whole-world MJCF (world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("panda_robotiq_embedded")

@@ -1406,7 +1406,12 @@ class GenesisBackend(SimulatorBackend):
             # Batch per-link physical info so domain randomization
             # (set_mass_shift/set_com_shift/set_friction_ratio) can set
             # per-env values (required by genesis-world >= 1.4).
-            "rigid_options": gs.options.RigidOptions(batch_links_info=True),
+            # max_collision_pairs: the MuJoCo-mirrored RoboARC scenes carry
+            # dense compound collision geometry (interlocked claws exceed
+            # the 750 default during reset stabilization).
+            "rigid_options": gs.options.RigidOptions(
+                batch_links_info=True, max_collision_pairs=4096
+            ),
             "show_viewer": not headless,
         }
         if fem_options is not None:

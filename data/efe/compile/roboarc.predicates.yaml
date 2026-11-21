@@ -1,0 +1,13 @@
+# RoboARC 判据表（占位说明）。判据的唯一事实来源为 topogym 任务类
+#（镜像 data/efe/upstream/ra-src/topogym，release commit 7947eaa7）：
+# placement 族 GoalRegion.contains/system_side + quiet + stable_duration_s
+# 确认窗（逐字移植进 EfeRaTask）；特例族（fiber/buzz/cast-coil/lock）与
+# 软体族（blanket/rope/knot）判据待逐族移植，原因见编译 KB pending_reasons。
+source:
+  benchmark: RoboARC
+  repo: eai-v2-internal/robotangle-assets (image efe:roboarc-0.2.0)
+  ref: 7947eaa7b3a9533b7bfb29a8caad01899019272e
+  simulator: mujoco
+  robot: aloha/panda_robotiq
+  note: 实例=镜像抽取+sha256 锁校验；判据逐字移植 topogym placement/regions
+envs: {}

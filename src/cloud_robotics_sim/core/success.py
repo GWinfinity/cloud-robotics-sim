@@ -82,6 +82,7 @@ SUCCESS_TYPES = (
     "pg_success",
     "hb_success",
     "rw_success",
+    "ra_success",
     "all",
     "any",
     "not",
@@ -3010,6 +3011,22 @@ class RwSuccessCondition(SuccessCondition):
 
 
 @dataclass
+class RaSuccessCondition(SuccessCondition):
+    """RoboARC verdict: the placement predicate held through the stable window.
+
+    ``EfeRaTask`` ports topogym's placement criterion (target vertices inside
+    the goal region, remainder on the system side, all pieces quiet) and the
+    goal's own ``stable_duration_s`` confirmation window, publishing
+    ``info['ra']`` each control step. Missing info is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("ra", {}).get("success"))
+
+
+@dataclass
 class HbSuccessCondition(SuccessCondition):
     """HumanoidBench verdict: the episode's return reaches the success bar.
 
@@ -3463,6 +3480,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return HbSuccessCondition()
     if success_type == "rw_success":
         return RwSuccessCondition()
+    if success_type == "ra_success":
+        return RaSuccessCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

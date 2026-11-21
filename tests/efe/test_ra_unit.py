@@ -1,0 +1,170 @@
+"""Unit tests for the RoboARC placement ports (no engine).
+
+Covers the topogym GoalRegion verdict logic the engine smoke cannot reach
+in CI: contains (border margin + z window), system_side (separator plane),
+the quiet clause, and the stable-duration confirmation window in
+``EfeRaTask.step`` — all on a hand-set stub world.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+QUAT = np.array([1.0, 0.0, 0.0, 0.0])
+
+
+class _StubWorld:
+    """Poses/velocities by link name; contacts always empty."""
+
+    def __init__(self, poses: dict[str, tuple], lin=None, ang=None):
+        self._poses = poses
+        self._lin = lin or {}
+        self._ang = ang or {}
+
+    def link_names(self) -> list[str]:
+        return list(self._poses)
+
+    def get_link_pos(self, name: str) -> np.ndarray:
+        return np.asarray(self._poses[name][0], dtype=float)
+
+    def get_link_quat(self, name: str) -> np.ndarray:
+        return np.asarray(self._poses[name][1], dtype=float)
+
+    def get_qpos(self) -> np.ndarray:
+        return np.zeros(3)
+
+    def get_self_contacts(self) -> dict:
+        return {"geom_a": [], "geom_b": [], "link_a": [], "link_b": []}
+
+    def _resolve_entity(self):
+        world = self
+
+        class _E:
+            links = [SimpleNamespace(name=n) for n in world._poses]
+
+            def get_links_vel(self, links_idx_local=None, envs_idx=None, ref=None):
+                idx = (
+                    links_idx_local
+                    if links_idx_local is not None
+                    else range(len(self.links))
+                )
+                return np.array(
+                    [world._lin.get(self.links[i].name, [0, 0, 0]) for i in idx]
+                )
+
+            def get_links_ang(self, links_idx_local=None, envs_idx=None):
+                idx = (
+                    links_idx_local
+                    if links_idx_local is not None
+                    else range(len(self.links))
+                )
+                return np.array(
+                    [world._ang.get(self.links[i].name, [0, 0, 0]) for i in idx]
+                )
+
+        return _E()
+
+
+def _scene(poses, lin=None, ang=None):
+    return SimpleNamespace(entities={"world": _StubWorld(poses, lin, ang)})
+
+
+def _ra(vertices_target=None, vertices_remainder=None) -> dict:
+    return {
+        "family": "interlocked-claws",
+        "control_hz": 40,
+        "placement": {
+            "target": "piece_0",
+            "remainder": ["piece_1"],
+            "part_vertices": {
+                "piece_0": vertices_target
+                or [[sx * 0.05, sy * 0.05, 0.0] for sx in (-1, 1) for sy in (-1, 1)],
+                "piece_1": vertices_remainder or [[0.0, 0.1, 0.0]],
+            },
+            "goal_region": {
+                "center_xy_m": [0.0, 0.3],
+                "half_size_m": [0.1, 0.1],
+                "table_height_m": 0.92,
+                "placement_height_m": 0.2,
+                "separator_normal_xy": [0.0, 1.0],
+                "separator_offset_m": 0.105,
+                "separation_margin_m": 0.02,
+                "boundary_margin_m": 0.001,
+                "penetration_tolerance_m": 0.001,
+            },
+            "linear_limit_m_s": 0.001,
+            "angular_limit_rad_s": 0.02,
+            "stable_duration_s": 0.5,
+        },
+    }
+
+
+def _task(ra):
+    from cloud_robotics_sim.core.task import TaskConfig
+    from cloud_robotics_sim.runtime.efe import EfeRaTask
+
+    return EfeRaTask(TaskConfig(name="efe", max_episode_steps=1000), world={}, ra=ra)
+
+
+def test_region_contains_margin_and_z() -> None:
+    """Border margin and the [table, table+height] z window both bind."""
+    task = _task(_ra())
+    region = task._ra["placement"]["goal_region"]
+    assert task._region_contains(region, [[0.0, 0.3, 0.95]]) is True
+    # outside the xy box
+    assert task._region_contains(region, [[0.3, 0.3, 0.95]]) is False
+    # inside xy but 1 mm across the shrunken border
+    edge = 0.1 - 0.001 + 2e-3
+    assert task._region_contains(region, [[edge, 0.3, 0.95]]) is False
+    # below the table tolerance
+    assert task._region_contains(region, [[0.0, 0.3, 0.918]]) is False
+    # above the placement height
+    assert task._region_contains(region, [[0.0, 0.3, 1.13]]) is False
+
+
+def test_region_system_side() -> None:
+    """The separator plane admits only the system side."""
+    task = _task(_ra())
+    region = task._ra["placement"]["goal_region"]
+    assert task._region_system_side(region, [[0.0, 0.1, 0.95]]) is True
+    assert task._region_system_side(region, [[0.0, 0.3, 0.95]]) is False
+
+
+def test_predicate_requires_quiet() -> None:
+    """A moving target fails the quiet clause even when fully placed."""
+    ra = _ra()
+    task = _task(ra)
+    placed = {
+        "piece_0": (np.array([0.0, 0.3, 0.95]), QUAT),
+        "piece_1": (np.array([0.0, 0.0, 0.95]), QUAT),
+    }
+    still = _scene(placed)
+    task.reset(still, None, 0)
+    assert task._predicate(still) is True
+    moving = _scene(placed, lin={"piece_0": [0.01, 0, 0]})
+    task.reset(moving, None, 0)
+    assert task._predicate(moving) is False
+
+
+def test_stable_window_counts_consecutive_steps() -> None:
+    """0.5 s at 40 Hz -> 20 consecutive predicate-true control steps."""
+    task = _task(_ra())
+    placed = {
+        "piece_0": (np.array([0.0, 0.3, 0.95]), QUAT),
+        "piece_1": (np.array([0.0, 0.0, 0.95]), QUAT),
+    }
+    scene = _scene(placed)
+    task.reset(scene, None, 0)
+    info = None
+    for step in range(19):
+        _, _, _, info = task.step(scene, None, np.zeros(14))
+        assert info["ra"]["success"] is False
+    _, _, _, info = task.step(scene, None, np.zeros(14))
+    assert info["ra"]["success"] is True
+    assert info["ra"]["stable_steps"] == 20
