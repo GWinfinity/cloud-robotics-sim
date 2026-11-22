@@ -1,0 +1,19 @@
+# Embodied Olympics - Match 判据表（占位说明）。判据的唯一事实来源为各
+# 对抗 sport 的裁判规则（bm/bduel 的 BWF 得分与发球权链、tt 的回合
+# 胜负、fencing 的触剑计分、foosball/soccer 的进球规则，均由插件
+# Match 对象裁定）；世界由 tools/match_worlds.py 用上游插件组合导出
+# （Dockerfile 驱动组装 /srv，整世界 MJCF + 冻结 qpos/qvel + meta），
+# tools/match_resolver.py 生成编译 KB。判据语义见
+# MatchVerdictCondition / EfeOlympicsMatchTask docstring。
+source:
+  benchmark: Embodied Olympics - Match
+  repo: mll-lab-nu/embodied-first-exam (tasks/embodied-olympics-match)
+  ref: efe:embodied-olympics-match-0.1.0 + files-0.3.0 + soccer-0.1.0 +
+    tabletennisg1-0.1.0
+  simulator: mujoco
+  robot: franka_panda / booster_t1 / unitree_g1 / ssl_robot / foosball_rods
+  note: 世界导出复用上游镜像插件（含逐任务变体；soccer 需 torch 2.8.0
+    CPU 的 T1 行走策略）；球/穿梭球积分器与脚本对手为运行时层、不随
+    静态导出，verdict 移植为 Phase 2（efe_judge 同款桥模式），Phase 1
+    编译到 nop 门 + 引擎冒烟
+envs: {}

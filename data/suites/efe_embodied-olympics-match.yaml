@@ -1,0 +1,18 @@
+# EFE embodied-olympics-match 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-embodied-olympics-match
+tasks:
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-badminton-duelrl-i01.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-badminton-match-i04.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-badminton-matchlow-i01.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-fencing-bout-i02.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-foosball-match-i01.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-soccer-jointcpu-i01.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-soccer-jointgpu-i01.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-soccer-match-i00.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-soccerssl-match-i01.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-tabletennis-duelrl-i01.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-tabletennis-match-i04.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-tabletennis-matchlow-i01.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-tabletennisg1-matchcpu-i01.yaml
+  - ../../configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-tabletennisg1-matchgpu-i01.yaml

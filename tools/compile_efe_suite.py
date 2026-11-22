@@ -1595,6 +1595,22 @@ def _resolve_dexhand(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["dexhand"] = _resolve_dexhand
 
 
+def _resolve_match(predicates: dict[str, Any]) -> dict[str, Any]:
+    """Embodied Olympics - Match resolves from the composed world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import match_resolver
+
+        return match_resolver.resolve_suite(
+            "embodied-olympics-match", load_inventory("embodied-olympics-match")
+        )
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["embodied-olympics-match"] = _resolve_match
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
@@ -1641,6 +1657,7 @@ def render_task_yaml(suite: str, name: str, record: dict[str, Any]) -> str:
         "ese",
         "olympics",
         "dexhand",
+        "match",
     ):
         value = record.get(block)
         if value:

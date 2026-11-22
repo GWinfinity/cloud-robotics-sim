@@ -48,6 +48,7 @@ def _suite_files() -> list[Path]:
                 "efe_embodied-safety-exam",
                 "efe_embodied-olympics-fun",
                 "efe_dexhand",
+                "efe_embodied-olympics-match",
             )
         )
     )

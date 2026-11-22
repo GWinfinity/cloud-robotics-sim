@@ -1,0 +1,52 @@
+# EFE 迁移编译物（embodied-olympics-match）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: tabletennisg1_match | goal: STANDARD (Embodied Olympics, its own service inside the task; eai-standard-lockstep/1.0: the world advances only while t
+# fidelity: spec | notes: 世界=match 镜像插件组合导出（sport=tabletennis_g1 format=match seed=4）；判据=对抗裁判规则（得分/发球权/击球链，随 Phase 2 桥接，参考 efe_judge 模式）
+version: 1
+
+task:
+  name: embodied-olympics-match-tabletennisg1-matchcpu-i01
+  type: efe_olympics_match
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 30000
+  world:
+    mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.xml
+    qpos_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.qpos.npy
+    qvel_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.qvel.npy
+    meta_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.meta.json
+  match:
+    family: tabletennisg1_match
+    sport: tabletennis_g1
+    format: match
+    seed: 4
+    seats: A
+    robot: unitree-g1
+    opponent_level: 4
+    protocol: eai-standard-lockstep/1.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: match_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

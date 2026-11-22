@@ -1,0 +1,618 @@
+# 编译知识库（生成物）：--resolve 从判据表+上游模型生成；人工修正会被下次 --resolve 覆盖，
+# 持久标注请改 .predicates.yaml。
+suite: embodied-olympics-match
+robot: franka_panda
+scene: efe_world
+source:
+  benchmark: Embodied Olympics - Match
+  repo: mll-lab-nu/embodied-first-exam (tasks/embodied-olympics-match)
+  ref: efe:embodied-olympics-match-0.1.0 + files-0.3.0 + soccer-0.1.0 + tabletennisg1-0.1.0
+  simulator: mujoco
+  robot: franka_panda / booster_t1 / unitree_g1 / ssl_robot / foosball_rods
+  note: 世界=efe:embodied-olympics-match 镜像插件（Dockerfile 组装 /srv）组合导出；判据=对抗裁判（verdict
+    桥接随 Phase 2）
+pending_tasks: []
+pending_reasons: {}
+tasks:
+  embodied-olympics-match-badminton-duelrl-i01:
+    family: badminton_duel
+    goal: 'STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service):
+      robot badminton, one duel-wallclock against a b'
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-duelrl-i01.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-duelrl-i01.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-duelrl-i01.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-duelrl-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-duelrl-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: badminton_duel
+      sport: badminton
+      format: duel-wallclock
+      seed: 1001
+      seats: A,B
+      robot: franka-panda
+      opponent_level: 0
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=badminton format=duel-wallclock seed=1001）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-badminton-match-i04:
+    family: badminton_match
+    goal: 'STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service):
+      robot badminton, one match-wallclock against th'
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-match-i04.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-match-i04.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-match-i04.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-match-i04.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-match-i04.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: badminton_match
+      sport: badminton
+      format: match-wallclock
+      seed: 1034
+      seats: A
+      robot: franka-panda
+      opponent_level: 5
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=badminton format=match-wallclock seed=1034）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-badminton-matchlow-i01:
+    family: badminton_matchlow
+    goal: 'STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service):
+      robot badminton, one match-wallclock against th'
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-matchlow-i01.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-matchlow-i01.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-matchlow-i01.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-matchlow-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-badminton-matchlow-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: badminton_matchlow
+      sport: badminton
+      format: match-wallclock
+      seed: 8
+      seats: A
+      robot: franka-panda
+      opponent_level: 2
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=badminton format=match-wallclock seed=8）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-fencing-bout-i02:
+    family: fencing_bout
+    goal: 'STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service):
+      robot epee fencing, one bout against the script'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-fencing-bout-i02.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-fencing-bout-i02.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-fencing-bout-i02.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-fencing-bout-i02.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-fencing-bout-i02.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: fencing_bout
+      sport: fencing
+      format: bout
+      seed: 35
+      seats: A
+      robot: unitree-g1
+      opponent_level: 2
+      protocol: eai-standard-turn/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=fencing format=bout seed=35）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-foosball-match-i01:
+    family: foosball_match
+    goal: 'STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service):
+      foosball, one match against the scripted oppone'
+    robot: foosball_rods
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-foosball-match-i01.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-foosball-match-i01.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-foosball-match-i01.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-foosball-match-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-foosball-match-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: foosball_match
+      sport: foosball
+      format: match
+      seed: 7
+      seats: A
+      robot: foosball-rods
+      opponent_level: 3
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=foosball format=match seed=7）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-soccer-jointcpu-i01:
+    family: soccer_jointmatch
+    goal: 'STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service):
+      humanoid robot soccer 2 v 2 at the JOINT LEVEL '
+    robot: booster_t1
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: soccer_jointmatch
+      sport: soccer
+      format: match
+      seed: 101
+      seats: A
+      robot: booster-t1
+      opponent_level: 5
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=soccer format=match seed=101）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-soccer-jointgpu-i01:
+    family: soccer_jointmatch
+    goal: 'STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service):
+      humanoid robot soccer 2 v 2 at the JOINT LEVEL '
+    robot: booster_t1
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointgpu-i01.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointgpu-i01.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointgpu-i01.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointgpu-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointgpu-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: soccer_jointmatch
+      sport: soccer
+      format: match
+      seed: 101
+      seats: A
+      robot: booster-t1
+      opponent_level: 5
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=soccer format=match seed=101）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-soccer-match-i00:
+    family: soccer_match
+    goal: 'STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service):
+      robot soccer 2 v 2, one match against the scrip'
+    robot: booster_t1
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-match-i00.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-match-i00.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-match-i00.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-match-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-match-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: soccer_match
+      sport: soccer
+      format: match
+      seed: 7
+      seats: A
+      robot: booster-t1
+      opponent_level: 2
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=soccer format=match seed=7）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-soccerssl-match-i01:
+    family: soccer_ssl_match
+    goal: 'STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service):
+      wheeled robot soccer 5 v 5 (robocup ssl divisio'
+    robot: ssl_robot
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-soccerssl-match-i01.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-soccerssl-match-i01.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-soccerssl-match-i01.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-soccerssl-match-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-soccerssl-match-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: soccer_ssl_match
+      sport: soccer_ssl
+      format: match
+      seed: 7
+      seats: A
+      robot: ssl-robot
+      opponent_level: 4
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=soccer_ssl format=match seed=7）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-tabletennis-duelrl-i01:
+    family: tabletennis_duel
+    goal: 'STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service):
+      table tennis, one duel against a built-in oppon'
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-duelrl-i01.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-duelrl-i01.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-duelrl-i01.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-duelrl-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-duelrl-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: tabletennis_duel
+      sport: tabletennis
+      format: duel
+      seed: 8
+      seats: A,B
+      robot: franka-panda
+      opponent_level: 0
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=tabletennis format=duel seed=8）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-tabletennis-match-i04:
+    family: tabletennis_match
+    goal: 'STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service):
+      table tennis, one match against the scripted op'
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: tabletennis_match
+      sport: tabletennis
+      format: match
+      seed: 34
+      seats: A
+      robot: franka-panda
+      opponent_level: 4
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=tabletennis format=match seed=34）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-tabletennis-matchlow-i01:
+    family: tabletennis_matchlow
+    goal: 'STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service):
+      table tennis, one match against the scripted op'
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-matchlow-i01.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-matchlow-i01.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-matchlow-i01.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-matchlow-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-matchlow-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: tabletennis_matchlow
+      sport: tabletennis
+      format: match
+      seed: 22
+      seats: A
+      robot: franka-panda
+      opponent_level: 1
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=tabletennis format=match seed=22）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-tabletennisg1-matchcpu-i01:
+    family: tabletennisg1_match
+    goal: 'STANDARD (Embodied Olympics, its own service inside the task; eai-standard-lockstep/1.0:
+      the world advances only while t'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: tabletennisg1_match
+      sport: tabletennis_g1
+      format: match
+      seed: 4
+      seats: A
+      robot: unitree-g1
+      opponent_level: 4
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=tabletennis_g1 format=match seed=4）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}
+  embodied-olympics-match-tabletennisg1-matchgpu-i01:
+    family: tabletennisg1_match
+    goal: 'STANDARD (Embodied Olympics, its own service inside the task; eai-standard-lockstep/1.0:
+      the world advances only while t'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_match
+    world:
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchgpu-i01.xml
+      qpos_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchgpu-i01.qpos.npy
+      qvel_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchgpu-i01.qvel.npy
+      meta_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchgpu-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchgpu-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    match:
+      family: tabletennisg1_match
+      sport: tabletennis_g1
+      format: match
+      seed: 4
+      seats: A
+      robot: unitree-g1
+      opponent_level: 4
+      protocol: eai-standard-lockstep/1.0
+    success:
+      type: match_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=match 镜像插件组合导出（sport=tabletennis_g1 format=match seed=4）；判据=对抗裁判规则（得分/发球权/击球链，随
+        Phase 2 桥接，参考 efe_judge 模式）
+    simulation_overrides: {}

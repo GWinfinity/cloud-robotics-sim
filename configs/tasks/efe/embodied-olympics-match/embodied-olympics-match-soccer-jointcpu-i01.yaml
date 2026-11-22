@@ -1,0 +1,52 @@
+# EFE 迁移编译物（embodied-olympics-match）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: soccer_jointmatch | goal: STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service): humanoid robot soccer 2 v 2 at the JOINT LEVEL 
+# fidelity: spec | notes: 世界=match 镜像插件组合导出（sport=soccer format=match seed=101）；判据=对抗裁判规则（得分/发球权/击球链，随 Phase 2 桥接，参考 efe_judge 模式）
+version: 1
+
+task:
+  name: embodied-olympics-match-soccer-jointcpu-i01
+  type: efe_olympics_match
+  robot: booster_t1
+  scene: efe_world
+  max_episode_steps: 30000
+  world:
+    mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.xml
+    qpos_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.qpos.npy
+    qvel_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.qvel.npy
+    meta_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.meta.json
+  match:
+    family: soccer_jointmatch
+    sport: soccer
+    format: match
+    seed: 101
+    seats: A
+    robot: booster-t1
+    opponent_level: 5
+    protocol: eai-standard-lockstep/1.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: match_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

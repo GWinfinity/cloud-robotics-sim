@@ -86,6 +86,7 @@ SUCCESS_TYPES = (
     "ese_verdict",
     "rfo_verdict",
     "dexhand_verdict",
+    "match_verdict",
     "all",
     "any",
     "not",
@@ -3026,6 +3027,21 @@ class DexhandVerdictCondition(SuccessCondition):
 
 
 @dataclass
+class MatchVerdictCondition(SuccessCondition):
+    """Embodied Olympics - Match verdict: the duel referee's outcome is a
+    pass. ``EfeOlympicsMatchTask`` publishes ``info['match_verdict_pass']``
+    once the match referee has judged the episode (rally scoring, serve
+    rights, hit chains, bout touches, goals); missing info is a failure
+    (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("match_verdict_pass"))
+
+
+@dataclass
 class PgSuccessCondition(SuccessCondition):
     """MuJoCo Playground verdict: the session's own ``check()`` success.
 
@@ -3536,6 +3552,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return RfoVerdictCondition()
     if success_type == "dexhand_verdict":
         return DexhandVerdictCondition()
+    if success_type == "match_verdict":
+        return MatchVerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

@@ -1,0 +1,52 @@
+# EFE 迁移编译物（embodied-olympics-match）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: tabletennis_match | goal: STANDARD (Embodied Olympics / Embodied Agent Olympics, our own service): table tennis, one match against the scripted op
+# fidelity: spec | notes: 世界=match 镜像插件组合导出（sport=tabletennis format=match seed=34）；判据=对抗裁判规则（得分/发球权/击球链，随 Phase 2 桥接，参考 efe_judge 模式）
+version: 1
+
+task:
+  name: embodied-olympics-match-tabletennis-match-i04
+  type: efe_olympics_match
+  robot: franka_panda
+  scene: efe_world
+  max_episode_steps: 30000
+  world:
+    mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.xml
+    qpos_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.qpos.npy
+    qvel_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.qvel.npy
+    meta_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.meta.json
+  match:
+    family: tabletennis_match
+    sport: tabletennis
+    format: match
+    seed: 34
+    seats: A
+    robot: franka-panda
+    opponent_level: 4
+    protocol: eai-standard-lockstep/1.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: match_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu
