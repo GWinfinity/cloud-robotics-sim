@@ -1581,6 +1581,20 @@ def _resolve_olympics(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["embodied-olympics-fun"] = _resolve_olympics
 
 
+def _resolve_dexhand(predicates: dict[str, Any]) -> dict[str, Any]:
+    """DexHandExam resolves from the composed world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import dexhand_resolver
+
+        return dexhand_resolver.resolve_suite("dexhand", load_inventory("dexhand"))
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["dexhand"] = _resolve_dexhand
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
@@ -1626,6 +1640,7 @@ def render_task_yaml(suite: str, name: str, record: dict[str, Any]) -> str:
         "ra",
         "ese",
         "olympics",
+        "dexhand",
     ):
         value = record.get(block)
         if value:

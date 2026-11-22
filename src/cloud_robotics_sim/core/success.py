@@ -85,6 +85,7 @@ SUCCESS_TYPES = (
     "ra_success",
     "ese_verdict",
     "rfo_verdict",
+    "dexhand_verdict",
     "all",
     "any",
     "not",
@@ -3010,6 +3011,21 @@ class RfoVerdictCondition(SuccessCondition):
 
 
 @dataclass
+class DexhandVerdictCondition(SuccessCondition):
+    """DexHandExam verdict: the episode's checker outcome is a pass.
+    ``EfeDexhandTask`` publishes ``info['dexhand_verdict_pass']`` once the
+    family checker has judged the episode (the mechanism rules of the
+    family's catalog entry: stacked layers, folds, cranks, insertions, all
+    under the fail-fast invariants); missing info is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("dexhand_verdict_pass"))
+
+
+@dataclass
 class PgSuccessCondition(SuccessCondition):
     """MuJoCo Playground verdict: the session's own ``check()`` success.
 
@@ -3518,6 +3534,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return EseVerdictCondition()
     if success_type == "rfo_verdict":
         return RfoVerdictCondition()
+    if success_type == "dexhand_verdict":
+        return DexhandVerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

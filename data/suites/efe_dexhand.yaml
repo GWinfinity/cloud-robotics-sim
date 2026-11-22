@@ -1,0 +1,33 @@
+# EFE dexhand 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-dexhand
+tasks:
+  - ../../configs/tasks/efe/dexhand/dexhand-assemble-hamburger-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-batter-whisk-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-bicycle-pump-stroke-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-binder-page-load-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-book-page-turn-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-boot-sole-brush-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-coffee-stir-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-drying-rack-unfold-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-envelope-letter-insert-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-essential-cube-layer-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-essential-cube-reorient-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-essential-held-joystick-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-essential-pen-regrasp-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-essential-rotary-gait-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-essential-two-object-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-fan-guard-install-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-grinder-crank-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-jar-lid-open-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-pancake-serve-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-paper-staple-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-picture-hang-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-pot-shelf-transfer-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-ram-module-install-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-remote-battery-swap-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-stool-brace-insert-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-sweep-dustpan-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-tray-glass-carry-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-usb-plug-insert-i00.yaml
+  - ../../configs/tasks/efe/dexhand/dexhand-vacuum-bin-reseat-i00.yaml

@@ -1704,6 +1704,104 @@ def _make_unitree_h1(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("unitree_h1")
 
 
+class EfeDexhandTask(EfeBaseTask):
+    """DexHandExam frozen-scene task (Sharpa Wave floating / bimanual /
+    Marvin-carried hands).
+
+    The task YAML carries the whole work scene as one ``world`` MJCF asset
+    (Sharpa Wave hand on the 6-DoF wrist stage + props at t = 0, composed
+    upstream by the pinned task-local or shared ``dexhand`` modules and
+    exported by ``tools/dexhand_worlds.py`` with the frozen
+    ``qpos``/``qvel`` start state) plus a ``dexhand`` block with the
+    family/category key and the control spec.  This task applies the
+    frozen start state at reset; the episode verdict (the family checker's
+    mechanism rules) is published as ``info['dexhand_verdict_pass']`` —
+    nop-safe (missing info is a failure) and wired to
+    :class:`DexhandVerdictCondition`.
+    """
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        dexhand: dict | None = None,
+    ):
+        super().__init__(config)
+        if world is not None and not isinstance(world, dict):
+            raise TypeError("efe_dexhand world must be a mapping or None")
+        if dexhand is not None and not isinstance(dexhand, dict):
+            raise TypeError("efe_dexhand dexhand must be a mapping or None")
+        self._world_cfg = world or {}
+        self._dexhand = dexhand or {}
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get("world")
+        if entity is None:
+            raise KeyError(
+                "efe_dexhand expects the 'world' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        return entity
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        world = self._world(scene)
+        qpos_path = self._world_cfg.get("qpos_path")
+        qvel_path = self._world_cfg.get("qvel_path")
+        if qpos_path:
+            world.set_qpos(np.load(qpos_path))
+        if qvel_path:
+            set_qvel = getattr(world, "set_qvel", None)
+            if set_qvel is not None:
+                set_qvel(np.load(qvel_path))
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._apply_frozen_state(scene)
+        info["dexhand_verdict_pass"] = False
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info["dexhand_verdict_pass"] = False
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_dexhand")
+def _make_efe_dexhand(**kwargs: Any) -> EfeDexhandTask:
+    """DexHandExam frozen-scene task with world/dexhand YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    dexhand = kwargs.pop("dexhand", None)
+    return EfeDexhandTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        dexhand=dexhand,
+    )
+
+
+@register_robot("sharpa_wave_floating")
+def _make_sharpa_wave_floating(**kwargs: Any) -> Any:
+    """Sharpa Wave hand on a floating wrist stage (DexHandExam, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("sharpa_wave_floating")
+
+
+@register_robot("sharpa_wave_floating_bimanual")
+def _make_sharpa_wave_floating_bimanual(**kwargs: Any) -> Any:
+    """Twin Sharpa Wave hands on floating wrist stages (DexHandExam, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("sharpa_wave_floating_bimanual")
+
+
+@register_robot("marvin_bimanual_sharpa_wave")
+def _make_marvin_bimanual_sharpa_wave(**kwargs: Any) -> Any:
+    """Tianji Marvin dual-arm carrying Sharpa Wave hands (DexHandExam, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("marvin_bimanual_sharpa_wave")
+
+
 class EfeRobocasaTask(EfeBaseTask):
     """RoboCasa frozen-world task.
 

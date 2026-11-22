@@ -1,0 +1,19 @@
+# DexHandExam 判据表（占位说明）。判据的唯一事实来源为各 family 的
+# checker 规则层（runtime.py 的 Session.features/status + catalog.json
+# 的 instruction 成功句：层叠对中/页面折痕/搅拌圈数/USB 插接到位等
+# 机制判定）；世界由 tools/dexhand_worlds.py 用上游模块组合导出
+# （整世界 MJCF + 冻结 qpos/qvel + meta），tools/dexhand_resolver.py
+# 生成编译 KB。判据语义见 DexhandVerdictCondition / EfeDexhandTask
+# docstring。
+source:
+  benchmark: DexHandExam
+  repo: mll-lab-nu/embodied-first-exam (tasks/dexhand)
+  ref: efe:dexhand-0.2.0 + efe:dexhand-files-0.6.0
+  simulator: mujoco
+  robot: sharpa_wave_floating / sharpa_wave_floating_bimanual /
+    marvin_bimanual_sharpa_wave
+  note: 世界导出复用上游组合器（Sharpa Wave 手资产随镜像分发，
+    Menagerie sharpa_wave Apache-2.0）；纸张壳弯曲/机制规则为运行时
+    层、不随静态导出，verdict 移植为 Phase 2，Phase 1 编译到 nop 门
+    + 引擎冒烟；paper_half_fold 因 flex equality 暂挂起（29/30 编译）
+envs: {}

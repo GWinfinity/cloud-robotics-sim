@@ -1,0 +1,1267 @@
+# 编译知识库（生成物）：--resolve 从判据表+上游模型生成；人工修正会被下次 --resolve 覆盖，
+# 持久标注请改 .predicates.yaml。
+suite: dexhand
+robot: sharpa_wave_floating
+scene: efe_world
+source:
+  benchmark: DexHandExam
+  repo: mll-lab-nu/embodied-first-exam (tasks/dexhand)
+  ref: efe:dexhand-0.2.0 + efe:dexhand-files-0.6.0
+  simulator: mujoco
+  robot: sharpa_wave_floating / sharpa_wave_floating_bimanual / marvin_bimanual_sharpa_wave
+  note: 世界=efe:dexhand 镜像内 task-local/shared 模块组合导出；判据=family checker 机制规则（verdict
+    移植随 Phase 2）
+pending_tasks:
+- dexhand-paper-half-fold-i00
+pending_reasons:
+  dexhand-paper-half-fold-i00: Genesis MJCF 解析器不支持 flex equality（paper 壳边约束），世界包已导出但引擎无法构建；待引擎支持或壳体重建模
+tasks:
+  dexhand-assemble-hamburger-i00:
+    family: assemble_hamburger
+    goal: Assemble a neatly aligned hamburger
+    robot: sharpa_wave_floating
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-assemble-hamburger-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-assemble-hamburger-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-assemble-hamburger-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-assemble-hamburger-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-assemble-hamburger-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: assemble_hamburger
+      category: food_assembly
+      title: Assemble a neatly aligned hamburger
+      hand: sharpa
+      robot: sharpa-wave-floating
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 7500
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 7500
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=assemble_hamburger
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（7500 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-batter-whisk-i00:
+    family: batter_whisk
+    goal: Whisk batter in a bowl, drain and set the whisk down
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-batter-whisk-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-batter-whisk-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-batter-whisk-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-batter-whisk-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-batter-whisk-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: batter_whisk
+      category: tool_use
+      title: Whisk batter in a bowl, drain and set the whisk down
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 4000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 4000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=batter_whisk
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（4000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-bicycle-pump-stroke-i00:
+    family: bicycle_pump_stroke
+    goal: Inflate a tire with a portable bicycle pump
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: bicycle_pump_stroke
+      category: tool_use
+      title: Inflate a tire with a portable bicycle pump
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 5000
+      difficulty: medium
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 5000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=bicycle_pump_stroke
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（5000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-binder-page-load-i00:
+    family: binder_page_load
+    goal: Load two punched pages into a ring binder
+    robot: sharpa_wave_floating
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-binder-page-load-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-binder-page-load-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-binder-page-load-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-binder-page-load-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-binder-page-load-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: binder_page_load
+      category: office_mechanism
+      title: Load two punched pages into a ring binder
+      hand: sharpa
+      robot: sharpa-wave-floating
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 6000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=binder_page_load
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（6000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-book-page-turn-i00:
+    family: book_page_turn
+    goal: Turn one page of a board book
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: book_page_turn
+      category: articulated_object_manipulation
+      title: Turn one page of a board book
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 3000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=book_page_turn
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（3000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-boot-sole-brush-i00:
+    family: boot_sole_brush
+    goal: Brush the debris off a boot sole
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-boot-sole-brush-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-boot-sole-brush-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-boot-sole-brush-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-boot-sole-brush-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-boot-sole-brush-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: boot_sole_brush
+      category: tool_use
+      title: Brush the debris off a boot sole
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 3000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=boot_sole_brush
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（3000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-coffee-stir-i00:
+    family: coffee_stir
+    goal: Stir milk into a mug of coffee with a teaspoon
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-coffee-stir-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-coffee-stir-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-coffee-stir-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-coffee-stir-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-coffee-stir-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: coffee_stir
+      category: tool_use
+      title: Stir milk into a mug of coffee with a teaspoon
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 3000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=coffee_stir
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（3000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-drying-rack-unfold-i00:
+    family: drying_rack_unfold
+    goal: Unfold a folding sweater dryer and stand it on its legs
+    robot: sharpa_wave_floating
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: drying_rack_unfold
+      category: articulated_manipulation
+      title: Unfold a folding sweater dryer and stand it on its legs
+      hand: sharpa
+      robot: sharpa-wave-floating
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 6000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=drying_rack_unfold
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（6000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-envelope-letter-insert-i00:
+    family: envelope_letter_insert
+    goal: Put a folded letter into an envelope
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-envelope-letter-insert-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-envelope-letter-insert-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-envelope-letter-insert-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-envelope-letter-insert-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-envelope-letter-insert-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: envelope_letter_insert
+      category: paper_handling
+      title: Put a folded letter into an envelope
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 6000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=envelope_letter_insert
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（6000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-essential-cube-layer-i00:
+    family: essential_cube_layer
+    goal: Free-held cube layer reversal
+    robot: sharpa_wave_floating
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-essential-cube-layer-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-essential-cube-layer-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-essential-cube-layer-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-essential-cube-layer-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-essential-cube-layer-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: essential_cube_layer
+      category: essential_articulated
+      title: Free-held cube layer reversal
+      hand: sharpa
+      robot: sharpa-wave-floating
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 7500
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 7500
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=essential_cube_layer
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（7500 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-essential-cube-reorient-i00:
+    family: essential_cube_reorient
+    goal: Fixed-wrist multi-axis marked sphere reorientation
+    robot: sharpa_wave_floating
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-essential-cube-reorient-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-essential-cube-reorient-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-essential-cube-reorient-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-essential-cube-reorient-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-essential-cube-reorient-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: essential_cube_reorient
+      category: in_hand
+      title: Fixed-wrist multi-axis marked sphere reorientation
+      hand: sharpa
+      robot: sharpa-wave-floating
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 7500
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 7500
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=essential_cube_reorient
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（7500 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-essential-held-joystick-i00:
+    family: essential_held_joystick
+    goal: Held Joy-Con thumbstick sequence
+    robot: sharpa_wave_floating
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-essential-held-joystick-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-essential-held-joystick-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-essential-held-joystick-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-essential-held-joystick-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-essential-held-joystick-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: essential_held_joystick
+      category: essential_articulated
+      title: Held Joy-Con thumbstick sequence
+      hand: sharpa
+      robot: sharpa-wave-floating
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 7500
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 7500
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=essential_held_joystick
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（7500 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-essential-pen-regrasp-i00:
+    family: essential_pen_regrasp
+    goal: Paper Mate palm-to-tripod pen regrasp
+    robot: sharpa_wave_floating
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: essential_pen_regrasp
+      category: in_hand
+      title: Paper Mate palm-to-tripod pen regrasp
+      hand: sharpa
+      robot: sharpa-wave-floating
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 7500
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 7500
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=essential_pen_regrasp
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（7500 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-essential-rotary-gait-i00:
+    family: essential_rotary_gait
+    goal: Multi-turn encoder knob with fixed-wrist finger gait
+    robot: sharpa_wave_floating
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-essential-rotary-gait-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-essential-rotary-gait-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-essential-rotary-gait-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-essential-rotary-gait-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-essential-rotary-gait-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: essential_rotary_gait
+      category: finger_gaiting
+      title: Multi-turn encoder knob with fixed-wrist finger gait
+      hand: sharpa
+      robot: sharpa-wave-floating
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 7500
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 7500
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=essential_rotary_gait
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（7500 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-essential-two-object-i00:
+    family: essential_two_object
+    goal: Independent walnut rotation and selective release
+    robot: sharpa_wave_floating
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-essential-two-object-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-essential-two-object-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-essential-two-object-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-essential-two-object-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-essential-two-object-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: essential_two_object
+      category: multi_object
+      title: Independent walnut rotation and selective release
+      hand: sharpa
+      robot: sharpa-wave-floating
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 7500
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 7500
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=essential_two_object
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（7500 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-fan-guard-install-i00:
+    family: fan_guard_install
+    goal: Install a desk fan front guard
+    robot: sharpa_wave_floating
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-fan-guard-install-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-fan-guard-install-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-fan-guard-install-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-fan-guard-install-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-fan-guard-install-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: fan_guard_install
+      category: assembly
+      title: Install a desk fan front guard
+      hand: sharpa
+      robot: sharpa-wave-floating
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 6000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=fan_guard_install
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（6000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-grinder-crank-i00:
+    family: grinder_crank
+    goal: Operate a manual coffee grinder
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-grinder-crank-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-grinder-crank-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-grinder-crank-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-grinder-crank-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-grinder-crank-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: grinder_crank
+      category: tool_mechanism
+      title: Operate a manual coffee grinder
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 3000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=grinder_crank
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（3000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-jar-lid-open-i00:
+    family: jar_lid_open
+    goal: Open a jam jar and set the lid aside
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-jar-lid-open-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-jar-lid-open-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-jar-lid-open-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-jar-lid-open-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-jar-lid-open-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: jar_lid_open
+      category: articulated_manipulation
+      title: Open a jam jar and set the lid aside
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 3000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=jar_lid_open
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（3000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-pancake-serve-i00:
+    family: pancake_serve
+    goal: Serve a pancake from a frying pan with a spatula
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-pancake-serve-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-pancake-serve-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-pancake-serve-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-pancake-serve-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-pancake-serve-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: pancake_serve
+      category: tool_use
+      title: Serve a pancake from a frying pan with a spatula
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.001
+      max_steps: 3000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=pancake_serve
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（3000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-paper-staple-i00:
+    family: paper_staple
+    goal: Align and staple three paper sheets
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-paper-staple-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-paper-staple-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-paper-staple-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-paper-staple-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-paper-staple-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: paper_staple
+      category: office_tools
+      title: Align and staple three paper sheets
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 6000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=paper_staple
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（6000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-picture-hang-i00:
+    family: picture_hang
+    goal: Hang a large picture on two wall hooks
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-picture-hang-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-picture-hang-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-picture-hang-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-picture-hang-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-picture-hang-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: picture_hang
+      category: bimanual-manipulation
+      title: Hang a large picture on two wall hooks
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 3000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=picture_hang
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（3000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-pot-shelf-transfer-i00:
+    family: pot_shelf_transfer
+    goal: Place a two-handle pot into a shelf
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: pot_shelf_transfer
+      category: bimanual_transport
+      title: Place a two-handle pot into a shelf
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 30000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 30000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=pot_shelf_transfer
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（30000 控制步，随 Phase 2
+        移植）
+    simulation_overrides: {}
+  dexhand-ram-module-install-i00:
+    family: ram_module_install
+    goal: Install a desktop DDR4 RAM module
+    robot: sharpa_wave_floating
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-ram-module-install-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-ram-module-install-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-ram-module-install-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-ram-module-install-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-ram-module-install-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: ram_module_install
+      category: assembly
+      title: Install a desktop DDR4 RAM module
+      hand: sharpa
+      robot: sharpa-wave-floating
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 3000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=ram_module_install
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（3000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-remote-battery-swap-i00:
+    family: remote_battery_swap
+    goal: Replace the battery of a TV remote
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-remote-battery-swap-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-remote-battery-swap-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-remote-battery-swap-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-remote-battery-swap-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-remote-battery-swap-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: remote_battery_swap
+      category: articulated_assembly
+      title: Replace the battery of a TV remote
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 6000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=remote_battery_swap
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（6000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-stool-brace-insert-i00:
+    family: stool_brace_insert
+    goal: Assemble a wooden stool cross brace
+    robot: sharpa_wave_floating
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-stool-brace-insert-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-stool-brace-insert-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-stool-brace-insert-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-stool-brace-insert-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-stool-brace-insert-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: stool_brace_insert
+      category: furniture_assembly
+      title: Assemble a wooden stool cross brace
+      hand: sharpa
+      robot: sharpa-wave-floating
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 6000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=stool_brace_insert
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（6000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-sweep-dustpan-i00:
+    family: sweep_dustpan
+    goal: Sweep debris into a held dustpan
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-sweep-dustpan-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-sweep-dustpan-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-sweep-dustpan-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-sweep-dustpan-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-sweep-dustpan-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: sweep_dustpan
+      category: tool_use
+      title: Sweep debris into a held dustpan
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.0005
+      max_steps: 160000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 160000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=sweep_dustpan
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（160000 控制步，随 Phase 2
+        移植）
+    simulation_overrides: {}
+  dexhand-tray-glass-carry-i00:
+    family: tray_glass_carry
+    goal: Carry a tray with two filled glasses around a bottle to the other counter
+    robot: sharpa_wave_floating_bimanual
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-tray-glass-carry-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-tray-glass-carry-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-tray-glass-carry-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-tray-glass-carry-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-tray-glass-carry-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: tray_glass_carry
+      category: bimanual_transport
+      title: Carry a tray with two filled glasses around a bottle to the other counter
+      hand: sharpa
+      robot: sharpa-wave-floating-bimanual
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 3000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=tray_glass_carry
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（3000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-usb-plug-insert-i00:
+    family: usb_plug_insert
+    goal: Plug a USB cable into a hub port
+    robot: marvin_bimanual_sharpa_wave
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-usb-plug-insert-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-usb-plug-insert-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-usb-plug-insert-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-usb-plug-insert-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-usb-plug-insert-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: usb_plug_insert
+      category: connector_insertion
+      title: Plug a USB cable into a hub port
+      hand: sharpa
+      robot: marvin-bimanual-sharpa-wave
+      control_dt: 0.02
+      physics_dt: 0.002
+      max_steps: 3000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=usb_plug_insert
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（3000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}
+  dexhand-vacuum-bin-reseat-i00:
+    family: vacuum_bin_reseat
+    goal: Remove and reinstall a vacuum dust bin
+    robot: sharpa_wave_floating_bimanual
+    scene: efe_world
+    task_type: efe_dexhand
+    world:
+      mjcf_path: assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.xml
+      qpos_path: assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.qpos.npy
+      qvel_path: assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.qvel.npy
+      meta_path: assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    dexhand:
+      family: vacuum_bin_reseat
+      category: household_maintenance
+      title: Remove and reinstall a vacuum dust bin
+      hand: sharpa
+      robot: sharpa-wave-floating-bimanual
+      control_dt: 0.02
+      physics_dt: 0.001
+      max_steps: 3000
+      difficulty: hard
+    success:
+      type: dexhand_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=vacuum_bin_reseat
+        hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（3000 控制步，随 Phase 2 移植）
+    simulation_overrides: {}

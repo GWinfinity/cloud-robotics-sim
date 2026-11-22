@@ -1,0 +1,53 @@
+# EFE 迁移编译物（dexhand）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: book_page_turn | goal: Turn one page of a board book
+# fidelity: spec | notes: 世界=dexhand efe:dexhand-0.2.0+efe:dexhand-files-0.6.0 组合场景导出（family=book_page_turn hand=sharpa control_dt=20 ms）；判据=family checker 的机制规则（3000 控制步，随 Phase 2 移植）
+version: 1
+
+task:
+  name: dexhand-book-page-turn-i00
+  type: efe_dexhand
+  robot: marvin_bimanual_sharpa_wave
+  scene: efe_world
+  max_episode_steps: 3000
+  world:
+    mjcf_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.xml
+    qpos_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.qpos.npy
+    qvel_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.qvel.npy
+    meta_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.meta.json
+  dexhand:
+    family: book_page_turn
+    category: articulated_object_manipulation
+    title: Turn one page of a board book
+    hand: sharpa
+    robot: marvin-bimanual-sharpa-wave
+    control_dt: 0.02
+    physics_dt: 0.002
+    max_steps: 3000
+    difficulty: hard
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: dexhand_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu
