@@ -14,6 +14,8 @@ task:
     qpos_path: assets/dexhand/worlds/dexhand-grinder-crank-i00.qpos.npy
     qvel_path: assets/dexhand/worlds/dexhand-grinder-crank-i00.qvel.npy
     meta_path: assets/dexhand/worlds/dexhand-grinder-crank-i00.meta.json
+    sim_dir: data/efe/upstream/tasks/dexhand/dexhand-grinder-crank-i00-standard/environment/sim
+    instance: data/efe/upstream/tasks/dexhand/dexhand-grinder-crank-i00-standard/environment/sim/instance.json
   dexhand:
     family: grinder_crank
     category: tool_mechanism

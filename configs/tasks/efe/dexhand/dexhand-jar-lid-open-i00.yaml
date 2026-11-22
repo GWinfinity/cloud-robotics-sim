@@ -14,6 +14,8 @@ task:
     qpos_path: assets/dexhand/worlds/dexhand-jar-lid-open-i00.qpos.npy
     qvel_path: assets/dexhand/worlds/dexhand-jar-lid-open-i00.qvel.npy
     meta_path: assets/dexhand/worlds/dexhand-jar-lid-open-i00.meta.json
+    sim_dir: data/efe/upstream/tasks/dexhand/dexhand-jar-lid-open-i00-standard/environment/sim
+    instance: data/efe/upstream/tasks/dexhand/dexhand-jar-lid-open-i00-standard/environment/sim/instance.json
   dexhand:
     family: jar_lid_open
     category: articulated_manipulation

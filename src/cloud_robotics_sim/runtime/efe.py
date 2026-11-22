@@ -1782,7 +1782,12 @@ class EfeDexhandTask(EfeBaseTask):
     frozen start state at reset; the episode verdict (the family checker's
     mechanism rules) is published as ``info['dexhand_verdict_pass']`` —
     nop-safe (missing info is a failure) and wired to
-    :class:`DexhandVerdictCondition`.
+    :class:`DexhandVerdictCondition`.  Phase 2: with
+    ``CLOUD_ROBOTICS_SIM_EFE_JUDGE=1`` and the local ``.dhxvenv`` mirror,
+    the episode's actions (the upstream actuator rows) stream to the
+    genuine family checker in a pinned-venv subprocess
+    (:mod:`cloud_robotics_sim.runtime.efe_judge`) and the published
+    verdict is the official replay semantics.
     """
 
     def __init__(
@@ -1798,6 +1803,48 @@ class EfeDexhandTask(EfeBaseTask):
             raise TypeError("efe_dexhand dexhand must be a mapping or None")
         self._world_cfg = world or {}
         self._dexhand = dexhand or {}
+        self._judge: Any = None
+        self._rows: list[np.ndarray] = []
+
+    def _open_judge(self) -> Any:
+        """Phase 2 checker bridge; opt-in, degrades to nop-safe silently."""
+        from cloud_robotics_sim.runtime.efe_judge import (  # noqa: PLC0415
+            DexhandJudgeBridge,
+            judge_enabled,
+        )
+
+        sim_dir = self._world_cfg.get("sim_dir")
+        instance = self._world_cfg.get("instance")
+        if not (judge_enabled() and sim_dir and instance):
+            return None
+        try:
+            return DexhandJudgeBridge(
+                str(_REPO_ROOT / sim_dir), str(_REPO_ROOT / instance)
+            )
+        except Exception:  # noqa: BLE001 -- degrade to nop-safe
+            return None
+
+    def _drain_judge(self, info: dict, terminated: bool, truncated: bool) -> dict:
+        """Stream buffered rows to the checker; publish its verdict when done."""
+        if self._judge is None:
+            return info
+        if self._rows:
+            batch, self._rows = self._rows, []
+            try:
+                result = self._judge.step_rows(np.asarray(batch, dtype=float))
+            except Exception:  # noqa: BLE001 -- judge must not sink the episode
+                info["dexhand_verdict_pass"] = False
+                return info
+            if result.get("done"):
+                info["dexhand_verdict_pass"] = bool(result.get("success"))
+                self._judge.close()
+                self._judge = None
+                return info
+        if terminated or truncated:
+            info["dexhand_verdict_pass"] = False
+            self._judge.close()
+            self._judge = None
+        return info
 
     def _world(self, scene: Any) -> Any:
         entities = getattr(scene, "entities", None) or {}
@@ -1824,11 +1871,17 @@ class EfeDexhandTask(EfeBaseTask):
         info = super().reset(scene, robot, seed)
         self._apply_frozen_state(scene)
         info["dexhand_verdict_pass"] = False
+        self._rows = []
+        self._judge = self._open_judge()
         return info
 
     def step(self, scene: Any, robot: Any, action: np.ndarray):
         reward, terminated, truncated, info = super().step(scene, robot, action)
-        info["dexhand_verdict_pass"] = False
+        if self._judge is not None:
+            self._rows.append(np.asarray(action, dtype=float).reshape(-1))
+            info = self._drain_judge(info, terminated, truncated)
+        else:
+            info["dexhand_verdict_pass"] = False
         return reward, terminated, truncated, info
 
 

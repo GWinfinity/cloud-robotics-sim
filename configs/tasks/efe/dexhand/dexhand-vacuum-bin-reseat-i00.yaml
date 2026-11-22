@@ -14,6 +14,8 @@ task:
     qpos_path: assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.qpos.npy
     qvel_path: assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.qvel.npy
     meta_path: assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.meta.json
+    sim_dir: data/efe/upstream/tasks/dexhand/dexhand-vacuum-bin-reseat-i00-standard/environment/sim
+    instance: data/efe/upstream/tasks/dexhand/dexhand-vacuum-bin-reseat-i00-standard/environment/sim/instance.json
   dexhand:
     family: vacuum_bin_reseat
     category: household_maintenance

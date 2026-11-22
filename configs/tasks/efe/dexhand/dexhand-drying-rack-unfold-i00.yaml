@@ -14,6 +14,8 @@ task:
     qpos_path: assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.qpos.npy
     qvel_path: assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.qvel.npy
     meta_path: assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.meta.json
+    sim_dir: data/efe/upstream/tasks/dexhand/dexhand-drying-rack-unfold-i00-standard/environment/sim
+    instance: data/efe/upstream/tasks/dexhand/dexhand-drying-rack-unfold-i00-standard/environment/sim/instance.json
   dexhand:
     family: drying_rack_unfold
     category: articulated_manipulation

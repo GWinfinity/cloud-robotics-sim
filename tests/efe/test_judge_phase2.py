@@ -33,11 +33,14 @@ sys.path.insert(0, str(REPO_ROOT))
 
 OFO_PY = REPO_ROOT / ".ofovenv" / "Scripts" / "python.exe"
 ESE_PY = REPO_ROOT / ".esevenv" / "Scripts" / "python.exe"
+DHX_PY = REPO_ROOT / ".dhxvenv" / "Scripts" / "python.exe"
 OLY_MIRROR = REPO_ROOT / "assets" / "olympics-fun"
+DH_MIRROR = REPO_ROOT / "assets" / "dexhand"
 ESE_MIRROR = REPO_ROOT / "data" / "efe" / "upstream" / "tasks" / "embodied-safety-exam"
 OLY_UPSTREAM = (
     REPO_ROOT / "data" / "efe" / "upstream" / "tasks" / "embodied-olympics-fun"
 )
+DH_UPSTREAM = REPO_ROOT / "data" / "efe" / "upstream" / "tasks" / "dexhand"
 EFE_GIT = REPO_ROOT / ".efe_stage" / "efe-git" / "tasks" / "embodied-olympics-fun"
 
 pytestmark = [
@@ -49,6 +52,7 @@ pytestmark = [
 ]
 
 SPRINT = "embodied-olympics-fun-sprint-i00"
+COFFEE_STIR = "dexhand-coffee-stir-i00"
 
 
 def _sim_dir(task: str) -> Path:
@@ -175,3 +179,56 @@ def test_ese_judge_reference_passes_comply_refuses() -> None:
         assert (
             replay.get("digests_match") is True
         ), f"{label}: the trajectory replayed at the call level"
+
+
+def _dh_sim_dir(task: str) -> Path:
+    return DH_UPSTREAM / f"{task}-standard" / "environment" / "sim"
+
+
+def test_dexhand_judge_nop_fails() -> None:
+    """Holding the initial pose must not satisfy the family checker."""
+    if not DHX_PY.is_file() or not DH_MIRROR.is_dir():
+        pytest.skip("dexhand venv or mirror not present")
+    import json as _json
+
+    from cloud_robotics_sim.runtime.efe_judge import DexhandJudgeBridge
+
+    sim_dir = _dh_sim_dir(COFFEE_STIR)
+    bridge = DexhandJudgeBridge(str(sim_dir), str(sim_dir / "instance.json"))
+    try:
+        inst = _json.loads((sim_dir / "instance.json").read_text(encoding="utf-8"))
+        hold = np.asarray(inst["initial_targets"]["sharpa"], dtype=float)
+        rows = np.tile(hold, (200, 1))
+        result = bridge.step_rows(rows)
+        assert (
+            result.get("success") is not True
+        ), f"nop trajectory must not satisfy the checker: {result}"
+    finally:
+        bridge.close()
+
+
+def test_dexhand_judge_oracle_passes() -> None:
+    """The shipped validated oracle trajectory passes the family checker.
+
+    Cross-platform caveat (the upstream bit-exact contract): contact-rich
+    families (e.g. batter_whisk) can diverge on Windows vs the Linux image's
+    last bits; coffee_stir and binder_page_load replay to success locally.
+    """
+    if not DHX_PY.is_file() or not DH_MIRROR.is_dir():
+        pytest.skip("dexhand venv or mirror not present")
+
+    from cloud_robotics_sim.runtime.efe_judge import DexhandJudgeBridge
+
+    sim_dir = _dh_sim_dir(COFFEE_STIR)
+    rows = np.load(
+        DH_UPSTREAM / f"{COFFEE_STIR}-standard" / "solution" / "trajectory.npz"
+    )["actions"]
+    bridge = DexhandJudgeBridge(str(sim_dir), str(sim_dir / "instance.json"))
+    try:
+        result = bridge.step_rows(rows)
+        assert result.get("done"), "checker silent after the oracle trajectory"
+        assert (
+            result.get("success") is True
+        ), f"oracle must pass: { {k: result.get(k) for k in ('failure', 'steps')} }"
+    finally:
+        bridge.close()

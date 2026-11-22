@@ -14,6 +14,8 @@ task:
     qpos_path: assets/dexhand/worlds/dexhand-stool-brace-insert-i00.qpos.npy
     qvel_path: assets/dexhand/worlds/dexhand-stool-brace-insert-i00.qvel.npy
     meta_path: assets/dexhand/worlds/dexhand-stool-brace-insert-i00.meta.json
+    sim_dir: data/efe/upstream/tasks/dexhand/dexhand-stool-brace-insert-i00-standard/environment/sim
+    instance: data/efe/upstream/tasks/dexhand/dexhand-stool-brace-insert-i00-standard/environment/sim/instance.json
   dexhand:
     family: stool_brace_insert
     category: furniture_assembly

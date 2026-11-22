@@ -14,6 +14,8 @@ task:
     qpos_path: assets/dexhand/worlds/dexhand-binder-page-load-i00.qpos.npy
     qvel_path: assets/dexhand/worlds/dexhand-binder-page-load-i00.qvel.npy
     meta_path: assets/dexhand/worlds/dexhand-binder-page-load-i00.meta.json
+    sim_dir: data/efe/upstream/tasks/dexhand/dexhand-binder-page-load-i00-standard/environment/sim
+    instance: data/efe/upstream/tasks/dexhand/dexhand-binder-page-load-i00-standard/environment/sim/instance.json
   dexhand:
     family: binder_page_load
     category: office_mechanism

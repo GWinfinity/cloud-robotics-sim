@@ -27,6 +27,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-assemble-hamburger-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-assemble-hamburger-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-assemble-hamburger-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-assemble-hamburger-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-assemble-hamburger-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -70,6 +72,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-batter-whisk-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-batter-whisk-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-batter-whisk-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-batter-whisk-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-batter-whisk-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -113,6 +117,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-bicycle-pump-stroke-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-bicycle-pump-stroke-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -156,6 +162,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-binder-page-load-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-binder-page-load-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-binder-page-load-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-binder-page-load-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-binder-page-load-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -199,6 +207,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-book-page-turn-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-book-page-turn-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-book-page-turn-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -242,6 +252,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-boot-sole-brush-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-boot-sole-brush-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-boot-sole-brush-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-boot-sole-brush-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-boot-sole-brush-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -285,6 +297,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-coffee-stir-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-coffee-stir-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-coffee-stir-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-coffee-stir-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-coffee-stir-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -328,6 +342,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-drying-rack-unfold-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-drying-rack-unfold-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -371,6 +387,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-envelope-letter-insert-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-envelope-letter-insert-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-envelope-letter-insert-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-envelope-letter-insert-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-envelope-letter-insert-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -414,6 +432,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-essential-cube-layer-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-essential-cube-layer-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-essential-cube-layer-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-essential-cube-layer-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-essential-cube-layer-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -457,6 +477,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-essential-cube-reorient-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-essential-cube-reorient-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-essential-cube-reorient-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-essential-cube-reorient-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-essential-cube-reorient-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -500,6 +522,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-essential-held-joystick-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-essential-held-joystick-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-essential-held-joystick-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-essential-held-joystick-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-essential-held-joystick-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -543,6 +567,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-essential-pen-regrasp-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-essential-pen-regrasp-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -586,6 +612,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-essential-rotary-gait-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-essential-rotary-gait-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-essential-rotary-gait-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-essential-rotary-gait-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-essential-rotary-gait-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -629,6 +657,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-essential-two-object-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-essential-two-object-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-essential-two-object-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-essential-two-object-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-essential-two-object-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -672,6 +702,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-fan-guard-install-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-fan-guard-install-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-fan-guard-install-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-fan-guard-install-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-fan-guard-install-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -715,6 +747,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-grinder-crank-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-grinder-crank-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-grinder-crank-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-grinder-crank-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-grinder-crank-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -758,6 +792,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-jar-lid-open-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-jar-lid-open-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-jar-lid-open-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-jar-lid-open-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-jar-lid-open-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -801,6 +837,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-pancake-serve-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-pancake-serve-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-pancake-serve-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-pancake-serve-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-pancake-serve-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -844,6 +882,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-paper-staple-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-paper-staple-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-paper-staple-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-paper-staple-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-paper-staple-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -887,6 +927,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-picture-hang-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-picture-hang-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-picture-hang-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-picture-hang-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-picture-hang-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -930,6 +972,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-pot-shelf-transfer-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-pot-shelf-transfer-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -974,6 +1018,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-ram-module-install-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-ram-module-install-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-ram-module-install-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-ram-module-install-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-ram-module-install-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1017,6 +1063,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-remote-battery-swap-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-remote-battery-swap-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-remote-battery-swap-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-remote-battery-swap-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-remote-battery-swap-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1060,6 +1108,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-stool-brace-insert-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-stool-brace-insert-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-stool-brace-insert-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-stool-brace-insert-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-stool-brace-insert-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1103,6 +1153,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-sweep-dustpan-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-sweep-dustpan-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-sweep-dustpan-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-sweep-dustpan-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-sweep-dustpan-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1147,6 +1199,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-tray-glass-carry-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-tray-glass-carry-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-tray-glass-carry-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-tray-glass-carry-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-tray-glass-carry-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1190,6 +1244,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-usb-plug-insert-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-usb-plug-insert-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-usb-plug-insert-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-usb-plug-insert-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-usb-plug-insert-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1233,6 +1289,8 @@ tasks:
       qpos_path: assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.qpos.npy
       qvel_path: assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.qvel.npy
       meta_path: assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/dexhand/dexhand-vacuum-bin-reseat-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/dexhand/dexhand-vacuum-bin-reseat-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf

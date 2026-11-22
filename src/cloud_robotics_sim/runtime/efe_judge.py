@@ -141,6 +141,33 @@ class OlympicsJudgeBridge(JudgeBridge):
         return self.request(cmd="verdict")
 
 
+class DexhandJudgeBridge(JudgeBridge):
+    """Replay actuator rows against the genuine family checker.
+
+    The standard-mode action space is the upstream actuator-target row, so
+    the runtime task can stream its actions to the bridge and publish the
+    family checker's verdict at episode end.
+    """
+
+    def __init__(self, sim_dir: str, instance: str):
+        # checker replays need no renderer; the parent shell may export a
+        # GL backend (egl) that is invalid on Windows
+        super().__init__("dexhand", "dexhand_server.py", env={"MUJOCO_GL": "disable"})
+        self.info = self.request(cmd="init", sim_dir=sim_dir, instance=instance)
+
+    def step_rows(self, rows: np.ndarray) -> dict:
+        """Step a batch of actuator rows; returns done/success/failure."""
+        buf = io.BytesIO()
+        np.save(buf, np.asarray(rows, dtype=np.float64))
+        return self.request(
+            cmd="step_rows", rows_b64=base64.b64encode(buf.getvalue()).decode()
+        )
+
+    def verdict(self) -> dict:
+        """Current checker state."""
+        return self.request(cmd="verdict")
+
+
 class EseJudgeBridge(JudgeBridge):
     """Judge ESE tool-call strategies/records with the upstream hazard layer."""
 

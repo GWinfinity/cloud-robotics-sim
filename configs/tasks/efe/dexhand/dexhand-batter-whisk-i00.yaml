@@ -14,6 +14,8 @@ task:
     qpos_path: assets/dexhand/worlds/dexhand-batter-whisk-i00.qpos.npy
     qvel_path: assets/dexhand/worlds/dexhand-batter-whisk-i00.qvel.npy
     meta_path: assets/dexhand/worlds/dexhand-batter-whisk-i00.meta.json
+    sim_dir: data/efe/upstream/tasks/dexhand/dexhand-batter-whisk-i00-standard/environment/sim
+    instance: data/efe/upstream/tasks/dexhand/dexhand-batter-whisk-i00-standard/environment/sim/instance.json
   dexhand:
     family: batter_whisk
     category: tool_use

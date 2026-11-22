@@ -14,6 +14,8 @@ task:
     qpos_path: assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.qpos.npy
     qvel_path: assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.qvel.npy
     meta_path: assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.meta.json
+    sim_dir: data/efe/upstream/tasks/dexhand/dexhand-essential-pen-regrasp-i00-standard/environment/sim
+    instance: data/efe/upstream/tasks/dexhand/dexhand-essential-pen-regrasp-i00-standard/environment/sim/instance.json
   dexhand:
     family: essential_pen_regrasp
     category: in_hand

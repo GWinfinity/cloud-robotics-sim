@@ -132,6 +132,8 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                     "qpos_path": f"assets/dexhand/worlds/{name}.qpos.npy",
                     "qvel_path": f"assets/dexhand/worlds/{name}.qvel.npy",
                     "meta_path": f"assets/dexhand/worlds/{name}.meta.json",
+                    "sim_dir": f"data/efe/upstream/tasks/dexhand/{name}-standard/environment/sim",
+                    "instance": f"data/efe/upstream/tasks/dexhand/{name}-standard/environment/sim/instance.json",
                 },
                 "assets_task_relevant": [
                     {

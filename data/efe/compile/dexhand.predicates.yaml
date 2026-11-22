@@ -14,6 +14,12 @@ source:
     marvin_bimanual_sharpa_wave
   note: 世界导出复用上游组合器（Sharpa Wave 手资产随镜像分发，
     Menagerie sharpa_wave Apache-2.0）；纸张壳弯曲/机制规则为运行时
-    层、不随静态导出，verdict 移植为 Phase 2，Phase 1 编译到 nop 门
-    + 引擎冒烟；paper_half_fold 因 flex equality 暂挂起（29/30 编译）
+    层、不随静态导出，Phase 1 编译到 nop 门 + 引擎冒烟；
+    paper_half_fold 因 flex equality 暂挂起（29/30 编译）；
+    Phase 2（2026-11-22）：tools/efe_judge/dexhand_server.py 在钉版
+    .dhxvenv 内原样驱动 family Session.step——动作空间即上游 actuator
+    行，运行时任务经 efe_judge 桥换真 checker 裁定（opt-in
+    CLOUD_ROBOTICS_SIM_EFE_JUDGE=1）；coffee_stir/binder_page_load 的
+    已验轨迹本机重放通过（跨平台位差 caveat：batter_whisk 等接触富
+    任务以评分镜像的位级重放为准）
 envs: {}

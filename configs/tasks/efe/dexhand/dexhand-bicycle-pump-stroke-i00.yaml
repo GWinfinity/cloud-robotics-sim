@@ -14,6 +14,8 @@ task:
     qpos_path: assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.qpos.npy
     qvel_path: assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.qvel.npy
     meta_path: assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.meta.json
+    sim_dir: data/efe/upstream/tasks/dexhand/dexhand-bicycle-pump-stroke-i00-standard/environment/sim
+    instance: data/efe/upstream/tasks/dexhand/dexhand-bicycle-pump-stroke-i00-standard/environment/sim/instance.json
   dexhand:
     family: bicycle_pump_stroke
     category: tool_use
