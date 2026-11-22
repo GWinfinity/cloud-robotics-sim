@@ -1,0 +1,104 @@
+name: EFE asset packs
+
+# Optional job: pull published EFE asset packs from the Tencent COS cache and
+# run the asset-dependent gates for real.  The default CI (ci.yml) skips
+# asset-mirror tests; this workflow turns them into real checks.  Packs are
+# published with tools/pack_suite_assets.py --suite <s> --upload (needs the
+# COS secrets below).  Engine smoke tests are pytest-slow and opt-in.
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'EFE suite to fetch and test (or "all")'
+        required: true
+        default: 'kinder'
+        type: string
+      engine_smoke:
+        description: 'Also run the Genesis engine smoke tests (slow)'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  fetch-and-test:
+    name: Fetch packs and run EFE gates (${{ inputs.suite }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      # Same display contract as ci.yml: pyglet uses X11/GLX under xvfb-run.
+      PYGLET_SHADOW_WINDOW: '0'
+      COS_SECRET_ID: ${{ secrets.COS_SECRET_ID }}
+      COS_SECRET_KEY: ${{ secrets.COS_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev libglu1-mesa libglib2.0-0 libsm6 libxext6 libxrender-dev libgomp1 xvfb
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          GENESIS_VER=$(grep -oP '(?<=genesis-world==)[0-9.]+' pyproject.toml | head -n1)
+          test -n "$GENESIS_VER" || { echo 'genesis-world pin not found in pyproject.toml'; exit 1; }
+          pip install --no-cache-dir "genesis-world==${GENESIS_VER}"
+          pip install --no-cache-dir -e ".[dev]"
+
+      - name: Fetch asset packs (idempotent)
+        run: |
+          if [ "${{ inputs.suite }}" = "all" ]; then
+            python tools/fetch_suite_assets.py --all-efe
+          else
+            python tools/fetch_suite_assets.py --suite "${{ inputs.suite }}"
+          fi
+
+      - name: Compiled-config + nop gates
+        run: xvfb-run -a pytest tests/efe -m "not slow" -q --tb=short
+
+      - name: Engine smoke (slow, opt-in)
+        if: ${{ inputs.engine_smoke }}
+        run: |
+          if [ "${{ inputs.suite }}" = "all" ]; then
+            xvfb-run -a pytest tests/efe -m "slow" -q --tb=short
+            exit 0
+          fi
+          case "${{ inputs.suite }}" in
+            abc-sim) files="test_abc_smoke.py" ;;
+            dexhand) files="test_dexhand_smoke.py" ;;
+            dexjoco) files="test_djx_smoke.py" ;;
+            dextoolbench) files="test_dtb_smoke.py" ;;
+            embodied-olympics-fun) files="test_olympics_smoke.py" ;;
+            embodied-olympics-match) files="test_match_smoke.py" ;;
+            embodied-safety-exam) files="test_ese_smoke.py" ;;
+            humanoidbench) files="test_hb_smoke.py test_hb_unit.py test_hb_unit2.py" ;;
+            kinder) files="test_kinder_smoke.py" ;;
+            libero-max) files="test_liberomax_smoke.py test_liberomax_event.py" ;;
+            metaworldplus) files="test_metaworldplus_smoke.py" ;;
+            mujoco-playground) files="test_pg_smoke.py test_pg_unit.py" ;;
+            roboarc) files="test_ra_smoke.py test_ra_unit.py" ;;
+            robocasa|robocasa365|robocasa-gr1) files="test_robocasa_smoke.py" ;;
+            robowits) files="test_rw_smoke.py test_rw_unit.py" ;;
+            vlabench) files="test_vlabench_smoke.py" ;;
+            *) echo "no engine smoke mapping for suite ${{ inputs.suite }}"; exit 1 ;;
+          esac
+          args=""
+          for f in $files; do args="$args tests/efe/$f"; done
+          xvfb-run -a pytest $args -q --tb=short

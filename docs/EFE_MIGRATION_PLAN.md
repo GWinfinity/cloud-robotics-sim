@@ -55,6 +55,29 @@ tools/build_efe_registry.py     # 合并 + 校验；--check 为 CI 门
 （上游 task.toml 解析）↔ 论文总数常量（内嵌 build 工具）。任何一层漂移
 `--check` 即失败；机器人必须登记 `robots.yaml` 来源才能通过结构校验。
 
+### 3.1 资产包缓存层（COS）
+
+编译任务引用的世界包（MJCF + 冻结 qpos/qvel + meta，整套约 7GB）不进
+git，由 COS 上的带哈希包缓存承载：
+
+```
+tools/pack_suite_assets.py    # assets/<unit>/ -> .efe_stage/packs/*.tar.zst
+                              #   + data/efe/packs/efe_<unit>.manifest.json（入库）
+                              #   --upload 发布到 COS（需 COS_SECRET_ID/COS_SECRET_KEY）
+tools/fetch_suite_assets.py   # 幂等拉回：本地校验 -> 签名下载 -> 解包 -> 复验
+data/efe/packs/*.manifest.json  # 锚：全文件 sha256 + tar 包 sha256（入库）
+.github/workflows/efe-assets.yml  # 手动 job：拉包后把 nop 门跑成真实检查
+```
+
+- 套件→资产单元映射在 `tools/efe_packs.py:SUITE_UNITS`（三条 RoboCasa
+  线共享 `assets/robocasa/`，不重复打包）。
+- COS 桶 `genesisrobo-1257061265.cos.ap-singapore`；上传/下载走 COS XML
+  API 签名（stdlib 实现，无新依赖）。公开读桶也可匿名下载。
+- 上游镜像仍是事实源；包是 `assets/<unit>/` 的可复现快照，manifest
+  入库保证任何 checkout 知道自己缺什么、已有的完不完整。
+- CI 默认门（ci.yml）无资产照常 skip；`efe-assets.yml` 用 secret 拉包后
+  nop 门变真门，引擎冒烟（slow）按需开关。
+
 ## 4. 分层迁移策略
 
 按**源后端 → Genesis 可行路径**分五层（记录在每条 `project.tier`）：
