@@ -1565,6 +1565,22 @@ def _resolve_ese(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["embodied-safety-exam"] = _resolve_ese
 
 
+def _resolve_olympics(predicates: dict[str, Any]) -> dict[str, Any]:
+    """Embodied Olympics - Fun resolves from the composed world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import olympics_resolver
+
+        return olympics_resolver.resolve_suite(
+            "embodied-olympics-fun", load_inventory("embodied-olympics-fun")
+        )
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["embodied-olympics-fun"] = _resolve_olympics
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
@@ -1609,6 +1625,7 @@ def render_task_yaml(suite: str, name: str, record: dict[str, Any]) -> str:
         "rw",
         "ra",
         "ese",
+        "olympics",
     ):
         value = record.get(block)
         if value:

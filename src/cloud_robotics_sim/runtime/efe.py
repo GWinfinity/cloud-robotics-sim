@@ -1614,6 +1614,96 @@ def _make_tidybot(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("tidybot")
 
 
+class EfeOlympicsFunTask(EfeBaseTask):
+    """Embodied Olympics - Fun frozen-scene task (Unitree G1 / H1-2).
+
+    The task YAML carries the whole sports venue as one ``world`` MJCF
+    asset (venue + robot + real hands + props at t = 0, composed upstream
+    by the ``rfo`` 0.5.0 framework over the RoboOlympics robot library and
+    exported by ``tools/olympics_worlds.py`` with the frozen
+    ``qpos``/``qvel`` start state) plus an ``olympics`` block with the
+    family/category/rulebook key and the control spec.  This task applies
+    the frozen start state at reset; the episode verdict (the rfo
+    referee's stage latches over the family rules) is published as
+    ``info['rfo_verdict_pass']`` — nop-safe (missing info is a failure)
+    and wired to :class:`RfoVerdictCondition`.
+    """
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        olympics: dict | None = None,
+    ):
+        super().__init__(config)
+        if world is not None and not isinstance(world, dict):
+            raise TypeError("efe_olympics_fun world must be a mapping or None")
+        if olympics is not None and not isinstance(olympics, dict):
+            raise TypeError("efe_olympics_fun olympics must be a mapping or None")
+        self._world_cfg = world or {}
+        self._olympics = olympics or {}
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get("world")
+        if entity is None:
+            raise KeyError(
+                "efe_olympics_fun expects the 'world' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        return entity
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        world = self._world(scene)
+        qpos_path = self._world_cfg.get("qpos_path")
+        qvel_path = self._world_cfg.get("qvel_path")
+        if qpos_path:
+            world.set_qpos(np.load(qpos_path))
+        if qvel_path:
+            set_qvel = getattr(world, "set_qvel", None)
+            if set_qvel is not None:
+                set_qvel(np.load(qvel_path))
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._apply_frozen_state(scene)
+        info["rfo_verdict_pass"] = False
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info["rfo_verdict_pass"] = False
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_olympics_fun")
+def _make_efe_olympics_fun(**kwargs: Any) -> EfeOlympicsFunTask:
+    """Embodied Olympics - Fun frozen-scene task with world/olympics blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    olympics = kwargs.pop("olympics", None)
+    return EfeOlympicsFunTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        olympics=olympics,
+    )
+
+
+@register_robot("unitree_g1")
+def _make_unitree_g1(**kwargs: Any) -> Any:
+    """Unitree G1 humanoid (Embodied Olympics - Fun, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("unitree_g1")
+
+
+@register_robot("unitree_h1")
+def _make_unitree_h1(**kwargs: Any) -> Any:
+    """Unitree H1-2 humanoid (Embodied Olympics - Fun, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("unitree_h1")
+
+
 class EfeRobocasaTask(EfeBaseTask):
     """RoboCasa frozen-world task.
 

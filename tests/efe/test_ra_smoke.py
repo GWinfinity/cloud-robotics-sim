@@ -77,7 +77,9 @@ def test_compiled_tasks_compose_and_nop_fails() -> None:
                 if destroy is not None:
                     destroy()
         except Exception as exc:  # noqa: BLE001 - enumerate every build failure
-            build_failures.append(f"{path.name}: {type(exc).__name__}: {str(exc)[:120]}")
+            build_failures.append(
+                f"{path.name}: {type(exc).__name__}: {str(exc)[:120]}"
+            )
     assert not build_failures, (
         f"{len(build_failures)} task(s) failed to build/reset on the engine: "
         + "; ".join(build_failures)

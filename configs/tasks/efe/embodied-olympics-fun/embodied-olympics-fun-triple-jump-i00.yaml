@@ -1,0 +1,59 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: triple-jump | goal: Triple jump
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=triple-jump robot=unitree_g1 state_sha=2ac824042293）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-triple-jump-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.meta.json
+  olympics:
+    family: triple-jump
+    category: track-and-jumps
+    title: Triple jump
+    robot: unitree_g1
+    state_sha: 2ac824042293a441f3bf633a86084a5184eb65e095899067e233e447ed8f5f9c
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - hop
+    - step
+    - jump
+    - landing
+    rulebook: 'World Athletics Competition and Technical Rules, 2024 edition: TR 31 (31.1
+      the hop, step and jump in that order; 31.2 the hop lands on the take-off foot, the
+      step on the other foot; the rules of the l'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

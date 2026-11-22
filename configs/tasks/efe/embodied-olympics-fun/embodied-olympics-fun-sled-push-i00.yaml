@@ -1,0 +1,57 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: sled-push | goal: Sled push: one 12.5 m length on turf
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=sled-push robot=unitree_h1 state_sha=ce2b8a1521e3）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-sled-push-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.meta.json
+  olympics:
+    family: sled-push
+    category: parkour-apparatus-balance
+    title: 'Sled push: one 12.5 m length on turf'
+    robot: unitree_h1
+    state_sha: ce2b8a1521e39128433446247897d2579aab8ef37595260ce69116416cb213fb
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - moved
+    - line
+    rulebook: 'HYROX Rulebook 2026/27 (the Sled Push station: the sled pushed 50 m in
+      four 12.5 m lengths on the competition turf, each length counted when the whole
+      sled is over the line; the athlete stays in the l'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

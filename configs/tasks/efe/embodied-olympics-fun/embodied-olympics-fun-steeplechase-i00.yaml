@@ -1,0 +1,58 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: steeplechase | goal: Steeplechase: the water jump
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=steeplechase robot=unitree_h1 state_sha=c8ea61116d7a）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-steeplechase-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.meta.json
+  olympics:
+    family: steeplechase
+    category: parkour-apparatus-balance
+    title: 'Steeplechase: the water jump'
+    robot: unitree_h1
+    state_sha: c8ea61116d7aa693fc094b0ab2821b1d89dcbe4ba3d7b1ff69258c275fa22452
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - hurdle
+    - out of the water jump
+    - stand
+    rulebook: 'World Athletics Competition and Technical Rules 2024, Technical Rule 23
+      (steeplechase races): the men''s hurdle 0.914 m high with a top bar 0.127 m square;
+      the hurdle at the water jump 3.66 m wide and '
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

@@ -1,0 +1,58 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: balance-beam | goal: Balance beam
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=balance-beam robot=unitree_g1 state_sha=d1ddd243c9b8）；判据=rfo referee 的 stage 闩锁裁定（9000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-balance-beam-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 9000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.meta.json
+  olympics:
+    family: balance-beam
+    category: parkour-apparatus-balance
+    title: Balance beam
+    robot: unitree_g1
+    state_sha: d1ddd243c9b81253d842716ba927caa57f99a6d134612ae0a95d424d882171d8
+    control_dt: 0.01
+    time_limit_s: 90.0
+    stages:
+    - half way
+    - far end
+    - stand
+    rulebook: "FIG Apparatus Norms (F\xE9d\xE9ration Internationale de Gymnastique), women's\
+      \ artistic gymnastics, balance beam: length 5.00 m, width of the top 0.10 m, depth\
+      \ of the beam body 0.16 m, top 1.25 m above the f"
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

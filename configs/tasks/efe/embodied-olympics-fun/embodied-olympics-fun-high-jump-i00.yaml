@@ -1,0 +1,58 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: high-jump | goal: High jump
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=high-jump robot=unitree_h1 state_sha=e153d89f21f3）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-high-jump-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.meta.json
+  olympics:
+    family: high-jump
+    category: track-and-jumps
+    title: High jump
+    robot: unitree_h1
+    state_sha: e153d89f21f360fcc06fa0013b05724f86629bcfb9c96a3e0f36955253f8566a
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - take-off
+    - clearance
+    - bar stays
+    rulebook: 'World Athletics Competition and Technical Rules, 2024 edition: TR 26 (26.3-26.7
+      the uprights 4.00 to 4.04 m apart, the 4.00 m bar of at most 2 kg and 30 mm diameter
+      on flat supports 4 cm wide and 6 cm'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

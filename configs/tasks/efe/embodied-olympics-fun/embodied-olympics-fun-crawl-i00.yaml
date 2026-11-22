@@ -1,0 +1,58 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: crawl | goal: Low-wire crawl
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=crawl robot=unitree_g1 state_sha=2e0f0f3043ba）；判据=rfo referee 的 stage 闩锁裁定（12000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-crawl-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 12000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.meta.json
+  olympics:
+    family: crawl
+    category: parkour-apparatus-balance
+    title: Low-wire crawl
+    robot: unitree_g1
+    state_sha: 2e0f0f3043ba5d61df8e00eccaae82fc1ca62cd21871cab709eb36fa310448bb
+    control_dt: 0.01
+    time_limit_s: 120.0
+    stages:
+    - under the first wire
+    - half way
+    - through
+    rulebook: 'No federation rule book: the low-wire crawl of military obstacle courses
+      and obstacle-course racing (wires strung about 18 in, 0.45 m, above the ground;
+      the athlete passes under all of them and may no'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

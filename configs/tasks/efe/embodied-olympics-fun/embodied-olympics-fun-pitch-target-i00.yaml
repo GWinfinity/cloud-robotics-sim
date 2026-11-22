@@ -1,0 +1,57 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: pitch-target | goal: Baseball: pitch a strike
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=pitch-target robot=unitree_h1 state_sha=9f983700f17d）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-pitch-target-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 2000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.meta.json
+  olympics:
+    family: pitch-target
+    category: throwing-catching-striking
+    title: 'Baseball: pitch a strike'
+    robot: unitree_h1
+    state_sha: 9f983700f17d14f233c35c0ee98a49d37293dae5e93c471dd0c1bf43090a18c1
+    control_dt: 0.01
+    time_limit_s: 20.0
+    stages:
+    - release
+    - strike
+    rulebook: 'Official Baseball Rules (MLB, 2024 edition): 2.01 and Appendices 1-2 (the
+      pitcher''s plate 60 ft 6 in from the back point of home plate, 10 in above it; the
+      mound), 2.02 (home plate), 3.01 (the ball), '
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

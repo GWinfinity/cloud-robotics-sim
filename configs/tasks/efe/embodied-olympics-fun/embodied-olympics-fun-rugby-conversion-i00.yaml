@@ -1,0 +1,57 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: rugby-conversion | goal: Rugby: conversion kick over the crossbar
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=rugby-conversion robot=unitree_g1 state_sha=7abf9b7207b9）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-rugby-conversion-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.meta.json
+  olympics:
+    family: rugby-conversion
+    category: football-and-volleyball
+    title: 'Rugby: conversion kick over the crossbar'
+    robot: unitree_g1
+    state_sha: 7abf9b7207b954fe0a315e5638a786a1c239f9053fdfe551e9d60b575e19967b
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - kick
+    - goal
+    rulebook: 'World Rugby Laws of the Game (2025): Law 1 (the goal posts 5.6 m apart,
+      the crossbar''s top edge 3.0 m above the ground, the posts at least 3.4 m high,
+      padding on the posts; the 5-metre line), Law 2 (t'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

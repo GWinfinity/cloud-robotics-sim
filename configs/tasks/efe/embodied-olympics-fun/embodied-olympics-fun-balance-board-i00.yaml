@@ -1,0 +1,58 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: balance-board | goal: Balance board
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=balance-board robot=unitree_g1 state_sha=e885272e309a）；判据=rfo referee 的 stage 闩锁裁定（3050 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-balance-board-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 3050
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.meta.json
+  olympics:
+    family: balance-board
+    category: parkour-apparatus-balance
+    title: Balance board
+    robot: unitree_g1
+    state_sha: e885272e309a01725c5e503c90dda51599fe37f3b35f6975347f68be27772c75
+    control_dt: 0.01
+    time_limit_s: 30.5
+    stages:
+    - 10 s
+    - 20 s
+    - 30 s
+    rulebook: 'No federation rule book: the roller balance board (Indo Board style rocker-roller
+      trainer): a rigid deck 0.76 m x 0.38 m lying loose on a free roller of 0.085 m radius,
+      with a stop under each end of t'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

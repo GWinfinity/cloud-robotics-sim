@@ -1,0 +1,65 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: juggling-feet | goal: Football: keepie-uppie with the feet
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=juggling-feet robot=unitree_g1 state_sha=c6cc5e6ec5dd）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-juggling-feet-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.meta.json
+  olympics:
+    family: juggling-feet
+    category: football-and-volleyball
+    title: 'Football: keepie-uppie with the feet'
+    robot: unitree_g1
+    state_sha: c6cc5e6ec5dd1c2271859384469b4950ee9e8870ac0a5fcceb2074dfd1f64742
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - touch 1
+    - touch 2
+    - touch 3
+    - touch 4
+    - touch 5
+    - touch 6
+    - touch 7
+    - touch 8
+    - touch 9
+    - touch 10
+    rulebook: 'Ontario Soccer, OPDL Player Technical Benchmark Exercises (2015): Ball
+      Mastery, juggled on the instep (the exercise list''s ''one attempt on each instep'',
+      the warm-up''s ''instep right juggling'' and ''inst'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

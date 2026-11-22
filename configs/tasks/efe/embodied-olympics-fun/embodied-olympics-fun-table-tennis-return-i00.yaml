@@ -1,0 +1,58 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: table-tennis-return | goal: Table tennis: return a service
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=table-tennis-return robot=unitree_g1 state_sha=cfd0c221d31a）；判据=rfo referee 的 stage 闩锁裁定（800 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-table-tennis-return-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 800
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.meta.json
+  olympics:
+    family: table-tennis-return
+    category: basketball-and-rackets
+    title: 'Table tennis: return a service'
+    robot: unitree_g1
+    state_sha: cfd0c221d31a470a014e2f5c6e48fb78479c23cba78174c276d35ad38bf8543a
+    control_dt: 0.01
+    time_limit_s: 8.0
+    stages:
+    - bounce
+    - strike
+    - opponent's court
+    rulebook: 'ITTF Handbook 2024, The Laws of Table Tennis: 2.1 (the table), 2.2 (the
+      net assembly), 2.3 (the ball), 2.4 (the racket), 2.5 (definitions: struck, obstruction,
+      racket hand, free hand), 2.6 (the servic'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

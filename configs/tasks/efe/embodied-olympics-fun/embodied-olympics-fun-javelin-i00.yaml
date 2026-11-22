@@ -1,0 +1,58 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: javelin | goal: Athletics: javelin throw
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=javelin robot=unitree_h1 state_sha=a75353fda01e）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-javelin-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.meta.json
+  olympics:
+    family: javelin
+    category: throwing-catching-striking
+    title: 'Athletics: javelin throw'
+    robot: unitree_h1
+    state_sha: a75353fda01e89e11225a101b1405cfe69c45a1a1502348af69d5f86f88c7f10
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - release
+    - landing
+    - exit
+    rulebook: 'World Athletics Competition and Technical Rules 2024: TR 32.9 (the javelin
+      runway and its arc), TR 32.12 (the sector), TR 32.14, 32.16, 32.17 and 32.20 (throwing
+      events: failures, the landing, leaving'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

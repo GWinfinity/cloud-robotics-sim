@@ -1,0 +1,57 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: kick-target | goal: Kick the heavy bag at trunk height
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=kick-target robot=unitree_h1 state_sha=c9813e923f8e）；判据=rfo referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-kick-target-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 1500
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.meta.json
+  olympics:
+    family: kick-target
+    category: throwing-catching-striking
+    title: Kick the heavy bag at trunk height
+    robot: unitree_h1
+    state_sha: c9813e923f8e39fedfc5896829181d3fcb898a0463dda8cd31991bab01e783ef
+    control_dt: 0.01
+    time_limit_s: 15.0
+    stages:
+    - strike
+    - stand
+    rulebook: 'No rule book for a bag. The kick is judged by the scoring criterion of
+      World Taekwondo''s Competition Rules (a valid point is a kick delivered with a part
+      of the foot below the ankle bone to the trunk '
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

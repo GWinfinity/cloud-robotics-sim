@@ -1,0 +1,58 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: juggle-three | goal: Juggling: a three-ball cascade
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=juggle-three robot=unitree_g1 state_sha=01dc685deb37）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-juggle-three-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 2000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.meta.json
+  olympics:
+    family: juggle-three
+    category: throwing-catching-striking
+    title: 'Juggling: a three-ball cascade'
+    robot: unitree_g1
+    state_sha: 01dc685deb3780324086ab4832490807c99885fe48df7fe005477b1e1fe5c90f
+    control_dt: 0.01
+    time_limit_s: 20.0
+    stages:
+    - first catch
+    - half way
+    - ten catches
+    rulebook: 'No rule book: the three-ball cascade as jugglers define and count it (siteswap
+      3; the International Jugglers'' Association counts a run in catches): each ball
+      is thrown from one hand and caught by the '
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

@@ -1,0 +1,57 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: long-jump | goal: Long jump
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=long-jump robot=unitree_g1 state_sha=794671b9f864）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-long-jump-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.meta.json
+  olympics:
+    family: long-jump
+    category: track-and-jumps
+    title: Long jump
+    robot: unitree_g1
+    state_sha: 794671b9f864c3f102835ebb88dfaa67f4e2a80c4c747fa9358ac0fa85a2ea9a
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - take-off
+    - landing
+    rulebook: 'World Athletics Competition and Technical Rules, 2024 edition: TR 29 (the
+      runway, the take-off board, the landing area), TR 30.1 (failures: 30.1.1 the take-off
+      line, 30.1.2 the board''s ends, 30.1.4 th'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

@@ -1,0 +1,74 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: jump-rope | goal: Rope skipping (one minute)
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=jump-rope robot=unitree_g1 state_sha=43034bf7ae8d）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-jump-rope-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.meta.json
+  olympics:
+    family: jump-rope
+    category: track-and-jumps
+    title: Rope skipping (one minute)
+    robot: unitree_g1
+    state_sha: 43034bf7ae8db16e5f516283354f68ae9abcde3ad64c3a20e7ff1d6dcc6046bf
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - jump 1
+    - jump 2
+    - jump 3
+    - jump 4
+    - jump 5
+    - jump 6
+    - jump 7
+    - jump 8
+    - jump 9
+    - jump 10
+    - jump 11
+    - jump 12
+    - jump 13
+    - jump 14
+    - jump 15
+    - jump 16
+    - jump 17
+    - stand
+    rulebook: "The Chinese National Student Physical Fitness Standard (\u56FD\u5BB6\u5B66\
+      \u751F\u4F53\u8D28\u5065\u5EB7\u6807\u51C6, 2014 revision, Ministry of Education\
+      \ \u6559\u4F53\u827A\u30142014\u30155\u53F7), one-minute rope skipping (1\u5206\u949F\
+      \u8DF3\u7EF3): the rope turned forwards, a two-foot jump (\u6B63\u6447\u53CC\u811A"
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

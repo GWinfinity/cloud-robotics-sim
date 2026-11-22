@@ -1,0 +1,58 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: layup | goal: Basketball: layup
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=layup robot=unitree_h1 state_sha=51284496db19）；判据=rfo referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-layup-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 1500
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.meta.json
+  olympics:
+    family: layup
+    category: basketball-and-rackets
+    title: 'Basketball: layup'
+    robot: unitree_h1
+    state_sha: 51284496db1908f4575553fa626d838cd960fd68412c2d4b9e3858db6ef6adf1
+    control_dt: 0.01
+    time_limit_s: 15.0
+    stages:
+    - approach
+    - release in the air
+    - through the ring
+    rulebook: 'FIBA Official Basketball Rules 2024: Art. 2 (court, no-charge semi-circle),
+      Art. 3 and the Basketball Equipment appendix (backboard, ring, size-7 ball), Art.
+      13 (how the ball is played), Art. 14 (cont'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

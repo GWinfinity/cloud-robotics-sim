@@ -1,0 +1,4047 @@
+# 编译知识库（生成物）：--resolve 从判据表+上游模型生成；人工修正会被下次 --resolve 覆盖，
+# 持久标注请改 .predicates.yaml。
+suite: embodied-olympics-fun
+robot: unitree_g1
+scene: efe_world
+source:
+  benchmark: Embodied Olympics - Fun
+  repo: mll-lab-nu/embodied-first-exam (tasks/embodied-olympics-fun)
+  ref: efe:embodied-olympics-fun-files-0.5.0 + efe:embodied-olympics-fun-0.2.1 (roboolympics
+    7df999b3f, athletics-v3)
+  simulator: mujoco
+  robot: unitree_g1 / unitree_h1
+  note: 世界=efe:embodied-olympics-fun 镜像内 rfo+RoboOlympics 组合导出；判据=rfo referee stage
+    闩锁（verdict 移植随 Phase 2）
+pending_tasks: []
+pending_reasons: {}
+tasks:
+  embodied-olympics-fun-alpine-slalom-i00:
+    family: alpine-slalom
+    goal: 'Alpine skiing: slalom'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: alpine-slalom
+      category: track-and-jumps
+      title: 'Alpine skiing: slalom'
+      robot: unitree_g1
+      state_sha: de9d413734385841fef96defbc573777b6f8ff10187134b8198079acf7f5002f
+      control_dt: 0.01
+      time_limit_s: 90.0
+      stages:
+      - start
+      - gate 1
+      - gate 2
+      - gate 3
+      - gate 4
+      - gate 5
+      - gate 6
+      - gate 7
+      - gate 8
+      - gate 9
+      - gate 10
+      - gate 11
+      - gate 12
+      - gate 13
+      - gate 14
+      - gate 15
+      - gate 16
+      - gate 17
+      - gate 18
+      - gate 19
+      - gate 20
+      - gate 21
+      - gate 22
+      - gate 23
+      - gate 24
+      - gate 25
+      - gate 26
+      - gate 27
+      - gate 28
+      - gate 29
+      - gate 30
+      - gate 31
+      - gate 32
+      - finish
+      rulebook: 'FIS International Competition Rules (ICR), Book IV, Alpine, edition
+        2025: Art. 614.2 (gates, no continuing after a missed gate or a stop), 661.4.1
+        and 661.4.1.2 (a gate is passed when both ski tips an'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=alpine-slalom robot=unitree_g1
+        state_sha=de9d41373438）；判据=rfo referee 的 stage 闩锁裁定（9000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-backflip-i00:
+    family: backflip
+    goal: Backflip
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: backflip
+      category: parkour-apparatus-balance
+      title: Backflip
+      robot: unitree_g1
+      state_sha: 54094df22aee7e7300b257394cda718f26d3908182de857378eea3ee52379b21
+      control_dt: 0.01
+      time_limit_s: 20.0
+      stages:
+      - take-off
+      - full turn
+      - landing
+      - stand
+      rulebook: 'FIG Code of Points, floor exercise: the salto backward tucked from
+        a stand (a standing back tuck), landed on the feet; FIG Apparatus Norms, floor:
+        a 12 m x 12 m performance area'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=backflip robot=unitree_g1 state_sha=54094df22aee）；判据=rfo
+        referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-badminton-serve-i00:
+    family: badminton-serve
+    goal: 'Badminton: singles service'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: badminton-serve
+      category: basketball-and-rackets
+      title: 'Badminton: singles service'
+      robot: unitree_g1
+      state_sha: ed8059790e757c5dec6530d9fcdcb7eabe45fa5aec35ea2161c96449d5cdc806
+      control_dt: 0.01
+      time_limit_s: 15.0
+      stages:
+      - release
+      - hit
+      - over the net
+      - in
+      rulebook: 'BWF Laws of Badminton (BWF Statutes, Section 4.1, the edition in
+        force in 2025): Law 1 (the court and the court equipment: 13.40 m x 6.10 m,
+        40 mm lines that are part of the area they bound, the singl'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1500
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=badminton-serve robot=unitree_g1
+        state_sha=ed8059790e75）；判据=rfo referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-balance-beam-i00:
+    family: balance-beam
+    goal: Balance beam
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: balance-beam
+      category: parkour-apparatus-balance
+      title: Balance beam
+      robot: unitree_g1
+      state_sha: d1ddd243c9b81253d842716ba927caa57f99a6d134612ae0a95d424d882171d8
+      control_dt: 0.01
+      time_limit_s: 90.0
+      stages:
+      - half way
+      - far end
+      - stand
+      rulebook: 'FIG Apparatus Norms (Fédération Internationale de Gymnastique), women''s
+        artistic gymnastics, balance beam: length 5.00 m, width of the top 0.10 m,
+        depth of the beam body 0.16 m, top 1.25 m above the f'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=balance-beam robot=unitree_g1
+        state_sha=d1ddd243c9b8）；判据=rfo referee 的 stage 闩锁裁定（9000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-balance-board-i00:
+    family: balance-board
+    goal: Balance board
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: balance-board
+      category: parkour-apparatus-balance
+      title: Balance board
+      robot: unitree_g1
+      state_sha: e885272e309a01725c5e503c90dda51599fe37f3b35f6975347f68be27772c75
+      control_dt: 0.01
+      time_limit_s: 30.5
+      stages:
+      - 10 s
+      - 20 s
+      - 30 s
+      rulebook: 'No federation rule book: the roller balance board (Indo Board style
+        rocker-roller trainer): a rigid deck 0.76 m x 0.38 m lying loose on a free
+        roller of 0.085 m radius, with a stop under each end of t'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 3050
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=balance-board robot=unitree_g1
+        state_sha=e885272e309a）；判据=rfo referee 的 stage 闩锁裁定（3050 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-basketball-dribble-i00:
+    family: basketball-dribble
+    goal: 'Basketball: dribble to the frontcourt'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: basketball-dribble
+      category: basketball-and-rackets
+      title: 'Basketball: dribble to the frontcourt'
+      robot: unitree_h1
+      state_sha: af50f9f375fc5eec16553250243f9cff7aff44e0ef718611ec27d2d03149403c
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - dribble
+      - past the free-throw line
+      - in the frontcourt
+      rulebook: 'FIBA Official Basketball Rules 2024: Art. 2 (court), Art. 3 and the
+        Basketball Equipment appendix (size-7 ball), Art. 13 (how the ball is played),
+        Art. 14 (control: a player holds a live ball), Art. 2'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=basketball-dribble robot=unitree_h1
+        state_sha=af50f9f375fc）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-bowling-i00:
+    family: bowling
+    goal: 'Ten-pin bowling: a strike'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: bowling
+      category: throwing-catching-striking
+      title: 'Ten-pin bowling: a strike'
+      robot: unitree_h1
+      state_sha: fefc9b9d5a9853b87b1884351e1ae3b6cc86363c469a1dd36df1d81c39d077a9
+      control_dt: 0.01
+      time_limit_s: 40.0
+      stages:
+      - delivery
+      - pins
+      - strike
+      rulebook: 'USBC Playing Rules 2024-2025 and USBC Equipment Specifications: the
+        lane (60 ft from the foul line to the head pin, 41.5 in wide, gutters, pin
+        deck), the pins (15 in, 3 lb 6 oz, 12 in apart), the ball'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 4000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=bowling robot=unitree_h1 state_sha=fefc9b9d5a98）；判据=rfo
+        referee 的 stage 闩锁裁定（4000 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-box-jump-i00:
+    family: box-jump
+    goal: Box jump
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: box-jump
+      category: parkour-apparatus-balance
+      title: Box jump
+      robot: unitree_h1
+      state_sha: 45873bd911ac18123ca48a3fca064ec753e6cdda7f1dbc98972f924743aa65f2
+      control_dt: 0.01
+      time_limit_s: 20.0
+      stages:
+      - take-off
+      - landing
+      - stand
+      rulebook: 'CrossFit''s box jump movement standard (the CrossFit Games Open workout
+        descriptions: both feet start on the floor, both feet end on the box, hips
+        and knees fully extended on top) on the men''s prescrib'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=box-jump robot=unitree_h1 state_sha=45873bd911ac）；判据=rfo
+        referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-boxing-i00:
+    family: boxing
+    goal: 'Boxing: one clean punch on the heavy bag'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: boxing
+      category: throwing-catching-striking
+      title: 'Boxing: one clean punch on the heavy bag'
+      robot: unitree_h1
+      state_sha: c9813e923f8e39fedfc5896829181d3fcb898a0463dda8cd31991bab01e783ef
+      control_dt: 0.01
+      time_limit_s: 15.0
+      stages:
+      - strike
+      - guard
+      rulebook: 'No rule book for a bag. The punch is judged by the scoring criterion
+        of Olympic-style boxing (IBA Technical and Competition Rules: a scoring blow
+        lands with the knuckle part of the closed glove on the'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1500
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=boxing robot=unitree_h1 state_sha=c9813e923f8e）；判据=rfo
+        referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-breaking-windmill-i00:
+    family: breaking-windmill
+    goal: 'Breaking: windmills'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: breaking-windmill
+      category: parkour-apparatus-balance
+      title: 'Breaking: windmills'
+      robot: unitree_g1
+      state_sha: 0290d5cd0b4fbb03999997cbdb1372006a242f429efa3f6927b061b625a78e59
+      control_dt: 0.01
+      time_limit_s: 30.0
+      stages:
+      - down
+      - 1 windmill
+      - 2 windmills
+      - 3 windmills
+      rulebook: 'WDSF Breaking Rules and Regulations Manual (BRRM, version 4, January
+        2023, the rules of the Paris 2024 qualification): 2.2 ''The elements of Breaking''
+        (power moves: spinning moves driven by centrifugal'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=breaking-windmill robot=unitree_g1
+        state_sha=0290d5cd0b4f）；判据=rfo referee 的 stage 闩锁裁定（3000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-catch-and-shoot-i00:
+    family: catch-and-shoot
+    goal: 'Basketball: catch and shoot'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: catch-and-shoot
+      category: basketball-and-rackets
+      title: 'Basketball: catch and shoot'
+      robot: unitree_h1
+      state_sha: dda1f8b06846980f29565f7063d1e1c0d0e9d6bf83f91ae922a92e97fd020e47
+      control_dt: 0.01
+      time_limit_s: 15.0
+      stages:
+      - catch
+      - release
+      - through the ring
+      rulebook: 'FIBA Official Basketball Rules 2024: Art. 2 (court), Art. 3 and the
+        Basketball Equipment appendix (backboard, ring, size-7 ball), Art. 13 (how
+        the ball is played: with the hands), Art. 14 (control: a '
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1500
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=catch-and-shoot robot=unitree_h1
+        state_sha=dda1f8b06846）；判据=rfo referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-catch-i00:
+    family: catch
+    goal: 'Baseball: catch a fly ball'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: catch
+      category: throwing-catching-striking
+      title: 'Baseball: catch a fly ball'
+      robot: unitree_h1
+      state_sha: fca777108bd37f5278b9bea8397a445008f726e0c27e54e51bb540c073d035ab
+      control_dt: 0.01
+      time_limit_s: 9.0
+      stages:
+      - catch
+      - hold
+      rulebook: 'Official Baseball Rules (MLB, 2024 edition): 3.01 (the ball), Definitions
+        of Terms: "catch" (secure possession in the hand before the ball touches the
+        ground, held long enough to show control), "in fl'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 900
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=catch robot=unitree_h1 state_sha=fca777108bd3）；判据=rfo
+        referee 的 stage 闩锁裁定（900 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-clean-and-jerk-i00:
+    family: clean-and-jerk
+    goal: 'Weightlifting: clean and jerk'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: clean-and-jerk
+      category: parkour-apparatus-balance
+      title: 'Weightlifting: clean and jerk'
+      robot: unitree_h1
+      state_sha: 57976ecca559890e224ead74d316446711b6cd7ff430e15fc46741e6cd86924b
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - lift-off
+      - clean
+      - overhead
+      - down signal
+      rulebook: 'IWF Technical and Competition Rules & Regulations (International
+        Weightlifting Federation; 2020 edition, article numbers quoted from memory
+        of the 2020s editions): 2.3 the clean and jerk, 2.5 incorrec'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=clean-and-jerk robot=unitree_h1
+        state_sha=57976ecca559）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-crawl-i00:
+    family: crawl
+    goal: Low-wire crawl
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: crawl
+      category: parkour-apparatus-balance
+      title: Low-wire crawl
+      robot: unitree_g1
+      state_sha: 2e0f0f3043ba5d61df8e00eccaae82fc1ca62cd21871cab709eb36fa310448bb
+      control_dt: 0.01
+      time_limit_s: 120.0
+      stages:
+      - under the first wire
+      - half way
+      - through
+      rulebook: 'No federation rule book: the low-wire crawl of military obstacle
+        courses and obstacle-course racing (wires strung about 18 in, 0.45 m, above
+        the ground; the athlete passes under all of them and may no'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 12000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=crawl robot=unitree_g1 state_sha=2e0f0f3043ba）；判据=rfo
+        referee 的 stage 闩锁裁定（12000 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-discus-i00:
+    family: discus
+    goal: 'Athletics: discus throw'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: discus
+      category: throwing-catching-striking
+      title: 'Athletics: discus throw'
+      robot: unitree_h1
+      state_sha: e957be30f1ab11113954beabb341be85466b85a898e0e64439a9269efe5ff72f
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - release
+      - landing
+      - exit
+      rulebook: 'World Athletics Competition and Technical Rules 2024: TR 32.5-32.8
+        (the circle, 2.50 m for the discus), TR 32.12 (the 34.92 degree sector), TR
+        32.13, 32.14, 32.16, 32.17 and 32.20 (throwing events: th'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=discus robot=unitree_h1 state_sha=e957be30f1ab）；判据=rfo
+        referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-dodgeball-i00:
+    family: dodgeball
+    goal: 'Dodgeball: dodge five throws'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: dodgeball
+      category: throwing-catching-striking
+      title: 'Dodgeball: dodge five throws'
+      robot: unitree_g1
+      state_sha: 1d86ef085d9b6ebbe1a90405340a03b2dca5442ee79e996905095a593d1c8b81
+      control_dt: 0.01
+      time_limit_s: 15.5
+      stages:
+      - dodge 1
+      - dodge 2
+      - dodge 3
+      - dodge 4
+      - dodge 5
+      rulebook: 'WDBF Cloth Dodgeball Rules 2026 (World Dodgeball Federation): rule
+        1.1 (the playing court 18 m x 9 m), 1.3 (lines 5 cm wide, drawn inside the
+        court; the centre line; the neutral zone lines 7 m from th'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1550
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=dodgeball robot=unitree_g1
+        state_sha=1d86ef085d9b）；判据=rfo referee 的 stage 闩锁裁定（1550 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-double-dutch-i00:
+    family: double-dutch
+    goal: Double Dutch (enter two turning ropes and jump them)
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: double-dutch
+      category: track-and-jumps
+      title: Double Dutch (enter two turning ropes and jump them)
+      robot: unitree_g1
+      state_sha: 9b9a2d4c68300189b88613b15bc42210f93b3b4b38da054416c8b2b9de96282d
+      control_dt: 0.01
+      time_limit_s: 25.0
+      stages:
+      - entry
+      - jump 1
+      - jump 2
+      - jump 3
+      - jump 4
+      - jump 5
+      - jump 6
+      - jump 7
+      - jump 8
+      - jump 9
+      - jump 10
+      - landing
+      rulebook: 'IJRU Rule Book 5.0.0 (International Jump Rope Union, 2026): Competition
+        Manual, event Double Dutch Single Freestyle (DDSF: three athletes, two turners
+        and one jumper, one set of two ropes; a 12 x 12 m'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2500
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=double-dutch robot=unitree_g1
+        state_sha=9b9a2d4c6830）；判据=rfo referee 的 stage 闩锁裁定（2500 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-dribble-slalom-i00:
+    family: dribble-slalom
+    goal: 'Football: slalom dribble'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: dribble-slalom
+      category: football-and-volleyball
+      title: 'Football: slalom dribble'
+      robot: unitree_g1
+      state_sha: d027195893b56f26eded334d2c02fb6272244c21e13a3ddfb5d0afcb576f9de4
+      control_dt: 0.01
+      time_limit_s: 90.0
+      stages:
+      - out 1
+      - out 2
+      - out 3
+      - out 4
+      - out 5
+      - out 6
+      - back 6
+      - back 5
+      - back 4
+      - back 3
+      - back 2
+      - back 1
+      - finish
+      rulebook: 'The slalom dribble of football skill tests (a line of cones, out
+        through them, round the last and back through them, against the clock); it
+        is a drill, not an event of the Laws: the course is six cone'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=dribble-slalom robot=unitree_g1
+        state_sha=d027195893b5）；判据=rfo referee 的 stage 闩锁裁定（9000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-dunk-between-legs-i00:
+    family: dunk-between-legs
+    goal: 'Basketball: between-the-legs dribble and dunk'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: dunk-between-legs
+      category: basketball-and-rackets
+      title: 'Basketball: between-the-legs dribble and dunk'
+      robot: unitree_h1
+      state_sha: d05702fb3c91f1da9624be642d2524dfa1a4b53af45fd934e95b672ce0d0aaf2
+      control_dt: 0.01
+      time_limit_s: 40.0
+      stages:
+      - dribble
+      - between the legs
+      - gather
+      - dunk
+      - stand
+      rulebook: 'FIBA Official Basketball Rules 2024: Art. 2 (court), Art. 3 and the
+        Basketball Equipment appendix (backboard, ring, size-7 ball), Art. 13 (how
+        the ball is played), Art. 14 (control: a player holds a l'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 4000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=dunk-between-legs robot=unitree_h1
+        state_sha=d05702fb3c91）；判据=rfo referee 的 stage 闩锁裁定（4000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-dunk-i00:
+    family: dunk
+    goal: 'Basketball: two-hand dunk, lowered ring'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: dunk
+      category: basketball-and-rackets
+      title: 'Basketball: two-hand dunk, lowered ring'
+      robot: unitree_h1
+      state_sha: d2037c3d16d58467af67b65c8809ad9ce2513a15cb27dd05e2475324c5e8cd5b
+      control_dt: 0.01
+      time_limit_s: 15.0
+      stages:
+      - dunk
+      - stand
+      rulebook: 'FIBA Official Basketball Rules 2024: Art. 2 (court), Art. 3 and the
+        Basketball Equipment appendix (backboard, ring, size-7 ball), Art. 14 (control:
+        a player holds a live ball), Art. 15 (a dunk: the ba'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1500
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=dunk robot=unitree_h1 state_sha=d2037c3d16d5）；判据=rfo
+        referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-first-time-shot-i00:
+    family: first-time-shot
+    goal: 'Football: first-time shot'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: first-time-shot
+      category: football-and-volleyball
+      title: 'Football: first-time shot'
+      robot: unitree_g1
+      state_sha: c7c02e1e6482888bca9be375f4e8aab052fbdf41c501e426cf393ff5fec878bf
+      control_dt: 0.01
+      time_limit_s: 15.0
+      stages:
+      - shot
+      - goal
+      rulebook: 'IFAB Laws of the Game 2025/26: Law 1 (the goal 7.32 m x 2.44 m with
+        posts and crossbar 12 cm wide, the penalty mark 11 m from the goal line, the
+        penalty area, the goal area), Law 2 (a size-5 ball: 68-'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1500
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=first-time-shot robot=unitree_g1
+        state_sha=c7c02e1e6482）；判据=rfo referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-free-kick-wall-i00:
+    family: free-kick-wall
+    goal: 'Football: direct free kick over or around the wall'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: free-kick-wall
+      category: football-and-volleyball
+      title: 'Football: direct free kick over or around the wall'
+      robot: unitree_g1
+      state_sha: 1fe3f7f78a1ed87e953045ab02bf3439db13d257a93d097428b54cf4073140c3
+      control_dt: 0.01
+      time_limit_s: 30.0
+      stages:
+      - kick
+      - goal
+      rulebook: 'IFAB Laws of the Game 2025/26: Law 1 (the goal 7.32 m x 2.44 m, posts
+        and crossbar 12 cm wide; the penalty area 16.5 m deep), Law 2 (a size-5 ball:
+        68-70 cm round, 410-450 g), Law 10 (a goal: the whol'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=free-kick-wall robot=unitree_g1
+        state_sha=1fe3f7f78a1e）；判据=rfo referee 的 stage 闩锁裁定（3000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-free-throw-i00:
+    family: free-throw
+    goal: 'Basketball: free throw'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: free-throw
+      category: basketball-and-rackets
+      title: 'Basketball: free throw'
+      robot: unitree_h1
+      state_sha: a24993e56cb37e3104c480bdfe3ae618a2332d49626574324d8b9cb7e52ba90a
+      control_dt: 0.01
+      time_limit_s: 12.0
+      stages:
+      - release
+      - through the ring
+      rulebook: 'FIBA Official Basketball Rules 2024: Art. 2 (court), Art. 3 and the
+        Basketball Equipment appendix (backboard, ring, size-7 ball), Art. 13 (how
+        the ball is played: with the hands), Art. 14 (control: a '
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1200
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=free-throw robot=unitree_h1
+        state_sha=a24993e56cb3）；判据=rfo referee 的 stage 闩锁裁定（1200 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-freeski-360-i00:
+    family: freeski-360
+    goal: 'Freeski big air: 360 spin'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: freeski-360
+      category: track-and-jumps
+      title: 'Freeski big air: 360 spin'
+      robot: unitree_g1
+      state_sha: 8696faa3559e77bdb06c6a72ed8d894122603ee69d143241b3704281fad99665
+      control_dt: 0.01
+      time_limit_s: 40.0
+      stages:
+      - start
+      - take-off
+      - landing
+      - ride-away
+      rulebook: 'FIS International Competition Rules (ICR) Book VI (Joint Regulations
+        for Snowboard, Freestyle, Freeski and Ski Cross), edition June 2026: 3101.3
+        (the start platform: a completely flat, level area), 31'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 4000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=freeski-360 robot=unitree_g1
+        state_sha=8696faa3559e）；判据=rfo referee 的 stage 闩锁裁定（4000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-freeski-straight-air-i00:
+    family: freeski-straight-air
+    goal: 'Freeski big air: straight air'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: freeski-straight-air
+      category: track-and-jumps
+      title: 'Freeski big air: straight air'
+      robot: unitree_g1
+      state_sha: 8696faa3559e77bdb06c6a72ed8d894122603ee69d143241b3704281fad99665
+      control_dt: 0.01
+      time_limit_s: 40.0
+      stages:
+      - start
+      - take-off
+      - landing
+      - ride-away
+      rulebook: 'FIS International Competition Rules (ICR) Book VI (Joint Regulations
+        for Snowboard, Freestyle, Freeski and Ski Cross), edition June 2026: 3101.3
+        (the start platform: a completely flat, level area), 31'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 4000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=freeski-straight-air robot=unitree_g1
+        state_sha=8696faa3559e）；判据=rfo referee 的 stage 闩锁裁定（4000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-giant-slalom-i00:
+    family: giant-slalom
+    goal: 'Alpine skiing: giant slalom'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: giant-slalom
+      category: track-and-jumps
+      title: 'Alpine skiing: giant slalom'
+      robot: unitree_g1
+      state_sha: 889c256f86e34f81a08b23588716a0aaf440e3b8f01c8f93a565a1699fb7dd10
+      control_dt: 0.01
+      time_limit_s: 150.0
+      stages:
+      - start
+      - gate 1
+      - gate 2
+      - gate 3
+      - gate 4
+      - gate 5
+      - gate 6
+      - gate 7
+      - gate 8
+      - gate 9
+      - gate 10
+      - gate 11
+      - gate 12
+      - gate 13
+      - gate 14
+      - gate 15
+      - gate 16
+      - gate 17
+      - gate 18
+      - gate 19
+      - gate 20
+      - gate 21
+      - gate 22
+      - gate 23
+      - gate 24
+      - gate 25
+      - gate 26
+      - finish
+      rulebook: 'FIS International Competition Rules (ICR), Book IV, Alpine, edition
+        2025: Art. 614.2 (gates, no continuing after a missed gate or a stop), 661.4.1
+        and 661.4.1.1 (a gate is passed when both ski tips an'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 15000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=giant-slalom robot=unitree_g1
+        state_sha=889c256f86e3）；判据=rfo referee 的 stage 闩锁裁定（15000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-goalkeeper-save-i00:
+    family: goalkeeper-save
+    goal: 'Football: goalkeeper, save three penalties'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: goalkeeper-save
+      category: football-and-volleyball
+      title: 'Football: goalkeeper, save three penalties'
+      robot: unitree_h1
+      state_sha: 36ddfcffb146e3f7815e5c531250d400cb31f0ed875037b82ac05d4aa5407ca2
+      control_dt: 0.01
+      time_limit_s: 27.0
+      stages:
+      - save 1
+      - save 2
+      - save 3
+      rulebook: 'IFAB Laws of the Game 2025/26: Law 1 (the goal 7.32 m x 2.44 m with
+        posts and crossbar 12 cm wide on the goal line, the penalty mark 11 m from
+        the goal line, the goal area 5.5 m x 18.32 m), Law 2 (a s'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2700
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=goalkeeper-save robot=unitree_h1
+        state_sha=36ddfcffb146）；判据=rfo referee 的 stage 闩锁裁定（2700 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-golf-putt-i00:
+    family: golf-putt
+    goal: 'Golf: a 3 m putt'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: golf-putt
+      category: basketball-and-rackets
+      title: 'Golf: a 3 m putt'
+      robot: unitree_g1
+      state_sha: b8517b4ca379ce3d36d4266c4d28ba8db2bc1e7cae3d63910515aeff8da77731
+      control_dt: 0.01
+      time_limit_s: 30.0
+      stages:
+      - stroke
+      - holed
+      rulebook: 'The Rules of Golf (R&A / USGA, 2023): Definitions "Hole", "Holed",
+        "Stroke", "Line of Play"; Rules 8.1b, 9.4, 10.1a, 10.1b, 10.1c, 11.1, 13.2,
+        13.3a; the Equipment Rules (2023), Part 2 (clubs) and Par'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=golf-putt robot=unitree_g1
+        state_sha=b8517b4ca379）；判据=rfo referee 的 stage 闩锁裁定（3000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-handstand-i00:
+    family: handstand
+    goal: Handstand
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: handstand
+      category: parkour-apparatus-balance
+      title: Handstand
+      robot: unitree_g1
+      state_sha: c8d29ee33f2939a5acf56585b50eebf9089c168dcbdc17696329544828a15475
+      control_dt: 0.01
+      time_limit_s: 30.0
+      stages:
+      - handstand
+      - held 2 s
+      - on the feet
+      - stand
+      rulebook: 'FIG Men''s Artistic Gymnastics Code of Points 2025-2028: floor exercise,
+        element I.19 ''Handstand (2 s.)'' (EG I, non-acrobatic elements); Art. 9.2.15
+        (a hold element is held at least 2 s, measured from '
+    success:
+      type: rfo_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=handstand robot=unitree_g1
+        state_sha=c8d29ee33f29）；判据=rfo referee 的 stage 闩锁裁定（3000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-header-i00:
+    family: header
+    goal: 'Football: header'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-header-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-header-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-header-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-header-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-header-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: header
+      category: football-and-volleyball
+      title: 'Football: header'
+      robot: unitree_h1
+      state_sha: 4fbb92bcf9f3facb0973d9feb60979bf68ac792228dda1691587e646ba1831f6
+      control_dt: 0.01
+      time_limit_s: 10.0
+      stages:
+      - header
+      - goal
+      rulebook: 'IFAB Laws of the Game 2025/26: Law 1 (the goal 7.32 m x 2.44 m with
+        posts and crossbar 12 cm wide, the goal area 5.5 m deep, the penalty area,
+        the penalty mark), Law 2 (a size-5 ball: 68-70 cm round, '
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=header robot=unitree_h1 state_sha=4fbb92bcf9f3）；判据=rfo
+        referee 的 stage 闩锁裁定（1000 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-high-bar-swing-i00:
+    family: high-bar-swing
+    goal: 'High bar: jump to the bar and giant swing'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: high-bar-swing
+      category: parkour-apparatus-balance
+      title: 'High bar: jump to the bar and giant swing'
+      robot: unitree_g1
+      state_sha: b29444b70bf19526926dedc5e6fc22fb25943be855ad8e3edb7f4b2c669c7023
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - jumped
+      - caught the bar
+      - over the top
+      - full circle
+      rulebook: 'FIG Apparatus Norms, men''s artistic gymnastics, horizontal bar:
+        the bar 2.80 m above the floor (2.60 m above the 0.20 m landing mats), 2.40
+        m between the uprights, 28 mm in diameter, fixed in the upri'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=high-bar-swing robot=unitree_g1
+        state_sha=b29444b70bf1）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-high-jump-i00:
+    family: high-jump
+    goal: High jump
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: high-jump
+      category: track-and-jumps
+      title: High jump
+      robot: unitree_h1
+      state_sha: e153d89f21f360fcc06fa0013b05724f86629bcfb9c96a3e0f36955253f8566a
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - take-off
+      - clearance
+      - bar stays
+      rulebook: 'World Athletics Competition and Technical Rules, 2024 edition: TR
+        26 (26.3-26.7 the uprights 4.00 to 4.04 m apart, the 4.00 m bar of at most
+        2 kg and 30 mm diameter on flat supports 4 cm wide and 6 cm'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=high-jump robot=unitree_h1
+        state_sha=e153d89f21f3）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-hurdles-freestanding-i00:
+    family: hurdles-freestanding
+    goal: 50 m hurdles, free-standing hurdles
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: hurdles-freestanding
+      category: track-and-jumps
+      title: 50 m hurdles, free-standing hurdles
+      robot: unitree_h1
+      state_sha: c442066e71087d465fa356e3dc64e0019d0d69a8c4ca882076c44b3c9a29ac36
+      control_dt: 0.01
+      time_limit_s: 140.0
+      stages:
+      - hurdle 1
+      - hurdle 2
+      - hurdle 3
+      - hurdle 4
+      - finish
+      rulebook: 'World Athletics Competition and Technical Rules, 2024 edition: TR
+        22 (22.1-22.3 distances and heights: the men''s hurdle 1.067 m high, 13.72
+        m to the first, 9.14 m between; at the indoor distance of 50'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 14000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=hurdles-freestanding robot=unitree_h1
+        state_sha=c442066e7108）；判据=rfo referee 的 stage 闩锁裁定（14000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-inline-slalom-i00:
+    family: inline-slalom
+    goal: Inline speed slalom
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: inline-slalom
+      category: parkour-apparatus-balance
+      title: Inline speed slalom
+      robot: unitree_g1
+      state_sha: cd3bd6cbd26b4146d1b959efe9a017947922c7d2e1c8524a49c5fccc2281acb9
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - start
+      - cone line
+      - cone 5
+      - cone 10
+      - cone 15
+      - cone 20
+      - finish
+      rulebook: 'World Skate Inline Freestyle Regulation (update of October 2025):
+        3.10 official cones (7.6-8.0 cm high, base 7.2-7.5 cm, top 2.4-2.7 cm); 4.2
+        the cone lines and their marking stickers (7.7 cm, a 0.7 c'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=inline-slalom robot=unitree_g1
+        state_sha=cd3bd6cbd26b）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-javelin-i00:
+    family: javelin
+    goal: 'Athletics: javelin throw'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: javelin
+      category: throwing-catching-striking
+      title: 'Athletics: javelin throw'
+      robot: unitree_h1
+      state_sha: a75353fda01e89e11225a101b1405cfe69c45a1a1502348af69d5f86f88c7f10
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - release
+      - landing
+      - exit
+      rulebook: 'World Athletics Competition and Technical Rules 2024: TR 32.9 (the
+        javelin runway and its arc), TR 32.12 (the sector), TR 32.14, 32.16, 32.17
+        and 32.20 (throwing events: failures, the landing, leaving'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=javelin robot=unitree_h1 state_sha=a75353fda01e）；判据=rfo
+        referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-juggle-three-i00:
+    family: juggle-three
+    goal: 'Juggling: a three-ball cascade'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: juggle-three
+      category: throwing-catching-striking
+      title: 'Juggling: a three-ball cascade'
+      robot: unitree_g1
+      state_sha: 01dc685deb3780324086ab4832490807c99885fe48df7fe005477b1e1fe5c90f
+      control_dt: 0.01
+      time_limit_s: 20.0
+      stages:
+      - first catch
+      - half way
+      - ten catches
+      rulebook: 'No rule book: the three-ball cascade as jugglers define and count
+        it (siteswap 3; the International Jugglers'' Association counts a run in catches):
+        each ball is thrown from one hand and caught by the '
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=juggle-three robot=unitree_g1
+        state_sha=01dc685deb37）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-juggling-feet-i00:
+    family: juggling-feet
+    goal: 'Football: keepie-uppie with the feet'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: juggling-feet
+      category: football-and-volleyball
+      title: 'Football: keepie-uppie with the feet'
+      robot: unitree_g1
+      state_sha: c6cc5e6ec5dd1c2271859384469b4950ee9e8870ac0a5fcceb2074dfd1f64742
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - touch 1
+      - touch 2
+      - touch 3
+      - touch 4
+      - touch 5
+      - touch 6
+      - touch 7
+      - touch 8
+      - touch 9
+      - touch 10
+      rulebook: 'Ontario Soccer, OPDL Player Technical Benchmark Exercises (2015):
+        Ball Mastery, juggled on the instep (the exercise list''s ''one attempt on
+        each instep'', the warm-up''s ''instep right juggling'' and ''inst'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=juggling-feet robot=unitree_g1
+        state_sha=c6cc5e6ec5dd）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-juggling-head-i00:
+    family: juggling-head
+    goal: 'Football: head juggling'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: juggling-head
+      category: football-and-volleyball
+      title: 'Football: head juggling'
+      robot: unitree_g1
+      state_sha: a180fa3bc915091b35293e6707c68f1e98c09349d99e577221b1fde180b94cdd
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - header 1
+      - header 2
+      - header 3
+      - header 4
+      - header 5
+      - header 6
+      - header 7
+      - header 8
+      - header 9
+      - header 10
+      rulebook: 'Ontario Soccer Association, Technical Benchmark Exercises (2015,
+        for U12-U13 players), exercise 1 ''Head Juggling'': one attempt, the player
+        in a 5 x 5 yard grid keeps the ball up with the head, each he'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=juggling-head robot=unitree_g1
+        state_sha=a180fa3bc915）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-juggling-i00:
+    family: juggling
+    goal: 'Football: keepie-uppie'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: juggling
+      category: football-and-volleyball
+      title: 'Football: keepie-uppie'
+      robot: unitree_g1
+      state_sha: de155c696a0c16bd9e87e9aa1f20ab6d58cecdcd5f8a229cbe6a9698ee3cef75
+      control_dt: 0.01
+      time_limit_s: 30.0
+      stages:
+      - touch 1
+      - touch 2
+      - touch 3
+      - touch 4
+      - touch 5
+      - touch 6
+      - touch 7
+      - touch 8
+      - touch 9
+      - touch 10
+      rulebook: 'Keepie-uppie (ball juggling), the football skill: the ball is dropped
+        from the hands and kept in the air with the feet, the legs and the head, each
+        touch counted, the count ending when the ball touche'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=juggling robot=unitree_g1 state_sha=de155c696a0c）；判据=rfo
+        referee 的 stage 闩锁裁定（3000 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-jump-rope-i00:
+    family: jump-rope
+    goal: Rope skipping (one minute)
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: jump-rope
+      category: track-and-jumps
+      title: Rope skipping (one minute)
+      robot: unitree_g1
+      state_sha: 43034bf7ae8db16e5f516283354f68ae9abcde3ad64c3a20e7ff1d6dcc6046bf
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - jump 1
+      - jump 2
+      - jump 3
+      - jump 4
+      - jump 5
+      - jump 6
+      - jump 7
+      - jump 8
+      - jump 9
+      - jump 10
+      - jump 11
+      - jump 12
+      - jump 13
+      - jump 14
+      - jump 15
+      - jump 16
+      - jump 17
+      - stand
+      rulebook: 'The Chinese National Student Physical Fitness Standard (国家学生体质健康标准,
+        2014 revision, Ministry of Education 教体艺〔2014〕5号), one-minute rope skipping
+        (1分钟跳绳): the rope turned forwards, a two-foot jump (正摇双脚'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=jump-rope robot=unitree_g1
+        state_sha=43034bf7ae8d）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-kick-target-i00:
+    family: kick-target
+    goal: Kick the heavy bag at trunk height
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: kick-target
+      category: throwing-catching-striking
+      title: Kick the heavy bag at trunk height
+      robot: unitree_h1
+      state_sha: c9813e923f8e39fedfc5896829181d3fcb898a0463dda8cd31991bab01e783ef
+      control_dt: 0.01
+      time_limit_s: 15.0
+      stages:
+      - strike
+      - stand
+      rulebook: 'No rule book for a bag. The kick is judged by the scoring criterion
+        of World Taekwondo''s Competition Rules (a valid point is a kick delivered
+        with a part of the foot below the ankle bone to the trunk '
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1500
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=kick-target robot=unitree_h1
+        state_sha=c9813e923f8e）；判据=rfo referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-layup-i00:
+    family: layup
+    goal: 'Basketball: layup'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: layup
+      category: basketball-and-rackets
+      title: 'Basketball: layup'
+      robot: unitree_h1
+      state_sha: 51284496db1908f4575553fa626d838cd960fd68412c2d4b9e3858db6ef6adf1
+      control_dt: 0.01
+      time_limit_s: 15.0
+      stages:
+      - approach
+      - release in the air
+      - through the ring
+      rulebook: 'FIBA Official Basketball Rules 2024: Art. 2 (court, no-charge semi-circle),
+        Art. 3 and the Basketball Equipment appendix (backboard, ring, size-7 ball),
+        Art. 13 (how the ball is played), Art. 14 (cont'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1500
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=layup robot=unitree_h1 state_sha=51284496db19）；判据=rfo
+        referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-long-jump-i00:
+    family: long-jump
+    goal: Long jump
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: long-jump
+      category: track-and-jumps
+      title: Long jump
+      robot: unitree_g1
+      state_sha: 794671b9f864c3f102835ebb88dfaa67f4e2a80c4c747fa9358ac0fa85a2ea9a
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - take-off
+      - landing
+      rulebook: 'World Athletics Competition and Technical Rules, 2024 edition: TR
+        29 (the runway, the take-off board, the landing area), TR 30.1 (failures:
+        30.1.1 the take-off line, 30.1.2 the board''s ends, 30.1.4 th'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=long-jump robot=unitree_g1
+        state_sha=794671b9f864）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-long-rope-i00:
+    family: long-rope
+    goal: Long rope (jumping a rope turned by two turners)
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: long-rope
+      category: track-and-jumps
+      title: Long rope (jumping a rope turned by two turners)
+      robot: unitree_g1
+      state_sha: 024da4a3bc06e9cd9f6288b614177dccea62bd4953df425d9a2969022afda2ef
+      control_dt: 0.01
+      time_limit_s: 20.0
+      stages:
+      - jump 1
+      - jump 2
+      - jump 3
+      - jump 4
+      - jump 5
+      - jump 6
+      - jump 7
+      - jump 8
+      - jump 9
+      - jump 10
+      - landing
+      - stand
+      rulebook: 'The Asian Jump Rope Union''s AC2026 Asian Long Rope Championship
+        Rules (AJRU, IJRU''s continental body): event #2 ''8 Jumpers'' (two turners
+        turn one long rope, the jumpers jump it together; the rope must'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=long-rope robot=unitree_g1
+        state_sha=024da4a3bc06）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-paddle-bounce-i00:
+    family: paddle-bounce
+    goal: 'Table tennis: keep the ball bouncing on a paddle'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: paddle-bounce
+      category: basketball-and-rackets
+      title: 'Table tennis: keep the ball bouncing on a paddle'
+      robot: unitree_g1
+      state_sha: 84c1a8b0a5efd33f784ac20a12d2634f606b6dde05616f1721d576f2810bd796
+      control_dt: 0.01
+      time_limit_s: 20.0
+      stages:
+      - bounce 1
+      - bounce 2
+      - bounce 3
+      - bounce 4
+      - bounce 5
+      - bounce 6
+      - bounce 7
+      - bounce 8
+      - bounce 9
+      - bounce 10
+      - bounce 11
+      - bounce 12
+      - bounce 13
+      - bounce 14
+      - bounce 15
+      - bounce 16
+      - bounce 17
+      - bounce 18
+      - bounce 19
+      - bounce 20
+      rulebook: 'ITTF Handbook 2024, The Laws of Table Tennis, for the equipment:
+        2.3 (the ball), 2.4 (the racket), 2.5.5 (the racket hand: the hand carrying
+        the racket). Bouncing the ball on the racket is a ball-cont'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=paddle-bounce robot=unitree_g1
+        state_sha=84c1a8b0a5ef）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-penalty-kick-i00:
+    family: penalty-kick
+    goal: 'Football: penalty kick'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: penalty-kick
+      category: football-and-volleyball
+      title: 'Football: penalty kick'
+      robot: unitree_g1
+      state_sha: 788a1a870bb9b5df82b10d1ac4df36d256ffae3a98a41f25248dca4801ffe92f
+      control_dt: 0.01
+      time_limit_s: 15.0
+      stages:
+      - kick
+      - goal
+      rulebook: 'IFAB Laws of the Game 2025/26: Law 1 (the goal 7.32 m x 2.44 m with
+        posts and crossbar 12 cm wide, the penalty mark 11 m from the goal line, the
+        penalty area, the goal area and the penalty arc), Law 2'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1500
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=penalty-kick robot=unitree_g1
+        state_sha=788a1a870bb9）；判据=rfo referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-pitch-target-i00:
+    family: pitch-target
+    goal: 'Baseball: pitch a strike'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: pitch-target
+      category: throwing-catching-striking
+      title: 'Baseball: pitch a strike'
+      robot: unitree_h1
+      state_sha: 9f983700f17d14f233c35c0ee98a49d37293dae5e93c471dd0c1bf43090a18c1
+      control_dt: 0.01
+      time_limit_s: 20.0
+      stages:
+      - release
+      - strike
+      rulebook: 'Official Baseball Rules (MLB, 2024 edition): 2.01 and Appendices
+        1-2 (the pitcher''s plate 60 ft 6 in from the back point of home plate, 10
+        in above it; the mound), 2.02 (home plate), 3.01 (the ball), '
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=pitch-target robot=unitree_h1
+        state_sha=9f983700f17d）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-platform-10m-i00:
+    family: platform-10m
+    goal: '10 m platform: forward dive straight (101A)'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: platform-10m
+      category: parkour-apparatus-balance
+      title: '10 m platform: forward dive straight (101A)'
+      robot: unitree_g1
+      state_sha: b9253f7a14e4abae18982bc7732002dfd0a05d6424c7eb4d42236b3168e5499c
+      control_dt: 0.01
+      time_limit_s: 20.0
+      stages:
+      - take-off
+      - entry
+      - under water
+      rulebook: 'World Aquatics (FINA) Diving Rules 2022-2025 (in force 3 December
+        2022): D 1.5 (dive numbers: 101 = front group, no flying action, one half
+        somersault; A = straight), D 6.5.4 (a double jump on the pla'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=platform-10m robot=unitree_g1
+        state_sha=b9253f7a14e4）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-pole-vault-i00:
+    family: pole-vault
+    goal: Pole vault
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: pole-vault
+      category: track-and-jumps
+      title: Pole vault
+      robot: unitree_g1
+      state_sha: 7591511d9a69211fc4dabfa8429beb263db452acd1a0eebf02cd88a7de87cafa
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - plant
+      - take-off
+      - clearance
+      - bar stays
+      rulebook: 'World Athletics Competition and Technical Rules, 2024 edition: TR
+        28 (28.1 the bar may be moved up to 0.80 m from the zero line towards the
+        landing area; 28.2 failures: (a) the bar does not remain on '
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=pole-vault robot=unitree_g1
+        state_sha=7591511d9a69）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-round-off-i00:
+    family: round-off
+    goal: Round-off
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: round-off
+      category: parkour-apparatus-balance
+      title: Round-off
+      robot: unitree_g1
+      state_sha: 7cf9b35b629129830829122e21825e7d921311bae88f15423b85100b80c78d22
+      control_dt: 0.01
+      time_limit_s: 30.0
+      stages:
+      - hand support
+      - landing
+      - stand
+      rulebook: 'FIG Men''s Artistic Gymnastics Code of Points 2025-2028: floor exercise,
+        Art. 10.1 (the floor area, 12 m x 12 m), Art. 10.2.1.2a (inside the floor
+        area, the lines included), Art. 10.2.2.6l (a round-off'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=round-off robot=unitree_g1
+        state_sha=7cf9b35b6291）；判据=rfo referee 的 stage 闩锁裁定（3000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-rugby-conversion-i00:
+    family: rugby-conversion
+    goal: 'Rugby: conversion kick over the crossbar'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: rugby-conversion
+      category: football-and-volleyball
+      title: 'Rugby: conversion kick over the crossbar'
+      robot: unitree_g1
+      state_sha: 7abf9b7207b954fe0a315e5638a786a1c239f9053fdfe551e9d60b575e19967b
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - kick
+      - goal
+      rulebook: 'World Rugby Laws of the Game (2025): Law 1 (the goal posts 5.6 m
+        apart, the crossbar''s top edge 3.0 m above the ground, the posts at least
+        3.4 m high, padding on the posts; the 5-metre line), Law 2 (t'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=rugby-conversion robot=unitree_g1
+        state_sha=7abf9b7207b9）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-shot-put-i00:
+    family: shot-put
+    goal: 'Athletics: shot put'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: shot-put
+      category: throwing-catching-striking
+      title: 'Athletics: shot put'
+      robot: unitree_h1
+      state_sha: 8ce18cde5db3c8a041beb731427263ed62344cd044abb875b8b3e7392dbed7ea
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - release
+      - landing
+      - exit
+      rulebook: 'World Athletics Competition and Technical Rules 2024: TR 32.5-32.8
+        (the circle), TR 32.12 (the sector), TR 32.13, 32.14, 32.16, 32.17 and 32.20
+        (throwing events: the start, failures, the landing, leav'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=shot-put robot=unitree_h1 state_sha=8ce18cde5db3）；判据=rfo
+        referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-shuttle-run-i00:
+    family: shuttle-run
+    goal: 4 x 10 m shuttle run
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: shuttle-run
+      category: track-and-jumps
+      title: 4 x 10 m shuttle run
+      robot: unitree_g1
+      state_sha: 573239e95518eeb5365f8dac4181710fa30f7f6b8c97fef43b0e85b2a1525efd
+      control_dt: 0.01
+      time_limit_s: 30.0
+      stages:
+      - turn 1
+      - turn 2
+      - turn 3
+      - finish
+      rulebook: 'The 4 x 10 m shuttle run of school fitness test batteries (the speed-agility
+        test of the ALPHA-Fitness battery): two parallel lines 10 m apart, four legs,
+        the line crossed at every turn, the time take'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=shuttle-run robot=unitree_g1
+        state_sha=573239e95518）；判据=rfo referee 的 stage 闩锁裁定（3000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-skateboard-ollie-i00:
+    family: skateboard-ollie
+    goal: Skateboard ollie
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: skateboard-ollie
+      category: parkour-apparatus-balance
+      title: Skateboard ollie
+      robot: unitree_g1
+      state_sha: 5930430815b658aa17cf828eded8ffa9fe4f41d47e91094156b6b5c704791409
+      control_dt: 0.01
+      time_limit_s: 8.0
+      stages:
+      - pop
+      - clear
+      - landed
+      - stand
+      rulebook: 'World Skate, Skateboarding Technical Commission, Street & Park Competition
+        Rules (update of April 2025): Technical Specifications of Materials, Skateboard
+        (a deck with four wheels attached by trucks; '
+    success:
+      type: rfo_verdict
+    max_episode_steps: 800
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=skateboard-ollie robot=unitree_g1
+        state_sha=5930430815b6）；判据=rfo referee 的 stage 闩锁裁定（800 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-slalom-i00:
+    family: slalom
+    goal: Illinois agility test
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: slalom
+      category: track-and-jumps
+      title: Illinois agility test
+      robot: unitree_g1
+      state_sha: 66d1e11e59366ec3eaf3767852e36c854291ac303ffec6750c30474a2b195d0f
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - far-left cone
+      - bottom cone, first time
+      - up 1-2
+      - up 2-3
+      - up 3-4
+      - top cone
+      - down 3-4
+      - down 2-3
+      - down 1-2
+      - bottom cone, second time
+      - far-right cone
+      - finish
+      rulebook: 'The Illinois Agility Test (Getchell 1979; the standard field test
+        of agility): a course 10 m long and 5 m wide marked by four corner cones,
+        four more cones on its centre line 3.3 m apart; the runner s'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=slalom robot=unitree_g1 state_sha=66d1e11e5936）；判据=rfo
+        referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-sled-push-i00:
+    family: sled-push
+    goal: 'Sled push: one 12.5 m length on turf'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: sled-push
+      category: parkour-apparatus-balance
+      title: 'Sled push: one 12.5 m length on turf'
+      robot: unitree_h1
+      state_sha: ce2b8a1521e39128433446247897d2579aab8ef37595260ce69116416cb213fb
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - moved
+      - line
+      rulebook: 'HYROX Rulebook 2026/27 (the Sled Push station: the sled pushed 50
+        m in four 12.5 m lengths on the competition turf, each length counted when
+        the whole sled is over the line; the athlete stays in the l'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=sled-push robot=unitree_h1
+        state_sha=ce2b8a1521e3）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-snowboard-i00:
+    family: snowboard
+    goal: 'Snowboard: parallel slalom'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: snowboard
+      category: track-and-jumps
+      title: 'Snowboard: parallel slalom'
+      robot: unitree_g1
+      state_sha: ab824f25a7fea965e3bb62dd365d3ea731932b8604e1c134efcc29d55e410d0d
+      control_dt: 0.01
+      time_limit_s: 90.0
+      stages:
+      - start
+      - gate 1
+      - gate 2
+      - gate 3
+      - gate 4
+      - gate 5
+      - gate 6
+      - gate 7
+      - gate 8
+      - gate 9
+      - gate 10
+      - gate 11
+      - gate 12
+      - gate 13
+      - gate 14
+      - gate 15
+      - gate 16
+      - gate 17
+      - gate 18
+      - finish
+      rulebook: 'FIS International Competition Rules (ICR), Snowboard, edition 2024/25,
+        parallel slalom (PSL): Art. 2507.2 (turning poles of consecutive gates 10-14
+        m apart; vertical drop 80-120 m, at least 18 gates),'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=snowboard robot=unitree_g1
+        state_sha=ab824f25a7fe）；判据=rfo referee 的 stage 闩锁裁定（9000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-springboard-3m-i00:
+    family: springboard-3m
+    goal: '3 m springboard: forward dive straight (101A)'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: springboard-3m
+      category: parkour-apparatus-balance
+      title: '3 m springboard: forward dive straight (101A)'
+      robot: unitree_g1
+      state_sha: 1a58fcc822bd292a60820af6c592566119e049db29a73f7c92f73c5804ef6c62
+      control_dt: 0.01
+      time_limit_s: 20.0
+      stages:
+      - take-off
+      - entry
+      - under water
+      rulebook: 'World Aquatics (FINA) Diving Rules 2022-2025 (in force 3 December
+        2022): D 1.5 (dive numbers: 101 = front group, no flying action, one half
+        somersault; A = straight), D 6.5.4 (a double bounce on the s'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=springboard-3m robot=unitree_g1
+        state_sha=1a58fcc822bd）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-sprint-i00:
+    family: sprint
+    goal: 50 m
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: sprint
+      category: track-and-jumps
+      title: 50 m
+      robot: unitree_g1
+      state_sha: 96f71984c3c44e5983033b13ecb2c762578edb53bc2a08e6f4ee39a25ee4c0a8
+      control_dt: 0.01
+      time_limit_s: 34.2
+      stages:
+      - start
+      - finish
+      rulebook: 'World Athletics Competition and Technical Rules, 2024 edition: TR
+        16 (the start: 16.5 the line, 16.6-16.8 false starts), TR 17.3 (lanes), TR
+        18.2 and TR 19 (the finish, timing); the distance is the 50'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 3420
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=sprint robot=unitree_g1 state_sha=96f71984c3c4）；判据=rfo
+        referee 的 stage 闩锁裁定（3420 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-standing-long-jump-i00:
+    family: standing-long-jump
+    goal: Standing long jump
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: standing-long-jump
+      category: track-and-jumps
+      title: Standing long jump
+      robot: unitree_g1
+      state_sha: 17fd579ca035e67e8a012c7a1b78eb3b13b3ee854827e7d511c958cd168e4630
+      control_dt: 0.01
+      time_limit_s: 20.0
+      stages:
+      - take-off
+      - landing
+      - stand
+      rulebook: 'The standing long jump (standing broad jump) of school and club fitness
+        test batteries (Eurofit, ALPHA-Fitness, the Chinese National Student Physical
+        Health Standard): the feet side by side behind the'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=standing-long-jump robot=unitree_g1
+        state_sha=17fd579ca035）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-steeplechase-i00:
+    family: steeplechase
+    goal: 'Steeplechase: the water jump'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: steeplechase
+      category: parkour-apparatus-balance
+      title: 'Steeplechase: the water jump'
+      robot: unitree_h1
+      state_sha: c8ea61116d7aa693fc094b0ab2821b1d89dcbe4ba3d7b1ff69258c275fa22452
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - hurdle
+      - out of the water jump
+      - stand
+      rulebook: 'World Athletics Competition and Technical Rules 2024, Technical Rule
+        23 (steeplechase races): the men''s hurdle 0.914 m high with a top bar 0.127
+        m square; the hurdle at the water jump 3.66 m wide and '
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=steeplechase robot=unitree_h1
+        state_sha=c8ea61116d7a）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-sumo-i00:
+    family: sumo
+    goal: Sumo (one bout against a pushing robot)
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: sumo
+      category: throwing-catching-striking
+      title: Sumo (one bout against a pushing robot)
+      robot: unitree_g1
+      state_sha: c21c898d861922507998e3396ad58656af3894de5fbe7518bd180b614e07c0f4
+      control_dt: 0.01
+      time_limit_s: 30.0
+      stages:
+      - win
+      rulebook: 'Japan Sumo Association, the rules of professional sumo (honzumo):
+        the dohyo (the ring of 4.55 m inside the shobu-dawara bales on a raised clay
+        mound, the two shikiri-sen starting lines 0.9 m long, 0.0'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=sumo robot=unitree_g1 state_sha=c21c898d8619）；判据=rfo
+        referee 的 stage 闩锁裁定（3000 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-sweeper-jump-i00:
+    family: sweeper-jump
+    goal: Sweeper jump (jumping the boom of a Meltdown sweeper)
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: sweeper-jump
+      category: parkour-apparatus-balance
+      title: Sweeper jump (jumping the boom of a Meltdown sweeper)
+      robot: unitree_g1
+      state_sha: 7f13421afecd1afc7cf8e52fa42d011c778e4508c399ced294a7c3355b434246
+      control_dt: 0.01
+      time_limit_s: 30.0
+      stages:
+      - jump 1
+      - jump 2
+      - jump 3
+      - landing
+      - stand
+      rulebook: 'No official rule book exists: the sweeper is a party and amusement
+        game, not a sport. The closest real device is Galaxy Multi Rides'' ''Meltdown''
+        (US Meltdown operator manual: an eight-player game, each'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=sweeper-jump robot=unitree_g1
+        state_sha=7f13421afecd）；判据=rfo referee 的 stage 闩锁裁定（3000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-table-tennis-return-i00:
+    family: table-tennis-return
+    goal: 'Table tennis: return a service'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: table-tennis-return
+      category: basketball-and-rackets
+      title: 'Table tennis: return a service'
+      robot: unitree_g1
+      state_sha: cfd0c221d31a470a014e2f5c6e48fb78479c23cba78174c276d35ad38bf8543a
+      control_dt: 0.01
+      time_limit_s: 8.0
+      stages:
+      - bounce
+      - strike
+      - opponent's court
+      rulebook: 'ITTF Handbook 2024, The Laws of Table Tennis: 2.1 (the table), 2.2
+        (the net assembly), 2.3 (the ball), 2.4 (the racket), 2.5 (definitions: struck,
+        obstruction, racket hand, free hand), 2.6 (the servic'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 800
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=table-tennis-return robot=unitree_g1
+        state_sha=cfd0c221d31a）；判据=rfo referee 的 stage 闩锁裁定（800 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-taekwondo-kick-i00:
+    family: taekwondo-kick
+    goal: 'Taekwondo: a scoring kick to the trunk protector'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: taekwondo-kick
+      category: throwing-catching-striking
+      title: 'Taekwondo: a scoring kick to the trunk protector'
+      robot: unitree_g1
+      state_sha: 98adf0c2e67ac6fb1c1b1aa59a47e758bc9de022421f8ea258b43bb3913b095a
+      control_dt: 0.01
+      time_limit_s: 15.0
+      stages:
+      - kick
+      - stand
+      rulebook: 'World Taekwondo Competition Rules & Interpretation (2024): Article
+        5 (weight divisions: cadet male -33 kg, the robot''s 33 kg), Article 11 (permitted
+        techniques: a foot technique delivered with any par'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1500
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=taekwondo-kick robot=unitree_g1
+        state_sha=98adf0c2e67a）；判据=rfo referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-tennis-return-i00:
+    family: tennis-return
+    goal: 'Tennis: return of serve'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: tennis-return
+      category: basketball-and-rackets
+      title: 'Tennis: return of serve'
+      robot: unitree_h1
+      state_sha: ae1b2a0361c6a37ad1add509793857caa44800318934f312be7fe6d45ac75dac
+      control_dt: 0.01
+      time_limit_s: 10.0
+      stages:
+      - bounce
+      - racket
+      - over the net
+      - in
+      rulebook: 'ITF Rules of Tennis 2024: Rule 1 (the court), Rule 3 and Appendix
+        I (the ball), Rule 4 and Appendix II (the racket), Rule 12 (a ball on a line),
+        Rules 24 and 25 (losing the point, a good return)'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=tennis-return robot=unitree_h1
+        state_sha=ae1b2a0361c6）；判据=rfo referee 的 stage 闩锁裁定（1000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-tennis-serve-i00:
+    family: tennis-serve
+    goal: 'Tennis: serve'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: tennis-serve
+      category: basketball-and-rackets
+      title: 'Tennis: serve'
+      robot: unitree_h1
+      state_sha: e7a1070a20fb163f251e8494ad93b233245129b8a097c720d13a5e6151e15f4f
+      control_dt: 0.01
+      time_limit_s: 20.0
+      stages:
+      - toss
+      - strike
+      - over the net
+      - in
+      rulebook: 'ITF Rules of Tennis 2024: Rule 1 (the court), Rule 3 and Appendix
+        I (the ball), Rule 4 and Appendix II (the racket), Rule 12 (a ball on a line),
+        Rules 16-19 (the service, its order, the foot fault, th'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=tennis-serve robot=unitree_h1
+        state_sha=e7a1070a20fb）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-toes-to-bar-i00:
+    family: toes-to-bar
+    goal: 'High bar: toes-to-bar'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: toes-to-bar
+      category: parkour-apparatus-balance
+      title: 'High bar: toes-to-bar'
+      robot: unitree_g1
+      state_sha: 75b3d769d26c912b73f20f21d85a73e7b5534420187cd856928f468962b5f50a
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - rep 1
+      - rep 2
+      - rep 3
+      - rep 4
+      - rep 5
+      rulebook: 'CrossFit Games movement standard, toes-to-bar: from a full hang with
+        the arms extended and the heels behind the bar, both feet touch the bar at
+        the same time between the hands; kipping is allowed. The'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=toes-to-bar robot=unitree_g1
+        state_sha=75b3d769d26c）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-trampoline-i00:
+    family: trampoline
+    goal: 'Trampoline: tuck jump and stop'
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: trampoline
+      category: parkour-apparatus-balance
+      title: 'Trampoline: tuck jump and stop'
+      robot: unitree_g1
+      state_sha: 61ffc057923edbf9b433e7b1ae1f1ba7a6240f70a05dbd5c27c007fadb99a09f
+      control_dt: 0.01
+      time_limit_s: 30.0
+      stages:
+      - tuck jump
+      - landing
+      - stop
+      rulebook: 'FIG Code of Points 2022-2024, Trampoline Gymnastics (valid from 1
+        January 2022; the edition the family was written from): Part I §14.2-14.3
+        (the tuck position: the angle between the upper body and the'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=trampoline robot=unitree_g1
+        state_sha=61ffc057923e）；判据=rfo referee 的 stage 闩锁裁定（3000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-trap-ball-i00:
+    family: trap-ball
+    goal: 'Football: trap a pass'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: trap-ball
+      category: football-and-volleyball
+      title: 'Football: trap a pass'
+      robot: unitree_h1
+      state_sha: 52b6aa2cddca700ff31cd818a225f3a29b8c7f1dded2af4b1c0c787196e7fd3e
+      control_dt: 0.01
+      time_limit_s: 10.0
+      stages:
+      - first touch
+      - control
+      rulebook: 'IFAB Laws of the Game 2025/26: Law 2 (a size-5 ball: 68-70 cm round,
+        410-450 g), Law 12 (handball: the hand or the arm), Law 13 (9.15 m from the
+        ball until it is in play) and the glossary (a kick is a'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=trap-ball robot=unitree_h1
+        state_sha=52b6aa2cddca）；判据=rfo referee 的 stage 闩锁裁定（1000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-triple-jump-i00:
+    family: triple-jump
+    goal: Triple jump
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: triple-jump
+      category: track-and-jumps
+      title: Triple jump
+      robot: unitree_g1
+      state_sha: 2ac824042293a441f3bf633a86084a5184eb65e095899067e233e447ed8f5f9c
+      control_dt: 0.01
+      time_limit_s: 60.0
+      stages:
+      - hop
+      - step
+      - jump
+      - landing
+      rulebook: 'World Athletics Competition and Technical Rules, 2024 edition: TR
+        31 (31.1 the hop, step and jump in that order; 31.2 the hop lands on the take-off
+        foot, the step on the other foot; the rules of the l'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 6000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=triple-jump robot=unitree_g1
+        state_sha=2ac824042293）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-vault-i00:
+    family: vault
+    goal: Vault
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: vault
+      category: parkour-apparatus-balance
+      title: Vault
+      robot: unitree_h1
+      state_sha: 900ab3baaed9436b07444b4d60a1c89d178c0d10add9c92a26285b1a90749583
+      control_dt: 0.01
+      time_limit_s: 80.0
+      stages:
+      - hands on the table
+      - over the table
+      - landing
+      - stand
+      rulebook: 'FIG Apparatus Norms (men''s vault): the vault table 1.35 m high,
+        its top 1.20 m long and 0.95 m wide; a run-up of 25 m, 1 m wide; a springboard
+        1.20 m by 0.60 m, 0.22 m high at its high end; landing ma'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 8000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=vault robot=unitree_h1 state_sha=900ab3baaed9）；判据=rfo
+        referee 的 stage 闩锁裁定（8000 控制步 @ 10 ms，随 Phase 2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-vertical-jump-i00:
+    family: vertical-jump
+    goal: Vertical jump (jump and reach)
+    robot: unitree_g1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: vertical-jump
+      category: track-and-jumps
+      title: Vertical jump (jump and reach)
+      robot: unitree_g1
+      state_sha: a314a2832e1ecf27b7fa8c9c0b543c808dddbec48090d476e1c75984632c7991
+      control_dt: 0.01
+      time_limit_s: 20.0
+      stages:
+      - take-off
+      - touch
+      - landing
+      - stand
+      rulebook: 'The Sargent jump (the jump-and-reach vertical jump test of school
+        and club fitness batteries; Sargent 1921): the standing reach is measured
+        flat-footed with one arm stretched overhead; from a standsti'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 2000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=vertical-jump robot=unitree_g1
+        state_sha=a314a2832e1e）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-volley-shot-i00:
+    family: volley-shot
+    goal: 'Football: volley shot'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: volley-shot
+      category: football-and-volleyball
+      title: 'Football: volley shot'
+      robot: unitree_h1
+      state_sha: 7db9405a827f2e0048258b7bc010471c94a25f20fb6a6ed13c493b4d72eccf99
+      control_dt: 0.01
+      time_limit_s: 10.0
+      stages:
+      - volley
+      - goal
+      rulebook: 'IFAB Laws of the Game 2025/26: Law 1 (the goal 7.32 m x 2.44 m with
+        posts and crossbar 12 cm wide, the penalty mark 11 m from the goal line, the
+        penalty area, the goal area), Law 2 (a size-5 ball: 68-'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=volley-shot robot=unitree_h1
+        state_sha=7db9405a827f）；判据=rfo referee 的 stage 闩锁裁定（1000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-volleyball-bump-i00:
+    family: volleyball-bump
+    goal: 'Volleyball: serve receive'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: volleyball-bump
+      category: football-and-volleyball
+      title: 'Volleyball: serve receive'
+      robot: unitree_h1
+      state_sha: ea1d3a6fdebe8959e6afe85417189e7703f9ca8f6f343e699d9ea6da9538c98b
+      control_dt: 0.01
+      time_limit_s: 10.0
+      stages:
+      - pass
+      - above the net height
+      - in the target
+      rulebook: 'FIVB Official Volleyball Rules 2025-2028: Rule 1 (the court 18 m
+        x 9 m, the attack lines 3 m from the centre line), Rule 2 (the men''s net,
+        top at 2.43 m, the antennas), Rule 3 (the ball: 65-67 cm roun'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=volleyball-bump robot=unitree_h1
+        state_sha=ea1d3a6fdebe）；判据=rfo referee 的 stage 闩锁裁定（1000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-volleyball-serve-i00:
+    family: volleyball-serve
+    goal: 'Volleyball: serve'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: volleyball-serve
+      category: football-and-volleyball
+      title: 'Volleyball: serve'
+      robot: unitree_h1
+      state_sha: 6509b2b06de12fdb630e30ce5e11658044741ab032ef93e59677b6f830405d2c
+      control_dt: 0.01
+      time_limit_s: 12.0
+      stages:
+      - toss
+      - hit
+      - over the net
+      - in the court
+      rulebook: 'FIVB Official Volleyball Rules 2025-2028: Rule 1 (the court 18 m
+        x 9 m, the service zone 9 m wide behind the end line), Rule 2 (the men''s
+        net, top at 2.43 m, the antennas), Rule 3 (the ball: 65-67 cm '
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1200
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=volleyball-serve robot=unitree_h1
+        state_sha=6509b2b06de1）；判据=rfo referee 的 stage 闩锁裁定（1200 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-volleyball-set-i00:
+    family: volleyball-set
+    goal: 'Volleyball: set'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: volleyball-set
+      category: football-and-volleyball
+      title: 'Volleyball: set'
+      robot: unitree_h1
+      state_sha: e3b55e80ca10105d1446a1b095d1a3349f7ddd7523d2bfc3e37c35245a85b633
+      control_dt: 0.01
+      time_limit_s: 10.0
+      stages:
+      - set
+      - above the net
+      - in the target
+      rulebook: 'FIVB Official Volleyball Rules 2025-2028: Rule 1 (the court 18 m
+        x 9 m, the front zone between the centre line and the attack line 3 m from
+        it), Rule 2 (the men''s net, top at 2.43 m, the antennas), Ru'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=volleyball-set robot=unitree_h1
+        state_sha=e3b55e80ca10）；判据=rfo referee 的 stage 闩锁裁定（1000 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-volleyball-spike-i00:
+    family: volleyball-spike
+    goal: 'Volleyball: spike'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: volleyball-spike
+      category: football-and-volleyball
+      title: 'Volleyball: spike'
+      robot: unitree_h1
+      state_sha: ca9d7983863022f85da5a8e167b6d8252354822215b9d1886df63531b5342a7a
+      control_dt: 0.01
+      time_limit_s: 12.0
+      stages:
+      - spike
+      - over the net
+      - in the court
+      - landing
+      rulebook: 'FIVB Official Volleyball Rules 2025-2028: Rule 1 (the court 18 m
+        x 9 m, the attack lines), Rule 2 (the men''s net, top at 2.43 m, the antennas),
+        Rule 3 (the ball: 65-67 cm round, 260-280 g), Rule 8 (ba'
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1200
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=volleyball-spike robot=unitree_h1
+        state_sha=ca9d79838630）；判据=rfo referee 的 stage 闩锁裁定（1200 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}
+  embodied-olympics-fun-wall-ball-i00:
+    family: wall-ball
+    goal: 'Wall ball: throw, rebound, catch'
+    robot: unitree_h1
+    scene: efe_world
+    task_type: efe_olympics_fun
+    world:
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00.xml
+      qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00.qpos.npy
+      qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00.qvel.npy
+      meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    olympics:
+      family: wall-ball
+      category: throwing-catching-striking
+      title: 'Wall ball: throw, rebound, catch'
+      robot: unitree_h1
+      state_sha: 1314aa43a7b85c772898558278b153862c26b760dcd801726c083ef43eef1058
+      control_dt: 0.01
+      time_limit_s: 15.0
+      stages:
+      - release
+      - target
+      - catch
+      - hold
+      rulebook: 'No rule book: a wall-ball drill (throw and catch against a wall,
+        as used in baseball, cricket and handball training) with this benchmark''s
+        numbers. The ball is the ITF''s (Rules of Tennis 2024, Rule 3 '
+    success:
+      type: rfo_verdict
+    max_episode_steps: 1500
+    efe:
+      fidelity: spec
+      notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=wall-ball robot=unitree_h1
+        state_sha=1314aa43a7b8）；判据=rfo referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase
+        2 移植）
+    simulation_overrides: {}

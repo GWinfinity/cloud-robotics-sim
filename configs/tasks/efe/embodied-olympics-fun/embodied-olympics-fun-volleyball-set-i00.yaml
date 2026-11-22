@@ -1,0 +1,58 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: volleyball-set | goal: Volleyball: set
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=volleyball-set robot=unitree_h1 state_sha=e3b55e80ca10）；判据=rfo referee 的 stage 闩锁裁定（1000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-volleyball-set-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 1000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.meta.json
+  olympics:
+    family: volleyball-set
+    category: football-and-volleyball
+    title: 'Volleyball: set'
+    robot: unitree_h1
+    state_sha: e3b55e80ca10105d1446a1b095d1a3349f7ddd7523d2bfc3e37c35245a85b633
+    control_dt: 0.01
+    time_limit_s: 10.0
+    stages:
+    - set
+    - above the net
+    - in the target
+    rulebook: 'FIVB Official Volleyball Rules 2025-2028: Rule 1 (the court 18 m x 9 m,
+      the front zone between the centre line and the attack line 3 m from it), Rule 2
+      (the men''s net, top at 2.43 m, the antennas), Ru'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

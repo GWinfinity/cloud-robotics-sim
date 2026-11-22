@@ -1,0 +1,67 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: double-dutch | goal: Double Dutch (enter two turning ropes and jump them)
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=double-dutch robot=unitree_g1 state_sha=9b9a2d4c6830）；判据=rfo referee 的 stage 闩锁裁定（2500 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-double-dutch-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 2500
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.meta.json
+  olympics:
+    family: double-dutch
+    category: track-and-jumps
+    title: Double Dutch (enter two turning ropes and jump them)
+    robot: unitree_g1
+    state_sha: 9b9a2d4c68300189b88613b15bc42210f93b3b4b38da054416c8b2b9de96282d
+    control_dt: 0.01
+    time_limit_s: 25.0
+    stages:
+    - entry
+    - jump 1
+    - jump 2
+    - jump 3
+    - jump 4
+    - jump 5
+    - jump 6
+    - jump 7
+    - jump 8
+    - jump 9
+    - jump 10
+    - landing
+    rulebook: 'IJRU Rule Book 5.0.0 (International Jump Rope Union, 2026): Competition
+      Manual, event Double Dutch Single Freestyle (DDSF: three athletes, two turners and
+      one jumper, one set of two ropes; a 12 x 12 m'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

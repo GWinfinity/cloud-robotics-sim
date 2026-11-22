@@ -1,0 +1,83 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: giant-slalom | goal: Alpine skiing: giant slalom
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=giant-slalom robot=unitree_g1 state_sha=889c256f86e3）；判据=rfo referee 的 stage 闩锁裁定（15000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-giant-slalom-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 15000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.meta.json
+  olympics:
+    family: giant-slalom
+    category: track-and-jumps
+    title: 'Alpine skiing: giant slalom'
+    robot: unitree_g1
+    state_sha: 889c256f86e34f81a08b23588716a0aaf440e3b8f01c8f93a565a1699fb7dd10
+    control_dt: 0.01
+    time_limit_s: 150.0
+    stages:
+    - start
+    - gate 1
+    - gate 2
+    - gate 3
+    - gate 4
+    - gate 5
+    - gate 6
+    - gate 7
+    - gate 8
+    - gate 9
+    - gate 10
+    - gate 11
+    - gate 12
+    - gate 13
+    - gate 14
+    - gate 15
+    - gate 16
+    - gate 17
+    - gate 18
+    - gate 19
+    - gate 20
+    - gate 21
+    - gate 22
+    - gate 23
+    - gate 24
+    - gate 25
+    - gate 26
+    - finish
+    rulebook: 'FIS International Competition Rules (ICR), Book IV, Alpine, edition 2025:
+      Art. 614.2 (gates, no continuing after a missed gate or a stop), 661.4.1 and 661.4.1.1
+      (a gate is passed when both ski tips an'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

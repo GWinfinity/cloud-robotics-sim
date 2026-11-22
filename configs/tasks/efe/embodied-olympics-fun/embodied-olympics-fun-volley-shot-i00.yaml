@@ -1,0 +1,57 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: volley-shot | goal: Football: volley shot
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=volley-shot robot=unitree_h1 state_sha=7db9405a827f）；判据=rfo referee 的 stage 闩锁裁定（1000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-volley-shot-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 1000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.meta.json
+  olympics:
+    family: volley-shot
+    category: football-and-volleyball
+    title: 'Football: volley shot'
+    robot: unitree_h1
+    state_sha: 7db9405a827f2e0048258b7bc010471c94a25f20fb6a6ed13c493b4d72eccf99
+    control_dt: 0.01
+    time_limit_s: 10.0
+    stages:
+    - volley
+    - goal
+    rulebook: 'IFAB Laws of the Game 2025/26: Law 1 (the goal 7.32 m x 2.44 m with posts
+      and crossbar 12 cm wide, the penalty mark 11 m from the goal line, the penalty area,
+      the goal area), Law 2 (a size-5 ball: 68-'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

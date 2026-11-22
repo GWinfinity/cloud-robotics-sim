@@ -1,0 +1,67 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: slalom | goal: Illinois agility test
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=slalom robot=unitree_g1 state_sha=66d1e11e5936）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-slalom-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.meta.json
+  olympics:
+    family: slalom
+    category: track-and-jumps
+    title: Illinois agility test
+    robot: unitree_g1
+    state_sha: 66d1e11e59366ec3eaf3767852e36c854291ac303ffec6750c30474a2b195d0f
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - far-left cone
+    - bottom cone, first time
+    - up 1-2
+    - up 2-3
+    - up 3-4
+    - top cone
+    - down 3-4
+    - down 2-3
+    - down 1-2
+    - bottom cone, second time
+    - far-right cone
+    - finish
+    rulebook: 'The Illinois Agility Test (Getchell 1979; the standard field test of agility):
+      a course 10 m long and 5 m wide marked by four corner cones, four more cones on
+      its centre line 3.3 m apart; the runner s'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

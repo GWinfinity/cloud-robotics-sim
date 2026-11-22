@@ -1,0 +1,75 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: paddle-bounce | goal: Table tennis: keep the ball bouncing on a paddle
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=paddle-bounce robot=unitree_g1 state_sha=84c1a8b0a5ef）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-paddle-bounce-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 2000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.meta.json
+  olympics:
+    family: paddle-bounce
+    category: basketball-and-rackets
+    title: 'Table tennis: keep the ball bouncing on a paddle'
+    robot: unitree_g1
+    state_sha: 84c1a8b0a5efd33f784ac20a12d2634f606b6dde05616f1721d576f2810bd796
+    control_dt: 0.01
+    time_limit_s: 20.0
+    stages:
+    - bounce 1
+    - bounce 2
+    - bounce 3
+    - bounce 4
+    - bounce 5
+    - bounce 6
+    - bounce 7
+    - bounce 8
+    - bounce 9
+    - bounce 10
+    - bounce 11
+    - bounce 12
+    - bounce 13
+    - bounce 14
+    - bounce 15
+    - bounce 16
+    - bounce 17
+    - bounce 18
+    - bounce 19
+    - bounce 20
+    rulebook: 'ITTF Handbook 2024, The Laws of Table Tennis, for the equipment: 2.3 (the
+      ball), 2.4 (the racket), 2.5.5 (the racket hand: the hand carrying the racket).
+      Bouncing the ball on the racket is a ball-cont'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

@@ -1,0 +1,60 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: sweeper-jump | goal: Sweeper jump (jumping the boom of a Meltdown sweeper)
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=sweeper-jump robot=unitree_g1 state_sha=7f13421afecd）；判据=rfo referee 的 stage 闩锁裁定（3000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-sweeper-jump-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 3000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.meta.json
+  olympics:
+    family: sweeper-jump
+    category: parkour-apparatus-balance
+    title: Sweeper jump (jumping the boom of a Meltdown sweeper)
+    robot: unitree_g1
+    state_sha: 7f13421afecd1afc7cf8e52fa42d011c778e4508c399ced294a7c3355b434246
+    control_dt: 0.01
+    time_limit_s: 30.0
+    stages:
+    - jump 1
+    - jump 2
+    - jump 3
+    - landing
+    - stand
+    rulebook: 'No official rule book exists: the sweeper is a party and amusement game,
+      not a sport. The closest real device is Galaxy Multi Rides'' ''Meltdown'' (US Meltdown
+      operator manual: an eight-player game, each'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

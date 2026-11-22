@@ -1,0 +1,60 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: hurdles-freestanding | goal: 50 m hurdles, free-standing hurdles
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=hurdles-freestanding robot=unitree_h1 state_sha=c442066e7108）；判据=rfo referee 的 stage 闩锁裁定（14000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-hurdles-freestanding-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 14000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.meta.json
+  olympics:
+    family: hurdles-freestanding
+    category: track-and-jumps
+    title: 50 m hurdles, free-standing hurdles
+    robot: unitree_h1
+    state_sha: c442066e71087d465fa356e3dc64e0019d0d69a8c4ca882076c44b3c9a29ac36
+    control_dt: 0.01
+    time_limit_s: 140.0
+    stages:
+    - hurdle 1
+    - hurdle 2
+    - hurdle 3
+    - hurdle 4
+    - finish
+    rulebook: 'World Athletics Competition and Technical Rules, 2024 edition: TR 22 (22.1-22.3
+      distances and heights: the men''s hurdle 1.067 m high, 13.72 m to the first, 9.14
+      m between; at the indoor distance of 50'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

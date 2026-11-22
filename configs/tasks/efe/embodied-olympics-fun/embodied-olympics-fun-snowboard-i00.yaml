@@ -1,0 +1,75 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: snowboard | goal: Snowboard: parallel slalom
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=snowboard robot=unitree_g1 state_sha=ab824f25a7fe）；判据=rfo referee 的 stage 闩锁裁定（9000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-snowboard-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 9000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.meta.json
+  olympics:
+    family: snowboard
+    category: track-and-jumps
+    title: 'Snowboard: parallel slalom'
+    robot: unitree_g1
+    state_sha: ab824f25a7fea965e3bb62dd365d3ea731932b8604e1c134efcc29d55e410d0d
+    control_dt: 0.01
+    time_limit_s: 90.0
+    stages:
+    - start
+    - gate 1
+    - gate 2
+    - gate 3
+    - gate 4
+    - gate 5
+    - gate 6
+    - gate 7
+    - gate 8
+    - gate 9
+    - gate 10
+    - gate 11
+    - gate 12
+    - gate 13
+    - gate 14
+    - gate 15
+    - gate 16
+    - gate 17
+    - gate 18
+    - finish
+    rulebook: 'FIS International Competition Rules (ICR), Snowboard, edition 2024/25,
+      parallel slalom (PSL): Art. 2507.2 (turning poles of consecutive gates 10-14 m apart;
+      vertical drop 80-120 m, at least 18 gates),'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

@@ -1,0 +1,57 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: penalty-kick | goal: Football: penalty kick
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=penalty-kick robot=unitree_g1 state_sha=788a1a870bb9）；判据=rfo referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-penalty-kick-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 1500
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.meta.json
+  olympics:
+    family: penalty-kick
+    category: football-and-volleyball
+    title: 'Football: penalty kick'
+    robot: unitree_g1
+    state_sha: 788a1a870bb9b5df82b10d1ac4df36d256ffae3a98a41f25248dca4801ffe92f
+    control_dt: 0.01
+    time_limit_s: 15.0
+    stages:
+    - kick
+    - goal
+    rulebook: 'IFAB Laws of the Game 2025/26: Law 1 (the goal 7.32 m x 2.44 m with posts
+      and crossbar 12 cm wide, the penalty mark 11 m from the goal line, the penalty area,
+      the goal area and the penalty arc), Law 2'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

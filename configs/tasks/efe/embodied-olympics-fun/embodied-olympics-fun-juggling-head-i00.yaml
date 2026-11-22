@@ -1,0 +1,65 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: juggling-head | goal: Football: head juggling
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=juggling-head robot=unitree_g1 state_sha=a180fa3bc915）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-juggling-head-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.meta.json
+  olympics:
+    family: juggling-head
+    category: football-and-volleyball
+    title: 'Football: head juggling'
+    robot: unitree_g1
+    state_sha: a180fa3bc915091b35293e6707c68f1e98c09349d99e577221b1fde180b94cdd
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - header 1
+    - header 2
+    - header 3
+    - header 4
+    - header 5
+    - header 6
+    - header 7
+    - header 8
+    - header 9
+    - header 10
+    rulebook: 'Ontario Soccer Association, Technical Benchmark Exercises (2015, for U12-U13
+      players), exercise 1 ''Head Juggling'': one attempt, the player in a 5 x 5 yard
+      grid keeps the ball up with the head, each he'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

@@ -1,0 +1,59 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: freeski-360 | goal: Freeski big air: 360 spin
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=freeski-360 robot=unitree_g1 state_sha=8696faa3559e）；判据=rfo referee 的 stage 闩锁裁定（4000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-freeski-360-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 4000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.meta.json
+  olympics:
+    family: freeski-360
+    category: track-and-jumps
+    title: 'Freeski big air: 360 spin'
+    robot: unitree_g1
+    state_sha: 8696faa3559e77bdb06c6a72ed8d894122603ee69d143241b3704281fad99665
+    control_dt: 0.01
+    time_limit_s: 40.0
+    stages:
+    - start
+    - take-off
+    - landing
+    - ride-away
+    rulebook: 'FIS International Competition Rules (ICR) Book VI (Joint Regulations for
+      Snowboard, Freestyle, Freeski and Ski Cross), edition June 2026: 3101.3 (the start
+      platform: a completely flat, level area), 31'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

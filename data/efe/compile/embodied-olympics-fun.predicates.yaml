@@ -1,0 +1,17 @@
+# Embodied Olympics - Fun 判据表（占位说明）。判据的唯一事实来源为
+# efe:embodied-olympics-fun-files-0.5.0 镜像内 rfo 框架的 referee
+# （rfo/referee.py 的 Crossing/Flights/HoopPass/Touch/MouthPass 追踪器 +
+# 各 family rfo_task.py 的 stage 闩锁规则，success = 全部 stage 按序
+# 闩锁且无违规）；世界由 tools/olympics_worlds.py 用上游组合器导出
+# （整世界 MJCF + 冻结 qpos/qvel + meta），tools/olympics_resolver.py
+# 生成编译 KB。判据语义见 RfoVerdictCondition / EfeOlympicsFunTask docstring。
+source:
+  benchmark: Embodied Olympics - Fun
+  repo: mll-lab-nu/embodied-first-exam (tasks/embodied-olympics-fun)
+  ref: efe:embodied-olympics-fun-files-0.5.0 + efe:embodied-olympics-fun-0.2.1
+  simulator: mujoco
+  robot: unitree_g1 / unitree_h1
+  note: 世界导出复用上游组合器（RoboOlympics 机器人库随镜像分发，
+    g1-4/h1-4）；ski-snow 等逐步自定义力与 referee 裁决为运行时层、
+    不随静态导出，verdict 移植为 Phase 2，Phase 1 编译到 nop 门 + 引擎冒烟
+envs: {}

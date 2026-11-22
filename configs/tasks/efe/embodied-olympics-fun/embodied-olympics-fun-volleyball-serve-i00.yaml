@@ -1,0 +1,59 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: volleyball-serve | goal: Volleyball: serve
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=volleyball-serve robot=unitree_h1 state_sha=6509b2b06de1）；判据=rfo referee 的 stage 闩锁裁定（1200 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-volleyball-serve-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 1200
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.meta.json
+  olympics:
+    family: volleyball-serve
+    category: football-and-volleyball
+    title: 'Volleyball: serve'
+    robot: unitree_h1
+    state_sha: 6509b2b06de12fdb630e30ce5e11658044741ab032ef93e59677b6f830405d2c
+    control_dt: 0.01
+    time_limit_s: 12.0
+    stages:
+    - toss
+    - hit
+    - over the net
+    - in the court
+    rulebook: 'FIVB Official Volleyball Rules 2025-2028: Rule 1 (the court 18 m x 9 m,
+      the service zone 9 m wide behind the end line), Rule 2 (the men''s net, top at 2.43
+      m, the antennas), Rule 3 (the ball: 65-67 cm '
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

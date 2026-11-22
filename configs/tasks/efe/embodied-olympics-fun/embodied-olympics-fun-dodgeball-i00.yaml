@@ -1,0 +1,60 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: dodgeball | goal: Dodgeball: dodge five throws
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=dodgeball robot=unitree_g1 state_sha=1d86ef085d9b）；判据=rfo referee 的 stage 闩锁裁定（1550 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-dodgeball-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 1550
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.meta.json
+  olympics:
+    family: dodgeball
+    category: throwing-catching-striking
+    title: 'Dodgeball: dodge five throws'
+    robot: unitree_g1
+    state_sha: 1d86ef085d9b6ebbe1a90405340a03b2dca5442ee79e996905095a593d1c8b81
+    control_dt: 0.01
+    time_limit_s: 15.5
+    stages:
+    - dodge 1
+    - dodge 2
+    - dodge 3
+    - dodge 4
+    - dodge 5
+    rulebook: 'WDBF Cloth Dodgeball Rules 2026 (World Dodgeball Federation): rule 1.1
+      (the playing court 18 m x 9 m), 1.3 (lines 5 cm wide, drawn inside the court; the
+      centre line; the neutral zone lines 7 m from th'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

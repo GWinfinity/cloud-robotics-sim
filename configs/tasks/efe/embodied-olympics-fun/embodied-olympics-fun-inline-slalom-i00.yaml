@@ -1,0 +1,62 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: inline-slalom | goal: Inline speed slalom
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=inline-slalom robot=unitree_g1 state_sha=cd3bd6cbd26b）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-inline-slalom-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.meta.json
+  olympics:
+    family: inline-slalom
+    category: parkour-apparatus-balance
+    title: Inline speed slalom
+    robot: unitree_g1
+    state_sha: cd3bd6cbd26b4146d1b959efe9a017947922c7d2e1c8524a49c5fccc2281acb9
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - start
+    - cone line
+    - cone 5
+    - cone 10
+    - cone 15
+    - cone 20
+    - finish
+    rulebook: 'World Skate Inline Freestyle Regulation (update of October 2025): 3.10
+      official cones (7.6-8.0 cm high, base 7.2-7.5 cm, top 2.4-2.7 cm); 4.2 the cone
+      lines and their marking stickers (7.7 cm, a 0.7 c'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

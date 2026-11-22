@@ -1,0 +1,58 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: catch-and-shoot | goal: Basketball: catch and shoot
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=catch-and-shoot robot=unitree_h1 state_sha=dda1f8b06846）；判据=rfo referee 的 stage 闩锁裁定（1500 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-catch-and-shoot-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 1500
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.meta.json
+  olympics:
+    family: catch-and-shoot
+    category: basketball-and-rackets
+    title: 'Basketball: catch and shoot'
+    robot: unitree_h1
+    state_sha: dda1f8b06846980f29565f7063d1e1c0d0e9d6bf83f91ae922a92e97fd020e47
+    control_dt: 0.01
+    time_limit_s: 15.0
+    stages:
+    - catch
+    - release
+    - through the ring
+    rulebook: 'FIBA Official Basketball Rules 2024: Art. 2 (court), Art. 3 and the Basketball
+      Equipment appendix (backboard, ring, size-7 ball), Art. 13 (how the ball is played:
+      with the hands), Art. 14 (control: a '
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

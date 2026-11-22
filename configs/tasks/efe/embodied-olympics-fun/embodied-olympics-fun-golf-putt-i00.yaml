@@ -1,0 +1,57 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: golf-putt | goal: Golf: a 3 m putt
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=golf-putt robot=unitree_g1 state_sha=b8517b4ca379）；判据=rfo referee 的 stage 闩锁裁定（3000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-golf-putt-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 3000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.meta.json
+  olympics:
+    family: golf-putt
+    category: basketball-and-rackets
+    title: 'Golf: a 3 m putt'
+    robot: unitree_g1
+    state_sha: b8517b4ca379ce3d36d4266c4d28ba8db2bc1e7cae3d63910515aeff8da77731
+    control_dt: 0.01
+    time_limit_s: 30.0
+    stages:
+    - stroke
+    - holed
+    rulebook: 'The Rules of Golf (R&A / USGA, 2023): Definitions "Hole", "Holed", "Stroke",
+      "Line of Play"; Rules 8.1b, 9.4, 10.1a, 10.1b, 10.1c, 11.1, 13.2, 13.3a; the Equipment
+      Rules (2023), Part 2 (clubs) and Par'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

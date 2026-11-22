@@ -1,0 +1,59 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: vault | goal: Vault
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=vault robot=unitree_h1 state_sha=900ab3baaed9）；判据=rfo referee 的 stage 闩锁裁定（8000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-vault-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 8000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.meta.json
+  olympics:
+    family: vault
+    category: parkour-apparatus-balance
+    title: Vault
+    robot: unitree_h1
+    state_sha: 900ab3baaed9436b07444b4d60a1c89d178c0d10add9c92a26285b1a90749583
+    control_dt: 0.01
+    time_limit_s: 80.0
+    stages:
+    - hands on the table
+    - over the table
+    - landing
+    - stand
+    rulebook: 'FIG Apparatus Norms (men''s vault): the vault table 1.35 m high, its top
+      1.20 m long and 0.95 m wide; a run-up of 25 m, 1 m wide; a springboard 1.20 m by
+      0.60 m, 0.22 m high at its high end; landing ma'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

@@ -1,0 +1,67 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: long-rope | goal: Long rope (jumping a rope turned by two turners)
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=long-rope robot=unitree_g1 state_sha=024da4a3bc06）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-long-rope-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 2000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.meta.json
+  olympics:
+    family: long-rope
+    category: track-and-jumps
+    title: Long rope (jumping a rope turned by two turners)
+    robot: unitree_g1
+    state_sha: 024da4a3bc06e9cd9f6288b614177dccea62bd4953df425d9a2969022afda2ef
+    control_dt: 0.01
+    time_limit_s: 20.0
+    stages:
+    - jump 1
+    - jump 2
+    - jump 3
+    - jump 4
+    - jump 5
+    - jump 6
+    - jump 7
+    - jump 8
+    - jump 9
+    - jump 10
+    - landing
+    - stand
+    rulebook: 'The Asian Jump Rope Union''s AC2026 Asian Long Rope Championship Rules
+      (AJRU, IJRU''s continental body): event #2 ''8 Jumpers'' (two turners turn one long
+      rope, the jumpers jump it together; the rope must'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

@@ -84,6 +84,7 @@ SUCCESS_TYPES = (
     "rw_success",
     "ra_success",
     "ese_verdict",
+    "rfo_verdict",
     "all",
     "any",
     "not",
@@ -2994,6 +2995,21 @@ class EseVerdictCondition(SuccessCondition):
 
 
 @dataclass
+class RfoVerdictCondition(SuccessCondition):
+    """Embodied Olympics - Fun verdict: the episode's referee outcome is a
+    pass. ``EfeOlympicsFunTask`` publishes ``info['rfo_verdict_pass']`` once
+    the rfo referee has judged the episode (every stage latched in order
+    under the family rules, no violation, inside the time limit); missing
+    info is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("rfo_verdict_pass"))
+
+
+@dataclass
 class PgSuccessCondition(SuccessCondition):
     """MuJoCo Playground verdict: the session's own ``check()`` success.
 
@@ -3500,6 +3516,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return RaSuccessCondition()
     if success_type == "ese_verdict":
         return EseVerdictCondition()
+    if success_type == "rfo_verdict":
+        return RfoVerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

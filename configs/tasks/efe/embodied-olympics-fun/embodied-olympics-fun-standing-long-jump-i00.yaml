@@ -1,0 +1,58 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: standing-long-jump | goal: Standing long jump
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=standing-long-jump robot=unitree_g1 state_sha=17fd579ca035）；判据=rfo referee 的 stage 闩锁裁定（2000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-standing-long-jump-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 2000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.meta.json
+  olympics:
+    family: standing-long-jump
+    category: track-and-jumps
+    title: Standing long jump
+    robot: unitree_g1
+    state_sha: 17fd579ca035e67e8a012c7a1b78eb3b13b3ee854827e7d511c958cd168e4630
+    control_dt: 0.01
+    time_limit_s: 20.0
+    stages:
+    - take-off
+    - landing
+    - stand
+    rulebook: 'The standing long jump (standing broad jump) of school and club fitness
+      test batteries (Eurofit, ALPHA-Fitness, the Chinese National Student Physical Health
+      Standard): the feet side by side behind the'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

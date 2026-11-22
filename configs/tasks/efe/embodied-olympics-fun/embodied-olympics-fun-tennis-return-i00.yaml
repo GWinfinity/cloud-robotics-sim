@@ -1,0 +1,59 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: tennis-return | goal: Tennis: return of serve
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=tennis-return robot=unitree_h1 state_sha=ae1b2a0361c6）；判据=rfo referee 的 stage 闩锁裁定（1000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-tennis-return-i00
+  type: efe_olympics_fun
+  robot: unitree_h1
+  scene: efe_world
+  max_episode_steps: 1000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.meta.json
+  olympics:
+    family: tennis-return
+    category: basketball-and-rackets
+    title: 'Tennis: return of serve'
+    robot: unitree_h1
+    state_sha: ae1b2a0361c6a37ad1add509793857caa44800318934f312be7fe6d45ac75dac
+    control_dt: 0.01
+    time_limit_s: 10.0
+    stages:
+    - bounce
+    - racket
+    - over the net
+    - in
+    rulebook: 'ITF Rules of Tennis 2024: Rule 1 (the court), Rule 3 and Appendix I (the
+      ball), Rule 4 and Appendix II (the racket), Rule 12 (a ball on a line), Rules 24
+      and 25 (losing the point, a good return)'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

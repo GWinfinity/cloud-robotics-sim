@@ -1,0 +1,59 @@
+# EFE 迁移编译物（embodied-olympics-fun）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: high-bar-swing | goal: High bar: jump to the bar and giant swing
+# fidelity: spec | notes: 世界=rfo 0.5.0 + RoboOlympics 组合场景导出（family=high-bar-swing robot=unitree_g1 state_sha=b29444b70bf1）；判据=rfo referee 的 stage 闩锁裁定（6000 控制步 @ 10 ms，随 Phase 2 移植）
+version: 1
+
+task:
+  name: embodied-olympics-fun-high-bar-swing-i00
+  type: efe_olympics_fun
+  robot: unitree_g1
+  scene: efe_world
+  max_episode_steps: 6000
+  world:
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.xml
+    qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.qpos.npy
+    qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.qvel.npy
+    meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.meta.json
+  olympics:
+    family: high-bar-swing
+    category: parkour-apparatus-balance
+    title: 'High bar: jump to the bar and giant swing'
+    robot: unitree_g1
+    state_sha: b29444b70bf19526926dedc5e6fc22fb25943be855ad8e3edb7f4b2c669c7023
+    control_dt: 0.01
+    time_limit_s: 60.0
+    stages:
+    - jumped
+    - caught the bar
+    - over the top
+    - full circle
+    rulebook: 'FIG Apparatus Norms, men''s artistic gymnastics, horizontal bar: the bar
+      2.80 m above the floor (2.60 m above the 0.20 m landing mats), 2.40 m between the
+      uprights, 28 mm in diameter, fixed in the upri'
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: rfo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu
