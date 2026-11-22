@@ -1611,6 +1611,20 @@ def _resolve_match(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["embodied-olympics-match"] = _resolve_match
 
 
+def _resolve_kinder(predicates: dict[str, Any]) -> dict[str, Any]:
+    """KinDER resolves from the composed world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import kinder_resolver
+
+        return kinder_resolver.resolve_suite("kinder", load_inventory("kinder"))
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["kinder"] = _resolve_kinder
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
@@ -1658,6 +1672,7 @@ def render_task_yaml(suite: str, name: str, record: dict[str, Any]) -> str:
         "olympics",
         "dexhand",
         "match",
+        "kinder",
     ):
         value = record.get(block)
         if value:

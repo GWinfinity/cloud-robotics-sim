@@ -1,0 +1,19 @@
+# KinDER 判据表（占位说明）。判据的唯一事实来源为 kindergarden 0.2.5
+# 的 task-family 谓词（envs/dynamic3d/task_families.py：SweepSimple 的
+# 区块归侧、ScoopPour 的倾倒量、ConstrainedCupboard 的柜门约束、
+# SweepIntoDrawer 的抽屉收纳、Dynamo 的曲柄旋转等）；世界由
+# tools/kinder_worlds.py 用镜像内 kindergarden 包 + Windows 钉版 venv
+# 组合导出（整世界 MJCF + 冻结 qpos/qvel + meta），
+# tools/kinder_resolver.py 生成编译 KB。判据语义见
+# KinderVerdictCondition / EfeKinderTask docstring。
+source:
+  benchmark: KinDER
+  repo: mll-lab-nu/embodied-first-exam (tasks/kinder)
+  ref: efe:kinder-0.1.6 (kindergarden 0.2.5)
+  simulator: mujoco
+  robot: tidybot++
+  note: 世界导出复用上游镜像包（渲染走 GLFW：上游 osmesa/egl 为
+    Linux 专用且 disabled 分支上游即坏）；task-family 谓词为运行时
+    层、不随静态导出，verdict 移植为 Phase 2（efe_judge 同款桥模式），
+    Phase 1 编译到 nop 门 + 引擎冒烟
+envs: {}

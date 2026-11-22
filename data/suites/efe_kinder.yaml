@@ -1,0 +1,9 @@
+# EFE kinder 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-kinder
+tasks:
+  - ../../configs/tasks/efe/kinder/kinder-constrained-cupboard-i00.yaml
+  - ../../configs/tasks/efe/kinder/kinder-dynamo-i00.yaml
+  - ../../configs/tasks/efe/kinder/kinder-scoop-pour-i01.yaml
+  - ../../configs/tasks/efe/kinder/kinder-sweep-into-drawer-i00.yaml
+  - ../../configs/tasks/efe/kinder/kinder-sweep-simple-i01.yaml

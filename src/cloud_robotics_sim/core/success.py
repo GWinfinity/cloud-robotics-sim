@@ -87,6 +87,7 @@ SUCCESS_TYPES = (
     "rfo_verdict",
     "dexhand_verdict",
     "match_verdict",
+    "kinder_verdict",
     "all",
     "any",
     "not",
@@ -3042,6 +3043,21 @@ class MatchVerdictCondition(SuccessCondition):
 
 
 @dataclass
+class KinderVerdictCondition(SuccessCondition):
+    """KinDER verdict: the task-family predicate outcome is a pass.
+    ``EfeKinderTask`` publishes ``info['kinder_verdict_pass']`` once the
+    kindergarden task-family predicate has judged the episode (blocks swept
+    to the region, poured quantity, drawer constraints, crank turns);
+    missing info is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("kinder_verdict_pass"))
+
+
+@dataclass
 class PgSuccessCondition(SuccessCondition):
     """MuJoCo Playground verdict: the session's own ``check()`` success.
 
@@ -3554,6 +3570,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return DexhandVerdictCondition()
     if success_type == "match_verdict":
         return MatchVerdictCondition()
+    if success_type == "kinder_verdict":
+        return KinderVerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

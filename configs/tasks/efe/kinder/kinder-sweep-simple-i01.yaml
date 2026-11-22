@@ -1,0 +1,48 @@
+# EFE 迁移编译物（kinder）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0 | goal: kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0
+# fidelity: spec | notes: 世界=kindergarden 0.2.5 env 导出（env_id=kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0 seed=0 scene_sha=b73343bb8019）；判据=kinder task-family 谓词（1000 步，随 Phase 2 桥接）
+version: 1
+
+task:
+  name: kinder-sweep-simple-i01
+  type: efe_kinder
+  robot: tidybot
+  scene: efe_world
+  max_episode_steps: 1000
+  world:
+    mjcf_path: assets/kinder/worlds/kinder-sweep-simple-i01.xml
+    qpos_path: assets/kinder/worlds/kinder-sweep-simple-i01.qpos.npy
+    qvel_path: assets/kinder/worlds/kinder-sweep-simple-i01.qvel.npy
+    meta_path: assets/kinder/worlds/kinder-sweep-simple-i01.meta.json
+  kinder:
+    env_id: kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0
+    seed: 0
+    scene_sha: b73343bb8019907a
+    max_steps: 1000
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/kinder/worlds/kinder-sweep-simple-i01.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: kinder_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

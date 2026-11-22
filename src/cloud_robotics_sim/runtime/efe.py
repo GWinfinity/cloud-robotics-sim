@@ -1991,6 +1991,83 @@ def _make_efe_olympics_match(**kwargs: Any) -> EfeOlympicsMatchTask:
     )
 
 
+class EfeKinderTask(EfeBaseTask):
+    """KinDER frozen-scene task (TidyBot++ mobile manipulation).
+
+    The task YAML carries the whole kitchen scene as one ``world`` MJCF
+    asset (island/cupboard/drawer + TidyBot++ at t = 0, composed upstream
+    by the pinned kindergarden 0.2.5 env and exported by
+    ``tools/kinder_worlds.py`` with the frozen ``qpos``/``qvel`` start
+    state) plus a ``kinder`` block with the env_id/seed key. This task
+    applies the frozen start state at reset; the episode verdict (the
+    task-family predicate) is published as ``info['kinder_verdict_pass']``
+    — nop-safe (missing info is a failure) and wired to
+    :class:`KinderVerdictCondition`. The kindergarden predicates are a
+    runtime layer and do not survive the static export (Phase 2 bridges
+    them, same pattern as :mod:`cloud_robotics_sim.runtime.efe_judge`).
+    """
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        kinder: dict | None = None,
+    ):
+        super().__init__(config)
+        if world is not None and not isinstance(world, dict):
+            raise TypeError("efe_kinder world must be a mapping or None")
+        if kinder is not None and not isinstance(kinder, dict):
+            raise TypeError("efe_kinder kinder must be a mapping or None")
+        self._world_cfg = world or {}
+        self._kinder = kinder or {}
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get("world")
+        if entity is None:
+            raise KeyError(
+                "efe_kinder expects the 'world' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        return entity
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        world = self._world(scene)
+        qpos_path = self._world_cfg.get("qpos_path")
+        qvel_path = self._world_cfg.get("qvel_path")
+        if qpos_path:
+            world.set_qpos(np.load(qpos_path))
+        if qvel_path:
+            set_qvel = getattr(world, "set_qvel", None)
+            if set_qvel is not None:
+                set_qvel(np.load(qvel_path))
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._apply_frozen_state(scene)
+        info["kinder_verdict_pass"] = False
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info["kinder_verdict_pass"] = False
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_kinder")
+def _make_efe_kinder(**kwargs: Any) -> EfeKinderTask:
+    """KinDER frozen-scene task with world/kinder YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    kinder = kwargs.pop("kinder", None)
+    return EfeKinderTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        kinder=kinder,
+    )
+
+
 @register_robot("booster_t1")
 def _make_booster_t1(**kwargs: Any) -> Any:
     """Booster T1 humanoid (soccer, world-embedded)."""

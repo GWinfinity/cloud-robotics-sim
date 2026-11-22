@@ -1,0 +1,48 @@
+# EFE 迁移编译物（kinder）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: Dynamo3D-o3-v0 | goal: kinder/Dynamo3D-o3-v0
+# fidelity: spec | notes: 世界=kindergarden 0.2.5 env 导出（env_id=kinder/Dynamo3D-o3-v0 seed=0 scene_sha=56eb0ac29841）；判据=kinder task-family 谓词（1000 步，随 Phase 2 桥接）
+version: 1
+
+task:
+  name: kinder-dynamo-i00
+  type: efe_kinder
+  robot: tidybot
+  scene: efe_world
+  max_episode_steps: 1000
+  world:
+    mjcf_path: assets/kinder/worlds/kinder-dynamo-i00.xml
+    qpos_path: assets/kinder/worlds/kinder-dynamo-i00.qpos.npy
+    qvel_path: assets/kinder/worlds/kinder-dynamo-i00.qvel.npy
+    meta_path: assets/kinder/worlds/kinder-dynamo-i00.meta.json
+  kinder:
+    env_id: kinder/Dynamo3D-o3-v0
+    seed: 0
+    scene_sha: 56eb0ac29841eb83
+    max_steps: 1000
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/kinder/worlds/kinder-dynamo-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: kinder_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

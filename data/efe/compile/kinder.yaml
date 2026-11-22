@@ -1,0 +1,206 @@
+# 编译知识库（生成物）：--resolve 从判据表+上游模型生成；人工修正会被下次 --resolve 覆盖，
+# 持久标注请改 .predicates.yaml。
+suite: kinder
+robot: tidybot
+scene: efe_world
+source:
+  benchmark: KinDER
+  repo: mll-lab-nu/embodied-first-exam (tasks/kinder)
+  ref: efe:kinder-0.1.6 (kindergarden 0.2.5)
+  simulator: mujoco
+  robot: tidybot++
+  note: 世界=efe:kinder-0.1.6 镜像内 kindergarden 0.2.5 组合导出；判据=kinder task-family 谓词（verdict
+    桥接随 Phase 2）
+pending_tasks: []
+pending_reasons: {}
+tasks:
+  kinder-constrained-cupboard-i00:
+    family: ConstrainedCupboard3D-o6-v0
+    goal: kinder/ConstrainedCupboard3D-o6-v0
+    robot: tidybot
+    scene: efe_world
+    task_type: efe_kinder
+    world:
+      mjcf_path: assets/kinder/worlds/kinder-constrained-cupboard-i00.xml
+      qpos_path: assets/kinder/worlds/kinder-constrained-cupboard-i00.qpos.npy
+      qvel_path: assets/kinder/worlds/kinder-constrained-cupboard-i00.qvel.npy
+      meta_path: assets/kinder/worlds/kinder-constrained-cupboard-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/kinder/worlds/kinder-constrained-cupboard-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    kinder:
+      env_id: kinder/ConstrainedCupboard3D-o6-v0
+      seed: 0
+      scene_sha: e6d140c0e59ca1af
+      max_steps: 1000
+    success:
+      type: kinder_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=kindergarden 0.2.5 env 导出（env_id=kinder/ConstrainedCupboard3D-o6-v0
+        seed=0 scene_sha=e6d140c0e59c）；判据=kinder task-family 谓词（1000 步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  kinder-dynamo-i00:
+    family: Dynamo3D-o3-v0
+    goal: kinder/Dynamo3D-o3-v0
+    robot: tidybot
+    scene: efe_world
+    task_type: efe_kinder
+    world:
+      mjcf_path: assets/kinder/worlds/kinder-dynamo-i00.xml
+      qpos_path: assets/kinder/worlds/kinder-dynamo-i00.qpos.npy
+      qvel_path: assets/kinder/worlds/kinder-dynamo-i00.qvel.npy
+      meta_path: assets/kinder/worlds/kinder-dynamo-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/kinder/worlds/kinder-dynamo-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    kinder:
+      env_id: kinder/Dynamo3D-o3-v0
+      seed: 0
+      scene_sha: 56eb0ac29841eb83
+      max_steps: 1000
+    success:
+      type: kinder_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=kindergarden 0.2.5 env 导出（env_id=kinder/Dynamo3D-o3-v0 seed=0 scene_sha=56eb0ac29841）；判据=kinder
+        task-family 谓词（1000 步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  kinder-scoop-pour-i01:
+    family: ScoopPour3D-o50-v0
+    goal: kinder/ScoopPour3D-o50-v0
+    robot: tidybot
+    scene: efe_world
+    task_type: efe_kinder
+    world:
+      mjcf_path: assets/kinder/worlds/kinder-scoop-pour-i01.xml
+      qpos_path: assets/kinder/worlds/kinder-scoop-pour-i01.qpos.npy
+      qvel_path: assets/kinder/worlds/kinder-scoop-pour-i01.qvel.npy
+      meta_path: assets/kinder/worlds/kinder-scoop-pour-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/kinder/worlds/kinder-scoop-pour-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    kinder:
+      env_id: kinder/ScoopPour3D-o50-v0
+      seed: 0
+      scene_sha: 4ab202539580a530
+      max_steps: 1000
+    success:
+      type: kinder_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=kindergarden 0.2.5 env 导出（env_id=kinder/ScoopPour3D-o50-v0 seed=0
+        scene_sha=4ab202539580）；判据=kinder task-family 谓词（1000 步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  kinder-sweep-into-drawer-i00:
+    family: SweepIntoDrawer3D-o5-v0
+    goal: kinder/SweepIntoDrawer3D-o5-v0
+    robot: tidybot
+    scene: efe_world
+    task_type: efe_kinder
+    world:
+      mjcf_path: assets/kinder/worlds/kinder-sweep-into-drawer-i00.xml
+      qpos_path: assets/kinder/worlds/kinder-sweep-into-drawer-i00.qpos.npy
+      qvel_path: assets/kinder/worlds/kinder-sweep-into-drawer-i00.qvel.npy
+      meta_path: assets/kinder/worlds/kinder-sweep-into-drawer-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/kinder/worlds/kinder-sweep-into-drawer-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    kinder:
+      env_id: kinder/SweepIntoDrawer3D-o5-v0
+      seed: 0
+      scene_sha: f42622948e663ec5
+      max_steps: 1000
+    success:
+      type: kinder_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=kindergarden 0.2.5 env 导出（env_id=kinder/SweepIntoDrawer3D-o5-v0 seed=0
+        scene_sha=f42622948e66）；判据=kinder task-family 谓词（1000 步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  kinder-sweep-simple-i01:
+    family: SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0
+    goal: kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0
+    robot: tidybot
+    scene: efe_world
+    task_type: efe_kinder
+    world:
+      mjcf_path: assets/kinder/worlds/kinder-sweep-simple-i01.xml
+      qpos_path: assets/kinder/worlds/kinder-sweep-simple-i01.qpos.npy
+      qvel_path: assets/kinder/worlds/kinder-sweep-simple-i01.qvel.npy
+      meta_path: assets/kinder/worlds/kinder-sweep-simple-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/kinder/worlds/kinder-sweep-simple-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    kinder:
+      env_id: kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0
+      seed: 0
+      scene_sha: b73343bb8019907a
+      max_steps: 1000
+    success:
+      type: kinder_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=kindergarden 0.2.5 env 导出（env_id=kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0
+        seed=0 scene_sha=b73343bb8019）；判据=kinder task-family 谓词（1000 步，随 Phase 2 桥接）
+    simulation_overrides: {}
