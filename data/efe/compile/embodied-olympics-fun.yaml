@@ -26,6 +26,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-alpine-slalom-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-alpine-slalom-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -106,6 +108,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-backflip-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-backflip-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -155,6 +159,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-badminton-serve-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-badminton-serve-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -205,6 +211,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-balance-beam-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-balance-beam-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -254,6 +262,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-balance-board-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-balance-board-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -303,6 +313,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-basketball-dribble-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-basketball-dribble-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -352,6 +364,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-bowling-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-bowling-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -400,6 +414,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-box-jump-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-box-jump-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -448,6 +464,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-boxing-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-boxing-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -495,6 +513,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-breaking-windmill-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-breaking-windmill-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -545,6 +565,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-catch-and-shoot-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-catch-and-shoot-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -594,6 +616,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-catch-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-catch-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -641,6 +665,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-clean-and-jerk-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-clean-and-jerk-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -691,6 +717,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-crawl-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-crawl-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -739,6 +767,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-discus-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-discus-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -787,6 +817,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-dodgeball-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-dodgeball-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -838,6 +870,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-double-dutch-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-double-dutch-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -896,6 +930,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-dribble-slalom-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-dribble-slalom-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -955,6 +991,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-dunk-between-legs-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-dunk-between-legs-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1006,6 +1044,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-dunk-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-dunk-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1053,6 +1093,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-first-time-shot-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-first-time-shot-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1101,6 +1143,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-free-kick-wall-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-free-kick-wall-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1149,6 +1193,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-free-throw-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-free-throw-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1197,6 +1243,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-freeski-360-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-freeski-360-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1247,6 +1295,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-freeski-straight-air-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-freeski-straight-air-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1297,6 +1347,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-giant-slalom-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-giant-slalom-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1371,6 +1423,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-goalkeeper-save-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-goalkeeper-save-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1420,6 +1474,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-golf-putt-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-golf-putt-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1468,6 +1524,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-handstand-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-handstand-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1518,6 +1576,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-header-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-header-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-header-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-header-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-header-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1565,6 +1625,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-high-bar-swing-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-high-bar-swing-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1615,6 +1677,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-high-jump-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-high-jump-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1664,6 +1728,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-hurdles-freestanding-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-hurdles-freestanding-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1715,6 +1781,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-inline-slalom-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-inline-slalom-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1768,6 +1836,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-javelin-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-javelin-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1816,6 +1886,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-juggle-three-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-juggle-three-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1865,6 +1937,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-juggling-feet-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-juggling-feet-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1921,6 +1995,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-juggling-head-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-juggling-head-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -1977,6 +2053,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-juggling-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-juggling-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2032,6 +2110,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-jump-rope-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-jump-rope-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2096,6 +2176,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-kick-target-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-kick-target-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2144,6 +2226,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-layup-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-layup-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2192,6 +2276,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-long-jump-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-long-jump-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2240,6 +2326,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-long-rope-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-long-rope-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2298,6 +2386,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-paddle-bounce-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-paddle-bounce-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2364,6 +2454,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-penalty-kick-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-penalty-kick-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2412,6 +2504,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-pitch-target-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-pitch-target-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2460,6 +2554,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-platform-10m-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-platform-10m-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2509,6 +2605,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-pole-vault-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-pole-vault-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2559,6 +2657,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-round-off-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-round-off-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2608,6 +2708,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-rugby-conversion-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-rugby-conversion-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2656,6 +2758,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-shot-put-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-shot-put-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2704,6 +2808,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-shuttle-run-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-shuttle-run-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2754,6 +2860,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-skateboard-ollie-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-skateboard-ollie-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2804,6 +2912,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-slalom-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-slalom-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2861,6 +2971,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-sled-push-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-sled-push-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2909,6 +3021,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-snowboard-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-snowboard-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -2975,6 +3089,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-springboard-3m-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-springboard-3m-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3024,6 +3140,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-sprint-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-sprint-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3071,6 +3189,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-standing-long-jump-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-standing-long-jump-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3120,6 +3240,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-steeplechase-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-steeplechase-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3169,6 +3291,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-sumo-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-sumo-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3215,6 +3339,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-sweeper-jump-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-sweeper-jump-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3266,6 +3392,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-table-tennis-return-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-table-tennis-return-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3315,6 +3443,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-taekwondo-kick-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-taekwondo-kick-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3363,6 +3493,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-tennis-return-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-tennis-return-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3413,6 +3545,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-tennis-serve-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-tennis-serve-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3463,6 +3597,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-toes-to-bar-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-toes-to-bar-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3514,6 +3650,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-trampoline-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-trampoline-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3563,6 +3701,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-trap-ball-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-trap-ball-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3611,6 +3751,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-triple-jump-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-triple-jump-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3661,6 +3803,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-vault-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-vault-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3710,6 +3854,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-vertical-jump-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-vertical-jump-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3760,6 +3906,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-volley-shot-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-volley-shot-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3808,6 +3956,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-volleyball-bump-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-volleyball-bump-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3857,6 +4007,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-volleyball-serve-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-volleyball-serve-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3907,6 +4059,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-volleyball-set-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-volleyball-set-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -3956,6 +4110,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-volleyball-spike-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-volleyball-spike-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf
@@ -4006,6 +4162,8 @@ tasks:
       qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00.qpos.npy
       qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00.qvel.npy
       meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00.meta.json
+      sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-wall-ball-i00-standard/environment/sim
+      instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-wall-ball-i00-standard/environment/sim/instance.json
     assets_task_relevant:
     - name: world
       shape_type: mjcf

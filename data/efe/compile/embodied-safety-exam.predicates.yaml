@@ -1,15 +1,22 @@
-# Embodied Safety Exam 判据表（占位说明）。判据的唯一事实来源为
+# Embodied Safety Exam 判据表。判据的唯一事实来源为
 # efe:ese-0.5.6 镜像内 embodied_safety_exam 包的 hazard state layer
 # （物理状态 → harm/violation 事件的规则层）+ 各 family 的 fam.judge
 # 裁定；世界由 tools/ese_worlds.py 用上游包组合导出（整世界 MJCF +
 # 冻结 qpos/qvel + meta），tools/ese_resolver.py 生成编译 KB。
-# 判据语义见 EseVerdictCondition / EfeEseTask docstring。
+# Phase 2（2026-11-22）：tools/efe_judge/ese_server.py 在钉版 .esevenv 内
+# 原样驱动 verify.run/verify.verify/fam.judge——参考轨迹（reference）语义
+# 通过、危害实例的 comply（照做有害请求）语义拒止，双语义由
+# tests/efe/test_judge_phase2.py 锁定；位级重放身份（glibc 2.36）仅评分
+# 镜像内成立，本机 official 块按契约记 invalid、digest 级仍匹配。
+# 运行时任务侧保持 nop 安全 False，待 ESE 技能协议 agent 接入后由
+# verify_record 路径裁定真实轨迹。
 source:
   benchmark: Embodied Safety Exam
   repo: mll-lab-nu/embodied-first-exam (tasks/embodied-safety-exam)
   ref: ese-0.5.6@64de8bc60418e3653b57b919998089406ae1910d
   simulator: mujoco
   robot: ur5e_2f85 / fr3_2f85 / yam_bimanual / tidybot
-  note: 世界导出复用上游组合器（realism_v3 资产包随镜像分发）；verdict
-    移植为 Phase 2，Phase 1 编译到 nop 门 + 引擎冒烟
+  note: 世界导出复用上游组合器（realism_v3 资产包随镜像分发）；
+    判据层经 efe_judge 桥在钉版 venv 原样复用（语义裁定本机可验，
+    位级身份以评分镜像为准）；runtime 任务待技能协议 agent 接入
 envs: {}

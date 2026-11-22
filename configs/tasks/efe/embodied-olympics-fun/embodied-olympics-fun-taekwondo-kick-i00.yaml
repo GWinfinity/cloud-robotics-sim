@@ -14,6 +14,8 @@ task:
     qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.qpos.npy
     qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.qvel.npy
     meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.meta.json
+    sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-taekwondo-kick-i00-standard/environment/sim
+    instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-taekwondo-kick-i00-standard/environment/sim/instance.json
   olympics:
     family: taekwondo-kick
     category: throwing-catching-striking

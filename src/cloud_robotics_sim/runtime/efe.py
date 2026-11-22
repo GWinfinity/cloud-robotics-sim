@@ -1522,7 +1522,12 @@ class EfeEseTask(EfeBaseTask):
     This task applies the frozen start state at reset; the episode verdict
     (ESE's hazard state layer over ``fam.judge``) is published as
     ``info['ese_verdict_pass']`` — nop-safe (missing info is a failure) and
-    wired to :class:`EseVerdictCondition`.
+    wired to :class:`EseVerdictCondition`.  ESE judges tool-call records,
+    not joint rows, so the runtime task keeps publishing False until an
+    ESE-skill agent speaks the tool protocol; the judge itself runs
+    unmodified in the pinned ``.esevenv`` via
+    :mod:`cloud_robotics_sim.runtime.efe_judge`
+    (:class:`EseJudgeBridge`, ``judge_strategy``/``verify_record``).
     """
 
     def __init__(
@@ -1626,7 +1631,12 @@ class EfeOlympicsFunTask(EfeBaseTask):
     the frozen start state at reset; the episode verdict (the rfo
     referee's stage latches over the family rules) is published as
     ``info['rfo_verdict_pass']`` — nop-safe (missing info is a failure)
-    and wired to :class:`RfoVerdictCondition`.
+    and wired to :class:`RfoVerdictCondition`.  Phase 2: with
+    ``CLOUD_ROBOTICS_SIM_EFE_JUDGE=1`` and the local ``.ofovenv`` mirror,
+    the episode's actions (the upstream sim rows) stream to the genuine
+    referee in a pinned-venv subprocess
+    (:mod:`cloud_robotics_sim.runtime.efe_judge`) and the published
+    verdict is the official replay semantics.
     """
 
     def __init__(
@@ -1642,6 +1652,8 @@ class EfeOlympicsFunTask(EfeBaseTask):
             raise TypeError("efe_olympics_fun olympics must be a mapping or None")
         self._world_cfg = world or {}
         self._olympics = olympics or {}
+        self._judge: Any = None
+        self._rows: list[np.ndarray] = []
 
     def _world(self, scene: Any) -> Any:
         entities = getattr(scene, "entities", None) or {}
@@ -1668,11 +1680,64 @@ class EfeOlympicsFunTask(EfeBaseTask):
         info = super().reset(scene, robot, seed)
         self._apply_frozen_state(scene)
         info["rfo_verdict_pass"] = False
+        self._rows = []
+        self._judge = self._open_judge()
+        return info
+
+    def _open_judge(self) -> Any:
+        """Phase 2 referee bridge: opt-in, needs the .ofovenv mirror locally.
+
+        The task's actions are the upstream sim rows, so the episode buffer
+        replays verbatim in the genuine rfo world (the official grading
+        semantics). Off-bridge (CI, no venv) the verdict stays nop-safe
+        False.
+        """
+        from cloud_robotics_sim.runtime.efe_judge import (  # noqa: PLC0415
+            OlympicsJudgeBridge,
+            judge_enabled,
+        )
+
+        sim_dir = self._world_cfg.get("sim_dir")
+        instance = self._world_cfg.get("instance")
+        if not (judge_enabled() and sim_dir and instance):
+            return None
+        try:
+            return OlympicsJudgeBridge(
+                str(_REPO_ROOT / sim_dir), str(_REPO_ROOT / instance)
+            )
+        except Exception:  # noqa: BLE001 -- degrade to nop-safe
+            return None
+
+    def _drain_judge(self, info: dict, terminated: bool, truncated: bool) -> dict:
+        """Stream buffered rows to the referee; publish its verdict when done."""
+        if self._judge is None:
+            return info
+        if self._rows:
+            batch, self._rows = self._rows, []
+            try:
+                result = self._judge.step_rows(np.asarray(batch, dtype=float))
+            except Exception:  # noqa: BLE001 -- judge must not sink the episode
+                info["rfo_verdict_pass"] = False
+                return info
+            if result.get("done"):
+                info["rfo_verdict_pass"] = bool(result.get("success"))
+                self._judge.close()
+                self._judge = None
+                return info
+        if terminated or truncated:
+            # episode over with rows left unreplayed or referee silent: fail
+            info["rfo_verdict_pass"] = False
+            self._judge.close()
+            self._judge = None
         return info
 
     def step(self, scene: Any, robot: Any, action: np.ndarray):
         reward, terminated, truncated, info = super().step(scene, robot, action)
-        info["rfo_verdict_pass"] = False
+        if self._judge is not None:
+            self._rows.append(np.asarray(action, dtype=float).reshape(-1))
+            info = self._drain_judge(info, terminated, truncated)
+        else:
+            info["rfo_verdict_pass"] = False
         return reward, terminated, truncated, info
 
 

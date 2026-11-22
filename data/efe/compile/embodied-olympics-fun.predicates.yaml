@@ -1,10 +1,16 @@
-# Embodied Olympics - Fun 判据表（占位说明）。判据的唯一事实来源为
+# Embodied Olympics - Fun 判据表。判据的唯一事实来源为
 # efe:embodied-olympics-fun-files-0.5.0 镜像内 rfo 框架的 referee
 # （rfo/referee.py 的 Crossing/Flights/HoopPass/Touch/MouthPass 追踪器 +
 # 各 family rfo_task.py 的 stage 闩锁规则，success = 全部 stage 按序
-# 闩锁且无违规）；世界由 tools/olympics_worlds.py 用上游组合器导出
-# （整世界 MJCF + 冻结 qpos/qvel + meta），tools/olympics_resolver.py
-# 生成编译 KB。判据语义见 RfoVerdictCondition / EfeOlympicsFunTask docstring。
+# 闩锁且无违规）；世界由 tools/olympics_worlds.py 用上游组合器导出，
+# tools/olympics_resolver.py 生成编译 KB。
+# Phase 2（2026-11-22）：tools/efe_judge/olympics_server.py 在钉版 .ofovenv
+# 内原样驱动 rfo World.step——动作空间即上游 sim row，运行时任务经
+# efe_judge 桥把 episode 动作流重放给真 referee 并发布 rfo_verdict_pass
+# （opt-in：CLOUD_ROBOTICS_SIM_EFE_JUDGE=1 且本机有 .ofovenv）；
+# oracle 轨迹（family 参考控制器）裁判通过、nop 轨迹裁判失败，由
+# tests/efe/test_judge_phase2.py 锁定。ski-snow 等逐步自定义力仍是
+# 运行时层、不随静态导出，但其缺失不改变裁判语义（referee 只看状态）。
 source:
   benchmark: Embodied Olympics - Fun
   repo: mll-lab-nu/embodied-first-exam (tasks/embodied-olympics-fun)
@@ -12,6 +18,6 @@ source:
   simulator: mujoco
   robot: unitree_g1 / unitree_h1
   note: 世界导出复用上游组合器（RoboOlympics 机器人库随镜像分发，
-    g1-4/h1-4）；ski-snow 等逐步自定义力与 referee 裁决为运行时层、
-    不随静态导出，verdict 移植为 Phase 2，Phase 1 编译到 nop 门 + 引擎冒烟
+    g1-4/h1-4）；判据层经 efe_judge 桥在钉版 venv 原样复用，运行时
+    动作流可换真裁判裁定
 envs: {}

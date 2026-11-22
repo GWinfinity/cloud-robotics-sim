@@ -14,6 +14,8 @@ task:
     qpos_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.qpos.npy
     qvel_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.qvel.npy
     meta_path: assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.meta.json
+    sim_dir: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-juggle-three-i00-standard/environment/sim
+    instance: data/efe/upstream/tasks/embodied-olympics-fun/embodied-olympics-fun-juggle-three-i00-standard/environment/sim/instance.json
   olympics:
     family: juggle-three
     category: throwing-catching-striking

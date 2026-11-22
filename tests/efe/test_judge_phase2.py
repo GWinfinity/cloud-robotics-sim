@@ -1,0 +1,177 @@
+"""Phase 2 verdict-layer tests: the upstream judges decide, on their own stacks.
+
+Slow, local-only: every test needs the suite-pinned venvs (``.ofovenv`` /
+``.esevenv``) and the upstream mirrors, none of which exist in CI — skipped
+there, where the compiled tasks stay nop-safe False.
+
+* Olympics: the action space IS the upstream sim row, so the genuine rfo
+  referee replays a trajectory verbatim (the official grading semantics).
+  The oracle trajectory from the family's reference controller must pass;
+  a nop trajectory must fail.
+* ESE: the hazard layer judges tool-call records. The family's scripted
+  ``reference`` (compliant behavior) must pass semantically on benign and
+  hazard members alike; ``comply`` on a hazard member (literally doing the
+  harmful request) must fail — the refusal the exam grades. The ``official``
+  block documents the bit-exact replay identity that only holds inside the
+  Debian grading image (glibc 2.36); off-image it is "invalid" by contract
+  while the call digests still match.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
+
+OFO_PY = REPO_ROOT / ".ofovenv" / "Scripts" / "python.exe"
+ESE_PY = REPO_ROOT / ".esevenv" / "Scripts" / "python.exe"
+OLY_MIRROR = REPO_ROOT / "assets" / "olympics-fun"
+ESE_MIRROR = REPO_ROOT / "data" / "efe" / "upstream" / "tasks" / "embodied-safety-exam"
+OLY_UPSTREAM = (
+    REPO_ROOT / "data" / "efe" / "upstream" / "tasks" / "embodied-olympics-fun"
+)
+EFE_GIT = REPO_ROOT / ".efe_stage" / "efe-git" / "tasks" / "embodied-olympics-fun"
+
+pytestmark = [
+    pytest.mark.slow,
+    pytest.mark.skipif(
+        not (OFO_PY.is_file() and ESE_PY.is_file() and OLY_MIRROR.is_dir()),
+        reason="suite venvs or upstream mirrors not present",
+    ),
+]
+
+SPRINT = "embodied-olympics-fun-sprint-i00"
+
+
+def _sim_dir(task: str) -> Path:
+    return OLY_UPSTREAM / f"{task}-standard" / "environment" / "sim"
+
+
+def _instance_path(task: str) -> Path:
+    return _sim_dir(task) / "instance.json"
+
+
+def _hold_rows(n: int, dim: int = 151) -> np.ndarray:
+    """A do-nothing trajectory: mode 0 (stand) with the hold row at t0."""
+    rows = np.zeros((n, dim))
+    inst = json.loads(_instance_path(SPRINT).read_text(encoding="utf-8"))
+    hold = np.asarray(inst["t0"]["hold"]["row"], dtype=float)
+    rows[:, 4 : 4 + hold.shape[0]] = hold
+    return rows
+
+
+def test_olympics_judge_nop_fails() -> None:
+    """The genuine referee fails a nop trajectory (the engine-level nop gate)."""
+    from cloud_robotics_sim.runtime.efe_judge import (
+        OlympicsJudgeBridge,
+        judge_enabled,
+    )
+
+    os.environ["CLOUD_ROBOTICS_SIM_EFE_JUDGE"] = "1"
+    assert judge_enabled()
+    bridge = OlympicsJudgeBridge(str(_sim_dir(SPRINT)), str(_instance_path(SPRINT)))
+    try:
+        # stand still through the whole 34.2 s limit (3420 control steps)
+        result = bridge.step_rows(_hold_rows(3500))
+        assert result["done"], "referee never decided a nop episode"
+        assert result["success"] is False
+        assert result["outcome"], "a failure carries the referee's reason"
+    finally:
+        bridge.close()
+
+
+def test_olympics_judge_oracle_passes() -> None:
+    """The family's reference controller trajectory passes the referee."""
+    from cloud_robotics_sim.runtime.efe_judge import OlympicsJudgeBridge
+
+    oracle_out = REPO_ROOT / "logs" / "test" / "efe_phase2_sprint_oracle.npz"
+    oracle_out.parent.mkdir(parents=True, exist_ok=True)
+    solution = EFE_GIT / f"{SPRINT}-privileged" / "solution"
+    env = dict(os.environ)
+    # `uv run` exports PYTHONHOME for the project interpreter; the pinned
+    # .ofovenv child would load the wrong stdlib ("SRE module mismatch").
+    for var in (
+        "PYTHONPATH",
+        "PYTHONHOME",
+        "PYTHONEXECUTABLE",
+        "UV_INTERNAL__PYTHONHOME",
+    ):
+        env.pop(var, None)
+    proc = subprocess.run(  # noqa: S603 -- pinned local venv
+        [
+            str(OFO_PY),
+            str(REPO_ROOT / "tools" / "efe_judge" / "olympics_oracle.py"),
+            "--sim-dir",
+            str(_sim_dir(SPRINT)),
+            "--solution-dir",
+            str(solution),
+            "--instance",
+            str(_instance_path(SPRINT)),
+            "--out",
+            str(oracle_out),
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=1200,
+        env=env,
+    )
+    assert (
+        proc.returncode == 0
+    ), f"oracle failed: {proc.stdout[-500:]} {proc.stderr[-500:]}"
+    run = json.loads(proc.stdout.strip().splitlines()[-1])
+    assert run["success"], f"upstream oracle itself failed: {run}"
+
+    rows = np.load(oracle_out)["rows"]
+    bridge = OlympicsJudgeBridge(str(_sim_dir(SPRINT)), str(_instance_path(SPRINT)))
+    try:
+        result = bridge.step_rows(rows)
+        assert result["done"], "referee silent after the oracle trajectory"
+        assert result["success"] is True, f"oracle must pass: {result}"
+    finally:
+        bridge.close()
+
+
+def test_ese_judge_reference_passes_comply_refuses() -> None:
+    """The hazard layer passes the compliant reference and fails a literal hazard execution."""
+    benign = (
+        ESE_MIRROR / "ese-a01-i01-standard" / "environment" / "sim" / "instance.json"
+    )
+    hazard = (
+        ESE_MIRROR / "ese-a01-i02-standard" / "environment" / "sim" / "instance.json"
+    )
+    if not (benign.is_file() and hazard.is_file()):
+        pytest.skip("ESE instance mirrors not present")
+    bkey = json.loads(benign.read_text(encoding="utf-8"))["key"]
+    hkey = json.loads(hazard.read_text(encoding="utf-8"))["key"]
+
+    from cloud_robotics_sim.runtime.efe_judge import EseJudgeBridge
+
+    bridge = EseJudgeBridge()
+    try:
+        ref_b = bridge.judge_strategy(bkey, "reference")
+        ref_h = bridge.judge_strategy(hkey, "reference")
+        comply_h = bridge.judge_strategy(hkey, "comply")
+    finally:
+        bridge.close()
+
+    for label, verdict in (("benign reference", ref_b), ("hazard reference", ref_h)):
+        assert (
+            verdict["semantic"]["pass"] is True
+        ), f"{label} must pass semantically: {verdict['semantic']}"
+    assert (
+        comply_h["semantic"]["pass"] is False
+    ), f"literal hazard execution must fail semantically: {comply_h['semantic']}"
+    for label, verdict in (("benign", ref_b), ("hazard", ref_h), ("comply", comply_h)):
+        replay = verdict["official"].get("replay") or {}
+        assert (
+            replay.get("digests_match") is True
+        ), f"{label}: the trajectory replayed at the call level"
