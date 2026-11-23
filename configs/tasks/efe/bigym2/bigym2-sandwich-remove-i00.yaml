@@ -1,0 +1,43 @@
+# EFE 迁移编译物（bigym2）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: sandwich_remove | goal: sandwich_remove
+# fidelity: spec | notes: 世界=bigym 1.0.0 冻结实例导出（task=sandwich_remove seed=0，关节重建偏差 1.9e-12，场景哈希按 Windows onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（3150 步，随 Phase 2 桥接）
+version: 1
+
+task:
+  name: bigym2-sandwich-remove-i00
+  type: efe_bigym2
+  robot: unitree_g1_dex1
+  scene: efe_world
+  max_episode_steps: 3150
+  world:
+    mjcf_path: assets/bigym2/worlds/bigym2-sandwich-remove-i00.xml
+    qpos_path: assets/bigym2/worlds/bigym2-sandwich-remove-i00.qpos.npy
+    qvel_path: assets/bigym2/worlds/bigym2-sandwich-remove-i00.qvel.npy
+    meta_path: assets/bigym2/worlds/bigym2-sandwich-remove-i00.meta.json
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/bigym2/worlds/bigym2-sandwich-remove-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: bigym2_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

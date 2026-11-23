@@ -2167,6 +2167,90 @@ def _make_rby1m(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("rby1m")
 
 
+class EfeBigym2Task(EfeBaseTask):
+    """BiGym 2.0 frozen-instance task (Unitree G1 bimanual manipulation).
+
+    The task YAML carries the whole scene as one ``world`` MJCF asset
+    (kitchen scene + G1 + props, composed upstream by bigym 1.0.0 and
+    exported by ``tools/bigym2_worlds.py`` with the frozen post-warm-up
+    ``qpos``/``qvel`` start state) plus a ``bigym2`` block with the
+    task/seed/horizon key and the instance-fidelity summary.  This task
+    applies the frozen start state at reset; the episode verdict (upstream
+    ``bigym.loco.eval.is_success``) is published as
+    ``info['bigym2_verdict_pass']`` — nop-safe (missing info is a failure)
+    and wired to :class:`Bigym2VerdictCondition`.  Upstream's verdict is a
+    runtime layer and does not survive the static export (Phase 2 bridges
+    it, same pattern as :mod:`cloud_robotics_sim.runtime.efe_judge`).
+    """
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        bigym2: dict | None = None,
+    ):
+        super().__init__(config)
+        if world is not None and not isinstance(world, dict):
+            raise TypeError("efe_bigym2 world must be a mapping or None")
+        if bigym2 is not None and not isinstance(bigym2, dict):
+            raise TypeError("efe_bigym2 bigym2 must be a mapping or None")
+        self._world_cfg = world or {}
+        self._bigym2 = bigym2 or {}
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get("world")
+        if entity is None:
+            raise KeyError(
+                "efe_bigym2 expects the 'world' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        return entity
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        world = self._world(scene)
+        qpos_path = self._world_cfg.get("qpos_path")
+        qvel_path = self._world_cfg.get("qvel_path")
+        if qpos_path:
+            world.set_qpos(np.load(qpos_path))
+        if qvel_path:
+            set_qvel = getattr(world, "set_qvel", None)
+            if set_qvel is not None:
+                set_qvel(np.load(qvel_path))
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._apply_frozen_state(scene)
+        info["bigym2_verdict_pass"] = False
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info["bigym2_verdict_pass"] = False
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_bigym2")
+def _make_efe_bigym2(**kwargs: Any) -> EfeBigym2Task:
+    """BiGym 2.0 frozen-instance task with world/bigym2 YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    bigym2 = kwargs.pop("bigym2", None)
+    return EfeBigym2Task(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        bigym2=bigym2,
+    )
+
+
+@register_robot("unitree_g1_dex1")
+def _make_unitree_g1_dex1(**kwargs: Any) -> Any:
+    """Unitree G1 + dexterous hands (BiGym 2.0, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("unitree_g1_dex1")
+
+
 @register_robot("booster_t1")
 def _make_booster_t1(**kwargs: Any) -> Any:
     """Booster T1 humanoid (soccer, world-embedded)."""

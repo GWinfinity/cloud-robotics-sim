@@ -1,0 +1,17 @@
+# EFE bigym2 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-bigym2
+tasks:
+  - ../../configs/tasks/efe/bigym2/bigym2-dishwasher-close-i00.yaml
+  - ../../configs/tasks/efe/bigym2/bigym2-dishwasher-load-plates-i00.yaml
+  - ../../configs/tasks/efe/bigym2/bigym2-drawer-top-open-i00.yaml
+  - ../../configs/tasks/efe/bigym2/bigym2-flip-cup-i00.yaml
+  - ../../configs/tasks/efe/bigym2/bigym2-flip-cutlery-i00.yaml
+  - ../../configs/tasks/efe/bigym2/bigym2-move-two-plates-i00.yaml
+  - ../../configs/tasks/efe/bigym2/bigym2-pick-box-i00.yaml
+  - ../../configs/tasks/efe/bigym2/bigym2-put-cups-i00.yaml
+  - ../../configs/tasks/efe/bigym2/bigym2-reach-target-dual-i00.yaml
+  - ../../configs/tasks/efe/bigym2/bigym2-sandwich-remove-i00.yaml
+  - ../../configs/tasks/efe/bigym2/bigym2-saucepan-to-hob-i00.yaml
+  - ../../configs/tasks/efe/bigym2/bigym2-stack-blocks-i00.yaml
+  - ../../configs/tasks/efe/bigym2/bigym2-wall-cupboard-open-i00.yaml

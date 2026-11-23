@@ -1,0 +1,549 @@
+# 编译知识库（生成物）：--resolve 从判据表+上游模型生成；人工修正会被下次 --resolve 覆盖，
+# 持久标注请改 .predicates.yaml。
+suite: bigym2
+robot: unitree_g1_dex1
+scene: efe_world
+source:
+  benchmark: BiGym 2.0
+  repo: mll-lab-nu/embodied-first-exam (tasks/bigym2)
+  ref: efe:bigym2-0.1.1 (bigym 1.0.0, MuJoCo 3.8.1)
+  simulator: mujoco
+  robot: unitree-g1-dex1
+  note: 世界=efe:bigym2-0.1.1 镜像内 bigym 1.0.0 组合导出（MjSpec.compile 边界捕获）；判据=upstream
+    is_success()（verdict 桥接随 Phase 2）；Windows 内核重圆场景哈希已记录
+pending_tasks: []
+pending_reasons: {}
+tasks:
+  bigym2-dishwasher-close-i00:
+    family: dishwasher_close
+    goal: dishwasher_close
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-dishwasher-close-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-dishwasher-close-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-dishwasher-close-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-dishwasher-close-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-dishwasher-close-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: dishwasher_close
+      seed: 0
+      horizon: 4650
+      action_dim: 21
+      instance_exact: false
+      max_joint_dev: 7.074230190529107e-08
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 4650
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=dishwasher_close seed=0，关节重建偏差 7.1e-08，场景哈希按
+        Windows onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（4650
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  bigym2-dishwasher-load-plates-i00:
+    family: dishwasher_load_plates
+    goal: dishwasher_load_plates
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-dishwasher-load-plates-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-dishwasher-load-plates-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-dishwasher-load-plates-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-dishwasher-load-plates-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-dishwasher-load-plates-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: dishwasher_load_plates
+      seed: 0
+      horizon: 3150
+      action_dim: 21
+      instance_exact: false
+      max_joint_dev: 1.0390893874501206e-11
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 3150
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=dishwasher_load_plates seed=0，关节重建偏差 1.0e-11，场景哈希按
+        Windows onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（3150
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  bigym2-drawer-top-open-i00:
+    family: drawer_top_open
+    goal: drawer_top_open
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-drawer-top-open-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-drawer-top-open-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-drawer-top-open-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-drawer-top-open-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-drawer-top-open-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: drawer_top_open
+      seed: 0
+      horizon: 1350
+      action_dim: 20
+      instance_exact: false
+      max_joint_dev: 3.5695517396072685e-08
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 1350
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=drawer_top_open seed=0，关节重建偏差 3.6e-08，场景哈希按
+        Windows onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（1350
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  bigym2-flip-cup-i00:
+    family: flip_cup
+    goal: flip_cup
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-flip-cup-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-flip-cup-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-flip-cup-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-flip-cup-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-flip-cup-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: flip_cup
+      seed: 0
+      horizon: 1850
+      action_dim: 21
+      instance_exact: false
+      max_joint_dev: 1.7718829875557063e-12
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 1850
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=flip_cup seed=0，关节重建偏差 1.8e-12，场景哈希按 Windows
+        onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（1850
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  bigym2-flip-cutlery-i00:
+    family: flip_cutlery
+    goal: flip_cutlery
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-flip-cutlery-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-flip-cutlery-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-flip-cutlery-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-flip-cutlery-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-flip-cutlery-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: flip_cutlery
+      seed: 0
+      horizon: 1950
+      action_dim: 21
+      instance_exact: false
+      max_joint_dev: 3.354130665988997e-07
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 1950
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=flip_cutlery seed=0，关节重建偏差 3.4e-07，场景哈希按 Windows
+        onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（1950
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  bigym2-move-two-plates-i00:
+    family: move_two_plates
+    goal: move_two_plates
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-move-two-plates-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-move-two-plates-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-move-two-plates-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-move-two-plates-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-move-two-plates-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: move_two_plates
+      seed: 0
+      horizon: 2300
+      action_dim: 21
+      instance_exact: false
+      max_joint_dev: 2.8101947852077203e-12
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 2300
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=move_two_plates seed=0，关节重建偏差 2.8e-12，场景哈希按
+        Windows onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（2300
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  bigym2-pick-box-i00:
+    family: pick_box
+    goal: pick_box
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-pick-box-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-pick-box-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-pick-box-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-pick-box-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-pick-box-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: pick_box
+      seed: 0
+      horizon: 4400
+      action_dim: 21
+      instance_exact: false
+      max_joint_dev: 3.692634739649314e-12
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 4400
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=pick_box seed=0，关节重建偏差 3.7e-12，场景哈希按 Windows
+        onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（4400
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  bigym2-put-cups-i00:
+    family: put_cups
+    goal: put_cups
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-put-cups-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-put-cups-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-put-cups-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-put-cups-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-put-cups-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: put_cups
+      seed: 0
+      horizon: 3000
+      action_dim: 21
+      instance_exact: false
+      max_joint_dev: 0.0002710335666406539
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 3000
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=put_cups seed=0，关节重建偏差 2.7e-04，场景哈希按 Windows
+        onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（3000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  bigym2-reach-target-dual-i00:
+    family: reach_target_dual
+    goal: reach_target_dual
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-reach-target-dual-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-reach-target-dual-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-reach-target-dual-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-reach-target-dual-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-reach-target-dual-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: reach_target_dual
+      seed: 0
+      horizon: 700
+      action_dim: 20
+      instance_exact: false
+      max_joint_dev: 4.009096006563073e-12
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 700
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=reach_target_dual seed=0，关节重建偏差 4.0e-12，场景哈希按
+        Windows onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（700
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  bigym2-sandwich-remove-i00:
+    family: sandwich_remove
+    goal: sandwich_remove
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-sandwich-remove-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-sandwich-remove-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-sandwich-remove-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-sandwich-remove-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-sandwich-remove-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: sandwich_remove
+      seed: 0
+      horizon: 3150
+      action_dim: 21
+      instance_exact: false
+      max_joint_dev: 1.8504702978261456e-12
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 3150
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=sandwich_remove seed=0，关节重建偏差 1.9e-12，场景哈希按
+        Windows onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（3150
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  bigym2-saucepan-to-hob-i00:
+    family: saucepan_to_hob
+    goal: saucepan_to_hob
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-saucepan-to-hob-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-saucepan-to-hob-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-saucepan-to-hob-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-saucepan-to-hob-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-saucepan-to-hob-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: saucepan_to_hob
+      seed: 0
+      horizon: 4650
+      action_dim: 21
+      instance_exact: false
+      max_joint_dev: 6.710553987487877e-12
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 4650
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=saucepan_to_hob seed=0，关节重建偏差 6.7e-12，场景哈希按
+        Windows onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（4650
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  bigym2-stack-blocks-i00:
+    family: stack_blocks
+    goal: stack_blocks
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-stack-blocks-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-stack-blocks-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-stack-blocks-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-stack-blocks-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-stack-blocks-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: stack_blocks
+      seed: 0
+      horizon: 8750
+      action_dim: 21
+      instance_exact: false
+      max_joint_dev: 2.6731455590733866e-12
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 8750
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=stack_blocks seed=0，关节重建偏差 2.7e-12，场景哈希按 Windows
+        onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（8750
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  bigym2-wall-cupboard-open-i00:
+    family: wall_cupboard_open
+    goal: wall_cupboard_open
+    robot: unitree_g1_dex1
+    scene: efe_world
+    task_type: efe_bigym2
+    world:
+      mjcf_path: assets/bigym2/worlds/bigym2-wall-cupboard-open-i00.xml
+      qpos_path: assets/bigym2/worlds/bigym2-wall-cupboard-open-i00.qpos.npy
+      qvel_path: assets/bigym2/worlds/bigym2-wall-cupboard-open-i00.qvel.npy
+      meta_path: assets/bigym2/worlds/bigym2-wall-cupboard-open-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/bigym2/worlds/bigym2-wall-cupboard-open-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    bigym2:
+      task: wall_cupboard_open
+      seed: 0
+      horizon: 1450
+      action_dim: 21
+      instance_exact: false
+      max_joint_dev: 6.093004780577393e-08
+    success:
+      type: bigym2_verdict
+    max_episode_steps: 1450
+    efe:
+      fidelity: spec
+      notes: 世界=bigym 1.0.0 冻结实例导出（task=wall_cupboard_open seed=0，关节重建偏差 6.1e-08，场景哈希按
+        Windows onnxruntime 内核重圆——保真度见 meta.instance_fidelity）；判据=upstream is_success（1450
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}

@@ -89,6 +89,7 @@ SUCCESS_TYPES = (
     "match_verdict",
     "kinder_verdict",
     "molmospaces_verdict",
+    "bigym2_verdict",
     "all",
     "any",
     "not",
@@ -3075,6 +3076,22 @@ class MolmospacesVerdictCondition(SuccessCondition):
 
 
 @dataclass
+class Bigym2VerdictCondition(SuccessCondition):
+    """BiGym 2.0 verdict: upstream ``is_success`` on the final state.
+
+    ``EfeBigym2Task`` publishes ``info['bigym2_verdict_pass']`` once
+    upstream's episode verdict (task success held for 1 s and the robot
+    never fell) has judged the episode; missing info is a failure
+    (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("bigym2_verdict_pass"))
+
+
+@dataclass
 class PgSuccessCondition(SuccessCondition):
     """MuJoCo Playground verdict: the session's own ``check()`` success.
 
@@ -3591,6 +3608,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return KinderVerdictCondition()
     if success_type == "molmospaces_verdict":
         return MolmospacesVerdictCondition()
+    if success_type == "bigym2_verdict":
+        return Bigym2VerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

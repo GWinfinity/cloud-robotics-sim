@@ -51,6 +51,7 @@ def _suite_files() -> list[Path]:
                 "efe_embodied-olympics-match",
                 "efe_kinder",
                 "efe_molmospaces",
+                "efe_bigym2",
             )
         )
     )

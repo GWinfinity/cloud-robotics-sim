@@ -1,0 +1,19 @@
+# BiGym 2.0 判据表（占位说明）。判据的唯一事实来源为 bigym 1.0.0 的
+# upstream bigym.loco.eval.is_success（episode 末态判定 + 不倒地约束，
+# horizon 为 instance.json t0.horizon_steps）；世界由
+# tools/bigym2_worlds.py 用镜像内 bigym 包 + Windows 钉版 venv
+# （mujoco 3.8.1 / onnxruntime 1.28.0）驱动 rcb_bigym2.Episode 组合导出
+# （MjSpec.compile 边界捕获整世界 MJCF + 冻结 qpos/qvel + meta），
+# tools/bigym2_resolver.py 生成编译 KB。判据语义见
+# Bigym2VerdictCondition / EfeBigym2Task docstring。
+source:
+  benchmark: BiGym 2.0
+  repo: mll-lab-nu/embodied-first-exam (tasks/bigym2)
+  ref: efe:bigym2-0.1.1 (bigym 1.0.0, MuJoCo 3.8.1)
+  simulator: mujoco
+  robot: unitree-g1-dex1
+  note: 世界导出复用上游镜像包；is_success 为运行时层、不随静态导出，
+    verdict 移植为 Phase 2（efe_judge 同款桥模式），Phase 1 编译到
+    nop 门 + 引擎冒烟；Windows onnxruntime 内核重圆场景哈希
+    （关节重建偏差 ~1e-12）记录于 meta.instance_fidelity
+envs: {}

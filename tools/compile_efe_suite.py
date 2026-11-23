@@ -1641,6 +1641,20 @@ def _resolve_molmo(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["molmospaces"] = _resolve_molmo
 
 
+def _resolve_bigym2(predicates: dict[str, Any]) -> dict[str, Any]:
+    """BiGym 2.0 resolves from the composed world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import bigym2_resolver
+
+        return bigym2_resolver.resolve_suite("bigym2", load_inventory("bigym2"))
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["bigym2"] = _resolve_bigym2
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------

@@ -84,6 +84,7 @@ _UNITS_TAR = {
     "liberomax": "efe_liberomax",
     "metaworld": "efe_metaworld",
     "molmospaces": "efe_molmospaces",
+    "bigym2": "efe_bigym2",
     "olympics-fun": "efe_olympics-fun",
     "olympics-match": "efe_olympics-match",
     "playground": "efe_playground",
