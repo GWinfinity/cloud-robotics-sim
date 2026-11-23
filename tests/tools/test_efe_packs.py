@@ -167,7 +167,7 @@ def test_cos_signature_shape(monkeypatch):
     monkeypatch.setattr(efe_packs.time, "time", lambda: 1_700_000_000)
     auth = efe_packs._cos_sign("PUT", "/bucket/efe/kinder/x.tar.zst", "AKID", "SK")
     assert auth.startswith("q-sign-algorithm=sha1&q-ak=AKID&q-sign-time=")
-    host = efe_packs._virtual_host()
+    host = efe_packs._sign_host()
     assert host == f"{efe_packs.COS_BUCKET}.{efe_packs.COS_ENDPOINT}"
     assert "&q-header-list=host&q-url-param-list=&q-signature=" in auth
     assert len(auth.rsplit("=", 1)[-1]) == 40  # hex SHA-1

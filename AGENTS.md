@@ -13,6 +13,7 @@
 - CUDA 版 torch/torchvision 经 `pyproject.toml` 中的 `pytorch-cu128` 显式索引解析（默认镜像只有 CPU 轮）；Windows 上 cu128 最高为 torch 2.11.x（2.12+ 不发 Windows CUDA 轮）。
 - Genesis 后端选择、光源创建和外力施加应使用 `src/cloud_robotics_sim/utils/genesis_compat.py` 中的兼容接口。
 - 可选依赖必须延迟导入或加保护，缺失时明确降级或报错，不得破坏基础包的导入。新增测试的跳过标记统一放在 `tests/optional_deps.py`。
+- 大尺寸资产放 E: 盘：仓库内 `assets/` 与 `.efe_stage/` 是 Windows junction，指向 `E:\genesis-cloud-sim-assets\{assets,efe-stage}`（2026-11-22 迁移，D: 盘只剩约 20GB 时执行）。所有工具/测试按原相对路径访问，junction 透明；新的大体积产物（镜像根、pack、导出缓存）直接写 `.efe_stage/` 即可落到 E:。重建机器时：先 `robocopy` 目录到 E: 对应位置，再用 `New-Item -ItemType Junction` 建链接。
 - 安装开发依赖：`uv sync --extra dev`。
 
 ## 质量要求

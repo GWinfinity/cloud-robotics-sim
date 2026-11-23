@@ -35,6 +35,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 COS_BUCKET = os.environ.get("COS_BUCKET", "genesisrobo-1257061265")
 COS_REGION = os.environ.get("COS_REGION", "ap-singapore")
 COS_ENDPOINT = os.environ.get("COS_ENDPOINT", f"cos.{COS_REGION}.myqcloud.com")
+# Virtual-hosted object base (this bucket forbids path-style addressing).
 COS_REMOTE_BASE = os.environ.get(
     "CRS_EFE_PACKS_URL", f"https://{COS_BUCKET}.{COS_ENDPOINT}/efe"
 )
@@ -239,6 +240,23 @@ def verify_unit(root: Path, unit: str, manifest: dict) -> list[str]:
     return problems
 
 
+def _sanitize_member(member: tarfile.TarInfo, dest_path: str) -> tarfile.TarInfo:
+    """Strip ownership/mode metadata during extraction.
+
+    ``filter="data"`` runs ``commonpath`` against member names and breaks on
+    junctioned destinations (cross-drive string compare), so do the metadata
+    scrubbing ourselves; path safety is enforced separately by
+    :func:`_safe_members`.
+    """
+    member.uid = member.gid = 0
+    member.uname = member.gname = ""
+    if member.isdir():
+        member.mode = 0o755
+    elif member.isreg():
+        member.mode = 0o644
+    return member
+
+
 def _safe_members(archive: tarfile.TarFile, unit: str) -> list[tarfile.TarInfo]:
     prefix = f"assets/{unit}/"
     members = []
@@ -259,7 +277,7 @@ def extract_pack(root: Path, unit: str, tar_path: Path, manifest: dict) -> None:
     mode = "r:zst" if manifest["compression"] == "zstd" else "r:gz"
     with tarfile.open(tar_path, mode=mode) as archive:
         archive.extractall(
-            root, members=_safe_members(archive, unit), filter="data"
+            root, members=_safe_members(archive, unit), filter=_sanitize_member
         )
     problems = verify_unit(root, unit, manifest)
     if problems:
@@ -284,8 +302,13 @@ def _download(url: str, dest: Path, tries: int = 5) -> None:
     raise PackError(f"download failed after {tries} tries: {url} ({last})")
 
 
-def _virtual_host() -> str:
+def _sign_host() -> str:
+    """Virtual-hosted domain: the bucket must be in the Host header."""
     return f"{COS_BUCKET}.{COS_ENDPOINT}"
+
+
+def _object_url(key: str) -> str:
+    return f"https://{_sign_host()}/{key}"
 
 
 def _cos_sign(method: str, path: str, key_id: str, secret: str) -> str:
@@ -295,7 +318,7 @@ def _cos_sign(method: str, path: str, key_id: str, secret: str) -> str:
     sign_key = hmac.new(
         secret.encode(), key_time.encode(), hashlib.sha1
     ).hexdigest()
-    http_string = f"{method.lower()}\n{path}\n\nhost={_virtual_host()}\n"
+    http_string = f"{method.lower()}\n{path}\n\nhost={_sign_host()}\n"
     string_to_sign = (
         f"sha1\n{key_time}\n{hashlib.sha1(http_string.encode()).hexdigest()}\n"
     )
@@ -326,25 +349,51 @@ def remote_url(unit: str, name: str, remote_base: str) -> str:
 
 
 def _authorized_request(
-    method: str, url: str, path: str, data: Path | None = None
+    method: str, url: str, path: str, data: Path | None = None, tries: int = 4
 ) -> None:
+    """Signed COS request with streaming body and retry on network stalls.
+
+    HTTP errors (4xx/5xx) fail immediately with the response body; socket
+    timeouts / connection resets retry with backoff — big pack uploads die
+    mid-body on flaky uplinks otherwise.
+    """
     creds = cos_credentials()
     if creds is None:
         raise PackError(
             "COS credentials missing; set COS_SECRET_ID / COS_SECRET_KEY"
         )
     key_id, secret = creds
-    request = urllib.request.Request(url, method=method)
-    request.add_header("Authorization", _cos_sign(method, path, key_id, secret))
-    payload: bytes | None = None
-    if data is not None:
-        payload = data.read_bytes()
-        request.add_header("Content-Length", str(len(payload)))
-    try:
-        with urllib.request.urlopen(request, data=payload, timeout=300):
-            return
-    except urllib.error.HTTPError as error:
-        raise PackError(f"COS {method} {path} failed: HTTP {error.code}") from error
+    size = data.stat().st_size if data is not None else None
+    last: Exception | None = None
+    for attempt in range(tries):
+        request = urllib.request.Request(url, method=method)
+        request.add_header(
+            "Authorization", _cos_sign(method, path, key_id, secret)
+        )
+        payload = data.open("rb") if data is not None else None
+        if size is not None:
+            request.add_header("Content-Length", str(size))
+        try:
+            with urllib.request.urlopen(request, data=payload, timeout=300):
+                return
+        except urllib.error.HTTPError as error:
+            detail = ""
+            try:
+                detail = ": " + error.read().decode("utf-8", "replace")[:300]
+            except OSError:
+                pass
+            raise PackError(
+                f"COS {method} {path} failed: HTTP {error.code}{detail}"
+            ) from error
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            last = error
+            time.sleep(min(5 * 2**attempt, 30))
+        finally:
+            if payload is not None:
+                payload.close()
+    raise PackError(
+        f"COS {method} {path} failed after {tries} tries: {last}"
+    )
 
 
 def upload_pack(
@@ -361,14 +410,10 @@ def upload_pack(
             raise PackError(f"staged tarball missing: {tar_path}")
         for name in (manifest["tar"], path.name):
             key = f"efe/{unit}/{name}"
-            cos_path = f"/{COS_BUCKET}/{key}"
             _authorized_request(
-                "PUT",
-                f"https://{COS_ENDPOINT}{cos_path}",
-                cos_path,
-                data=stage / name,
+                "PUT", _object_url(key), f"/{key}", data=stage / name
             )
-            uploaded.append(key)
+            uploaded.append(f"{COS_BUCKET}/{key}")
     if not uploaded:
         raise PackError(f"nothing staged for unit {unit}; run pack first")
     return uploaded
@@ -405,14 +450,14 @@ def ensure_unit(
         tar_path.unlink()
 
     if not tar_path.is_file():
-        url = remote_url(unit, tar_name, remote_base)
-        if cos_credentials() is not None and not url.startswith("file:"):
-            cos_path = f"/{COS_BUCKET}/efe/{unit}/{tar_name}"
+        if cos_credentials() is not None and not remote_base.startswith("file:"):
+            key = f"efe/{unit}/{tar_name}"
+            url = _object_url(key)
             stage.mkdir(parents=True, exist_ok=True)
             request = urllib.request.Request(url, method="GET")
             key_id, secret = cos_credentials()  # type: ignore[misc]
             request.add_header(
-                "Authorization", _cos_sign("GET", cos_path, key_id, secret)
+                "Authorization", _cos_sign("GET", f"/{key}", key_id, secret)
             )
             tmp = tar_path.with_name(tar_path.name + ".part")
             try:
@@ -426,7 +471,7 @@ def ensure_unit(
                     f"COS GET efe/{unit}/{tar_name} failed: HTTP {error.code}"
                 ) from error
         else:
-            _download(url, tar_path)
+            _download(remote_url(unit, tar_name, remote_base), tar_path)
 
     extract_pack(root, unit, tar_path, manifest)
     status = f"{unit}: fetched {manifest['file_count']} files"

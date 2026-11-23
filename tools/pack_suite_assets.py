@@ -51,6 +51,11 @@ def main() -> int:
         action="store_true",
         help="publish staged packs to COS (needs COS_SECRET_ID/COS_SECRET_KEY)",
     )
+    parser.add_argument(
+        "--stage",
+        default=None,
+        help="staging dir for tarballs (default .efe_stage/packs)",
+    )
     args = parser.parse_args()
 
     try:
@@ -67,17 +72,18 @@ def main() -> int:
         return 2
 
     root = Path(__file__).resolve().parents[1]
+    stage = Path(args.stage) if args.stage else None
     MANIFEST_DIR.mkdir(parents=True, exist_ok=True)
     failed = 0
     for unit in units:
         try:
-            manifest = pack_unit(root, unit)
+            manifest = pack_unit(root, unit, stage=stage)
         except PackError as error:
             print(f"[pack] {unit}: ERROR {error}", file=sys.stderr)
             failed += 1
             continue
         committed = manifest_path(root, unit)
-        staged = root / ".efe_stage" / "packs" / committed.name
+        staged = (stage or root / ".efe_stage" / "packs") / committed.name
         shutil.copyfile(staged, committed)
         print(
             f"[pack] {unit}: {manifest['tar']} "
@@ -86,7 +92,7 @@ def main() -> int:
         print(f"[manifest] {committed}")
         if args.upload:
             try:
-                keys = upload_pack(root, unit)
+                keys = upload_pack(root, unit, stage=stage)
             except PackError as error:
                 print(f"[upload] {unit}: ERROR {error}", file=sys.stderr)
                 failed += 1
