@@ -13,6 +13,7 @@ the built-ins exist once the improvement-loop entry point is loaded.
 
 from __future__ import annotations
 
+import json
 import logging
 import math
 from pathlib import Path
@@ -2437,6 +2438,139 @@ def _make_efe_robopaint(**kwargs: Any) -> EfeRobopaintTask:
         TaskConfig(name="efe", max_episode_steps=max_steps),
         world=world,
         robopaint=robopaint,
+    )
+
+
+class EfeRobotwin2Task(EfeBaseTask):
+    """RoboTwin-2 frozen-scene task (ALOHA-AgileX dual-arm mobile base).
+
+    The task YAML carries the non-robot scene as one ``world`` MJCF asset
+    (ground/table/walls and task objects at their settled poses, dumped
+    from the built SAPIEN scene by ``tools/robotwin2_worlds.py``), the
+    ALOHA-AgileX robot as a URDF-loaded embodiment (``robot_kwargs``), and
+    a ``robotwin2`` block with the task/seed key.  This task applies both
+    frozen halves at reset: the world DOFs to the world entity and the
+    articulation's settled joints to the robot by joint name.  The episode
+    verdict (RoboTwin's per-task success clauses) is published as
+    ``info['robotwin2_verdict_pass']`` — nop-safe (missing info is a
+    failure) and wired to :class:`Robotwin2VerdictCondition`.  The clauses
+    are a runtime layer and do not survive the static export (Phase 2
+    bridges them, same pattern as
+    :mod:`cloud_robotics_sim.runtime.efe_judge`).
+    """
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        robotwin2: dict | None = None,
+    ):
+        super().__init__(config)
+        if world is not None and not isinstance(world, dict):
+            raise TypeError("efe_robotwin2 world must be a mapping or None")
+        if robotwin2 is not None and not isinstance(robotwin2, dict):
+            raise TypeError("efe_robotwin2 robotwin2 must be a mapping or None")
+        self._world_cfg = world or {}
+        self._robotwin2 = robotwin2 or {}
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get("world")
+        if entity is None:
+            raise KeyError(
+                "efe_robotwin2 expects the 'world' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        return entity
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        world = self._world(scene)
+        qpos_path = self._world_cfg.get("qpos_path")
+        qvel_path = self._world_cfg.get("qvel_path")
+        if qpos_path:
+            world.set_qpos(np.load(qpos_path))
+        if qvel_path:
+            set_qvel = getattr(world, "set_qvel", None)
+            if set_qvel is not None:
+                set_qvel(np.load(qvel_path))
+
+    def _apply_robot_state(self, robot: Any) -> None:
+        """Apply the settled articulation joints by name (URDF order may
+        differ from the SAPIEN dump order).
+        """
+        meta_rel = self._world_cfg.get("meta_path")
+        qpos_rel = self._world_cfg.get("robot_qpos_path")
+        if not meta_rel or not qpos_rel:
+            return
+        meta = json.loads((_REPO_ROOT / meta_rel).read_text(encoding="utf-8"))
+        values = np.load(_REPO_ROOT / qpos_rel)
+        names = meta.get("robot_qpos_names") or []
+        joints = getattr(robot, "joints", None)
+        if joints is None:
+            backend = getattr(robot, "backend", None)
+            joints = getattr(backend, "joints", None)
+        if joints is None:
+            return
+        for name, value in zip(names, values):
+            short = name.split("/", 1)[-1]
+            joint = joints.get(short) if hasattr(joints, "get") else None
+            if joint is None and hasattr(joints, "__getitem__"):
+                try:
+                    joint = joints[short]
+                except (KeyError, IndexError, TypeError):
+                    joint = None
+            if joint is not None and hasattr(joint, "set_qpos"):
+                joint.set_qpos(float(value))
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._apply_frozen_state(scene)
+        self._apply_robot_state(robot)
+        info["robotwin2_verdict_pass"] = False
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info["robotwin2_verdict_pass"] = False
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_robotwin2")
+def _make_efe_robotwin2(**kwargs: Any) -> EfeRobotwin2Task:
+    """RoboTwin-2 frozen-scene task with world/robotwin2 YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    robotwin2 = kwargs.pop("robotwin2", None)
+    return EfeRobotwin2Task(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        robotwin2=robotwin2,
+    )
+
+
+@register_robot("aloha_agilex")
+def _make_aloha_agilex(**kwargs: Any) -> Any:
+    """ALOHA-AgileX (Agilex base + dual ARX5) from the mirrored URDF."""
+    kwargs.pop("type", None)
+    base_position = kwargs.pop("base_position", (0.0, -0.65, 0.0))
+    model_path = kwargs.pop("urdf_path", None) or kwargs.pop("model_path", None)
+    if model_path is None:
+        model_path = str(
+            _REPO_ROOT
+            / "assets"
+            / "robotwin2"
+            / "embodiments"
+            / "aloha-agilex"
+            / "urdf"
+            / "arx5_description_isaac.urdf"
+        )
+    return FrankaPanda(
+        EmbodimentConfig(
+            name="aloha_agilex",
+            base_position=base_position,
+            urdf_path=model_path,
+        )
     )
 
 

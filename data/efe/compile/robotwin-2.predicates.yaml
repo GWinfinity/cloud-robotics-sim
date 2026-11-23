@@ -1,0 +1,17 @@
+# RoboTwin-2 判据表（占位说明）。判据的唯一事实来源为 RoboTwin 2.0 各任务
+# 的成功子句（is_*_gripper_open/close、对象位姿/接触谓词等，逐任务定义于
+# envs/<task>.py）；世界由 tools/robotwin2_worlds.py 从内建 SAPIEN 场景
+# 逐实体转储（凸网格→STL、动态体→freebody、settled 位姿=冻结态），机器人
+# 本体以镜像 URDF（arx5_description_isaac）运行时加载、robot_qpos.npy 按名
+# 施加；tools/robotwin2_resolver.py 生成编译 KB。判据语义见
+# Robotwin2VerdictCondition / EfeRobotwin2Task docstring。
+source:
+  benchmark: RoboTwin 2.0
+  repo: mll-lab-nu/embodied-first-exam (tasks/robotwin-2)
+  ref: efe:robotwin-0.1.2 (RoboTwin 2.0, SAPIEN 3.0.0b1 / PhysX CPU)
+  simulator: sapien
+  robot: aloha-agilex (Agilex base + dual ARX5)
+  note: PhysX-CPU 状态跨主机不一致 + 导出主机规划器为 no-op，state_sha
+    必然偏差（已逐任务记录）；判据桥接随 Phase 2，Phase 1 编译到 nop 门 +
+    引擎冒烟
+envs: {}

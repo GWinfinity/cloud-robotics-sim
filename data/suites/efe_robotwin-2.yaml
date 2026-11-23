@@ -1,0 +1,51 @@
+# EFE robotwin-2 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-robotwin-2
+tasks:
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_adjust_bottle.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_beat_block_hammer.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_blocks_ranking_rgb.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_blocks_ranking_size.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_dump_bin_bigbin.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_grab_roller.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_handover_block.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_handover_mic.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_hanging_mug.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_lift_pot.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_move_can_pot.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_move_pillbottle_pad.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_move_playingcard_away.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_move_stapler_pad.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_open_laptop.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_open_microwave.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_pick_diverse_bottles.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_pick_dual_bottles.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_a2b_left.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_a2b_right.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_bread_basket.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_bread_skillet.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_burger_fries.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_can_basket.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_cans_plasticbox.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_container_plate.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_dual_shoes.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_empty_cup.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_fan.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_mouse_pad.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_object_basket.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_object_scale.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_object_stand.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_phone_stand.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_place_shoe.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_press_stapler.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_put_bottles_dustbin.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_rotate_qrcode.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_scan_object.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_shake_bottle.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_shake_bottle_horizontally.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_stack_blocks_three.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_stack_blocks_two.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_stack_bowls_three.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_stack_bowls_two.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_stamp_seal.yaml
+  - ../../configs/tasks/efe/robotwin-2/robotwin_2_0_turn_switch.yaml

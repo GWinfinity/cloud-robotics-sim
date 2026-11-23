@@ -92,6 +92,7 @@ SUCCESS_TYPES = (
     "bigym2_verdict",
     "autobio_verdict",
     "robopaint_verdict",
+    "robotwin2_verdict",
     "all",
     "any",
     "not",
@@ -3078,6 +3079,22 @@ class MolmospacesVerdictCondition(SuccessCondition):
 
 
 @dataclass
+class Robotwin2VerdictCondition(SuccessCondition):
+    """RoboTwin-2 verdict: the task's own success clauses hold.
+
+    ``EfeRobotwin2Task`` publishes ``info['robotwin2_verdict_pass']`` once
+    RoboTwin's per-task success clauses (gripper states, object poses and
+    contacts defined in ``envs/<task>.py``) have judged the episode;
+    missing info is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("robotwin2_verdict_pass"))
+
+
+@dataclass
 class RobopaintVerdictCondition(SuccessCondition):
     """RoboPaint verdict: the picture scorer's metrics pass every threshold.
 
@@ -3649,6 +3666,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return AutobioVerdictCondition()
     if success_type == "robopaint_verdict":
         return RobopaintVerdictCondition()
+    if success_type == "robotwin2_verdict":
+        return Robotwin2VerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

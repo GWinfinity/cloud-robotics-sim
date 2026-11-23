@@ -1685,6 +1685,22 @@ def _resolve_robopaint(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["robopaint"] = _resolve_robopaint
 
 
+def _resolve_robotwin2(predicates: dict[str, Any]) -> dict[str, Any]:
+    """RoboTwin-2 resolves from the dumped world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import robotwin2_resolver
+
+        return robotwin2_resolver.resolve_suite(
+            "robotwin-2", load_inventory("robotwin-2")
+        )
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["robotwin-2"] = _resolve_robotwin2
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------

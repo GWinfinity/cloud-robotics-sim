@@ -1,0 +1,51 @@
+# EFE 迁移编译物（robotwin-2）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: move_pillbottle_pad | goal: Use one arm to pick the pillbottle and place it onto the pad.
+# fidelity: spec | notes: 世界=SAPIEN 场景转储（task=move_pillbottle_pad seed=60417，哈希偏差已记录=True）；机器人=镜像 URDF 按名施加冻结关节；判据=RoboTwin 成功子句（随 Phase 2 桥接）
+version: 1
+
+task:
+  name: robotwin_2_0_move_pillbottle_pad
+  type: efe_robotwin2
+  robot: aloha_agilex
+  scene: efe_world
+  max_episode_steps: 1000
+  world:
+    mjcf_path: assets/robotwin2/worlds/robotwin_2_0_move_pillbottle_pad.xml
+    qpos_path: assets/robotwin2/worlds/robotwin_2_0_move_pillbottle_pad.qpos.npy
+    qvel_path: assets/robotwin2/worlds/robotwin_2_0_move_pillbottle_pad.qvel.npy
+    meta_path: assets/robotwin2/worlds/robotwin_2_0_move_pillbottle_pad.meta.json
+    robot_qpos_path: assets/robotwin2/worlds/robotwin_2_0_move_pillbottle_pad.robot_qpos.npy
+
+robot:
+  urdf_path: assets/robotwin2/embodiments/aloha-agilex/urdf/arx5_description_isaac.urdf
+  base_position:
+  - 0.0
+  - -0.65
+  - 0.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robotwin2/worlds/robotwin_2_0_move_pillbottle_pad.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: robotwin2_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu
