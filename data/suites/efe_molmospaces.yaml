@@ -1,0 +1,12 @@
+# EFE molmospaces 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-molmospaces
+tasks:
+  - ../../configs/tasks/efe/molmospaces/molmospaces-close-i00.yaml
+  - ../../configs/tasks/efe/molmospaces/molmospaces-navigate-to-i00.yaml
+  - ../../configs/tasks/efe/molmospaces/molmospaces-open-door-i00.yaml
+  - ../../configs/tasks/efe/molmospaces/molmospaces-open-i00.yaml
+  - ../../configs/tasks/efe/molmospaces/molmospaces-pick-and-place-color-i00.yaml
+  - ../../configs/tasks/efe/molmospaces/molmospaces-pick-and-place-i00.yaml
+  - ../../configs/tasks/efe/molmospaces/molmospaces-pick-and-place-next-to-i00.yaml
+  - ../../configs/tasks/efe/molmospaces/molmospaces-pick-i00.yaml

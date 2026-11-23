@@ -88,6 +88,7 @@ SUCCESS_TYPES = (
     "dexhand_verdict",
     "match_verdict",
     "kinder_verdict",
+    "molmospaces_verdict",
     "all",
     "any",
     "not",
@@ -3058,6 +3059,22 @@ class KinderVerdictCondition(SuccessCondition):
 
 
 @dataclass
+class MolmospacesVerdictCondition(SuccessCondition):
+    """MoLMoSpaces verdict: upstream ``judge_success()`` on the final state.
+
+    ``EfeMolmoTask`` publishes ``info['molmospaces_verdict_pass']`` once
+    upstream's episode verdict (object moved/placed/opened per the frozen
+    episode's success criterion at the horizon) has judged the episode;
+    missing info is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("molmospaces_verdict_pass"))
+
+
+@dataclass
 class PgSuccessCondition(SuccessCondition):
     """MuJoCo Playground verdict: the session's own ``check()`` success.
 
@@ -3572,6 +3589,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return MatchVerdictCondition()
     if success_type == "kinder_verdict":
         return KinderVerdictCondition()
+    if success_type == "molmospaces_verdict":
+        return MolmospacesVerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

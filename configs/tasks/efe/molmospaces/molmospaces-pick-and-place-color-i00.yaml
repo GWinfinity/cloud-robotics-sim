@@ -1,0 +1,45 @@
+# EFE 迁移编译物（molmospaces）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: pick-and-place-color | goal: pick-and-place-color
+# fidelity: spec | notes: 世界=molmo-spaces 0.2.9 冻结 episode 导出（procthor-objaverse house=2332 state_sha=08ada59665c9）；判据=upstream judge_success()（606 步，随 Phase 2 桥接）
+version: 1
+
+task:
+  name: molmospaces-pick-and-place-color-i00
+  type: efe_molmospaces
+  robot: franka_droid
+  scene: efe_world
+  max_episode_steps: 606
+  world:
+    mjcf_path: assets/molmospaces/worlds/molmospaces-pick-and-place-color-i00.xml
+    qpos_path: assets/molmospaces/worlds/molmospaces-pick-and-place-color-i00.qpos.npy
+    qvel_path: assets/molmospaces/worlds/molmospaces-pick-and-place-color-i00.qvel.npy
+    meta_path: assets/molmospaces/worlds/molmospaces-pick-and-place-color-i00.meta.json
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/molmospaces/worlds/molmospaces-pick-and-place-color-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+    properties:
+      decompose_object_error_threshold: .inf
+
+success:
+  type: molmospaces_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

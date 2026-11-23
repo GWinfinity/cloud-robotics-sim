@@ -1625,6 +1625,22 @@ def _resolve_kinder(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["kinder"] = _resolve_kinder
 
 
+def _resolve_molmo(predicates: dict[str, Any]) -> dict[str, Any]:
+    """MolmoSpaces resolves from the composed world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import molmospaces_resolver
+
+        return molmospaces_resolver.resolve_suite(
+            "molmospaces", load_inventory("molmospaces")
+        )
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["molmospaces"] = _resolve_molmo
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------

@@ -1,0 +1,18 @@
+# MoLMoSpaces 判据表（占位说明）。判据的唯一事实来源为 molmo-spaces
+# 0.2.9 的 upstream Task.judge_success()（episode 末态判定，horizon 由
+# eval_main.determine_task_horizon 计算）；世界由
+# tools/molmospaces_worlds.py 用镜像内 molmo-spaces 包 + Windows 钉版
+# venv（mujoco 3.5.0 / torch cpu / warp-lang 1.17.0）驱动
+# rcb_molmospaces.Session 组合导出（MjSpec.compile 边界捕获整世界 MJCF +
+# 冻结 qpos/qvel + meta），tools/molmospaces_resolver.py 生成编译 KB。
+# 判据语义见 MolmospacesVerdictCondition / EfeMolmoTask docstring。
+source:
+  benchmark: MoLMoSpaces
+  repo: mll-lab-nu/embodied-first-exam (tasks/molmospaces)
+  ref: efe:molmospaces-0.2.5 (molmo-spaces 0.2.9, MuJoCo 3.5.0)
+  simulator: mujoco
+  robot: franka_droid / rainbow rby1
+  note: 世界导出复用上游镜像包（渲染走 GLFW：上游 egl 为 Linux 专用）；
+    judge_success() 为运行时层、不随静态导出，verdict 移植为 Phase 2
+    （efe_judge 同款桥模式），Phase 1 编译到 nop 门 + 引擎冒烟
+envs: {}

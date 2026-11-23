@@ -2068,6 +2068,105 @@ def _make_efe_kinder(**kwargs: Any) -> EfeKinderTask:
     )
 
 
+class EfeMolmoTask(EfeBaseTask):
+    """MoLMoSpaces frozen-episode task (Franka DROID / Rainbow RB-Y1).
+
+    The task YAML carries the whole scene as one ``world`` MJCF asset
+    (iTHOR/ProcTHOR house + per-episode robot + surgery, composed upstream
+    by molmo-spaces 0.2.9 and exported by ``tools/molmospaces_worlds.py``
+    with the frozen ``qpos``/``qvel`` start state) plus a ``molmospaces``
+    block with the episode key (scene_dataset/house_index/horizon/
+    state_sha).  This task applies the frozen start state at reset; the
+    episode verdict (upstream ``judge_success()``) is published as
+    ``info['molmospaces_verdict_pass']`` — nop-safe (missing info is a
+    failure) and wired to :class:`MolmospacesVerdictCondition`.  Upstream's
+    verdict is a runtime layer and does not survive the static export
+    (Phase 2 bridges it, same pattern as
+    :mod:`cloud_robotics_sim.runtime.efe_judge`).
+    """
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        molmospaces: dict | None = None,
+    ):
+        super().__init__(config)
+        if world is not None and not isinstance(world, dict):
+            raise TypeError("efe_molmospaces world must be a mapping or None")
+        if molmospaces is not None and not isinstance(molmospaces, dict):
+            raise TypeError("efe_molmospaces molmospaces must be a mapping or None")
+        self._world_cfg = world or {}
+        self._molmo = molmospaces or {}
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get("world")
+        if entity is None:
+            raise KeyError(
+                "efe_molmospaces expects the 'world' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        return entity
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        world = self._world(scene)
+        qpos_path = self._world_cfg.get("qpos_path")
+        qvel_path = self._world_cfg.get("qvel_path")
+        if qpos_path:
+            world.set_qpos(np.load(qpos_path))
+        if qvel_path:
+            set_qvel = getattr(world, "set_qvel", None)
+            if set_qvel is not None:
+                set_qvel(np.load(qvel_path))
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._apply_frozen_state(scene)
+        info["molmospaces_verdict_pass"] = False
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info["molmospaces_verdict_pass"] = False
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_molmospaces")
+def _make_efe_molmo(**kwargs: Any) -> EfeMolmoTask:
+    """MoLMoSpaces frozen-episode task with world/molmospaces YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    molmospaces = kwargs.pop("molmospaces", None)
+    return EfeMolmoTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        molmospaces=molmospaces,
+    )
+
+
+@register_robot("franka_droid")
+def _make_franka_droid(**kwargs: Any) -> Any:
+    """Franka DROID (MoLMoSpaces, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("franka_droid")
+
+
+@register_robot("rby1")
+def _make_rby1(**kwargs: Any) -> Any:
+    """Rainbow RB-Y1 (MoLMoSpaces, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("rby1")
+
+
+@register_robot("rby1m")
+def _make_rby1m(**kwargs: Any) -> Any:
+    """Rainbow RB-Y1M (MoLMoSpaces, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("rby1m")
+
+
 @register_robot("booster_t1")
 def _make_booster_t1(**kwargs: Any) -> Any:
     """Booster T1 humanoid (soccer, world-embedded)."""

@@ -1,0 +1,360 @@
+# 编译知识库（生成物）：--resolve 从判据表+上游模型生成；人工修正会被下次 --resolve 覆盖，
+# 持久标注请改 .predicates.yaml。
+suite: molmospaces
+robot: franka_droid
+scene: efe_world
+source:
+  benchmark: MoLMoSpaces
+  repo: mll-lab-nu/embodied-first-exam (tasks/molmospaces)
+  ref: efe:molmospaces-0.2.5 (molmo-spaces 0.2.9, MuJoCo 3.5.0)
+  simulator: mujoco
+  robot: franka_droid / rainbow rby1
+  note: 世界=efe:molmospaces-0.2.5 镜像内 molmo-spaces 0.2.9 组合导出（MjSpec.compile 边界捕获）；判据=upstream
+    judge_success()（verdict 桥接随 Phase 2）
+pending_tasks: []
+pending_reasons: {}
+tasks:
+  molmospaces-close-i00:
+    family: close
+    goal: close
+    robot: franka_droid
+    scene: efe_world
+    task_type: efe_molmospaces
+    world:
+      mjcf_path: assets/molmospaces/worlds/molmospaces-close-i00.xml
+      qpos_path: assets/molmospaces/worlds/molmospaces-close-i00.qpos.npy
+      qvel_path: assets/molmospaces/worlds/molmospaces-close-i00.qvel.npy
+      meta_path: assets/molmospaces/worlds/molmospaces-close-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/molmospaces/worlds/molmospaces-close-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+      properties:
+        decompose_object_error_threshold: .inf
+    molmospaces:
+      robot_config: FrankaRobotConfig
+      scene_dataset: ithor
+      house_index: 20
+      policy_dt_ms: 66.0
+      horizon: 455
+      state_sha: 96f99f459c88ef98da4dacf38e28f9d61da72f80
+      action_dim: 8
+    success:
+      type: molmospaces_verdict
+    max_episode_steps: 455
+    efe:
+      fidelity: spec
+      notes: 世界=molmo-spaces 0.2.9 冻结 episode 导出（ithor house=20 state_sha=96f99f459c88）；判据=upstream
+        judge_success()（455 步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  molmospaces-navigate-to-i00:
+    family: navigate-to
+    goal: navigate-to
+    robot: rby1
+    scene: efe_world
+    task_type: efe_molmospaces
+    world:
+      mjcf_path: assets/molmospaces/worlds/molmospaces-navigate-to-i00.xml
+      qpos_path: assets/molmospaces/worlds/molmospaces-navigate-to-i00.qpos.npy
+      qvel_path: assets/molmospaces/worlds/molmospaces-navigate-to-i00.qvel.npy
+      meta_path: assets/molmospaces/worlds/molmospaces-navigate-to-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/molmospaces/worlds/molmospaces-navigate-to-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+      properties:
+        decompose_object_error_threshold: .inf
+    molmospaces:
+      robot_config: RBY1Config
+      scene_dataset: holodeck-objaverse
+      house_index: 1769
+      policy_dt_ms: 200.0
+      horizon: 500
+      state_sha: 6a0fda80ef73497314517d5f8fe9e8664d62f628
+      action_dim: 25
+    success:
+      type: molmospaces_verdict
+    max_episode_steps: 500
+    efe:
+      fidelity: spec
+      notes: 世界=molmo-spaces 0.2.9 冻结 episode 导出（holodeck-objaverse house=1769 state_sha=6a0fda80ef73）；判据=upstream
+        judge_success()（500 步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  molmospaces-open-door-i00:
+    family: open-door
+    goal: open-door
+    robot: rby1m
+    scene: efe_world
+    task_type: efe_molmospaces
+    world:
+      mjcf_path: assets/molmospaces/worlds/molmospaces-open-door-i00.xml
+      qpos_path: assets/molmospaces/worlds/molmospaces-open-door-i00.qpos.npy
+      qvel_path: assets/molmospaces/worlds/molmospaces-open-door-i00.qvel.npy
+      meta_path: assets/molmospaces/worlds/molmospaces-open-door-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/molmospaces/worlds/molmospaces-open-door-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+      properties:
+        decompose_object_error_threshold: .inf
+    molmospaces:
+      robot_config: RBY1MConfig
+      scene_dataset: procthor-10k
+      house_index: 0
+      policy_dt_ms: 100.0
+      horizon: 400
+      state_sha: 48e9fc4bd4785775ee4da43d43a7a7586fe7f27a
+      action_dim: 25
+    success:
+      type: molmospaces_verdict
+    max_episode_steps: 400
+    efe:
+      fidelity: spec
+      notes: 世界=molmo-spaces 0.2.9 冻结 episode 导出（procthor-10k house=0 state_sha=48e9fc4bd478）；判据=upstream
+        judge_success()（400 步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  molmospaces-open-i00:
+    family: open
+    goal: open
+    robot: franka_droid
+    scene: efe_world
+    task_type: efe_molmospaces
+    world:
+      mjcf_path: assets/molmospaces/worlds/molmospaces-open-i00.xml
+      qpos_path: assets/molmospaces/worlds/molmospaces-open-i00.qpos.npy
+      qvel_path: assets/molmospaces/worlds/molmospaces-open-i00.qvel.npy
+      meta_path: assets/molmospaces/worlds/molmospaces-open-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/molmospaces/worlds/molmospaces-open-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+      properties:
+        decompose_object_error_threshold: .inf
+    molmospaces:
+      robot_config: FrankaRobotConfig
+      scene_dataset: ithor
+      house_index: 14
+      policy_dt_ms: 66.0
+      horizon: 455
+      state_sha: 19f38aa7fd2ecde12e3137ed0858cf5b1a9b84c7
+      action_dim: 8
+    success:
+      type: molmospaces_verdict
+    max_episode_steps: 455
+    efe:
+      fidelity: spec
+      notes: 世界=molmo-spaces 0.2.9 冻结 episode 导出（ithor house=14 state_sha=19f38aa7fd2e）；判据=upstream
+        judge_success()（455 步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  molmospaces-pick-and-place-color-i00:
+    family: pick-and-place-color
+    goal: pick-and-place-color
+    robot: franka_droid
+    scene: efe_world
+    task_type: efe_molmospaces
+    world:
+      mjcf_path: assets/molmospaces/worlds/molmospaces-pick-and-place-color-i00.xml
+      qpos_path: assets/molmospaces/worlds/molmospaces-pick-and-place-color-i00.qpos.npy
+      qvel_path: assets/molmospaces/worlds/molmospaces-pick-and-place-color-i00.qvel.npy
+      meta_path: assets/molmospaces/worlds/molmospaces-pick-and-place-color-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/molmospaces/worlds/molmospaces-pick-and-place-color-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+      properties:
+        decompose_object_error_threshold: .inf
+    molmospaces:
+      robot_config: FrankaRobotConfig
+      scene_dataset: procthor-objaverse
+      house_index: 2332
+      policy_dt_ms: 66.0
+      horizon: 606
+      state_sha: 08ada59665c91a59ae3f49c7736605b1f33af8f9
+      action_dim: 8
+    success:
+      type: molmospaces_verdict
+    max_episode_steps: 606
+    efe:
+      fidelity: spec
+      notes: 世界=molmo-spaces 0.2.9 冻结 episode 导出（procthor-objaverse house=2332 state_sha=08ada59665c9）；判据=upstream
+        judge_success()（606 步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  molmospaces-pick-and-place-i00:
+    family: pick-and-place
+    goal: pick-and-place
+    robot: franka_droid
+    scene: efe_world
+    task_type: efe_molmospaces
+    world:
+      mjcf_path: assets/molmospaces/worlds/molmospaces-pick-and-place-i00.xml
+      qpos_path: assets/molmospaces/worlds/molmospaces-pick-and-place-i00.qpos.npy
+      qvel_path: assets/molmospaces/worlds/molmospaces-pick-and-place-i00.qvel.npy
+      meta_path: assets/molmospaces/worlds/molmospaces-pick-and-place-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/molmospaces/worlds/molmospaces-pick-and-place-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+      properties:
+        decompose_object_error_threshold: .inf
+    molmospaces:
+      robot_config: FrankaRobotConfig
+      scene_dataset: procthor-objaverse
+      house_index: 2063
+      policy_dt_ms: 66.0
+      horizon: 606
+      state_sha: ab4cec62d28721e43d1c03443cdd415808ef9e65
+      action_dim: 8
+    success:
+      type: molmospaces_verdict
+    max_episode_steps: 606
+    efe:
+      fidelity: spec
+      notes: 世界=molmo-spaces 0.2.9 冻结 episode 导出（procthor-objaverse house=2063 state_sha=ab4cec62d287）；判据=upstream
+        judge_success()（606 步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  molmospaces-pick-and-place-next-to-i00:
+    family: pick-and-place-next-to
+    goal: pick-and-place-next-to
+    robot: franka_droid
+    scene: efe_world
+    task_type: efe_molmospaces
+    world:
+      mjcf_path: assets/molmospaces/worlds/molmospaces-pick-and-place-next-to-i00.xml
+      qpos_path: assets/molmospaces/worlds/molmospaces-pick-and-place-next-to-i00.qpos.npy
+      qvel_path: assets/molmospaces/worlds/molmospaces-pick-and-place-next-to-i00.qvel.npy
+      meta_path: assets/molmospaces/worlds/molmospaces-pick-and-place-next-to-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/molmospaces/worlds/molmospaces-pick-and-place-next-to-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+      properties:
+        decompose_object_error_threshold: .inf
+    molmospaces:
+      robot_config: FrankaRobotConfig
+      scene_dataset: procthor-objaverse
+      house_index: 5482
+      policy_dt_ms: 66.0
+      horizon: 455
+      state_sha: 1a796be3481d2f86ffc34fd36aef01468584b9e3
+      action_dim: 8
+    success:
+      type: molmospaces_verdict
+    max_episode_steps: 455
+    efe:
+      fidelity: spec
+      notes: 世界=molmo-spaces 0.2.9 冻结 episode 导出（procthor-objaverse house=5482 state_sha=1a796be3481d）；判据=upstream
+        judge_success()（455 步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  molmospaces-pick-i00:
+    family: pick
+    goal: pick
+    robot: franka_droid
+    scene: efe_world
+    task_type: efe_molmospaces
+    world:
+      mjcf_path: assets/molmospaces/worlds/molmospaces-pick-i00.xml
+      qpos_path: assets/molmospaces/worlds/molmospaces-pick-i00.qpos.npy
+      qvel_path: assets/molmospaces/worlds/molmospaces-pick-i00.qvel.npy
+      meta_path: assets/molmospaces/worlds/molmospaces-pick-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/molmospaces/worlds/molmospaces-pick-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+      properties:
+        decompose_object_error_threshold: .inf
+    molmospaces:
+      robot_config: FrankaRobotConfig
+      scene_dataset: procthor-objaverse
+      house_index: 4554
+      policy_dt_ms: 66.0
+      horizon: 303
+      state_sha: f0cfcfbe365356472ea72d677fdf8ad01ec85dbd
+      action_dim: 8
+    success:
+      type: molmospaces_verdict
+    max_episode_steps: 303
+    efe:
+      fidelity: spec
+      notes: 世界=molmo-spaces 0.2.9 冻结 episode 导出（procthor-objaverse house=4554 state_sha=f0cfcfbe3653）；判据=upstream
+        judge_success()（303 步，随 Phase 2 桥接）
+    simulation_overrides: {}
