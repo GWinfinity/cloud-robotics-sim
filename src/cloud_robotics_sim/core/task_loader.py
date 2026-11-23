@@ -451,6 +451,23 @@ def _mesh_root() -> Path:
     return Path(root).expanduser().resolve() if root else Path.cwd().resolve()
 
 
+def _confined_candidate(raw_path: Path, root: Path) -> tuple[Path, Path] | None:
+    """Absolute lexical path + resolved path if ``raw_path`` stays under root.
+
+    With a junction in the tree (the repo's assets/ -> E: redirect) the
+    resolved path lands on the target drive while the lexical path stays
+    under root. Accepting either keeps symlink-escape protection (resolved
+    view) and junction transparency (lexical view). Returns the pair, or
+    None when both views escape.
+    """
+    base = raw_path if raw_path.is_absolute() else root / raw_path
+    lexical = Path(os.path.normpath(str(base)))
+    resolved = base.resolve()
+    if not (lexical.is_relative_to(root) or resolved.is_relative_to(root)):
+        return None
+    return lexical, resolved
+
+
 def _resolve_mesh_path(mesh_path: Any, label: str, problems: list[str]) -> str | None:
     """Confine ``mesh_path`` to the asset root with an extension whitelist."""
     if not isinstance(mesh_path, str) or not mesh_path.strip():
@@ -458,20 +475,21 @@ def _resolve_mesh_path(mesh_path: Any, label: str, problems: list[str]) -> str |
         return None
     root = _mesh_root()
     raw = Path(mesh_path).expanduser()
-    candidate = (raw if raw.is_absolute() else root / raw).resolve()
-    if not candidate.is_relative_to(root):
+    confined = _confined_candidate(raw, root)
+    if confined is None:
         problems.append(
             f"{label}.mesh_path escapes the asset root {root}: {mesh_path!r}"
         )
         return None
-    if candidate.suffix.lower() not in _MESH_EXTENSIONS:
+    candidate, resolved = confined
+    if resolved.suffix.lower() not in _MESH_EXTENSIONS:
         problems.append(
             f"{label}.mesh_path must use one of {sorted(_MESH_EXTENSIONS)} "
-            f"extensions, got {candidate.suffix!r}"
+            f"extensions, got {resolved.suffix!r}"
         )
         return None
-    if not candidate.is_file():
-        problems.append(f"{label}.mesh_path does not exist: {candidate}")
+    if not resolved.is_file():
+        problems.append(f"{label}.mesh_path does not exist: {resolved}")
         return None
     return str(candidate)
 
@@ -483,20 +501,21 @@ def _resolve_mjcf_path(mjcf_path: Any, label: str, problems: list[str]) -> str |
         return None
     root = _mesh_root()
     raw = Path(mjcf_path).expanduser()
-    candidate = (raw if raw.is_absolute() else root / raw).resolve()
-    if not candidate.is_relative_to(root):
+    confined = _confined_candidate(raw, root)
+    if confined is None:
         problems.append(
             f"{label}.mjcf_path escapes the asset root {root}: {mjcf_path!r}"
         )
         return None
-    if candidate.suffix.lower() not in _MJCF_EXTENSIONS:
+    candidate, resolved = confined
+    if resolved.suffix.lower() not in _MJCF_EXTENSIONS:
         problems.append(
-            f"{label}.mjcf_path must use one of {sorted(_MJCF_EXTENSIONS)} "
-            f"extensions, got {candidate.suffix!r}"
+            f"{label}.mjcf_path must use one of {_MJCF_EXTENSIONS} "
+            f"extensions, got {resolved.suffix!r}"
         )
         return None
-    if not candidate.is_file():
-        problems.append(f"{label}.mjcf_path does not exist: {candidate}")
+    if not resolved.is_file():
+        problems.append(f"{label}.mjcf_path does not exist: {resolved}")
         return None
     return str(candidate)
 

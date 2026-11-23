@@ -151,6 +151,9 @@ class ObjectSpawn:
                     quat=self.orientation,
                     static=self.static,
                     name=entity_name,
+                    decompose_object_error_threshold=self.properties.get(
+                        "decompose_object_error_threshold"
+                    ),
                 )
             case "deformable":
                 if self.deformable_config is None:

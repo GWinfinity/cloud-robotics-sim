@@ -1537,6 +1537,7 @@ class GenesisBackend(SimulatorBackend):
         quat: tuple[float, float, float, float] | None = None,
         static: bool = True,
         name: str | None = None,
+        decompose_object_error_threshold: float | None = None,
     ) -> EntityBackend:
         _require_genesis()
         source = Path(file)
@@ -1547,6 +1548,13 @@ class GenesisBackend(SimulatorBackend):
         kwargs: dict[str, Any] = {"file": str(source), "pos": pos}
         if quat is not None:
             kwargs["quat"] = quat
+        if decompose_object_error_threshold is not None:
+            # Skip CoACD for convexity-deficient imports (iTHOR/ProcTHOR
+            # house meshes): Genesis then collides the plain convex hull,
+            # which is also what MuJoCo convexifies to upstream.
+            kwargs["decompose_object_error_threshold"] = (
+                decompose_object_error_threshold
+            )
         morph = gs.morphs.MJCF(**kwargs)
         return GenesisEntityBackend(morph, None, name=name)
 

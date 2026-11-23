@@ -752,6 +752,7 @@ class SimulatorBackend(ABC):
         quat: tuple[float, float, float, float] | None = None,
         static: bool = True,
         name: str | None = None,
+        decompose_object_error_threshold: float | None = None,
     ) -> EntityBackend:
         """Create an entity from an MJCF model file (EFE suite components).
 
