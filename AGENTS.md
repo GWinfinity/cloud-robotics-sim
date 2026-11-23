@@ -5,8 +5,9 @@
 - 使用 `uv` 管理依赖，锁文件为 `uv.lock`；修改 `pyproject.toml` 中的依赖后必须运行 `uv lock`。
 - 使用项目虚拟环境，避免使用系统 Python 或外部虚拟环境。Windows 解释器路径为 `.venv/Scripts/python.exe`。
 - 支持 Python `>=3.12,<3.15`（3.10/3.11 已随 genesis-world 1.4.6 移除，1.4.6 起支持 3.14）；CI 覆盖 3.12 与 3.14。
-- 项目使用 `genesis-world==1.4.7`（quadrants 1.4.0），不要引入 Genesis 0.4.x API，也不要从核心代码导入 `plugins/envs/sky/core/genesis/` 中 vendored 的旧版本。
+- 项目使用 `genesis-world==1.5.0`（quadrants 1.4.0），不要引入 Genesis 0.4.x API，也不要从核心代码导入 `plugins/envs/sky/core/genesis/` 中 vendored 的旧版本。
 - **不轻易使用 `use_deterministic_algorithms=True`**：1.4.7 起该模式使所有 solver 完全确定，代价约 15% 速度损失；仅在复现性要求高干吞吐的场景显式开启，并在配置中注明理由。升级 1.4.7 另需注意 SAP 接触刚度改为与网格分辨率无关（#3785），已调过的接触参数必须重新标定。
+- genesis-world 1.5.0 要点（2026-11-23 升级）：setter 跨步开销大降——派生量惰性刷新（#3863，读后重算），solver getter 可请求返回 view 减少拷贝（#3909）；**URDF 未设置或为 0 的 effort 视为无界**（#3503，导入行为变化）；debug view + 视觉几何动态顶点（#3849）使 `scene.sim.render_context` 成为视觉数据唯一持有者；固定根 link 位姿与派生 link 位姿分离（#3862）。moviepy 依赖已移除（#3858）。
 - genesis-world 1.4.x 使用 quadrants 编译器（taichi 已移除）：核心依赖不含 taichi，仅 vendored 的 sky 插件需要（其 plugin.yaml 自行声明）。
 - genesis-world 1.4.7 把 solver 迁到声明式数据结构（#3756），`Solver.__init__(sim, options)` 不再收 scene（#3756），`build(n_envs)` 收并行环境数且每个 active system 必须用 `register_errors` 声明 errno（构造期 `_B` 更名 `n_envs_`，#3831）；`substep_pre/post_coupling` 不再传帧参（本地子步 = `sim.cur_substep_global % sim.substeps`），`has_frames`/`n_frames` 框架级滚动已移除，帧窗口由 solver 自管。plugins/solvers/{thermal,acoustics,joule_heating,cfd_coupling,nozzle_coupling} 的 1.4.7 深度迁移已完成（2026-11-21）：帧滚动协议为 non-grad 每子步 read0→write1 后在 `substep_post_coupling` 滚回（roll 必须在 post 钩子等所有系统写完写帧，joule 的跨 solver Q 注入依赖此顺序）、grad 逐子步一帧且末子步滚回 frame 0；可微 solver 另需 `is_checkpointable=True` + `data` 产出全部 STATE 数组（边界检查点供 LaunchRecorder 回放）；纯主机核 solver 用无帧参 `get_state/set_state` 让 build 热起步被 reset 撤销。5 个 solver 目录已恢复 CI 白名单。1.4.5 的 `process_input*`/`substep_*_grad`/`save_ckpt`/`load_ckpt` 钩子已删除；帧化场布局 batch-last `(frames, *grid, B)`。
 - `genesis-world 1.4.5` 移除了自定义的 `gs.Tensor`（1.4.5 #3592），宿主侧张量注解用 `torch.Tensor`；`gs.tc_float`/`gs.tc_int` 仍存在，但仅在 `gs.init()` 之后才有值（即原生 `torch.dtype`）。
