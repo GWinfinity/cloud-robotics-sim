@@ -90,6 +90,7 @@ SUCCESS_TYPES = (
     "kinder_verdict",
     "molmospaces_verdict",
     "bigym2_verdict",
+    "autobio_verdict",
     "all",
     "any",
     "not",
@@ -3076,6 +3077,22 @@ class MolmospacesVerdictCondition(SuccessCondition):
 
 
 @dataclass
+class AutobioVerdictCondition(SuccessCondition):
+    """AutoBio verdict: the task-family ``check()`` outcome is a pass.
+
+    ``EfeAutobioTask`` publishes ``info['autobio_verdict_pass']`` once
+    AutoBio's per-family predicate has judged the episode (screw torque
+    thresholds, tube pickups, lid positions, poured levels); missing info
+    is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("autobio_verdict_pass"))
+
+
+@dataclass
 class Bigym2VerdictCondition(SuccessCondition):
     """BiGym 2.0 verdict: upstream ``is_success`` on the final state.
 
@@ -3610,6 +3627,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return MolmospacesVerdictCondition()
     if success_type == "bigym2_verdict":
         return Bigym2VerdictCondition()
+    if success_type == "autobio_verdict":
+        return AutobioVerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

@@ -124,8 +124,8 @@ class MeshPlane:
         v = np.cross(n, u)
         frame = np.column_stack([u, v, n])
         proj = inside @ frame
-        half_width = float(max(proj[:, 0].ptp(), 1e-4) * 0.5)
-        half_height = float(max(proj[:, 1].ptp(), 1e-4) * 0.5)
+        half_width = float(max(np.ptp(proj[:, 0]), 1e-4) * 0.5)
+        half_height = float(max(np.ptp(proj[:, 1]), 1e-4) * 0.5)
         return _PlaneResult(center, frame, half_width, half_height)
 
 

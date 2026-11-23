@@ -1,0 +1,13 @@
+# EFE autobio 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-autobio
+tasks:
+  - ../../configs/tasks/efe/autobio/autobio-insert-centrifuge-5430-i00.yaml
+  - ../../configs/tasks/efe/autobio/autobio-insert-i00.yaml
+  - ../../configs/tasks/efe/autobio/autobio-pickup-i00.yaml
+  - ../../configs/tasks/efe/autobio/autobio-pipette-i00.yaml
+  - ../../configs/tasks/efe/autobio/autobio-screw-loose-i00.yaml
+  - ../../configs/tasks/efe/autobio/autobio-screw-tighten-i00.yaml
+  - ../../configs/tasks/efe/autobio/autobio-thermal-cycler-close-i00.yaml
+  - ../../configs/tasks/efe/autobio/autobio-thermal-cycler-open-i00.yaml
+  - ../../configs/tasks/efe/autobio/autobio-thermal-mixer-i00.yaml

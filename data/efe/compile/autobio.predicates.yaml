@@ -1,0 +1,18 @@
+# AutoBio 判据表（占位说明）。判据的唯一事实来源为 AutoBio 的
+# task-family ``check()``（rcb_autobio 每条控制步后评估，first 规则=
+# 首次成立即胜、final 规则=thermal_mixer 末态分数==1，物理警告即败）；
+# 世界由 tools/autobio_worlds.py 用公开检出 @0850421 + Windows ctypes
+# mjlab 插件桥组合导出（整世界 MJCF + 冻结 qpos/qvel + meta），
+# tools/autobio_resolver.py 生成编译 KB。判据语义见
+# AutobioVerdictCondition / EfeAutobioTask docstring。
+source:
+  benchmark: AutoBio
+  repo: autobio-bench/AutoBio @ 08504213356cbfe9a82bcd33a43cd282945a45df
+  ref: efe 任务目录（instance.json + rcb_autobio.py）
+  simulator: mujoco
+  robot: ur5e-robotiq-2f85 / aloha-2 / ur5e-dexhand-2f85
+  note: mjlab.sdf.thread/mjlab.passive.detent 为 ctypes 桥近似（无源码，
+    Linux ELF）；meshplane/toppra 为纯 Python 存根；哈希不匹配为
+    Windows mj_saveModel 平台字节差异；verdict 移植随 Phase 2，
+    Phase 1 编译到 nop 门 + 引擎冒烟
+envs: {}

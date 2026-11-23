@@ -1655,6 +1655,20 @@ def _resolve_bigym2(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["bigym2"] = _resolve_bigym2
 
 
+def _resolve_autobio(predicates: dict[str, Any]) -> dict[str, Any]:
+    """AutoBio resolves from the composed world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import autobio_resolver
+
+        return autobio_resolver.resolve_suite("autobio", load_inventory("autobio"))
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["autobio"] = _resolve_autobio
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------

@@ -1,0 +1,43 @@
+# EFE 迁移编译物（autobio）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: pickup | goal: pick up the centrifuge tube on the rack
+# fidelity: spec | notes: 世界=AutoBio @0850421 导出（family=pickup seed=0 rule=first）；mjlab 插件为 ctypes 桥近似（Phase 2 精化）；哈希不匹配为 Windows 平台字节差异（见 meta）；判据=AutoBio check()（随 Phase 2 桥接）
+version: 1
+
+task:
+  name: autobio-pickup-i00
+  type: efe_autobio
+  robot: aloha_2_arm
+  scene: efe_world
+  max_episode_steps: 600000
+  world:
+    mjcf_path: assets/autobio/worlds/autobio-pickup-i00.xml
+    qpos_path: assets/autobio/worlds/autobio-pickup-i00.qpos.npy
+    qvel_path: assets/autobio/worlds/autobio-pickup-i00.qvel.npy
+    meta_path: assets/autobio/worlds/autobio-pickup-i00.meta.json
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/autobio/worlds/autobio-pickup-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: autobio_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

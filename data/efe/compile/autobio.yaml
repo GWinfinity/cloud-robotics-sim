@@ -1,0 +1,408 @@
+# 编译知识库（生成物）：--resolve 从判据表+上游模型生成；人工修正会被下次 --resolve 覆盖，
+# 持久标注请改 .predicates.yaml。
+suite: autobio
+robot: ur5e-robotiq-2f85
+scene: efe_world
+source:
+  benchmark: AutoBio
+  repo: mll-lab-nu/embodied-first-exam (tasks/autobio)
+  ref: autobio-bench/AutoBio @ 08504213356cbfe9a82bcd33a43cd282945a45df
+  simulator: mujoco
+  robot: ur5e-robotiq-2f85 / aloha-2 / ur5e-dexhand-2f85
+  note: 世界=AutoBio 公开检出 + Windows ctypes mjlab 桥组合导出；判据=AutoBio check()（verdict 桥接随
+    Phase 2）
+pending_tasks: []
+pending_reasons: {}
+tasks:
+  autobio-insert-centrifuge-5430-i00:
+    family: insert_centrifuge_5430
+    goal: Insert a second centrifuge tube into the slot that is symmetrically opposite
+      to the currently placed tube
+    robot: ur5e_robotiq_2f85
+    scene: efe_world
+    task_type: efe_autobio
+    world:
+      mjcf_path: assets/autobio/worlds/autobio-insert-centrifuge-5430-i00.xml
+      qpos_path: assets/autobio/worlds/autobio-insert-centrifuge-5430-i00.qpos.npy
+      qvel_path: assets/autobio/worlds/autobio-insert-centrifuge-5430-i00.qvel.npy
+      meta_path: assets/autobio/worlds/autobio-insert-centrifuge-5430-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/autobio/worlds/autobio-insert-centrifuge-5430-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    autobio:
+      family: insert_centrifuge_5430
+      seed: 0
+      rule: first
+      model_sha: 6bbc28def128e620
+      init_sha: 843c5cc8cbffee91
+      instance_ok: false
+      n_action: 7
+      plugin_physics: approx
+    success:
+      type: autobio_verdict
+    max_episode_steps: 600000
+    efe:
+      fidelity: spec
+      notes: 世界=AutoBio @0850421 导出（family=insert_centrifuge_5430 seed=0 rule=first）；mjlab
+        插件为 ctypes 桥近似（Phase 2 精化）；哈希不匹配为 Windows 平台字节差异（见 meta）；判据=AutoBio check()（随
+        Phase 2 桥接）
+    simulation_overrides: {}
+  autobio-insert-i00:
+    family: insert
+    goal: pick up the centrifuge tube and move it to the other rack, row 0, col 4
+    robot: ur5e_robotiq_2f85
+    scene: efe_world
+    task_type: efe_autobio
+    world:
+      mjcf_path: assets/autobio/worlds/autobio-insert-i00.xml
+      qpos_path: assets/autobio/worlds/autobio-insert-i00.qpos.npy
+      qvel_path: assets/autobio/worlds/autobio-insert-i00.qvel.npy
+      meta_path: assets/autobio/worlds/autobio-insert-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/autobio/worlds/autobio-insert-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    autobio:
+      family: insert
+      seed: 0
+      rule: first
+      model_sha: 4b05f3ee19fb1dbf
+      init_sha: 77596e81080c0099
+      instance_ok: false
+      n_action: 7
+      plugin_physics: approx
+    success:
+      type: autobio_verdict
+    max_episode_steps: 600000
+    efe:
+      fidelity: spec
+      notes: 世界=AutoBio @0850421 导出（family=insert seed=0 rule=first）；mjlab 插件为 ctypes
+        桥近似（Phase 2 精化）；哈希不匹配为 Windows 平台字节差异（见 meta）；判据=AutoBio check()（随 Phase 2
+        桥接）
+    simulation_overrides: {}
+  autobio-pickup-i00:
+    family: pickup
+    goal: pick up the centrifuge tube on the rack
+    robot: aloha_2_arm
+    scene: efe_world
+    task_type: efe_autobio
+    world:
+      mjcf_path: assets/autobio/worlds/autobio-pickup-i00.xml
+      qpos_path: assets/autobio/worlds/autobio-pickup-i00.qpos.npy
+      qvel_path: assets/autobio/worlds/autobio-pickup-i00.qvel.npy
+      meta_path: assets/autobio/worlds/autobio-pickup-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/autobio/worlds/autobio-pickup-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    autobio:
+      family: pickup
+      seed: 0
+      rule: first
+      model_sha: ee4bfdfae7dacb69
+      init_sha: af3f213de7b50d2e
+      instance_ok: false
+      n_action: 7
+      plugin_physics: approx
+    success:
+      type: autobio_verdict
+    max_episode_steps: 600000
+    efe:
+      fidelity: spec
+      notes: 世界=AutoBio @0850421 导出（family=pickup seed=0 rule=first）；mjlab 插件为 ctypes
+        桥近似（Phase 2 精化）；哈希不匹配为 Windows 平台字节差异（见 meta）；判据=AutoBio check()（随 Phase 2
+        桥接）
+    simulation_overrides: {}
+  autobio-pipette-i00:
+    family: pipette
+    goal: 'dual-UR5e pipetting: one arm lifts centrifuge tube, the other aligns pipette
+      tip and aspirates liquid'
+    robot: ur5e_dexhand_2f85_bimanual
+    scene: efe_world
+    task_type: efe_autobio
+    world:
+      mjcf_path: assets/autobio/worlds/autobio-pipette-i00.xml
+      qpos_path: assets/autobio/worlds/autobio-pipette-i00.qpos.npy
+      qvel_path: assets/autobio/worlds/autobio-pipette-i00.qvel.npy
+      meta_path: assets/autobio/worlds/autobio-pipette-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/autobio/worlds/autobio-pipette-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    autobio:
+      family: pipette
+      seed: 0
+      rule: first
+      model_sha: 9492a60d20ec2507
+      init_sha: 665a0828c6468ff6
+      instance_ok: false
+      n_action: 14
+      plugin_physics: approx
+    success:
+      type: autobio_verdict
+    max_episode_steps: 600000
+    efe:
+      fidelity: spec
+      notes: 世界=AutoBio @0850421 导出（family=pipette seed=0 rule=first）；mjlab 插件为 ctypes
+        桥近似（Phase 2 精化）；哈希不匹配为 Windows 平台字节差异（见 meta）；判据=AutoBio check()（随 Phase 2
+        桥接）
+    simulation_overrides: {}
+  autobio-screw-loose-i00:
+    family: screw_loose
+    goal: 'dual-Aloha arms unscrewing centrifuge tube cap: one stabilizes tube while
+      the other twists cap'
+    robot: aloha_2
+    scene: efe_world
+    task_type: efe_autobio
+    world:
+      mjcf_path: assets/autobio/worlds/autobio-screw-loose-i00.xml
+      qpos_path: assets/autobio/worlds/autobio-screw-loose-i00.qpos.npy
+      qvel_path: assets/autobio/worlds/autobio-screw-loose-i00.qvel.npy
+      meta_path: assets/autobio/worlds/autobio-screw-loose-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/autobio/worlds/autobio-screw-loose-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    autobio:
+      family: screw_loose
+      seed: 0
+      rule: first
+      model_sha: bd35700191c1245d
+      init_sha: 3787cd23705bb1c8
+      instance_ok: false
+      n_action: 14
+      plugin_physics: approx
+    success:
+      type: autobio_verdict
+    max_episode_steps: 600000
+    efe:
+      fidelity: spec
+      notes: 世界=AutoBio @0850421 导出（family=screw_loose seed=0 rule=first）；mjlab 插件为
+        ctypes 桥近似（Phase 2 精化）；哈希不匹配为 Windows 平台字节差异（见 meta）；判据=AutoBio check()（随
+        Phase 2 桥接）
+    simulation_overrides: {}
+  autobio-screw-tighten-i00:
+    family: screw_tighten
+    goal: 'dual-Aloha arms screwing on centrifuge tube cap: one grips tube while the
+      other twists cap'
+    robot: aloha_2
+    scene: efe_world
+    task_type: efe_autobio
+    world:
+      mjcf_path: assets/autobio/worlds/autobio-screw-tighten-i00.xml
+      qpos_path: assets/autobio/worlds/autobio-screw-tighten-i00.qpos.npy
+      qvel_path: assets/autobio/worlds/autobio-screw-tighten-i00.qvel.npy
+      meta_path: assets/autobio/worlds/autobio-screw-tighten-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/autobio/worlds/autobio-screw-tighten-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    autobio:
+      family: screw_tighten
+      seed: 0
+      rule: first
+      model_sha: 6093540834924b70
+      init_sha: 84fc8727eb62626c
+      instance_ok: false
+      n_action: 14
+      plugin_physics: approx
+    success:
+      type: autobio_verdict
+    max_episode_steps: 600000
+    efe:
+      fidelity: spec
+      notes: 世界=AutoBio @0850421 导出（family=screw_tighten seed=0 rule=first）；mjlab
+        插件为 ctypes 桥近似（Phase 2 精化）；哈希不匹配为 Windows 平台字节差异（见 meta）；判据=AutoBio check()（随
+        Phase 2 桥接）
+    simulation_overrides: {}
+  autobio-thermal-cycler-close-i00:
+    family: thermal_cycler_close
+    goal: close the lid of the thermal cycler
+    robot: ur5e_robotiq_2f85
+    scene: efe_world
+    task_type: efe_autobio
+    world:
+      mjcf_path: assets/autobio/worlds/autobio-thermal-cycler-close-i00.xml
+      qpos_path: assets/autobio/worlds/autobio-thermal-cycler-close-i00.qpos.npy
+      qvel_path: assets/autobio/worlds/autobio-thermal-cycler-close-i00.qvel.npy
+      meta_path: assets/autobio/worlds/autobio-thermal-cycler-close-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/autobio/worlds/autobio-thermal-cycler-close-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    autobio:
+      family: thermal_cycler_close
+      seed: 0
+      rule: first
+      model_sha: 5b983205bd8e1053
+      init_sha: 3c4a2c9c1b48659b
+      instance_ok: false
+      n_action: 7
+      plugin_physics: approx
+    success:
+      type: autobio_verdict
+    max_episode_steps: 600000
+    efe:
+      fidelity: spec
+      notes: 世界=AutoBio @0850421 导出（family=thermal_cycler_close seed=0 rule=first）；mjlab
+        插件为 ctypes 桥近似（Phase 2 精化）；哈希不匹配为 Windows 平台字节差异（见 meta）；判据=AutoBio check()（随
+        Phase 2 桥接）
+    simulation_overrides: {}
+  autobio-thermal-cycler-open-i00:
+    family: thermal_cycler_open
+    goal: open the lid of the thermal cycler
+    robot: ur5e_robotiq_2f85
+    scene: efe_world
+    task_type: efe_autobio
+    world:
+      mjcf_path: assets/autobio/worlds/autobio-thermal-cycler-open-i00.xml
+      qpos_path: assets/autobio/worlds/autobio-thermal-cycler-open-i00.qpos.npy
+      qvel_path: assets/autobio/worlds/autobio-thermal-cycler-open-i00.qvel.npy
+      meta_path: assets/autobio/worlds/autobio-thermal-cycler-open-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/autobio/worlds/autobio-thermal-cycler-open-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    autobio:
+      family: thermal_cycler_open
+      seed: 0
+      rule: first
+      model_sha: 5b983205bd8e1053
+      init_sha: af233b90fd79689a
+      instance_ok: false
+      n_action: 7
+      plugin_physics: approx
+    success:
+      type: autobio_verdict
+    max_episode_steps: 600000
+    efe:
+      fidelity: spec
+      notes: 世界=AutoBio @0850421 导出（family=thermal_cycler_open seed=0 rule=first）；mjlab
+        插件为 ctypes 桥近似（Phase 2 精化）；哈希不匹配为 Windows 平台字节差异（见 meta）；判据=AutoBio check()（随
+        Phase 2 桥接）
+    simulation_overrides: {}
+  autobio-thermal-mixer-i00:
+    family: thermal_mixer
+    goal: Adjust thermal mixer parameters, with speed set to 600 RPM, temperature
+      set to 33 °C, and time set to 30 seconds
+    robot: ur5e_robotiq_2f85
+    scene: efe_world
+    task_type: efe_autobio
+    world:
+      mjcf_path: assets/autobio/worlds/autobio-thermal-mixer-i00.xml
+      qpos_path: assets/autobio/worlds/autobio-thermal-mixer-i00.qpos.npy
+      qvel_path: assets/autobio/worlds/autobio-thermal-mixer-i00.qvel.npy
+      meta_path: assets/autobio/worlds/autobio-thermal-mixer-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/autobio/worlds/autobio-thermal-mixer-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    autobio:
+      family: thermal_mixer
+      seed: 0
+      rule: final
+      model_sha: d71a0730c1dbc97d
+      init_sha: 40d5857ebf38fb99
+      instance_ok: false
+      n_action: 7
+      plugin_physics: approx
+    success:
+      type: autobio_verdict
+    max_episode_steps: 600000
+    efe:
+      fidelity: spec
+      notes: 世界=AutoBio @0850421 导出（family=thermal_mixer seed=0 rule=final）；mjlab
+        插件为 ctypes 桥近似（Phase 2 精化）；哈希不匹配为 Windows 平台字节差异（见 meta）；判据=AutoBio check()（随
+        Phase 2 桥接）
+    simulation_overrides: {}

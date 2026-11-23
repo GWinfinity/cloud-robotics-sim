@@ -2251,6 +2251,117 @@ def _make_unitree_g1_dex1(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("unitree_g1_dex1")
 
 
+class EfeAutobioTask(EfeBaseTask):
+    """AutoBio frozen-scene task (UR5e / ALOHA-2 lab automation).
+
+    The task YAML carries the whole lab scene as one ``world`` MJCF asset
+    (instruments, screw-capped tubes and the arm at t = 0, composed upstream
+    by the pinned AutoBio checkout with the Windows ctypes mjlab-plugin
+    bridge and exported by ``tools/autobio_worlds.py`` with the frozen
+    ``qpos``/``qvel`` start state) plus an ``autobio`` block with the
+    family/seed/rule key.  This task applies the frozen start state at
+    reset; the episode verdict (AutoBio's per-family ``check()``) is
+    published as ``info['autobio_verdict_pass']`` — nop-safe (missing info
+    is a failure) and wired to :class:`AutobioVerdictCondition`.  AutoBio's
+    checks are a runtime layer and do not survive the static export
+    (Phase 2 bridges them, same pattern as
+    :mod:`cloud_robotics_sim.runtime.efe_judge`).
+    """
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        autobio: dict | None = None,
+    ):
+        super().__init__(config)
+        if world is not None and not isinstance(world, dict):
+            raise TypeError("efe_autobio world must be a mapping or None")
+        if autobio is not None and not isinstance(autobio, dict):
+            raise TypeError("efe_autobio autobio must be a mapping or None")
+        self._world_cfg = world or {}
+        self._autobio = autobio or {}
+        # The exported worlds declare AutoBio's mjlab plugins; register the
+        # ctypes bridge against MuJoCo before any spawn parses them.
+        from cloud_robotics_sim.mjlab_bridge import register as _register_mjlab
+
+        _register_mjlab()
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get("world")
+        if entity is None:
+            raise KeyError(
+                "efe_autobio expects the 'world' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        return entity
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        world = self._world(scene)
+        qpos_path = self._world_cfg.get("qpos_path")
+        qvel_path = self._world_cfg.get("qvel_path")
+        if qpos_path:
+            world.set_qpos(np.load(qpos_path))
+        if qvel_path:
+            set_qvel = getattr(world, "set_qvel", None)
+            if set_qvel is not None:
+                set_qvel(np.load(qvel_path))
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._apply_frozen_state(scene)
+        info["autobio_verdict_pass"] = False
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info["autobio_verdict_pass"] = False
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_autobio")
+def _make_efe_autobio(**kwargs: Any) -> EfeAutobioTask:
+    """AutoBio frozen-scene task with world/autobio YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    autobio = kwargs.pop("autobio", None)
+    return EfeAutobioTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        autobio=autobio,
+    )
+
+
+@register_robot("aloha_2")
+def _make_aloha_2(**kwargs: Any) -> Any:
+    """ALOHA-2 bimanual arm (AutoBio, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("aloha_2")
+
+
+@register_robot("aloha_2_arm")
+def _make_aloha_2_arm(**kwargs: Any) -> Any:
+    """ALOHA-2 single arm (AutoBio, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("aloha_2_arm")
+
+
+@register_robot("ur5e_robotiq_2f85")
+def _make_ur5e_robotiq(**kwargs: Any) -> Any:
+    """UR5e + Robotiq 2F-85 (AutoBio, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("ur5e_robotiq_2f85")
+
+
+@register_robot("ur5e_dexhand_2f85_bimanual")
+def _make_ur5e_dexhand(**kwargs: Any) -> Any:
+    """UR5e + dexhand bimanual (AutoBio pipette, world-embedded)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("ur5e_dexhand_2f85_bimanual")
+
+
 @register_robot("booster_t1")
 def _make_booster_t1(**kwargs: Any) -> Any:
     """Booster T1 humanoid (soccer, world-embedded)."""
@@ -2977,7 +3088,7 @@ def _make_efe_pg(**kwargs: Any) -> EfePgTask:
 
 
 @register_robot("aloha_2")
-def _make_aloha_2(**kwargs: Any) -> Any:
+def _make_ab_aloha_2(**kwargs: Any) -> Any:
     """Mobile ALOHA 2 (VX300S bimanual, MuJoCo Playground, world-embedded)."""
     kwargs.pop("type", None)
     return _WorldEmbeddedRobot("aloha_2")
