@@ -1,0 +1,47 @@
+# EFE robopaint 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-robopaint
+tasks:
+  - ../../configs/tasks/efe/robopaint/robopaint-acrylic-applesoranges-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-acrylic-bedroom-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-acrylic-bluehorses-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-acrylic-greatwave-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-acrylic-kajikazawa-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-acrylic-plumpark-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-acrylic-redfuji-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-acrylic-suddenshower-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-acrylic-sunflowers-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-acrylic-vision-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-caoshu-beiquelindanshui-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-caoshu-nangong-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-caoshu-siwushaonian-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-caoshu-wen-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-caoshu-zhen-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-caoshu-zhongtiangechuifen-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-kaishu-linfengguilong-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-kaishu-yongzibafa-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-lettering-aim-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-lettering-business-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-lettering-commendation-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-lettering-diligence-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-lettering-liberty-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-lettering-virtue-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-oil-bathers-i01.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-oil-cafeterrace-i01.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-oil-cypresses-i01.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-oil-irises-i01.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-oil-milkmaid-i01.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-oil-monalisa-i01.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-oil-pearlearring-i01.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-oil-saintevictoire-i01.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-oil-starrynight-i01.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-oil-temeraire-i01.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-oil-wanderer-i01.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-xingshu-feng-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-xingshu-he-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-xingshu-huifenghechang-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-xingshu-maolinxiuzhu-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-xingshu-nian-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-xingshu-shan-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-xingshu-xian-i00.yaml
+  - ../../configs/tasks/efe/robopaint/robopaint-xingshu-yong-i00.yaml

@@ -53,6 +53,7 @@ def _suite_files() -> list[Path]:
                 "efe_molmospaces",
                 "efe_bigym2",
                 "efe_autobio",
+                "efe_robopaint",
             )
         )
     )

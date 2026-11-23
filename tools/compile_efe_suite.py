@@ -1669,6 +1669,22 @@ def _resolve_autobio(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["autobio"] = _resolve_autobio
 
 
+def _resolve_robopaint(predicates: dict[str, Any]) -> dict[str, Any]:
+    """RoboPaint resolves from the generated world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import robopaint_resolver
+
+        return robopaint_resolver.resolve_suite(
+            "robopaint", load_inventory("robopaint")
+        )
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["robopaint"] = _resolve_robopaint
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------

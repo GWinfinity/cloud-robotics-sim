@@ -2362,6 +2362,84 @@ def _make_ur5e_dexhand(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("ur5e_dexhand_2f85_bimanual")
 
 
+class EfeRobopaintTask(EfeBaseTask):
+    """RoboPaint frozen-scene task (Franka + brush over the drawing table).
+
+    The task YAML carries the whole drawing table as one ``world`` MJCF
+    asset (scored/practice sheets, paint plate + wells, the Franka at
+    ``robot_base`` with a brush tool at the TCP — generated from
+    ``instance.json`` facts by ``tools/robopaint_worlds.py``) plus a
+    ``robopaint`` block with the medium/success-threshold key.  This task
+    applies the frozen start state (arm = ``robot_qpos``) at reset; the
+    picture verdict (per-medium brush physics + target-image metrics) is
+    published as ``info['robopaint_verdict_pass']`` — nop-safe (missing
+    info is a failure) and wired to :class:`RobopaintVerdictCondition`.
+    The brush/score machinery is a runtime layer and does not live in the
+    static world (Phase 2 bridges it, same pattern as
+    :mod:`cloud_robotics_sim.runtime.efe_judge`).
+    """
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        robopaint: dict | None = None,
+    ):
+        super().__init__(config)
+        if world is not None and not isinstance(world, dict):
+            raise TypeError("efe_robopaint world must be a mapping or None")
+        if robopaint is not None and not isinstance(robopaint, dict):
+            raise TypeError("efe_robopaint robopaint must be a mapping or None")
+        self._world_cfg = world or {}
+        self._robopaint = robopaint or {}
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get("world")
+        if entity is None:
+            raise KeyError(
+                "efe_robopaint expects the 'world' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        return entity
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        world = self._world(scene)
+        qpos_path = self._world_cfg.get("qpos_path")
+        qvel_path = self._world_cfg.get("qvel_path")
+        if qpos_path:
+            world.set_qpos(np.load(qpos_path))
+        if qvel_path:
+            set_qvel = getattr(world, "set_qvel", None)
+            if set_qvel is not None:
+                set_qvel(np.load(qvel_path))
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._apply_frozen_state(scene)
+        info["robopaint_verdict_pass"] = False
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info["robopaint_verdict_pass"] = False
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_robopaint")
+def _make_efe_robopaint(**kwargs: Any) -> EfeRobopaintTask:
+    """RoboPaint frozen-scene task with world/robopaint YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    robopaint = kwargs.pop("robopaint", None)
+    return EfeRobopaintTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        robopaint=robopaint,
+    )
+
+
 @register_robot("booster_t1")
 def _make_booster_t1(**kwargs: Any) -> Any:
     """Booster T1 humanoid (soccer, world-embedded)."""

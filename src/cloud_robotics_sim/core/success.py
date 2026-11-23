@@ -91,6 +91,7 @@ SUCCESS_TYPES = (
     "molmospaces_verdict",
     "bigym2_verdict",
     "autobio_verdict",
+    "robopaint_verdict",
     "all",
     "any",
     "not",
@@ -3077,6 +3078,23 @@ class MolmospacesVerdictCondition(SuccessCondition):
 
 
 @dataclass
+class RobopaintVerdictCondition(SuccessCondition):
+    """RoboPaint verdict: the picture scorer's metrics pass every threshold.
+
+    ``EfeRobopaintTask`` publishes ``info['robopaint_verdict_pass']`` once
+    the per-medium brush physics have rendered the main sheet and the
+    scorer's metrics (de_mean/de_p90/ssim/edge_corr/paint_iou vs the
+    target image) all beat ``instance.json target.success``; missing info
+    is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("robopaint_verdict_pass"))
+
+
+@dataclass
 class AutobioVerdictCondition(SuccessCondition):
     """AutoBio verdict: the task-family ``check()`` outcome is a pass.
 
@@ -3629,6 +3647,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return Bigym2VerdictCondition()
     if success_type == "autobio_verdict":
         return AutobioVerdictCondition()
+    if success_type == "robopaint_verdict":
+        return RobopaintVerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

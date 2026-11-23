@@ -1,0 +1,19 @@
+# RoboPaint 判据表（占位说明）。判据的唯一事实来源为 rcb_brush 的画分器：
+# 笔画介质物理（mypaint libmypaint 笔刷 / 书法动态笔模型 / 宽尖/点尖
+# 钢笔）+ 目标图像指标（de_mean/de_p90/ssim_L/edge_corr/paint_iou/
+# max_strokes/max_scribble...，阈值在 instance.json target.success）；
+# 世界由 tools/robopaint_worlds.py 从 instance.json 参数直生成（spec 级，
+# 场景几何=画布/颜料盘/井/Franka，画笔与画分为运行时层），
+# tools/robopaint_resolver.py 生成编译 KB。判据语义见
+# RobopaintVerdictCondition / EfeRobopaintTask docstring。
+source:
+  benchmark: RoboPaint
+  repo: mll-lab-nu/embodied-first-exam (tasks/robopaint)
+  ref: efe:robopaint-0.2.0 (ManiSkill 3.0.1 / SAPIEN 3.0.3)
+  simulator: maniskill
+  robot: franka-panda
+  note: 世界=instance.json 参数直生成（spec 级近似：桌面厚度/笔杆形状/
+    夹爪姿态为声明近似）；画笔介质物理与目标图评分不随静态导出，
+    verdict 移植为 Phase 2（efe_judge 同款桥模式），Phase 1 编译到
+    nop 门 + 引擎冒烟
+envs: {}

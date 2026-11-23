@@ -1,0 +1,2356 @@
+# 编译知识库（生成物）：--resolve 从判据表+上游模型生成；人工修正会被下次 --resolve 覆盖，
+# 持久标注请改 .predicates.yaml。
+suite: robopaint
+robot: franka_panda
+scene: efe_world
+source:
+  benchmark: RoboPaint
+  repo: mll-lab-nu/embodied-first-exam (tasks/robopaint)
+  ref: efe:robopaint-0.2.0 (ManiSkill 3.0.1 / SAPIEN 3.0.3)
+  simulator: maniskill
+  robot: franka-panda
+  note: 世界=instance.json 参数直生成（spec 级）；判据=画笔介质物理+目标图评分（verdict 桥接随 Phase 2）
+pending_tasks: []
+pending_reasons: {}
+tasks:
+  robopaint-acrylic-applesoranges-i00:
+    family: robopaint_acrylic_applesoranges
+    goal: robopaint_acrylic_applesoranges
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-applesoranges-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-acrylic-applesoranges-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-acrylic-applesoranges-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-acrylic-applesoranges-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-applesoranges-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_acrylic_applesoranges
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 2.0
+        de_p90: 6.0
+        ssim_L: 0.92
+        edge_corr: 0.8
+        paint_iou: 0.95
+        blur_mm: 1.0
+        register_mm: 5.0
+        max_strokes: 390
+        max_path_mm: 33900.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: fe447a13c3c75e66
+      n_wells: 10
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=10）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-acrylic-bedroom-i00:
+    family: robopaint_acrylic_bedroom
+    goal: robopaint_acrylic_bedroom
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-bedroom-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-acrylic-bedroom-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-acrylic-bedroom-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-acrylic-bedroom-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-bedroom-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_acrylic_bedroom
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 2.0
+        de_p90: 6.0
+        ssim_L: 0.92
+        edge_corr: 0.8
+        paint_iou: 0.95
+        blur_mm: 1.0
+        register_mm: 5.0
+        max_strokes: 388
+        max_path_mm: 40300.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: d6e85d1318d739b0
+      n_wells: 10
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=10）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-acrylic-bluehorses-i00:
+    family: robopaint_acrylic_bluehorses
+    goal: robopaint_acrylic_bluehorses
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-bluehorses-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-acrylic-bluehorses-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-acrylic-bluehorses-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-acrylic-bluehorses-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-bluehorses-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_acrylic_bluehorses
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 2.0
+        de_p90: 6.0
+        ssim_L: 0.92
+        edge_corr: 0.8
+        paint_iou: 0.95
+        blur_mm: 1.0
+        register_mm: 5.0
+        max_strokes: 390
+        max_path_mm: 35900.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: a676d3aac484682a
+      n_wells: 10
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=10）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-acrylic-greatwave-i00:
+    family: robopaint_acrylic_greatwave
+    goal: robopaint_acrylic_greatwave
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-greatwave-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-acrylic-greatwave-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-acrylic-greatwave-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-acrylic-greatwave-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-greatwave-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_acrylic_greatwave
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 2.0
+        de_p90: 6.0
+        ssim_L: 0.92
+        edge_corr: 0.8
+        paint_iou: 0.95
+        blur_mm: 1.0
+        register_mm: 5.0
+        max_strokes: 376
+        max_path_mm: 37900.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: a506b7598523c6ff
+      n_wells: 10
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=10）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-acrylic-kajikazawa-i00:
+    family: robopaint_acrylic_kajikazawa
+    goal: robopaint_acrylic_kajikazawa
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-kajikazawa-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-acrylic-kajikazawa-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-acrylic-kajikazawa-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-acrylic-kajikazawa-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-kajikazawa-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_acrylic_kajikazawa
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 2.0
+        de_p90: 6.0
+        ssim_L: 0.92
+        edge_corr: 0.8
+        paint_iou: 0.95
+        blur_mm: 1.0
+        register_mm: 5.0
+        max_strokes: 377
+        max_path_mm: 44300.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 5641de851533d6a6
+      n_wells: 10
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=10）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-acrylic-plumpark-i00:
+    family: robopaint_acrylic_plumpark
+    goal: robopaint_acrylic_plumpark
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-plumpark-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-acrylic-plumpark-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-acrylic-plumpark-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-acrylic-plumpark-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-plumpark-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_acrylic_plumpark
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 2.0
+        de_p90: 6.0
+        ssim_L: 0.92
+        edge_corr: 0.8
+        paint_iou: 0.95
+        blur_mm: 1.0
+        register_mm: 5.0
+        max_strokes: 384
+        max_path_mm: 42300.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: e78b7e2e01e9a436
+      n_wells: 10
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=10）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-acrylic-redfuji-i00:
+    family: robopaint_acrylic_redfuji
+    goal: robopaint_acrylic_redfuji
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-redfuji-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-acrylic-redfuji-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-acrylic-redfuji-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-acrylic-redfuji-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-redfuji-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_acrylic_redfuji
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 2.0
+        de_p90: 6.0
+        ssim_L: 0.92
+        edge_corr: 0.8
+        paint_iou: 0.95
+        blur_mm: 1.0
+        register_mm: 5.0
+        max_strokes: 407
+        max_path_mm: 51700.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 9f87eb5dcdd2bbe5
+      n_wells: 10
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=10）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-acrylic-suddenshower-i00:
+    family: robopaint_acrylic_suddenshower
+    goal: robopaint_acrylic_suddenshower
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-suddenshower-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-acrylic-suddenshower-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-acrylic-suddenshower-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-acrylic-suddenshower-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-suddenshower-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_acrylic_suddenshower
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 2.0
+        de_p90: 6.0
+        ssim_L: 0.92
+        edge_corr: 0.8
+        paint_iou: 0.95
+        blur_mm: 1.0
+        register_mm: 5.0
+        max_strokes: 380
+        max_path_mm: 40500.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: a01be7d68ad56d4b
+      n_wells: 10
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=10）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-acrylic-sunflowers-i00:
+    family: robopaint_acrylic_sunflowers
+    goal: robopaint_acrylic_sunflowers
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-sunflowers-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-acrylic-sunflowers-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-acrylic-sunflowers-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-acrylic-sunflowers-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-sunflowers-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_acrylic_sunflowers
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 2.0
+        de_p90: 6.0
+        ssim_L: 0.92
+        edge_corr: 0.8
+        paint_iou: 0.95
+        blur_mm: 1.0
+        register_mm: 5.0
+        max_strokes: 380
+        max_path_mm: 41700.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 9f5713a348164819
+      n_wells: 10
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=10）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-acrylic-vision-i00:
+    family: robopaint_acrylic_vision
+    goal: robopaint_acrylic_vision
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-vision-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-acrylic-vision-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-acrylic-vision-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-acrylic-vision-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-acrylic-vision-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_acrylic_vision
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 2.0
+        de_p90: 6.0
+        ssim_L: 0.92
+        edge_corr: 0.8
+        paint_iou: 0.95
+        blur_mm: 1.0
+        register_mm: 5.0
+        max_strokes: 390
+        max_path_mm: 32300.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: cf04e46a742e5255
+      n_wells: 10
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=10）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-caoshu-beiquelindanshui-i00:
+    family: robopaint_caoshu_beiquelindanshui
+    goal: robopaint_caoshu_beiquelindanshui
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-caoshu-beiquelindanshui-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-caoshu-beiquelindanshui-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-caoshu-beiquelindanshui-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-caoshu-beiquelindanshui-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-caoshu-beiquelindanshui-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_caoshu_beiquelindanshui
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 12
+        max_path_mm: 2680.0
+        min_mark_width_mm: 0.59
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 860.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 9cf8913100e545e5
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-caoshu-nangong-i00:
+    family: robopaint_caoshu_nangong
+    goal: robopaint_caoshu_nangong
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-caoshu-nangong-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-caoshu-nangong-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-caoshu-nangong-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-caoshu-nangong-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-caoshu-nangong-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_caoshu_nangong
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 5
+        max_path_mm: 2680.0
+        min_mark_width_mm: 0.93
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 1960.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 449e6b7b59e9968d
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-caoshu-siwushaonian-i00:
+    family: robopaint_caoshu_siwushaonian
+    goal: robopaint_caoshu_siwushaonian
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-caoshu-siwushaonian-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-caoshu-siwushaonian-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-caoshu-siwushaonian-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-caoshu-siwushaonian-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-caoshu-siwushaonian-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_caoshu_siwushaonian
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 8
+        max_path_mm: 1930.0
+        min_mark_width_mm: 0.79
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 970.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: ae60a27d12b4c302
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-caoshu-wen-i00:
+    family: robopaint_caoshu_wen
+    goal: robopaint_caoshu_wen
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-caoshu-wen-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-caoshu-wen-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-caoshu-wen-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-caoshu-wen-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-caoshu-wen-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_caoshu_wen
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 2
+        max_path_mm: 810.0
+        min_mark_width_mm: 1.37
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 720.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: df59461bca89d0a6
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-caoshu-zhen-i00:
+    family: robopaint_caoshu_zhen
+    goal: robopaint_caoshu_zhen
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-caoshu-zhen-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-caoshu-zhen-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-caoshu-zhen-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-caoshu-zhen-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-caoshu-zhen-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_caoshu_zhen
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 3
+        max_path_mm: 1610.0
+        min_mark_width_mm: 1.75
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 1590.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 017c4c597ac56860
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-caoshu-zhongtiangechuifen-i00:
+    family: robopaint_caoshu_zhongtiangechuifen
+    goal: robopaint_caoshu_zhongtiangechuifen
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-caoshu-zhongtiangechuifen-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-caoshu-zhongtiangechuifen-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-caoshu-zhongtiangechuifen-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-caoshu-zhongtiangechuifen-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-caoshu-zhongtiangechuifen-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_caoshu_zhongtiangechuifen
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 8
+        max_path_mm: 1580.0
+        min_mark_width_mm: 0.57
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 880.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: d76829ea3f5d1170
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-kaishu-linfengguilong-i00:
+    family: robopaint_kaishu_linfengguilong
+    goal: robopaint_kaishu_linfengguilong
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-kaishu-linfengguilong-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-kaishu-linfengguilong-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-kaishu-linfengguilong-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-kaishu-linfengguilong-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-kaishu-linfengguilong-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_kaishu_linfengguilong
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 71
+        max_path_mm: 7880.0
+        min_mark_width_mm: 0.99
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 920.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: ea51c7c333195988
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-kaishu-yongzibafa-i00:
+    family: robopaint_kaishu_yongzibafa
+    goal: robopaint_kaishu_yongzibafa
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-kaishu-yongzibafa-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-kaishu-yongzibafa-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-kaishu-yongzibafa-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-kaishu-yongzibafa-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-kaishu-yongzibafa-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_kaishu_yongzibafa
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 21
+        max_path_mm: 3230.0
+        min_mark_width_mm: 1.34
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 600.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: f89072f2b02625dd
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-lettering-aim-i00:
+    family: robopaint_lettering_aim
+    goal: robopaint_lettering_aim
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-lettering-aim-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-lettering-aim-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-lettering-aim-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-lettering-aim-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-lettering-aim-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_lettering_aim
+      medium: pointed_pen
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.85
+        boundary_f: 0.8
+        min_stroke_coverage: 0.75
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 11
+        max_path_mm: 3000.0
+        min_mark_width_mm: 0.12
+      truth_sha: 2ce0a2000995b1ac
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=pointed_pen wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-lettering-business-i00:
+    family: robopaint_lettering_business
+    goal: robopaint_lettering_business
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-lettering-business-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-lettering-business-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-lettering-business-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-lettering-business-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-lettering-business-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_lettering_business
+      medium: pointed_pen
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.85
+        boundary_f: 0.8
+        min_stroke_coverage: 0.75
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 9
+        max_path_mm: 3730.0
+        min_mark_width_mm: 0.1
+      truth_sha: 3fff083f7e9daede
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=pointed_pen wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-lettering-commendation-i00:
+    family: robopaint_lettering_commendation
+    goal: robopaint_lettering_commendation
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-lettering-commendation-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-lettering-commendation-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-lettering-commendation-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-lettering-commendation-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-lettering-commendation-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_lettering_commendation
+      medium: pointed_pen
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.85
+        boundary_f: 0.8
+        min_stroke_coverage: 0.75
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 9
+        max_path_mm: 3240.0
+        min_mark_width_mm: 0.12
+      truth_sha: fce805f54baf7f5d
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=pointed_pen wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-lettering-diligence-i00:
+    family: robopaint_lettering_diligence
+    goal: robopaint_lettering_diligence
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-lettering-diligence-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-lettering-diligence-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-lettering-diligence-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-lettering-diligence-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-lettering-diligence-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_lettering_diligence
+      medium: pointed_pen
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.85
+        boundary_f: 0.8
+        min_stroke_coverage: 0.75
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 11
+        max_path_mm: 4040.0
+        min_mark_width_mm: 0.1
+      truth_sha: c9b4f707e43063fb
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=pointed_pen wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-lettering-liberty-i00:
+    family: robopaint_lettering_liberty
+    goal: robopaint_lettering_liberty
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-lettering-liberty-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-lettering-liberty-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-lettering-liberty-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-lettering-liberty-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-lettering-liberty-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_lettering_liberty
+      medium: pointed_pen
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.85
+        boundary_f: 0.8
+        min_stroke_coverage: 0.75
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 5
+        max_path_mm: 7940.0
+        min_mark_width_mm: 0.13
+      truth_sha: d2c286e876950e28
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=pointed_pen wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-lettering-virtue-i00:
+    family: robopaint_lettering_virtue
+    goal: robopaint_lettering_virtue
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-lettering-virtue-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-lettering-virtue-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-lettering-virtue-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-lettering-virtue-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-lettering-virtue-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_lettering_virtue
+      medium: pointed_pen
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.85
+        boundary_f: 0.8
+        min_stroke_coverage: 0.75
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 4
+        max_path_mm: 6870.0
+        min_mark_width_mm: 0.12
+      truth_sha: c305f6da72cb85a4
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=pointed_pen wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-oil-bathers-i01:
+    family: robopaint_oil_bathers
+    goal: robopaint_oil_bathers
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-bathers-i01.xml
+      qpos_path: assets/robopaint/worlds/robopaint-oil-bathers-i01.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-oil-bathers-i01.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-oil-bathers-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-bathers-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_oil_bathers
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 5.5
+        de_p90: 9.0
+        ssim_L: 0.8
+        edge_corr: 0.74
+        paint_iou: 0.96
+        blur_mm: 1.0
+        register_mm: 5.0
+        score_inset_mm: 8.0
+        max_strokes: 2496
+        max_path_mm: 63600.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: f7019699daa81a7c
+      n_wells: 16
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=16）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-oil-cafeterrace-i01:
+    family: robopaint_oil_cafeterrace
+    goal: robopaint_oil_cafeterrace
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-cafeterrace-i01.xml
+      qpos_path: assets/robopaint/worlds/robopaint-oil-cafeterrace-i01.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-oil-cafeterrace-i01.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-oil-cafeterrace-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-cafeterrace-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_oil_cafeterrace
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 8.0
+        de_p90: 13.5
+        ssim_L: 0.66
+        edge_corr: 0.57
+        paint_iou: 0.96
+        blur_mm: 1.0
+        register_mm: 5.0
+        score_inset_mm: 8.0
+        max_strokes: 2507
+        max_path_mm: 68600.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: ddcb0e9d0b2ef383
+      n_wells: 16
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=16）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-oil-cypresses-i01:
+    family: robopaint_oil_cypresses
+    goal: robopaint_oil_cypresses
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-cypresses-i01.xml
+      qpos_path: assets/robopaint/worlds/robopaint-oil-cypresses-i01.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-oil-cypresses-i01.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-oil-cypresses-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-cypresses-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_oil_cypresses
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 7.5
+        de_p90: 12.5
+        ssim_L: 0.68
+        edge_corr: 0.65
+        paint_iou: 0.96
+        blur_mm: 1.0
+        register_mm: 5.0
+        score_inset_mm: 8.0
+        max_strokes: 2504
+        max_path_mm: 51600.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: eacbf4255ffd1db3
+      n_wells: 16
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=16）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-oil-irises-i01:
+    family: robopaint_oil_irises
+    goal: robopaint_oil_irises
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-irises-i01.xml
+      qpos_path: assets/robopaint/worlds/robopaint-oil-irises-i01.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-oil-irises-i01.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-oil-irises-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-irises-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_oil_irises
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 10.6
+        de_p90: 17.5
+        ssim_L: 0.52
+        edge_corr: 0.35
+        paint_iou: 0.96
+        blur_mm: 1.0
+        register_mm: 5.0
+        score_inset_mm: 8.0
+        max_strokes: 2486
+        max_path_mm: 55600.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 762f71e62cf2243d
+      n_wells: 16
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=16）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-oil-milkmaid-i01:
+    family: robopaint_oil_milkmaid
+    goal: robopaint_oil_milkmaid
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-milkmaid-i01.xml
+      qpos_path: assets/robopaint/worlds/robopaint-oil-milkmaid-i01.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-oil-milkmaid-i01.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-oil-milkmaid-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-milkmaid-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_oil_milkmaid
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 5.0
+        de_p90: 9.5
+        ssim_L: 0.81
+        edge_corr: 0.74
+        paint_iou: 0.96
+        blur_mm: 1.0
+        register_mm: 5.0
+        score_inset_mm: 8.0
+        max_strokes: 2499
+        max_path_mm: 71900.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: bee77d000c3de217
+      n_wells: 16
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=16）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-oil-monalisa-i01:
+    family: robopaint_oil_monalisa
+    goal: robopaint_oil_monalisa
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-monalisa-i01.xml
+      qpos_path: assets/robopaint/worlds/robopaint-oil-monalisa-i01.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-oil-monalisa-i01.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-oil-monalisa-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-monalisa-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_oil_monalisa
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 5.2
+        de_p90: 8.5
+        ssim_L: 0.82
+        edge_corr: 0.7
+        paint_iou: 0.96
+        blur_mm: 1.0
+        register_mm: 5.0
+        score_inset_mm: 8.0
+        max_strokes: 2507
+        max_path_mm: 69900.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: a4855c8b7ece4358
+      n_wells: 16
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=16）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-oil-pearlearring-i01:
+    family: robopaint_oil_pearlearring
+    goal: robopaint_oil_pearlearring
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-pearlearring-i01.xml
+      qpos_path: assets/robopaint/worlds/robopaint-oil-pearlearring-i01.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-oil-pearlearring-i01.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-oil-pearlearring-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-pearlearring-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_oil_pearlearring
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 4.4
+        de_p90: 8.5
+        ssim_L: 0.84
+        edge_corr: 0.76
+        paint_iou: 0.96
+        blur_mm: 1.0
+        register_mm: 5.0
+        score_inset_mm: 8.0
+        max_strokes: 2453
+        max_path_mm: 86500.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: fa8002b6185d700c
+      n_wells: 16
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=16）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-oil-saintevictoire-i01:
+    family: robopaint_oil_saintevictoire
+    goal: robopaint_oil_saintevictoire
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-saintevictoire-i01.xml
+      qpos_path: assets/robopaint/worlds/robopaint-oil-saintevictoire-i01.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-oil-saintevictoire-i01.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-oil-saintevictoire-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-saintevictoire-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_oil_saintevictoire
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 6.9
+        de_p90: 11.5
+        ssim_L: 0.7
+        edge_corr: 0.47
+        paint_iou: 0.96
+        blur_mm: 1.0
+        register_mm: 5.0
+        score_inset_mm: 8.0
+        max_strokes: 2546
+        max_path_mm: 57700.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 2a424335ccd0f5e1
+      n_wells: 16
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=16）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-oil-starrynight-i01:
+    family: robopaint_oil_starrynight
+    goal: robopaint_oil_starrynight
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-starrynight-i01.xml
+      qpos_path: assets/robopaint/worlds/robopaint-oil-starrynight-i01.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-oil-starrynight-i01.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-oil-starrynight-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-starrynight-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_oil_starrynight
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 6.5
+        de_p90: 11.5
+        ssim_L: 0.68
+        edge_corr: 0.52
+        paint_iou: 0.96
+        blur_mm: 1.0
+        register_mm: 5.0
+        score_inset_mm: 8.0
+        max_strokes: 2517
+        max_path_mm: 62300.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: f3ff89363ab04c4a
+      n_wells: 16
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=16）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-oil-temeraire-i01:
+    family: robopaint_oil_temeraire
+    goal: robopaint_oil_temeraire
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-temeraire-i01.xml
+      qpos_path: assets/robopaint/worlds/robopaint-oil-temeraire-i01.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-oil-temeraire-i01.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-oil-temeraire-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-temeraire-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_oil_temeraire
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 3.9
+        de_p90: 6.5
+        ssim_L: 0.85
+        edge_corr: 0.59
+        paint_iou: 0.96
+        blur_mm: 1.0
+        register_mm: 5.0
+        score_inset_mm: 8.0
+        max_strokes: 2360
+        max_path_mm: 51400.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 97b30ea331271b6f
+      n_wells: 16
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=16）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-oil-wanderer-i01:
+    family: robopaint_oil_wanderer
+    goal: robopaint_oil_wanderer
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-wanderer-i01.xml
+      qpos_path: assets/robopaint/worlds/robopaint-oil-wanderer-i01.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-oil-wanderer-i01.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-oil-wanderer-i01.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-oil-wanderer-i01.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_oil_wanderer
+      medium: mypaint
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        de_mean: 3.1
+        de_p90: 5.5
+        ssim_L: 0.87
+        edge_corr: 0.78
+        paint_iou: 0.96
+        blur_mm: 1.0
+        register_mm: 5.0
+        score_inset_mm: 8.0
+        max_strokes: 1974
+        max_path_mm: 64700.0
+        max_scribble: 2.5
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: fdf3341261594e78
+      n_wells: 16
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=mypaint wells=16）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-xingshu-feng-i00:
+    family: robopaint_xingshu_feng
+    goal: robopaint_xingshu_feng
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-feng-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-xingshu-feng-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-xingshu-feng-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-xingshu-feng-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-feng-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_xingshu_feng
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 6
+        max_path_mm: 2150.0
+        min_mark_width_mm: 2.42
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 2240.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 564fde00d4477010
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-xingshu-he-i00:
+    family: robopaint_xingshu_he
+    goal: robopaint_xingshu_he
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-he-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-xingshu-he-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-xingshu-he-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-xingshu-he-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-he-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_xingshu_he
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 6
+        max_path_mm: 1850.0
+        min_mark_width_mm: 1.93
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 1770.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 80e56b44d9908c8b
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-xingshu-huifenghechang-i00:
+    family: robopaint_xingshu_huifenghechang
+    goal: robopaint_xingshu_huifenghechang
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-huifenghechang-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-xingshu-huifenghechang-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-xingshu-huifenghechang-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-xingshu-huifenghechang-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-huifenghechang-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_xingshu_huifenghechang
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 28
+        max_path_mm: 6060.0
+        min_mark_width_mm: 1.15
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 1250.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 158eba105ababa95
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-xingshu-maolinxiuzhu-i00:
+    family: robopaint_xingshu_maolinxiuzhu
+    goal: robopaint_xingshu_maolinxiuzhu
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-maolinxiuzhu-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-xingshu-maolinxiuzhu-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-xingshu-maolinxiuzhu-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-xingshu-maolinxiuzhu-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-maolinxiuzhu-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_xingshu_maolinxiuzhu
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 21
+        max_path_mm: 3160.0
+        min_mark_width_mm: 1.12
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 1220.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: c72a725a1aa68cf9
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-xingshu-nian-i00:
+    family: robopaint_xingshu_nian
+    goal: robopaint_xingshu_nian
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-nian-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-xingshu-nian-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-xingshu-nian-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-xingshu-nian-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-nian-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_xingshu_nian
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 7
+        max_path_mm: 1780.0
+        min_mark_width_mm: 2.2
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 1080.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 83beab8506196c9f
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-xingshu-shan-i00:
+    family: robopaint_xingshu_shan
+    goal: robopaint_xingshu_shan
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-shan-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-xingshu-shan-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-xingshu-shan-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-xingshu-shan-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-shan-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_xingshu_shan
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 4
+        max_path_mm: 1200.0
+        min_mark_width_mm: 3.06
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 1360.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: f7e6feaa2d64bebe
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-xingshu-xian-i00:
+    family: robopaint_xingshu_xian
+    goal: robopaint_xingshu_xian
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-xian-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-xingshu-xian-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-xingshu-xian-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-xingshu-xian-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-xian-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_xingshu_xian
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 7
+        max_path_mm: 2630.0
+        min_mark_width_mm: 1.88
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 1930.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: 74f3e1e445cc1161
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}
+  robopaint-xingshu-yong-i00:
+    family: robopaint_xingshu_yong
+    goal: robopaint_xingshu_yong
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_robopaint
+    world:
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-yong-i00.xml
+      qpos_path: assets/robopaint/worlds/robopaint-xingshu-yong-i00.qpos.npy
+      qvel_path: assets/robopaint/worlds/robopaint-xingshu-yong-i00.qvel.npy
+      meta_path: assets/robopaint/worlds/robopaint-xingshu-yong-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robopaint/worlds/robopaint-xingshu-yong-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    robopaint:
+      family: robopaint_xingshu_yong
+      medium: calligraphy
+      sim_hz: 100
+      control_hz: 20
+      max_steps: 72000
+      success:
+        iou: 0.8
+        boundary_f: 0.75
+        min_stroke_coverage: 0.8
+        max_stray_frac: 0.04
+        register_mm: 5.0
+        max_strokes: 6
+        max_path_mm: 1450.0
+        min_mark_width_mm: 2.25
+        stroke_gap_mm: 5.0
+        mark_min_width_mm: 0.1
+        max_stroke_path_mm: 1330.0
+        max_scribble: 12.0
+        max_scribble_share: 0.1
+        scribble_min_mm: 10.0
+      truth_sha: c332c32cfb791c9b
+      n_wells: 1
+    success:
+      type: robopaint_verdict
+    max_episode_steps: 72000
+    efe:
+      fidelity: spec
+      notes: 世界=instance.json 参数生成（medium=calligraphy wells=1）；判据=画笔介质物理+目标图画分（72000
+        步，随 Phase 2 桥接）
+    simulation_overrides: {}

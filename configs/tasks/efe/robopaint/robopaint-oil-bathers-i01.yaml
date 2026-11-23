@@ -1,0 +1,43 @@
+# EFE 迁移编译物（robopaint）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: robopaint_oil_bathers | goal: robopaint_oil_bathers
+# fidelity: spec | notes: 世界=instance.json 参数生成（medium=mypaint wells=16）；判据=画笔介质物理+目标图画分（72000 步，随 Phase 2 桥接）
+version: 1
+
+task:
+  name: robopaint-oil-bathers-i01
+  type: efe_robopaint
+  robot: franka_panda
+  scene: efe_world
+  max_episode_steps: 72000
+  world:
+    mjcf_path: assets/robopaint/worlds/robopaint-oil-bathers-i01.xml
+    qpos_path: assets/robopaint/worlds/robopaint-oil-bathers-i01.qpos.npy
+    qvel_path: assets/robopaint/worlds/robopaint-oil-bathers-i01.qvel.npy
+    meta_path: assets/robopaint/worlds/robopaint-oil-bathers-i01.meta.json
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robopaint/worlds/robopaint-oil-bathers-i01.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: robopaint_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu
