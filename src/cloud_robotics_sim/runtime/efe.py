@@ -2692,6 +2692,61 @@ def _make_yamlab_baked(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("yamlab_baked")
 
 
+class EfeRobodojoTask(EfePandadynTask):
+    """RoboDojo frozen-scene task (dual ARX X5 arms + task objects, world-baked).
+
+    Same world-entity architecture as :class:`EfePandadynTask` (frozen qpos
+    vector with named components, verdict published as
+    ``info['robodojo_verdict_pass']`` — nop-safe); RoboDojo's reward-manager
+    check list (staged checks + never-lifted-style queries, transcribed in
+    ``data/efe/compile/robodojo.predicates.yaml``) is bridged in Phase 2.
+    """
+
+    _VERDICT_KEY = "robodojo_verdict_pass"
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        robodojo: dict | None = None,
+    ):
+        super().__init__(config, world=world, pandadyn=robodojo)
+        self._robodojo = robodojo or {}
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        info.pop("pandadyn_verdict_pass", None)
+        info[self._VERDICT_KEY] = False
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info.pop("pandadyn_verdict_pass", None)
+        info[self._VERDICT_KEY] = False
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_robodojo")
+def _make_efe_robodojo(**kwargs: Any) -> EfeRobodojoTask:
+    """RoboDojo frozen-scene task with world/robodojo YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 200))
+    world = kwargs.pop("world", None)
+    robodojo = kwargs.pop("robodojo", None)
+    return EfeRobodojoTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        robodojo=robodojo,
+    )
+
+
+@register_robot("robodojo_baked")
+def _make_robodojo_baked(**kwargs: Any) -> Any:
+    """RoboDojo's dual X5 arms live inside the whole-world MJCF (no spawn)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("robodojo_baked")
+
+
 @register_robot("aloha_agilex")
 def _make_aloha_agilex(**kwargs: Any) -> Any:
     """ALOHA-AgileX (Agilex base + dual ARX5) from the mirrored URDF."""

@@ -95,6 +95,7 @@ SUCCESS_TYPES = (
     "robotwin2_verdict",
     "pandadyn_verdict",
     "yamlab_verdict",
+    "robodojo_verdict",
     "all",
     "any",
     "not",
@@ -3130,6 +3131,23 @@ class YamlabVerdictCondition(SuccessCondition):
 
 
 @dataclass
+class RobodojoVerdictCondition(SuccessCondition):
+    """RoboDojo verdict: the reward-manager check list holds.
+
+    ``EfeRobodojoTask`` publishes ``info['robodojo_verdict_pass']`` once
+    RoboDojo's per-task check list (staged checks that must all hold at one
+    action boundary, plus never-lifted-style queries with allowed count 0 —
+    transcribed from ``task/RoboDojo/tasks/<task>.py`` ``run_reward()``)
+    has judged the episode; missing info is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("robodojo_verdict_pass"))
+
+
+@dataclass
 class RobopaintVerdictCondition(SuccessCondition):
     """RoboPaint verdict: the picture scorer's metrics pass every threshold.
 
@@ -3707,6 +3725,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return PandadynVerdictCondition()
     if success_type == "yamlab_verdict":
         return YamlabVerdictCondition()
+    if success_type == "robodojo_verdict":
+        return RobodojoVerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

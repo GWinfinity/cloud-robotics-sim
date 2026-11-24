@@ -1,0 +1,42 @@
+# RoboDojo 判据表。判据的唯一事实来源为 RoboDojo 的 reward_manager
+# （task/RoboDojo/tasks/<task>.py 的 run_reward() + env/reward_manager/
+# func_parser.py 的谓词语义，RoboDojo-Benchmark/RoboDojo @ cb2a37d，MIT）：
+# 每任务 check([...]) 注册一组阶段化成功条件（同一动作边界全部成立才成功，
+# 按序短路），query([...], 0) 注册"允许 0 次"的失败查询（如 is_lift——任何
+# 动作边界物体中心高于初始 0.007m 即整局失败）。全部 54 任务无
+# end-of-episode 检查；step_lim 仅作 episode 长度上限（standard 模式即
+# max_control_steps）。谓词全表（func_parser.py，按语义族）：
+#   位姿/距离：is_lift/is_not_lift（z 阈值，相对 episode 初始）、is_moved/
+#     is_not_moved、is_pointA_close_to_pointB、is_AB_xy_distance_within_threshold、
+#     is_A_xy_distance_close_to_pos、is_A_point_above_B_point_by_z_range、
+#     is_A_z_lower_than_B_bbox_zmax（及 all_ 变体）
+#   包含/支撑：is_A_in_B/is_A_not_in_B、is_all_A_in_B/is_not_any_A_in_B/
+#     is_N_A_in_B、is_A_bbox_in_B_bbox、is_A_root_point_in_B_bbox、
+#     is_A_functional_point_in_B_bbox（及 all_ 变体）、is_A_in_B_support_circle
+#     （及 all_ 变体）、is_A_on_B_bottom、is_A_depth_in_B、is_A_bbox_cover_rect_region
+#   几何关系：is_in_line（拟合直线+逐点侧向容差+轴向对齐角）、is_axis_aligned/
+#     has_aligned_axis、is_A_on_B_left/right、is_A_up_B、is_axis_up、
+#     is_labels_axis_difference_in_range、is_functional_point_lower_than_root_point、
+#     is_A_cover_B/is_A_covered_by_any_of_B（及 not_ 变体）
+#   堆叠：is_stacked（z 序+XY 投影容差）
+#   关节/机构：is_joint_position_above_ratio/below_ratio/
+#     ratio_change_from_above_to_below、is_joint_position_change、is_qpos_close
+#   机器人：all_robot_back_to_origin（双臂 ee 回起点，xyz 各轴 0.15m + 姿态
+#     20deg）、is_robot_back_to_origin/is_robot_not_back_to_origin、
+#     is_all_gripper_open
+#   柔体/流体（Phase 3）：is_garment_*（点距/线交角）、is_A_fluid_in_B 等
+# 功能点/支撑圆/放置标签取自每个物体资产 metadata.json 的 passive.functional/
+# passive.support/active.place 节（随资产镜像）。质量上限 0.5kg、默认摩擦
+# static 0.6/dynamic 1.5（env/scene_manager/objects/rigid.py）。
+# 世界由 tools/robodojo_worlds.py 从镜像资产组合（X5A URDF 与 RoboDojo
+# Assets/Robots/x5/X5A.urdf 逐字节等价；HF 数据集 Apache-2.0 匿名 LFS，
+# pin 35efbc7d）；判据运行时桥接见 EfeRobodojoTask docstring（Phase 2）。
+source:
+  benchmark: RoboDojo (RoboDojo-Benchmark/RoboDojo @ cb2a37d, MIT)
+  repo: mll-lab-nu/embodied-first-exam (tasks/robodojo)
+  ref: efe:robodojo-files-0.6.1 (Isaac Lab 2.3 fork / Isaac Sim 5.1)
+  simulator: isaaclab
+  robot: dual ARX X5 arms with parallel two-finger grippers (world-baked)
+  note: 世界=镜像资产组合（无 sim 镜像依赖）；判据=reward_manager 检查表
+    （func_parser 语义），Phase 1 编译到 nop 门 + 引擎冒烟，Phase 2 桥接运行时谓词
+envs: {}
