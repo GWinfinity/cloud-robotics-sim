@@ -93,6 +93,7 @@ SUCCESS_TYPES = (
     "autobio_verdict",
     "robopaint_verdict",
     "robotwin2_verdict",
+    "pandadyn_verdict",
     "all",
     "any",
     "not",
@@ -3095,6 +3096,22 @@ class Robotwin2VerdictCondition(SuccessCondition):
 
 
 @dataclass
+class PandadynVerdictCondition(SuccessCondition):
+    """PandaDyn verdict: the task's staged event ledger holds.
+
+    ``EfePandadynTask`` publishes ``info['pandadyn_verdict_pass']`` once
+    PandaDyn's per-phase predicates (every phase completed in order, no
+    safety-limit violation, no failure event — object out of bounds, spill,
+    horizon) have judged the episode; missing info is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("pandadyn_verdict_pass"))
+
+
+@dataclass
 class RobopaintVerdictCondition(SuccessCondition):
     """RoboPaint verdict: the picture scorer's metrics pass every threshold.
 
@@ -3668,6 +3685,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return RobopaintVerdictCondition()
     if success_type == "robotwin2_verdict":
         return Robotwin2VerdictCondition()
+    if success_type == "pandadyn_verdict":
+        return PandadynVerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

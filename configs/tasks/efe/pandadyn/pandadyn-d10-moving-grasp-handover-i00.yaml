@@ -1,0 +1,52 @@
+# EFE 迁移编译物（pandadyn）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: D10-MovingGraspHandover | goal: D10-MovingGraspHandover
+# fidelity: spec | notes: 世界=SAPIEN 场景整包转储（task=D10-MovingGraspHandover seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+version: 1
+
+task:
+  name: pandadyn-d10-moving-grasp-handover-i00
+  type: efe_pandadyn
+  robot: pandadyn_baked
+  scene: efe_world
+  max_episode_steps: 1000
+  world:
+    mjcf_path: assets/pandadyn/worlds/pandadyn-d10-moving-grasp-handover-i00.xml
+    qpos_path: assets/pandadyn/worlds/pandadyn-d10-moving-grasp-handover-i00.qpos.npy
+    qvel_path: assets/pandadyn/worlds/pandadyn-d10-moving-grasp-handover-i00.qvel.npy
+    meta_path: assets/pandadyn/worlds/pandadyn-d10-moving-grasp-handover-i00.meta.json
+  pandadyn:
+    task: D10-MovingGraspHandover
+    env_id: PandaMultiStage/D10-MovingGraspHandover-v0
+    seed: 0
+    expected_state_sha: 3bb10643ceecda477777fee083f6d6f7e463b1a17a76ebe4860af8786f76b81c
+    hash_deviation: true
+    nq_world: 46
+    n_arms: 2
+    horizon_s: 25.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/pandadyn/worlds/pandadyn-d10-moving-grasp-handover-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: pandadyn_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

@@ -1,0 +1,52 @@
+# EFE 迁移编译物（pandadyn）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: D12-ReciprocalSlidingTransfer | goal: D12-ReciprocalSlidingTransfer
+# fidelity: spec | notes: 世界=SAPIEN 场景整包转储（task=D12-ReciprocalSlidingTransfer seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+version: 1
+
+task:
+  name: pandadyn-d12-reciprocal-sliding-transfer-i00
+  type: efe_pandadyn
+  robot: pandadyn_baked
+  scene: efe_world
+  max_episode_steps: 1000
+  world:
+    mjcf_path: assets/pandadyn/worlds/pandadyn-d12-reciprocal-sliding-transfer-i00.xml
+    qpos_path: assets/pandadyn/worlds/pandadyn-d12-reciprocal-sliding-transfer-i00.qpos.npy
+    qvel_path: assets/pandadyn/worlds/pandadyn-d12-reciprocal-sliding-transfer-i00.qvel.npy
+    meta_path: assets/pandadyn/worlds/pandadyn-d12-reciprocal-sliding-transfer-i00.meta.json
+  pandadyn:
+    task: D12-ReciprocalSlidingTransfer
+    env_id: PandaMultiStage/D12-ReciprocalSlidingTransfer-v0
+    seed: 0
+    expected_state_sha: 2a3820b2e18a91fc124241639a0fa8cc474548582e15c457322defb79e1a86fc
+    hash_deviation: true
+    nq_world: 25
+    n_arms: 2
+    horizon_s: 25.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/pandadyn/worlds/pandadyn-d12-reciprocal-sliding-transfer-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: pandadyn_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

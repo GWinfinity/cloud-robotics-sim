@@ -1,0 +1,52 @@
+# EFE 迁移编译物（pandadyn）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: D07-SpringGateSwitchyard | goal: D07-SpringGateSwitchyard
+# fidelity: spec | notes: 世界=SAPIEN 场景整包转储（task=D07-SpringGateSwitchyard seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+version: 1
+
+task:
+  name: pandadyn-d07-spring-gate-switchyard-i00
+  type: efe_pandadyn
+  robot: pandadyn_baked
+  scene: efe_world
+  max_episode_steps: 1000
+  world:
+    mjcf_path: assets/pandadyn/worlds/pandadyn-d07-spring-gate-switchyard-i00.xml
+    qpos_path: assets/pandadyn/worlds/pandadyn-d07-spring-gate-switchyard-i00.qpos.npy
+    qvel_path: assets/pandadyn/worlds/pandadyn-d07-spring-gate-switchyard-i00.qvel.npy
+    meta_path: assets/pandadyn/worlds/pandadyn-d07-spring-gate-switchyard-i00.meta.json
+  pandadyn:
+    task: D07-SpringGateSwitchyard
+    env_id: PandaMultiStage/D07-SpringGateSwitchyard-v0
+    seed: 0
+    expected_state_sha: 09f02cb9cf2b17792cefa8e0994c923c47d9d3f2f527acebaab5886e7ad5230f
+    hash_deviation: true
+    nq_world: 26
+    n_arms: 2
+    horizon_s: 35.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/pandadyn/worlds/pandadyn-d07-spring-gate-switchyard-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: pandadyn_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

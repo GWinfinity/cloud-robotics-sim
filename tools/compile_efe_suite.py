@@ -1701,6 +1701,20 @@ def _resolve_robotwin2(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["robotwin-2"] = _resolve_robotwin2
 
 
+def _resolve_pandadyn(predicates: dict[str, Any]) -> dict[str, Any]:
+    """PandaDyn resolves from the dumped whole-world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import pandadyn_resolver
+
+        return pandadyn_resolver.resolve_suite("pandadyn", load_inventory("pandadyn"))
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["pandadyn"] = _resolve_pandadyn
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
@@ -1749,6 +1763,7 @@ def render_task_yaml(suite: str, name: str, record: dict[str, Any]) -> str:
         "dexhand",
         "match",
         "kinder",
+        "pandadyn",
     ):
         value = record.get(block)
         if value:

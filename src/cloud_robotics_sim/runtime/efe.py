@@ -2549,6 +2549,94 @@ def _make_efe_robotwin2(**kwargs: Any) -> EfeRobotwin2Task:
     )
 
 
+class EfePandadynTask(EfeBaseTask):
+    """PandaDyn frozen-scene task (one or two Franka Panda arms + fixture
+    carts, all baked into the whole-world MJCF).
+
+    The task YAML carries the ENTIRE scene as one ``world`` MJCF asset
+    (both Panda arms, motorized fixture carts and task objects at their
+    settled poses, dumped from the built ManiSkill/SAPIEN scene by
+    ``tools/pandadyn_worlds.py`` — there is no robot/world split for this
+    suite), plus a ``pandadyn`` block with the task/seed key.  The frozen
+    world DOF vector (free bodies + articulated joints, document order,
+    names in the pack meta) is applied to the world entity at reset.  The
+    episode verdict (PandaDyn's staged event ledger: phases completed in
+    order, no safety-limit violation, no failure event) is published as
+    ``info['pandadyn_verdict_pass']`` — nop-safe (missing info is a
+    failure) and wired to :class:`PandadynVerdictCondition`.  The ledger
+    is a runtime layer and does not survive the static export (Phase 2
+    bridges it, same pattern as
+    :mod:`cloud_robotics_sim.runtime.efe_judge`).
+    """
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        pandadyn: dict | None = None,
+    ):
+        super().__init__(config)
+        if world is not None and not isinstance(world, dict):
+            raise TypeError("efe_pandadyn world must be a mapping or None")
+        if pandadyn is not None and not isinstance(pandadyn, dict):
+            raise TypeError("efe_pandadyn pandadyn must be a mapping or None")
+        self._world_cfg = world or {}
+        self._pandadyn = pandadyn or {}
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get("world")
+        if entity is None:
+            raise KeyError(
+                "efe_pandadyn expects the 'world' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        return entity
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        world = self._world(scene)
+        qpos_path = self._world_cfg.get("qpos_path")
+        qvel_path = self._world_cfg.get("qvel_path")
+        if qpos_path:
+            world.set_qpos(np.load(qpos_path))
+        if qvel_path:
+            set_qvel = getattr(world, "set_qvel", None)
+            if set_qvel is not None:
+                set_qvel(np.load(qvel_path))
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._apply_frozen_state(scene)
+        info["pandadyn_verdict_pass"] = False
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info["pandadyn_verdict_pass"] = False
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_pandadyn")
+def _make_efe_pandadyn(**kwargs: Any) -> EfePandadynTask:
+    """PandaDyn frozen-scene task with world/pandadyn YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    pandadyn = kwargs.pop("pandadyn", None)
+    return EfePandadynTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        pandadyn=pandadyn,
+    )
+
+
+@register_robot("pandadyn_baked")
+def _make_pandadyn_baked(**kwargs: Any) -> Any:
+    """PandaDyn's Panda arms live inside the whole-world MJCF (no spawn)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("pandadyn_baked")
+
+
 @register_robot("aloha_agilex")
 def _make_aloha_agilex(**kwargs: Any) -> Any:
     """ALOHA-AgileX (Agilex base + dual ARX5) from the mirrored URDF."""

@@ -1,0 +1,19 @@
+# PandaDyn 判据表（占位说明）。判据的唯一事实来源为 PandaDyn 各任务
+# 的分阶段事件账本（phases completed in order，每阶段有自己的物理谓词；
+# 失败事件：物体出界、洒出、限位违反、horizon 到达等，逐任务定义于
+# panda_dynamics 环境包）；世界由 tools/pandadyn_worlds.py 从内建
+# ManiSkill/SAPIEN 场景整包转储（双臂 + 电动夹具小车 + 道具同包，凸网格→
+# STL、动态体→freebody、settled 位姿=冻结态），无独立机器人分离；
+# pinocchio 无 Windows 轮，导出侧以 tools/pandadyn_mini_pin.py（quadrants
+# qd_rbd 核）替代，FK 对 SAPIEN 真值 1.5e-6 m；tools/pandadyn_resolver.py
+# 生成编译 KB。判据语义见 PandadynVerdictCondition / EfePandadynTask
+# docstring。
+source:
+  benchmark: PandaDyn (Panda Dynamic Scenes)
+  repo: mll-lab-nu/embodied-first-exam (tasks/pandadyn)
+  ref: efe:pandadyn-0.1.0 (ManiSkill 3.0.1 / SAPIEN 3.0.3 / PhysX CPU)
+  simulator: sapien
+  robot: franka-panda x1/x2 + motorized fixture carts (world-baked)
+  note: PhysX-CPU 状态跨主机不一致，initial_sha 必然偏差（已逐任务记录）；
+    判据桥接随 Phase 2，Phase 1 编译到 nop 门 + 引擎冒烟
+envs: {}

@@ -78,9 +78,9 @@ def _load(config_path: Path) -> tuple[dict, _StubScene, dict]:
     qpos = np.load(REPO_ROOT / qpos_rel)
     qvel = np.load(REPO_ROOT / qvel_rel)
     robot_qpos = np.load(REPO_ROOT / robot_qpos_rel)
-    assert qvel.shape == qpos.shape, (
-        f"{config_path.name}: qvel {qvel.shape} != qpos {qpos.shape}"
-    )
+    assert (
+        qvel.shape == qpos.shape
+    ), f"{config_path.name}: qvel {qvel.shape} != qpos {qpos.shape}"
     assert int(meta["nq_world"]) == int(
         qpos.shape[0]
     ), f"{config_path.name}: meta nq_world={meta['nq_world']} != qpos {qpos.shape[0]}"
