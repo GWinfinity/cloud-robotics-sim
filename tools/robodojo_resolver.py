@@ -71,28 +71,52 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                 raise Reason("meta 缺 qpos_names（导出失败？）")
             world_rel = f"assets/robodojo/worlds/{name}.xml"
             step_lim = int(inst.get("step_lim") or 200)
+            world_block: dict[str, Any] = {
+                "mjcf_path": world_rel,
+                "qpos_path": f"assets/robodojo/worlds/{name}.qpos.npy",
+                "qvel_path": f"assets/robodojo/worlds/{name}.qvel.npy",
+                "meta_path": f"assets/robodojo/worlds/{name}.meta.json",
+            }
+            assets = [
+                {
+                    "name": "world",
+                    "shape_type": "mjcf",
+                    "mjcf_path": world_rel,
+                    "position": [0.0, 0.0, 0.0],
+                    "orientation": [1.0, 0.0, 0.0, 0.0],
+                    "static": True,
+                }
+            ]
+            clutter = meta.get("clutter")
+            if clutter:
+                clutter_rel = f"assets/robodojo/worlds/{clutter['mjcf']}"
+                world_block["clutter_qpos_path"] = (
+                    f"assets/robodojo/worlds/{clutter['qpos']}"
+                )
+                world_block["clutter_qvel_path"] = (
+                    f"assets/robodojo/worlds/{clutter['qvel']}"
+                )
+                assets.append(
+                    {
+                        "name": "clutter",
+                        "shape_type": "mjcf",
+                        "mjcf_path": clutter_rel,
+                        "position": [0.0, 0.0, 0.0],
+                        "orientation": [1.0, 0.0, 0.0, 0.0],
+                        "static": True,
+                        # Task-irrelevant distractors collide via xuvdb-baked
+                        # SDF grids (stock convexify pipeline otherwise).
+                        "properties": {"sdf_collision": True},
+                    }
+                )
             tasks[name] = {
                 "family": meta.get("task") or entry.get("family", ""),
                 "goal": (inst.get("instruction") or meta.get("task") or name)[:120],
                 "robot": "robodojo_baked",
                 "scene": "efe_world",
                 "task_type": "efe_robodojo",
-                "world": {
-                    "mjcf_path": world_rel,
-                    "qpos_path": f"assets/robodojo/worlds/{name}.qpos.npy",
-                    "qvel_path": f"assets/robodojo/worlds/{name}.qvel.npy",
-                    "meta_path": f"assets/robodojo/worlds/{name}.meta.json",
-                },
-                "assets_task_relevant": [
-                    {
-                        "name": "world",
-                        "shape_type": "mjcf",
-                        "mjcf_path": world_rel,
-                        "position": [0.0, 0.0, 0.0],
-                        "orientation": [1.0, 0.0, 0.0, 0.0],
-                        "static": True,
-                    }
-                ],
+                "world": world_block,
+                "assets_task_relevant": assets,
                 "robodojo": {
                     "task": meta.get("task", ""),
                     "labels": meta.get("labels", []),

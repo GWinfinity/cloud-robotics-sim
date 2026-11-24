@@ -16,7 +16,7 @@ dataset (Traj demonstrations, Room/Background HDRs) is *not* fetched: rooms
 and backgrounds are visual-only and the frozen layouts already carry the
 object poses.
 
-Usage: ``uv run python tools/fetch_robodojo_assets.py`` (idempotent).
+Usage: ``uv run python tools/fetch_robodojo_assets.py [--jobs N]`` (idempotent).
 """
 
 from __future__ import annotations
@@ -25,7 +25,9 @@ import hashlib
 import json
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).absolute().parents[1]  # no resolve(): junction-safe
@@ -41,9 +43,21 @@ RESOLVE = f"https://hf-mirror.com/datasets/{REPO}/resolve/{REVISION}"
 #: Layout sections that reference downloadable object assets.
 ASSET_KINDS = ("Rigid", "Geometry", "Articulation", "Dynamic", "Fluid", "Garment")
 
-#: Download order: Phase-1 world building needs Rigid + Geometry first; the
-#: big Dynamic/Fluid/Garment files (conveyor, liquids, cloth) come last.
-FETCH_ORDER = ("Rigid", "Geometry", "Articulation", "Fluid", "Garment", "Dynamic")
+#: Entries with ``type: cluttered`` resolve to ``Clutter/<category>/`` in the
+#: dataset regardless of their layout section (upstream layout_manager.py).
+CLUTTER_KIND = "Clutter"
+
+#: Download order: Phase-1 world building needs Rigid + Clutter + Geometry
+#: first; the big Dynamic/Fluid/Garment files (conveyor, liquids, cloth) last.
+FETCH_ORDER = (
+    "Rigid",
+    CLUTTER_KIND,
+    "Geometry",
+    "Articulation",
+    "Fluid",
+    "Garment",
+    "Dynamic",
+)
 
 
 def log(msg: str) -> None:
@@ -52,14 +66,19 @@ def log(msg: str) -> None:
 
 
 def collect_wanted() -> dict[str, set[tuple[str, int]]]:
-    """Scan mirrored instances for {(kind): {(category, category_idx)}}."""
-    wanted: dict[str, set[tuple[str, int]]] = {k: set() for k in ASSET_KINDS}
+    """Scan mirrored instances for {(asset kind): {(category, category_idx)}}."""
+    wanted: dict[str, set[tuple[str, int]]] = {
+        k: set() for k in (*ASSET_KINDS, CLUTTER_KIND)
+    }
     for inst_path in sorted(INSTANCES.glob("*-standard/environment/sim/instance.json")):
         inst = json.loads(inst_path.read_text(encoding="utf-8"))
         for kind in ASSET_KINDS:
             for cat, objs in (inst.get("layout", {}).get(kind) or {}).items():
                 for obj in objs:
-                    wanted[kind].add((cat, int(obj.get("category_idx", 0))))
+                    asset_kind = (
+                        CLUTTER_KIND if obj.get("type") == "cluttered" else kind
+                    )
+                    wanted[asset_kind].add((cat, int(obj.get("category_idx", 0))))
     return wanted
 
 
@@ -138,43 +157,61 @@ def download(url: str, dest: Path, size: int | None, oid: str | None) -> bool:
 
 def main() -> int:
     """Fetch every referenced object instance; write the fetch manifest."""
+    jobs = 6
+    if "--jobs" in sys.argv:
+        jobs = max(1, int(sys.argv[sys.argv.index("--jobs") + 1]))
     wanted = collect_wanted()
     n_inst = sum(len(v) for v in wanted.values())
     log(
         "wanted: "
         + ", ".join(f"{k}={len(v)}" for k, v in sorted(wanted.items()))
-        + f" ({n_inst} instances)"
+        + f" ({n_inst} instances, {jobs} workers)"
     )
+    work = [
+        (kind, cat, idx)
+        for kind in FETCH_ORDER
+        for cat, idx in sorted(wanted.get(kind) or set())
+    ]
     ok = miss = 0
     missing: list[str] = []
     manifest: dict[str, dict[str, str]] = {}
-    for kind in FETCH_ORDER:
-        cats = wanted.get(kind) or set()
-        for cat, idx in sorted(cats):
-            repo_dir = f"Assets/Object/RoboDojo/{kind}/{cat}/{idx:05d}"
-            dest_dir = OUT / kind / cat / f"{idx:05d}"
-            files = list_files(repo_dir)
-            if not files:
+    lock = threading.Lock()
+
+    def fetch_instance(item: tuple[str, str, int]) -> None:
+        nonlocal ok, miss
+        kind, cat, idx = item
+        repo_dir = f"Assets/Object/RoboDojo/{kind}/{cat}/{idx:05d}"
+        dest_dir = OUT / kind / cat / f"{idx:05d}"
+        files = list_files(repo_dir)
+        if not files:
+            with lock:
                 miss += 1
                 missing.append(repo_dir)
-                log(f"MISS dir {repo_dir}")
-                continue
-            for entry in files:
-                rel = entry["path"].removeprefix(repo_dir + "/")
-                lfs = entry.get("lfs") or {}
-                dest = dest_dir / rel
-                url = f"{RESOLVE}/{entry['path']}"
-                if download(url, dest, entry.get("size"), lfs.get("oid")):
+            log(f"MISS dir {repo_dir}")
+            return
+        got = 0
+        for entry in files:
+            rel = entry["path"].removeprefix(repo_dir + "/")
+            lfs = entry.get("lfs") or {}
+            dest = dest_dir / rel
+            url = f"{RESOLVE}/{entry['path']}"
+            if download(url, dest, entry.get("size"), lfs.get("oid")):
+                with lock:
                     ok += 1
                     manifest[str(dest.relative_to(ROOT))] = {
                         "source": entry["path"],
                         "sha256": lfs.get("oid") or sha256_of(dest),
                     }
-                else:
+                got += 1
+            else:
+                with lock:
                     miss += 1
                     missing.append(f"{repo_dir}/{rel}")
-                    log(f"MISS {repo_dir}/{rel}")
-            log(f"{kind}/{cat}/{idx:05d}: {len(files)} files")
+                log(f"MISS {repo_dir}/{rel}")
+        log(f"{kind}/{cat}/{idx:05d}: {got}/{len(files)} files")
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        list(pool.map(fetch_instance, work))
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(
         json.dumps(manifest, indent=1, sort_keys=True) + "\n", encoding="utf-8"

@@ -2700,6 +2700,10 @@ class EfeRobodojoTask(EfePandadynTask):
     ``info['robodojo_verdict_pass']`` — nop-safe); RoboDojo's reward-manager
     check list (staged checks + never-lifted-style queries, transcribed in
     ``data/efe/compile/robodojo.predicates.yaml``) is bridged in Phase 2.
+
+    Task-irrelevant clutter distractors live in a separate ``clutter`` MJCF
+    entity (frozen qpos applied here) so the backend can collide them through
+    the xuvdb SDF path instead of CoACD-decomposing million-triangle meshes.
     """
 
     _VERDICT_KEY = "robodojo_verdict_pass"
@@ -2712,6 +2716,24 @@ class EfeRobodojoTask(EfePandadynTask):
     ):
         super().__init__(config, world=world, pandadyn=robodojo)
         self._robodojo = robodojo or {}
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        super()._apply_frozen_state(scene)
+        clutter_qpos = self._world_cfg.get("clutter_qpos_path")
+        if not clutter_qpos:
+            return
+        entities = getattr(scene, "entities", None) or {}
+        clutter = entities.get("clutter")
+        if clutter is None:
+            raise KeyError(
+                "efe_robodojo expects the 'clutter' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        clutter.set_qpos(np.load(clutter_qpos))
+        qvel_path = self._world_cfg.get("clutter_qvel_path")
+        set_qvel = getattr(clutter, "set_qvel", None)
+        if qvel_path and set_qvel is not None:
+            set_qvel(np.load(qvel_path))
 
     def reset(self, scene: Any, robot: Any, seed: int) -> dict:
         info = super().reset(scene, robot, seed)

@@ -1,0 +1,57 @@
+# EFE 迁移编译物（robodojo）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: put_bottles_into_dustbin | goal: Pick up the bottles and throw them into the dustbin, using handover when needed.
+# fidelity: spec | notes: 世界=镜像资产组合（双臂 X5A URDF 与 RoboDojo 逐字节等价，task=put_bottles_into_dustbin，质量/摩擦取冻结 layout，质量上限 0.5kg 同 rigid.py）；位姿=冻结实例几何（wxyz）；判据=RoboDojo reward_manager 检查表逐字转写
+version: 1
+
+task:
+  name: robodojo-put-bottles-into-dustbin-i00
+  type: efe_robodojo
+  robot: robodojo_baked
+  scene: efe_world
+  max_episode_steps: 700
+  world:
+    mjcf_path: assets/robodojo/worlds/robodojo-put-bottles-into-dustbin-i00.xml
+    qpos_path: assets/robodojo/worlds/robodojo-put-bottles-into-dustbin-i00.qpos.npy
+    qvel_path: assets/robodojo/worlds/robodojo-put-bottles-into-dustbin-i00.qvel.npy
+    meta_path: assets/robodojo/worlds/robodojo-put-bottles-into-dustbin-i00.meta.json
+  robodojo:
+    task: put_bottles_into_dustbin
+    labels:
+    - bottle0
+    - bottle1
+    - bottle2
+    - bottle3
+    - dustbin
+    - camera_stand
+    step_lim: 700
+    control_hz: 25
+    action_dim: 14
+    expected_state_sha: 02a7ff62f36b1fc5
+    nq_world: 44
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robodojo/worlds/robodojo-put-bottles-into-dustbin-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: robodojo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

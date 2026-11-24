@@ -1,0 +1,56 @@
+# EFE 迁移编译物（robodojo）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: hang_mugs | goal: Hang all the mugs on the mug rack.
+# fidelity: spec | notes: 世界=镜像资产组合（双臂 X5A URDF 与 RoboDojo 逐字节等价，task=hang_mugs，质量/摩擦取冻结 layout，质量上限 0.5kg 同 rigid.py）；位姿=冻结实例几何（wxyz）；判据=RoboDojo reward_manager 检查表逐字转写
+version: 1
+
+task:
+  name: robodojo-hang-mugs-i00
+  type: efe_robodojo
+  robot: robodojo_baked
+  scene: efe_world
+  max_episode_steps: 800
+  world:
+    mjcf_path: assets/robodojo/worlds/robodojo-hang-mugs-i00.xml
+    qpos_path: assets/robodojo/worlds/robodojo-hang-mugs-i00.qpos.npy
+    qvel_path: assets/robodojo/worlds/robodojo-hang-mugs-i00.qvel.npy
+    meta_path: assets/robodojo/worlds/robodojo-hang-mugs-i00.meta.json
+  robodojo:
+    task: hang_mugs
+    labels:
+    - mug0
+    - mug1
+    - mug2
+    - cup_holder
+    - camera_stand
+    step_lim: 800
+    control_hz: 25
+    action_dim: 14
+    expected_state_sha: caba229120e87e95
+    nq_world: 37
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robodojo/worlds/robodojo-hang-mugs-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: robodojo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

@@ -154,6 +154,7 @@ class ObjectSpawn:
                     decompose_object_error_threshold=self.properties.get(
                         "decompose_object_error_threshold"
                     ),
+                    sdf_collision=bool(self.properties.get("sdf_collision", False)),
                 )
             case "deformable":
                 if self.deformable_config is None:

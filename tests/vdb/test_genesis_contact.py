@@ -158,8 +158,6 @@ def test_bake_overlay_deviates_from_stock_where_edited() -> None:
 
 def test_bake_cache_reuse_and_content_invalidation(tmp_path) -> None:
     """相同输入命中缓存；网格内容或参数变化则未命中。"""
-    from genesis.utils.cache import MeshCache
-
     verts, faces = _box_mesh()
     sdf = _description()
     grid = _level_set(verts, faces)
@@ -202,7 +200,8 @@ def test_bake_cache_reuse_and_content_invalidation(tmp_path) -> None:
     gc.bake_sdf_grid(_level_set(verts, faces), other, **kw)
     assert n_entries() == 3, "a different descriptor must be a different entry"
 
-    assert MeshCache is not None  # 缓存经由 genesis MeshCache
+    # 缓存经由 genesis_contact 的 _DiskBucket（genesis 1.5 移除 MeshCache 后的替代）
+    assert (tmp_path / "bsdf").is_dir()
 
 
 def test_cached_closest_verts_table_and_cache(tmp_path) -> None:

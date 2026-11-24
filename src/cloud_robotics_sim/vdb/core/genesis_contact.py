@@ -44,7 +44,9 @@ from __future__ import annotations
 
 import dataclasses
 import functools
+import hashlib
 import logging
+import pickle
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -104,6 +106,38 @@ def _require_xuvdb() -> Any:
 # --------------------------------------------------------------------------- #
 
 
+class _DiskBucket:
+    """Content-keyed on-disk cache entry (pickle payload, atomic write).
+
+    Replaces the ``genesis.utils.cache.MeshCache`` bucket that genesis-world
+    1.5.0 removed; keying semantics are unchanged (hash of mesh + params).
+    """
+
+    def __init__(self, root: Path, ext: str, *key_parts: Any) -> None:
+        from genesis.utils.cache import get_hashkey
+
+        self._path = root / ext / f"{get_hashkey(list(key_parts))}.{ext}"
+
+    def load(self) -> Any | None:
+        if not self._path.is_file():
+            return None
+        try:
+            with self._path.open("rb") as fh:
+                return pickle.load(fh)  # noqa: S301 - local content-keyed cache
+        except Exception:  # noqa: BLE001 - corrupt entry -> recompute
+            logger.debug(
+                "discarding unreadable cache entry %s", self._path, exc_info=True
+            )
+            return None
+
+    def save(self, obj: Any) -> None:
+        self._path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self._path.with_name(self._path.name + ".tmp")
+        with tmp.open("wb") as fh:
+            pickle.dump(obj, fh)
+        tmp.replace(self._path)
+
+
 def _mesh_cache(
     ext: str,
     verts: np.ndarray,
@@ -111,14 +145,12 @@ def _mesh_cache(
     params: Sequence[Any],
     cache_dir: str | Path | None,
 ) -> Any:
-    """A genesis ``MeshCache`` bucket for xuvdb-derived data of one mesh."""
-    from genesis.utils.cache import MeshCache
-
+    """A content-keyed disk bucket for xuvdb-derived data of one mesh."""
     xuvdb = _require_xuvdb()
 
     root = Path(cache_dir) if cache_dir is not None else _default_contact_cache_dir()
-    return MeshCache(
-        str(root / ext),
+    return _DiskBucket(
+        root,
         ext,
         np.ascontiguousarray(verts),
         np.ascontiguousarray(faces),
@@ -509,6 +541,60 @@ def register_mesh_sdf(
     except Exception:  # pragma: no cover - defensive against genesis internals
         logger.debug("could not release genesis tmesh cache", exc_info=True)
     return spec
+
+
+def register_mesh_level_set(
+    mesh: Any,
+    verts: np.ndarray,
+    faces: np.ndarray,
+    *,
+    voxel_size: float = 0.005,
+    band: int = 3,
+    fill: str = "background",
+) -> dict[str, Any] | None:
+    """Bake (disk-cached) an xuvdb level set for a triangle soup and register it.
+
+    One-call convenience for "this mesh collides via its xuvdb SDF": the level
+    set is baked with ``xuvdb.mesh_to_level_set`` (or reloaded from the
+    content-keyed cache under ``<sim_cache>/vdb/genesis/level_sets``) and
+    attached via :func:`register_mesh_sdf`. Returns the stored spec, or
+    ``None`` when the optional xuvdb package is not installed — the caller
+    then keeps the stock collision pipeline.
+
+    ``fill="background"`` (the default here, unlike :func:`register_mesh_sdf`)
+    samples the level set everywhere: the exact-mesh far field of
+    ``fill="mesh"`` runs trimesh ray-casting over the whole lattice, which is
+    intractable for decimated clutter meshes (tens of thousands of triangles
+    times millions of nodes).
+    """
+    try:
+        xuvdb = _require_xuvdb()
+    except ImportError:
+        logger.warning("xuvdb not installed; mesh keeps the stock SDF path")
+        return None
+    from cloud_robotics_sim.vdb.core.vdb_xuvdb import (
+        XuvdbVolume,
+        load_xuvdb,
+        save_xuvdb,
+    )
+
+    verts32 = np.ascontiguousarray(verts, dtype=np.float32)
+    faces32 = np.ascontiguousarray(faces, dtype=np.int64)
+    digest = hashlib.sha256()
+    digest.update(verts32.tobytes())
+    digest.update(faces32.tobytes())
+    digest.update(f"{voxel_size}:{band}".encode())
+    cache_dir = _default_contact_cache_dir() / "level_sets"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    path = cache_dir / f"{digest.hexdigest()}.xuvdb"
+    if path.is_file():
+        grid = load_xuvdb(path)[0].grid
+    else:
+        grid = xuvdb.mesh_to_level_set(
+            verts32, faces32, voxel_size=voxel_size, band=band
+        )
+        save_xuvdb(path, [XuvdbVolume(grid=grid)])
+    return register_mesh_sdf(mesh, grid, fill=fill)
 
 
 def install_bake_bridge() -> bool:

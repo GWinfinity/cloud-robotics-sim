@@ -1,0 +1,63 @@
+# EFE 迁移编译物（robodojo）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: play_stacking_toy | goal: Place all stacking toy pieces onto the correct pegs.
+# fidelity: spec | notes: 世界=镜像资产组合（双臂 X5A URDF 与 RoboDojo 逐字节等价，task=play_stacking_toy，质量/摩擦取冻结 layout，质量上限 0.5kg 同 rigid.py）；位姿=冻结实例几何（wxyz）；判据=RoboDojo reward_manager 检查表逐字转写
+version: 1
+
+task:
+  name: robodojo-play-stacking-toy-i00
+  type: efe_robodojo
+  robot: robodojo_baked
+  scene: efe_world
+  max_episode_steps: 1200
+  world:
+    mjcf_path: assets/robodojo/worlds/robodojo-play-stacking-toy-i00.xml
+    qpos_path: assets/robodojo/worlds/robodojo-play-stacking-toy-i00.qpos.npy
+    qvel_path: assets/robodojo/worlds/robodojo-play-stacking-toy-i00.qvel.npy
+    meta_path: assets/robodojo/worlds/robodojo-play-stacking-toy-i00.meta.json
+  robodojo:
+    task: play_stacking_toy
+    labels:
+    - block0
+    - block1
+    - block2
+    - block3
+    - block4
+    - block5
+    - block6
+    - block7
+    - block8
+    - block9
+    - stack_base
+    - camera_stand
+    step_lim: 1200
+    control_hz: 25
+    action_dim: 14
+    expected_state_sha: 57d14cd548ec8f69
+    nq_world: 86
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robodojo/worlds/robodojo-play-stacking-toy-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: robodojo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

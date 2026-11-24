@@ -1,0 +1,74 @@
+# EFE 迁移编译物（robodojo）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: make_kong | goal: Wait for the opponent to discard a tile, then declare a kong with the matching tiles.
+# fidelity: spec | notes: 世界=镜像资产组合（双臂 X5A URDF 与 RoboDojo 逐字节等价，task=make_kong，质量/摩擦取冻结 layout，质量上限 0.5kg 同 rigid.py）；位姿=冻结实例几何（wxyz）；判据=RoboDojo reward_manager 检查表逐字转写
+version: 1
+
+task:
+  name: robodojo-make-kong-i00
+  type: efe_robodojo
+  robot: robodojo_baked
+  scene: efe_world
+  max_episode_steps: 600
+  world:
+    mjcf_path: assets/robodojo/worlds/robodojo-make-kong-i00.xml
+    qpos_path: assets/robodojo/worlds/robodojo-make-kong-i00.qpos.npy
+    qvel_path: assets/robodojo/worlds/robodojo-make-kong-i00.qvel.npy
+    meta_path: assets/robodojo/worlds/robodojo-make-kong-i00.meta.json
+  robodojo:
+    task: make_kong
+    labels:
+    - mahjong0_0
+    - mahjong0_1
+    - mahjong0_2
+    - mahjong1_0
+    - mahjong1_1
+    - mahjong1_2
+    - mahjong2_0
+    - mahjong2_1
+    - mahjong2_2
+    - mahjong3_0
+    - mahjong3_1
+    - mahjong3_2
+    - mahjong4_0
+    - mahjong4_1
+    - other0
+    - other1
+    - other2
+    - mahjong5_0
+    - mahjong6_0
+    - mahjong7_0
+    - mahjong8_0
+    - mahjong9_0
+    - camera_stand
+    step_lim: 600
+    control_hz: 25
+    action_dim: 14
+    expected_state_sha: 086159f5dfc9832e
+    nq_world: 170
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robodojo/worlds/robodojo-make-kong-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: robodojo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

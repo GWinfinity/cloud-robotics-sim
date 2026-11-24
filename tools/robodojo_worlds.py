@@ -12,9 +12,15 @@ Worlds are composed from the mirrored assets (no simulator image needed):
 * scene geometry     — camera_stand & friends from
   ``assets/robodojo/objects/Geometry/...`` (static bodies)
 * rigid objects      — free bodies from ``object.usdz`` parts, mass/friction
-  from the layout ``physics`` block (RoboDojo caps mass at 0.5 kg,
-  ``env/scene_manager/objects/rigid.py``), inertia as the collider bbox at
-  that mass (noted in meta fidelity)
+  from the layout ``physics`` block (RoboDojo caps mass at 0.5 kg and floors
+  mass<=0 to 0.05 kg, ``env/scene_manager/objects/rigid.py``), inertia as the
+  collider bbox at that mass (noted in meta fidelity)
+* clutter distractors — ``type: cluttered`` entries resolve to
+  ``objects/Clutter/...`` (upstream layout_manager.py) and are split into a
+  separate ``<task>-clutter.xml`` entity so the runtime can collide them via
+  xuvdb-baked SDF grids instead of CoACD; their oversized collision meshes
+  are voxel-remeshed + decimated to <=20k tris at export (the USD
+  ``physics:approximation`` is honored: convexHull parts are hulled)
 * placement          — the EFE instance.json ``default_pos``/``default_ori``
   (wxyz) — the frozen instance is geometry, not simulation output
 
@@ -22,6 +28,9 @@ Phase 1 covers Rigid + Geometry; Articulation / Garment / Fluid / Dynamic
 tasks raise :class:`RobodojoWorldError` and stay pending in the resolver.
 Success is ``robodojo_verdict`` (RoboDojo's reward-manager check list,
 transcribed per task in ``data/efe/compile/robodojo.predicates.yaml``).
+
+Run inside ``.usdvenv`` (usd-core + numpy + scipy + trimesh +
+fast_simplification + scikit-image; no project deps).
 
 Usage::
 
@@ -106,6 +115,136 @@ def _write_stl(name: str, vertices, triangles) -> str:
     return f"../assets/{name}.stl"
 
 
+#: Collision meshes above this triangle count are simplified. The upstream USD
+#: already designates per-mesh ``physics:approximation``: ``convexHull`` parts
+#: are collided as hulls by Isaac anyway, while ``convexDecomposition`` clutter
+#: (piano, game_machine, ...) runs to millions of triangles — hours in Genesis
+#: CoACD for zero nop-gate value. Oversized decomposition parts are decimated
+#: (quadric, shape-preserving) so the runtime xuvdb SDF bake stays cheap; the
+#: hull is the fallback when decimation is unavailable or fails.
+COLLISION_TRI_BUDGET = 20_000
+
+#: Parts hulled / decimated during the current export_one() call (fidelity).
+_hulled_parts: list[str] = []
+_decimated_parts: list[str] = []
+
+
+def _box_mesh(pts, min_thickness: float = 0.001):
+    """Axis-aligned box mesh over the point cloud, flat axes clamped.
+
+    Used for degenerate (coplanar/point) collision parts — MuJoCo/Genesis
+    cannot hull a zero-thickness mesh, and a zero-size box is not a valid
+    contact geom, so the flat axis is clamped to ``min_thickness``.
+    """
+    import numpy as np
+
+    lo, hi = pts.min(axis=0), pts.max(axis=0)
+    centre = (hi + lo) / 2.0
+    half = np.maximum((hi - lo) / 2.0, min_thickness / 2.0)
+    lo, hi = centre - half, centre + half
+    box = np.array(
+        [
+            [x, y, z]
+            for x in (lo[0], hi[0])
+            for y in (lo[1], hi[1])
+            for z in (lo[2], hi[2])
+        ]
+    )
+    box_tris = np.array(
+        [
+            [0, 1, 3],
+            [0, 3, 2],
+            [4, 6, 7],
+            [4, 7, 5],
+            [0, 4, 5],
+            [0, 5, 1],
+            [2, 3, 7],
+            [2, 7, 6],
+            [0, 2, 6],
+            [0, 6, 4],
+            [1, 5, 7],
+            [1, 7, 3],
+        ]
+    )
+    return box, box_tris
+
+
+def _hull_mesh(pts):
+    """Convex hull of a point cloud; clamped bbox box when Qhull degenerates."""
+    import numpy as np
+
+    try:
+        from scipy.spatial import ConvexHull
+
+        hull = ConvexHull(pts)
+        keep = np.unique(hull.simplices)
+        remap = np.full(len(pts), -1, dtype=np.int64)
+        remap[keep] = np.arange(len(keep))
+        return pts[keep], remap[hull.simplices]
+    except Exception:  # noqa: BLE001 - degenerate (coplanar/point) meshes
+        return _box_mesh(pts)
+
+
+def _voxel_remesh(pts, tris):
+    """Clean manifold remesh of a pathological triangle soup.
+
+    Voxelize at an extent-adaptive pitch, fill, extract the marching-cubes
+    surface (watertight by construction), transform back to the part frame,
+    then quadric-decimate to the budget. Unlike raw quadric decimation this
+    reaches the target on CAD-export soups (millions of sliver triangles),
+    and the watertight result is exactly what the runtime xuvdb SDF bake
+    wants.
+    """
+    import fast_simplification
+    import numpy as np
+    import trimesh
+
+    tm = trimesh.Trimesh(vertices=pts, faces=tris, process=False)
+    extent = float((tm.bounds[1] - tm.bounds[0]).max())
+    pitch = min(max(extent / 150.0, 0.001), 0.01)
+    grid = tm.voxelized(pitch).fill()
+    mc = grid.marching_cubes
+    mc.apply_transform(grid.transform)
+    return fast_simplification.simplify(
+        np.asarray(mc.vertices, dtype=np.float64),
+        np.asarray(mc.faces, dtype=np.int64),
+        target_count=COLLISION_TRI_BUDGET,
+        agg=7,
+    )
+
+
+def _collision_mesh(mesh) -> tuple:
+    """Collision (vertices, triangles) honoring the USD approximation.
+
+    ``convexHull`` parts become their convex hull (upstream collides them as
+    hulls); ``convexDecomposition`` parts above ``COLLISION_TRI_BUDGET`` are
+    voxel-remeshed + decimated to the budget (hull fallback); small parts
+    pass through unchanged.
+    """
+    import numpy as np
+
+    tris = np.asarray(mesh.triangles).reshape(-1, 3)
+    pts = np.asarray(mesh.vertices, dtype=np.float64)
+    extents = pts.max(axis=0) - pts.min(axis=0)
+    if extents.min() < 1e-6:
+        # Coplanar/point part (flat socket plates, decals): no hull exists,
+        # so collide a clamped thin box (Genesis raises on coplanar hulls).
+        _hulled_parts.append(f"{mesh.name}({len(tris)}tris,flat)")
+        return _box_mesh(pts)
+    if mesh.approximation == "convexHull":
+        _hulled_parts.append(f"{mesh.name}({len(tris)}tris)")
+        return _hull_mesh(pts)
+    if len(tris) <= COLLISION_TRI_BUDGET:
+        return mesh.vertices, mesh.triangles
+    try:
+        out_pts, out_tris = _voxel_remesh(pts, tris)
+        _decimated_parts.append(f"{mesh.name}({len(tris)}->{len(out_tris)}tris)")
+        return out_pts, out_tris
+    except Exception:  # noqa: BLE001 - remesh unavailable/failed
+        _hulled_parts.append(f"{mesh.name}({len(tris)}tris)")
+        return _hull_mesh(pts)
+
+
 def _box_inertia(mass: float, extents) -> list[float]:
     """Diagonal box inertia about the centre for the given full extents."""
     ex = [max(float(v), 1e-6) for v in extents]
@@ -184,21 +323,28 @@ def _emit_arm(
         emit_node(node, base)
 
 
+def _object_usd_path(kind: str, cat: str, idx: int) -> Path:
+    """Locate an object asset's USD file (``object.usdz`` or ``object.usd``)."""
+    base = OBJECTS / kind / cat / f"{idx:05d}"
+    for name in ("object.usdz", "object.usd"):
+        path = base / name
+        if path.is_file():
+            return path
+    raise RobodojoWorldError(
+        f"资产缺失：{kind}/{cat}/{idx:05d}（先跑 tools/fetch_robodojo_assets.py）"
+    )
+
+
 def _emit_static_object(
     worldbody, asset, task_name, label, kind, cat, idx, pos, quat_wxyz
 ):
     """Static scene geometry (camera_stand, slots, shelves): welded body."""
-    usdz = OBJECTS / kind / cat / f"{idx:05d}" / "object.usdz"
-    if not usdz.is_file():
-        raise RobodojoWorldError(
-            f"资产缺失：{kind}/{cat}/{idx:05d}（先跑 tools/fetch_robodojo_assets.py）"
-        )
-    geom = load_object_geometry(usdz)
+    geom = load_object_geometry(_object_usd_path(kind, cat, idx))
     body = _sub(worldbody, "body", name=f"static_{label}", pos=pos, quat=quat_wxyz)
     for part in geom.parts:
         for i, m in enumerate(part.meshes):
             name = f"{task_name}_{label}_{part.name}_{i}"
-            rel = _write_stl(name, m.vertices, m.triangles)
+            rel = _write_stl(name, *_collision_mesh(m))
             _sub(asset, "mesh", name=name, file=rel)
             _sub(body, "geom", type="mesh", mesh=name, rgba=[0.6, 0.65, 0.7, 1])
 
@@ -215,15 +361,18 @@ def _emit_rigid_object(
     physics,
     qpos_parts,
     qpos_names,
+    asset_kind="Rigid",
 ):
-    """One rigid layout object as a free body (mass/friction from the layout)."""
-    usdz = OBJECTS / "Rigid" / cat / f"{idx:05d}" / "object.usdz"
-    if not usdz.is_file():
-        raise RobodojoWorldError(
-            f"资产缺失：Rigid/{cat}/{idx:05d}（先跑 tools/fetch_robodojo_assets.py）"
-        )
-    geom = load_object_geometry(usdz)
+    """One rigid layout object as a free body (mass/friction from the layout).
+
+    ``asset_kind`` is ``Clutter`` for entries the upstream scene manager
+    resolves from ``Assets/Object/RoboDojo/Clutter/`` (``type: cluttered``),
+    else the layout section name (``Rigid``).
+    """
+    geom = load_object_geometry(_object_usd_path(asset_kind, cat, idx))
     mass = min(float((physics or {}).get("mass", 0.5)), MASS_CAP)
+    if mass <= 0:
+        mass = 0.05  # upstream rigid.py: mass<=0 falls back to 0.05 kg
     friction = float((physics or {}).get("friction", DEFAULT_FRICTION))
     lo, hi = geom.bbox
     extents = hi - lo
@@ -237,7 +386,7 @@ def _emit_rigid_object(
     for part in geom.parts:
         for i, m in enumerate(part.meshes):
             name = f"{task_name}_{label}_{part.name}_{i}"
-            rel = _write_stl(name, m.vertices, m.triangles)
+            rel = _write_stl(name, *_collision_mesh(m))
             _sub(asset, "mesh", name=name, file=rel)
             _sub(
                 body,
@@ -255,6 +404,7 @@ def _emit_rigid_object(
 
 def export_one(task_name: str) -> str:
     """Compose one task's whole-world pack (xml + qpos/qvel + meta)."""
+    _hulled_parts.clear()
     inst = json.loads(
         (
             UPSTREAM / f"{task_name}-standard" / "environment/sim/instance.json"
@@ -310,14 +460,19 @@ def export_one(task_name: str) -> str:
 
     qpos_parts: list[float] = []
     qpos_names: list[str] = []
+    used_labels: set[str] = set()
 
     for label, objs in (layout.get("Geometry") or {}).items():
         for obj in objs:
+            obj_label = obj.get("label", label)
+            while obj_label in used_labels:
+                obj_label = f"{obj_label}_x"
+            used_labels.add(obj_label)
             _emit_static_object(
                 worldbody,
                 asset,
                 task_name,
-                obj.get("label", label),
+                obj_label,
                 "Geometry",
                 obj["category"],
                 int(obj.get("category_idx", 0)),
@@ -337,21 +492,63 @@ def export_one(task_name: str) -> str:
             qpos_names,
         )
 
+    # Task-irrelevant clutter distractors go to a separate MJCF entity so the
+    # runtime can load it with the xuvdb SDF collision path (no CoACD) while
+    # task-relevant objects keep the default convexify pipeline.
+    clutter_mujoco = None
+    clutter_asset = None
+    clutter_worldbody = None
+    clutter_qpos_parts: list[float] = []
+    clutter_qpos_names: list[str] = []
+
     for cat, objs in (layout.get("Rigid") or {}).items():
-        for obj in objs:
-            _emit_rigid_object(
-                worldbody,
-                asset,
-                task_name,
-                obj.get("label", cat),
-                obj["category"],
-                int(obj.get("category_idx", 0)),
-                obj["default_pos"],
-                obj["default_ori"],
-                obj.get("physics"),
-                qpos_parts,
-                qpos_names,
-            )
+        for i, obj in enumerate(objs):
+            # Clutter entries carry no ``label``; synthesize a unique one.
+            label = obj.get("label") or f"{cat}_{int(obj.get('category_idx', 0))}_{i}"
+            while label in used_labels:
+                label = f"{label}_x"
+            used_labels.add(label)
+            if obj.get("type") == "cluttered":
+                if clutter_mujoco is None:
+                    clutter_mujoco = ET.Element("mujoco", model=f"{task_name}-clutter")
+                    _sub(
+                        clutter_mujoco,
+                        "compiler",
+                        angle="radian",
+                        balanceinertia="true",
+                    )
+                    ET.SubElement(clutter_mujoco, "option").set("timestep", "0.004")
+                    clutter_asset = ET.SubElement(clutter_mujoco, "asset")
+                    clutter_worldbody = ET.SubElement(clutter_mujoco, "worldbody")
+                _emit_rigid_object(
+                    clutter_worldbody,
+                    clutter_asset,
+                    task_name,
+                    label,
+                    obj.get("category", cat),
+                    int(obj.get("category_idx", 0)),
+                    obj["default_pos"],
+                    obj["default_ori"],
+                    obj.get("physics"),
+                    clutter_qpos_parts,
+                    clutter_qpos_names,
+                    asset_kind="Clutter",
+                )
+            else:
+                _emit_rigid_object(
+                    worldbody,
+                    asset,
+                    task_name,
+                    label,
+                    obj.get("category", cat),
+                    int(obj.get("category_idx", 0)),
+                    obj["default_pos"],
+                    obj["default_ori"],
+                    obj.get("physics"),
+                    qpos_parts,
+                    qpos_names,
+                    asset_kind="Rigid",
+                )
 
     OUT.mkdir(parents=True, exist_ok=True)
     header = (
@@ -367,6 +564,22 @@ def export_one(task_name: str) -> str:
     world_qpos = np.asarray(qpos_parts, dtype=np.float64)
     np.save(OUT / f"{task_name}.qpos.npy", world_qpos)
     np.save(OUT / f"{task_name}.qvel.npy", np.zeros(len(world_qpos)))
+    clutter_meta = None
+    if clutter_mujoco is not None:
+        (OUT / f"{task_name}-clutter.xml").write_text(
+            header + ET.tostring(clutter_mujoco, encoding="unicode"),
+            encoding="utf-8",
+        )
+        clutter_qpos = np.asarray(clutter_qpos_parts, dtype=np.float64)
+        np.save(OUT / f"{task_name}-clutter.qpos.npy", clutter_qpos)
+        np.save(OUT / f"{task_name}-clutter.qvel.npy", np.zeros(len(clutter_qpos)))
+        clutter_meta = {
+            "mjcf": f"{task_name}-clutter.xml",
+            "qpos": f"{task_name}-clutter.qpos.npy",
+            "qvel": f"{task_name}-clutter.qvel.npy",
+            "nq": int(len(clutter_qpos)),
+            "qpos_names": clutter_qpos_names,
+        }
     meta = {
         "benchmark": "robodojo",
         "task": inst.get("task"),
@@ -379,13 +592,22 @@ def export_one(task_name: str) -> str:
         "expected_state_sha": inst.get("state_sha"),
         "qpos_names": qpos_names,
         "nq_world": int(len(world_qpos)),
+        "clutter": clutter_meta,
         "fidelity": (
             "structural: world composed from mirrored assets (X5A URDF "
             "byte-equivalent to RoboDojo's; object mass/friction from the "
-            "frozen layout, mass capped at 0.5 kg per RoboDojo rigid.py; "
-            "inertia = collider-bbox box at that mass); placement = the EFE "
-            "frozen instance geometry (wxyz); arm PD drives not ported; "
-            "Room/Background visuals skipped"
+            "frozen layout, mass capped at 0.5 kg per RoboDojo rigid.py with "
+            "mass<=0 floored to 0.05 kg; inertia = collider-bbox box at that "
+            "mass); placement = the EFE frozen instance geometry (wxyz); arm "
+            "PD drives not ported; Room/Background visuals skipped; collision "
+            "meshes per the USD physics:approximation (convexHull parts "
+            "hulled"
+            + (f": {len(_hulled_parts)}" if _hulled_parts else "")
+            + "; convexDecomposition parts >20k tris decimated"
+            + (f": {len(_decimated_parts)}" if _decimated_parts else "")
+            + "); task-irrelevant clutter split into a separate MJCF entity "
+            "for the runtime xuvdb SDF collision path"
+            + (f" ({clutter_meta['nq']} dof)" if clutter_meta else "")
         ),
     }
     (OUT / f"{task_name}.meta.json").write_text(
@@ -410,12 +632,23 @@ def check_assets() -> int:
         for suffix in (".xml", ".qpos.npy", ".qvel.npy"):
             if not (OUT / f"{name}{suffix}").is_file():
                 problems.append(f"missing: {name}{suffix}")
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        clutter = meta.get("clutter")
+        if clutter:
+            for key in ("mjcf", "qpos", "qvel"):
+                if not (OUT / clutter[key]).is_file():
+                    problems.append(f"missing: {clutter[key]}")
         q = OUT / f"{name}.qpos.npy"
         if q.is_file():
-            meta = json.loads(meta_path.read_text(encoding="utf-8"))
             n = int(np.load(q).shape[0])
             if meta["nq_world"] != n or len(meta["qpos_names"]) != n:
                 problems.append(f"shape mismatch: {name}")
+            if clutter:
+                cq = OUT / clutter["qpos"]
+                if cq.is_file():
+                    cn = int(np.load(cq).shape[0])
+                    if clutter["nq"] != cn or len(clutter["qpos_names"]) != cn:
+                        problems.append(f"clutter shape mismatch: {name}")
     for p in problems:
         print("ERROR", p)
     if not problems:

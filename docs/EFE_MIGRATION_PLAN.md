@@ -242,6 +242,12 @@ data/efe/packs/*.manifest.json  # 锚：全文件 sha256 + tar 包 sha256（入�
 - 前置：USD→Genesis 资产管线与许可/数据集获取（BEHAVIOR 32GB、RoboDojo
   41GB 镜像条款）。RoboDojo 因 ARX-X5 本体已入库 + 项目已有 P0 对标文档，
   作为 T3 首套件。
+- RoboDojo Phase 1（2026-11-25，`status: partial`）：纯刚体 40/54 任务
+  落地（Rigid+Geometry；Articulation/Garment/Fluid/Dynamic 14 任务待
+  Phase 2/3）。资产走 HF 数据集匿名 LFS（pin 35efbc7d，无需 sim 镜像）；
+  任务无关 clutter 拆独立实体经 xuvdb SDF 接触（避开百万级网格 CoACD），
+  超大网格导出期体素重网格 ≤2 万三角形；判据运行时桥接（verdict 恒
+  False，nop-safe）与臂 PD 保持留 Phase 2。
 
 **P× — 决策项**
 - MyoSuite：**已决策永久排除**（2026-11-19）。肌肉骨骼本体不属于五类，

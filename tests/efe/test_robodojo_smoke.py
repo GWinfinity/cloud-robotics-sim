@@ -49,6 +49,7 @@ def test_compiled_tasks_compose_and_nop_fails() -> None:
 
     failures = []
     for path in tasks:
+        print(f"[smoke] {path.name}", flush=True)
         lt = load_task(path)
         base = getattr(lt.env.task, "base_task", lt.env.task)
         assert isinstance(

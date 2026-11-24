@@ -1,0 +1,62 @@
+# EFE 迁移编译物（robodojo）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: play_tic_tac_toe | goal: Play tic-tac-toe as the first player and fill the board with the opponent.
+# fidelity: spec | notes: 世界=镜像资产组合（双臂 X5A URDF 与 RoboDojo 逐字节等价，task=play_tic_tac_toe，质量/摩擦取冻结 layout，质量上限 0.5kg 同 rigid.py）；位姿=冻结实例几何（wxyz）；判据=RoboDojo reward_manager 检查表逐字转写
+version: 1
+
+task:
+  name: robodojo-play-tic-tac-toe-i00
+  type: efe_robodojo
+  robot: robodojo_baked
+  scene: efe_world
+  max_episode_steps: 1100
+  world:
+    mjcf_path: assets/robodojo/worlds/robodojo-play-tic-tac-toe-i00.xml
+    qpos_path: assets/robodojo/worlds/robodojo-play-tic-tac-toe-i00.qpos.npy
+    qvel_path: assets/robodojo/worlds/robodojo-play-tic-tac-toe-i00.qvel.npy
+    meta_path: assets/robodojo/worlds/robodojo-play-tic-tac-toe-i00.meta.json
+  robodojo:
+    task: play_tic_tac_toe
+    labels:
+    - player_piece0
+    - player_piece1
+    - player_piece2
+    - player_piece3
+    - player_piece4
+    - opponent_piece0
+    - opponent_piece1
+    - opponent_piece2
+    - opponent_piece3
+    - checkerboard
+    - camera_stand
+    step_lim: 1100
+    control_hz: 25
+    action_dim: 14
+    expected_state_sha: ac65f508b7126ab9
+    nq_world: 79
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robodojo/worlds/robodojo-play-tic-tac-toe-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: robodojo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

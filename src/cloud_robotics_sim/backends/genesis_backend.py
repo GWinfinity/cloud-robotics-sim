@@ -269,6 +269,9 @@ class GenesisEntityBackend(EntityBackend):
         self._surface = surface
         self._name = name
         self._entity: Any = None
+        #: Set by ``create_mjcf(sdf_collision=True)`` when the xuvdb path is
+        #: active; ``GenesisSceneBackend.add_entity`` registers level sets.
+        self._sdf_collision = False
 
     @property
     def name(self) -> str | None:
@@ -1245,9 +1248,32 @@ class GenesisSceneBackend(SceneBackend):
             kwargs["surface"] = entity._surface
         gs_entity = self._gs_scene.add_entity(**kwargs)
         entity.bind(gs_entity)
+        if getattr(entity, "_sdf_collision", False):
+            self._register_sdf_level_sets(gs_entity)
         self._entities.append(entity)
         if entity.name:
             self._entity_names[entity.name] = entity
+
+    @staticmethod
+    def _register_sdf_level_sets(gs_entity: Any) -> None:
+        """Register xuvdb level-set SDFs for every mesh geom of an entity.
+
+        Bakes are content-cached on disk, so repeated scenes sharing an asset
+        reuse the same grid. Meshes keep the stock path when the xuvdb extra
+        is unavailable (``register_mesh_level_set`` returns None).
+        """
+        from cloud_robotics_sim.vdb.core import genesis_contact
+
+        desc = getattr(gs_entity, "desc", None)
+        for link in getattr(desc, "links", None) or []:
+            for geom in getattr(link, "geoms", None) or []:
+                mesh = getattr(geom, "mesh", None)
+                if mesh is None:
+                    continue
+                faces = getattr(mesh, "faces", None)
+                if faces is None or len(faces) == 0:
+                    continue
+                genesis_contact.register_mesh_level_set(mesh, mesh.verts, faces)
 
     def add_articulation(self, articulation: ArticulationBackend) -> None:
         # In Genesis, articulations are added the same way as entities.
@@ -1538,6 +1564,7 @@ class GenesisBackend(SimulatorBackend):
         static: bool = True,
         name: str | None = None,
         decompose_object_error_threshold: float | None = None,
+        sdf_collision: bool = False,
     ) -> EntityBackend:
         _require_genesis()
         source = Path(file)
@@ -1555,8 +1582,24 @@ class GenesisBackend(SimulatorBackend):
             kwargs["decompose_object_error_threshold"] = (
                 decompose_object_error_threshold
             )
+        sdf_ok = False
+        if sdf_collision:
+            # xuvdb SDF path: keep collision meshes raw (no CoACD, no
+            # watertight wrap); their contact fields come from level sets
+            # baked off the meshes at add_entity time. Without the xuvdb
+            # extra the entity takes the stock convexify pipeline (meshes
+            # are pre-decimated at export, so CoACD stays cheap).
+            import importlib.util
+
+            sdf_ok = importlib.util.find_spec("xuvdb") is not None
+            if sdf_ok:
+                kwargs["convexify"] = False
+                kwargs["decimate"] = False
+                kwargs["watertighten"] = None
         morph = gs.morphs.MJCF(**kwargs)
-        return GenesisEntityBackend(morph, None, name=name)
+        entity = GenesisEntityBackend(morph, None, name=name)
+        entity._sdf_collision = sdf_ok
+        return entity
 
     def _resolve_deformable_morph(
         self,

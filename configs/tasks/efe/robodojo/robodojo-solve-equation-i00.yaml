@@ -1,0 +1,75 @@
+# EFE 迁移编译物（robodojo）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: solve_equation | goal: Complete the equation by selecting the correct missing number or operator and placing it on the pad, then reset the robo
+# fidelity: spec | notes: 世界=镜像资产组合（双臂 X5A URDF 与 RoboDojo 逐字节等价，task=solve_equation，质量/摩擦取冻结 layout，质量上限 0.5kg 同 rigid.py）；位姿=冻结实例几何（wxyz）；判据=RoboDojo reward_manager 检查表逐字转写
+version: 1
+
+task:
+  name: robodojo-solve-equation-i00
+  type: efe_robodojo
+  robot: robodojo_baked
+  scene: efe_world
+  max_episode_steps: 300
+  world:
+    mjcf_path: assets/robodojo/worlds/robodojo-solve-equation-i00.xml
+    qpos_path: assets/robodojo/worlds/robodojo-solve-equation-i00.qpos.npy
+    qvel_path: assets/robodojo/worlds/robodojo-solve-equation-i00.qvel.npy
+    meta_path: assets/robodojo/worlds/robodojo-solve-equation-i00.meta.json
+  robodojo:
+    task: solve_equation
+    labels:
+    - num_0
+    - num_1
+    - num_2
+    - num_3
+    - num_4
+    - num_5
+    - num_6
+    - num_7
+    - num_8
+    - num_9
+    - t0
+    - t2
+    - t4
+    - plus
+    - minus
+    - division
+    - multiplication
+    - t3
+    - mat0
+    - mat1
+    - mat2
+    - mat3
+    - mat4
+    - camera_stand
+    step_lim: 300
+    control_hz: 25
+    action_dim: 14
+    expected_state_sha: bb4e2dfa3867d901
+    nq_world: 142
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robodojo/worlds/robodojo-solve-equation-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: robodojo_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

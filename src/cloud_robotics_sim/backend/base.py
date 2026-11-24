@@ -753,6 +753,7 @@ class SimulatorBackend(ABC):
         static: bool = True,
         name: str | None = None,
         decompose_object_error_threshold: float | None = None,
+        sdf_collision: bool = False,
     ) -> EntityBackend:
         """Create an entity from an MJCF model file (EFE suite components).
 
@@ -760,6 +761,9 @@ class SimulatorBackend(ABC):
         object honouring the file's own geoms/inertials/sites. Dynamic
         (``static=False``) spawns get a free joint on the model's top-level
         body, mirroring how dm_control composers attach graspables.
+        ``sdf_collision=True`` requests the xuvdb SDF contact path (raw
+        meshes, level-set grids baked at add time) when the backend and the
+        optional xuvdb package support it.
         """
         ...
 

@@ -19,6 +19,6 @@ efe:
   core: 12
 project:
   tier: T3
-  status: planned
+  status: partial
   target: docs/ROBODOJO_P0_PLAN.md 已有 P0 计划
-  note: ARX-X5 双臂已入库(silver)——本体资产就绪，差 Isaac Lab 场景迁移；项目已有完整对标文档
+  note: ARX-X5 双臂已入库(silver)；Phase 1 纯刚体 40/54 已编译并过双层门（离线 nop + Genesis 引擎冒烟），14 任务（Articulation 7 / Garment 2 / Fluid 3 / Dynamic 2）待 Phase 2/3 管线。世界=镜像资产组合（X5A URDF 与上游逐字节等价，HF 数据集 Apache-2.0 匿名 LFS pin 35efbc7d）；任务无关 clutter  distractor 拆分为独立实体走 xuvdb SDF 接触（无 CoACD），超大网格导出期体素重网格至 ≤2 万三角形。保真度：spec 级——质量/摩擦取冻结 layout（上限 0.5kg、≤0 兜底 0.05kg 同 rigid.py），惯量=bbox 盒，臂无 PD 保持（被动沉降 0.038rad/25 步），判据=reward_manager 检查表逐字转写但运行时桥接未接（robodojo_verdict 恒 False，nop-safe）；Room/Background 视觉跳过
