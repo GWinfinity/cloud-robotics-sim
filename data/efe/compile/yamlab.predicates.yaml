@@ -1,0 +1,19 @@
+# YAMLab 判据表（占位说明）。判据的唯一事实来源为 YAMLab 的分阶段成功
+# 检查（rcb_yamlab.py docstring 逐字记录）：HangMugOnTree = pick（左夹爪抓取
+# + 杯子抬升 >5cm，8 步）→ handover（右夹爪抓取、左释放、杯子保持抬起，30 步）
+# → hang（杯子到树位、高于桌面 >5cm、双夹爪释放、高度稳定 ±3cm，30 步）；
+# PutPotOnCooktop = pick（锅抬升 >5cm + 双爪抓取，8 步）→ place（锅在灶面 XY
+# 容差内、静置高度 ±2cm、直立 0.2rad 内、双爪释放，30 步）。阶段按序锁存。
+# 阈值逐实例取自 instance.json 的 success_params。世界由 tools/yamlab_worlds.py
+# 从公开资产组合（YAM 双臂+工作站 yamlab 仓库 MIT + 对象 HF yamlab_datasets
+# MIT；对象质量=凸包件×Isaac 默认密度 1000 kg/m3）；判据语义见
+# YamlabVerdictCondition / EfeYamlabTask docstring。
+source:
+  benchmark: YAMLab (ARISE-Initiative/yamlab @ ec0455d, MIT)
+  repo: mll-lab-nu/embodied-first-exam (tasks/yamlab)
+  ref: efe:yamlab-0.6.0 (Isaac Lab 0.54.3 / Isaac Sim 5.1)
+  simulator: isaaclab
+  robot: dual I2RT YAM arms with parallel grippers (world-baked)
+  note: 世界=公开 USD 资产组合（无 sim 镜像依赖）；判据桥接随 Phase 2，
+    Phase 1 编译到 nop 门 + 引擎冒烟
+envs: {}

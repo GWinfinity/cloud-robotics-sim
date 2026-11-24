@@ -1715,6 +1715,20 @@ def _resolve_pandadyn(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["pandadyn"] = _resolve_pandadyn
 
 
+def _resolve_yamlab(predicates: dict[str, Any]) -> dict[str, Any]:
+    """YAMLab resolves from the composed whole-world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import yamlab_resolver
+
+        return yamlab_resolver.resolve_suite("yamlab", load_inventory("yamlab"))
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["yamlab"] = _resolve_yamlab
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
@@ -1764,6 +1778,7 @@ def render_task_yaml(suite: str, name: str, record: dict[str, Any]) -> str:
         "match",
         "kinder",
         "pandadyn",
+        "yamlab",
     ):
         value = record.get(block)
         if value:

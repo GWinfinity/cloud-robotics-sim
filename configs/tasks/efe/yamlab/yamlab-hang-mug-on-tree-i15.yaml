@@ -1,0 +1,53 @@
+# EFE 迁移编译物（yamlab）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: hang_mug_on_tree | goal: Pick up the mug with the left arm, hand it over to the right arm (the right gripper takes it and the left one lets go wh
+# fidelity: spec | notes: 世界=公开资产组合（YAM 双臂+工作站+对象，task=hang_mug_on_tree，exact PhysX 质量惯量，对象质量=凸包×1000kg/m3）；位姿=冻结实例几何；判据=YAMLab 分阶段成功检查（随 Phase 2 桥接）
+version: 1
+
+task:
+  name: yamlab-hang-mug-on-tree-i15
+  type: efe_yamlab
+  robot: yamlab_baked
+  scene: efe_world
+  max_episode_steps: 1000
+  world:
+    mjcf_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i15.xml
+    qpos_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i15.qpos.npy
+    qvel_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i15.qvel.npy
+    meta_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i15.meta.json
+  yamlab:
+    task: hang_mug_on_tree
+    yamlab_env: HangMugOnTree-v0
+    stages:
+    - pick
+    - handover
+    - hang
+    expected_state_sha: 89ac80f43899ecb8
+    nq_world: 30
+    table_top_z: 0.7517
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i15.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: yamlab_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

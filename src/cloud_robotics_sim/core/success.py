@@ -94,6 +94,7 @@ SUCCESS_TYPES = (
     "robopaint_verdict",
     "robotwin2_verdict",
     "pandadyn_verdict",
+    "yamlab_verdict",
     "all",
     "any",
     "not",
@@ -3112,6 +3113,23 @@ class PandadynVerdictCondition(SuccessCondition):
 
 
 @dataclass
+class YamlabVerdictCondition(SuccessCondition):
+    """YAMLab verdict: the task's staged success check holds.
+
+    ``EfeYamlabTask`` publishes ``info['yamlab_verdict_pass']`` once YAMLab's
+    staged check (pick/handover/hang for HangMugOnTree, pick/place for
+    PutPotOnCooktop, each latched over its consecutive-step window with the
+    instance's own ``success_params`` thresholds) has judged the episode;
+    missing info is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("yamlab_verdict_pass"))
+
+
+@dataclass
 class RobopaintVerdictCondition(SuccessCondition):
     """RoboPaint verdict: the picture scorer's metrics pass every threshold.
 
@@ -3687,6 +3705,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return Robotwin2VerdictCondition()
     if success_type == "pandadyn_verdict":
         return PandadynVerdictCondition()
+    if success_type == "yamlab_verdict":
+        return YamlabVerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

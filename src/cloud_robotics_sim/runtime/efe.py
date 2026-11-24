@@ -2616,6 +2616,54 @@ class EfePandadynTask(EfeBaseTask):
         return reward, terminated, truncated, info
 
 
+class EfeYamlabTask(EfePandadynTask):
+    """YAMLab frozen-scene task (dual YAM arms + task objects, world-baked).
+
+    Same world-entity architecture as :class:`EfePandadynTask` (frozen qpos
+    vector with named components, verdict published as
+    ``info['yamlab_verdict_pass']`` — nop-safe); the staged pick/handover/
+    hang (resp. pick/place) predicates with the instance's own
+    ``success_params`` are bridged in Phase 2.
+    """
+
+    _VERDICT_KEY = "yamlab_verdict_pass"
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        yamlab: dict | None = None,
+    ):
+        super().__init__(config, world=world, pandadyn=yamlab)
+        self._yamlab = yamlab or {}
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        info.pop("pandadyn_verdict_pass", None)
+        info[self._VERDICT_KEY] = False
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info.pop("pandadyn_verdict_pass", None)
+        info[self._VERDICT_KEY] = False
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_yamlab")
+def _make_efe_yamlab(**kwargs: Any) -> EfeYamlabTask:
+    """YAMLab frozen-scene task with world/yamlab YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    yamlab = kwargs.pop("yamlab", None)
+    return EfeYamlabTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        yamlab=yamlab,
+    )
+
+
 @register_task("efe_pandadyn")
 def _make_efe_pandadyn(**kwargs: Any) -> EfePandadynTask:
     """PandaDyn frozen-scene task with world/pandadyn YAML blocks."""
@@ -2635,6 +2683,13 @@ def _make_pandadyn_baked(**kwargs: Any) -> Any:
     """PandaDyn's Panda arms live inside the whole-world MJCF (no spawn)."""
     kwargs.pop("type", None)
     return _WorldEmbeddedRobot("pandadyn_baked")
+
+
+@register_robot("yamlab_baked")
+def _make_yamlab_baked(**kwargs: Any) -> Any:
+    """YAMLab's YAM dual arms live inside the whole-world MJCF (no spawn)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("yamlab_baked")
 
 
 @register_robot("aloha_agilex")

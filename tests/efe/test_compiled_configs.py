@@ -57,6 +57,7 @@ def _suite_files() -> list[Path]:
                 "efe_robotwin2",
                 "efe_robotwin-2",
                 "efe_pandadyn",
+                "efe_yamlab",
             )
         )
     )
