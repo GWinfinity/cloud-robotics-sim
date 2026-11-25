@@ -242,6 +242,7 @@ def _objects_table(layout: dict, articulations_meta: dict | None = None) -> dict
         ("Dynamic", "dynamic", "static_"),
         ("Articulation", "articulation", "obj_"),
         ("Fluid", "fluid", ""),
+        ("Garment", "garment", ""),
     ):
         for cat, entries in (layout.get(section) or {}).items():
             for obj in entries:
@@ -407,7 +408,7 @@ def _assert_frozen_nop(config_name: str, spec: dict, objects: dict[str, dict]) -
     """
     from cloud_robotics_sim.runtime.robodojo_judge import RobodojoJudge
 
-    env = _static_env(objects)
+    env = _static_env(objects, config_name)
     judge = RobodojoJudge(
         spec, env.scene_manager.layout_manager, env.robot_manager
     )
@@ -421,16 +422,13 @@ def _assert_frozen_nop(config_name: str, spec: dict, objects: dict[str, dict]) -
 def _generate_spec(config_name: str, upstream_task: str) -> dict:
     instance = _load_instance(config_name)
     layout = instance["layout"]
-    for kind in ("Garment",):
-        if layout.get(kind):
-            raise RobodojoChecksError(f"{config_name}: 含 {kind} 布局——Phase 3 范围")
     objects = _objects_table(layout, _articulation_sections(config_name))
 
     with _UpstreamImports():
         task_cls = _load_task_class(upstream_task)
         inst = task_cls(config=None, app=None)
         rm = inst.reward_manager
-        static_env = _static_env(objects)
+        static_env = _static_env(objects, config_name)
         rm.initialize(static_env)
         rm.reset()
         inst.run_reward()
@@ -567,7 +565,56 @@ def _static_particles(objects: dict[str, dict]):
     return _particles
 
 
-def _static_env(objects: dict[str, dict]):
+def _static_garment_mesh(config_name: str, objects: dict[str, dict]):
+    """Frozen garment mesh provider: the exported OBJ verts at the layout pose.
+
+    The nop assert evaluates the garment predicates against the rest mesh
+    (fold checks fail on the unfolded shirt, keeping nop safe); vertex order
+    is the exported OBJ's, matching the metadata keypoint ids.
+    """
+    import numpy as np
+
+    meta = _world_meta(config_name)
+    obj_by_label = {str(g["inst_name"]): g["obj"] for g in (meta.get("garments") or [])}
+
+    def _load_verts(path_rel: str) -> np.ndarray:
+        verts = []
+        with open(ROOT / path_rel, encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith("v "):
+                    verts.append([float(x) for x in line.split()[1:4]])
+        return np.asarray(verts, dtype=float).reshape(-1, 3)
+
+    cache: dict[str, np.ndarray] = {}
+
+    def _mesh(inst_name: str):
+        entry = objects.get(inst_name)
+        if entry is None or entry["type"] != "garment":
+            raise RobodojoJudgeError(f"unknown garment instance {inst_name!r}")
+        obj_rel = obj_by_label.get(inst_name)
+        if obj_rel is None:
+            raise RobodojoJudgeError(
+                f"garment {inst_name!r} missing from the world meta garments block"
+            )
+        if obj_rel not in cache:
+            cache[obj_rel] = _load_verts(obj_rel)
+        verts = cache[obj_rel]
+        pos, quat = entry["pose"]
+        w, x, y, z = (float(v) for v in quat)
+        rot = np.array(
+            [
+                [1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+                [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+                [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)],
+            ]
+        )
+        transformed = verts @ rot.T + np.asarray(pos, dtype=float)
+        return transformed, verts, np.asarray(pos, dtype=float), np.asarray(quat, dtype=float)
+
+    return _mesh
+
+
+def _static_env(objects: dict[str, dict], config_name: str = ""):
     from cloud_robotics_sim.runtime.robodojo_judge.shim import (
         ShimEnv,
         articulation_link_poses,
@@ -608,6 +655,9 @@ def _static_env(objects: dict[str, dict]):
         joint_pos_fn=lambda idx: rest_by_qpos_index[int(idx)],
         link_pose_fn=lambda body: fk_poses[body],
         particle_fn=_static_particles(objects),
+        garment_mesh_fn=(
+            _static_garment_mesh(config_name, objects) if config_name else None
+        ),
     )
     robots = [
         ShimRobot(f"{side}_arm", f"{side}_{X5_EE_LINK}", X5_GRIPPER_SCALE)

@@ -175,6 +175,23 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                         },
                     }
                 )
+            garments = meta.get("garments") or []
+            for garment in garments:
+                # PBD cloth: same separate-entity pattern as the liquid. The
+                # OBJ keeps the source vertex order (judge keypoint ids).
+                assets.append(
+                    {
+                        "name": f"garment_{garment['label']}",
+                        "shape_type": "deformable",
+                        "mesh_path": garment["obj"],
+                        "position": garment["default_pos"],
+                        "orientation": garment["default_ori"],
+                        "deformable_config": {
+                            "material": "pbd_cloth",
+                            "density": 200.0,
+                        },
+                    }
+                )
             robodojo_block: dict[str, Any] = {
                 "task": meta.get("task", ""),
                 "labels": meta.get("labels", []),
@@ -225,7 +242,7 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                     # Upstream rest_offset 0.002 -> ~3 mm particle spacing;
                     # the judge's scatter radius (0.0065) assumes that scale.
                     {"pbd_options": {"particle_size": 0.003}}
-                    if fluids
+                    if fluids or garments
                     else {}
                 ),
             }

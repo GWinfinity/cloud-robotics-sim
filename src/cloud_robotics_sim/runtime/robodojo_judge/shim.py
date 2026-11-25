@@ -141,6 +141,32 @@ class _FluidStub:
         return (self._positions,)
 
 
+class _GarmentStub:
+    """Garment scene object: live cloth vertices in the source mesh order.
+
+    Mirrors ``garment.py``'s ``sample_mesh_vertices`` the vendored
+    ``is_garment_*`` predicates read: ``(transformed_mesh_points,
+    mesh_points, pos_world, ori_world)`` where the transformed points are
+    world-frame and indexed like the source mesh (the keypoint ``id`` lists
+    in the asset metadata index into them). The provider supplies all four —
+    the static nop env serves the frozen rest mesh at the layout pose; the
+    runtime serves live particle positions mapped back to the source order.
+    """
+
+    def __init__(self, mesh_fn, inst_name: str):
+        self._mesh_fn = mesh_fn
+        self._inst_name = inst_name
+
+    def sample_mesh_vertices(self):
+        transformed, local, pos, ori = self._mesh_fn(self._inst_name)
+        return (
+            np.asarray(transformed, dtype=float).reshape(-1, 3),
+            np.asarray(local, dtype=float).reshape(-1, 3),
+            np.asarray(pos, dtype=float).reshape(3),
+            np.asarray(ori, dtype=float).reshape(4),
+        )
+
+
 class _ArticulationStub:
     """Articulation scene object: live joint state + link poses.
 
@@ -261,12 +287,14 @@ class ShimLayoutManager:
         joint_pos_fn: Callable[[int], float] | None = None,
         link_pose_fn: Callable[[str], tuple[np.ndarray, np.ndarray]] | None = None,
         particle_fn: Callable[[str], tuple] | None = None,
+        garment_mesh_fn: Callable[[str], tuple] | None = None,
     ):
         self._objects = dict(objects)
         self._pose_fn = pose_fn
         self._joint_pos_fn = joint_pos_fn
         self._link_pose_fn = link_pose_fn
         self._particle_fn = particle_fn
+        self._garment_mesh_fn = garment_mesh_fn
         self.instance_type_by_env: list[dict[str, str]] = [
             {o["inst_name"]: o["type"] for o in self._objects.values()}
         ]
@@ -304,6 +332,12 @@ class ShimLayoutManager:
                             f"fluid {inst_name!r} needs a particle provider"
                         )
                     return _FluidStub(self._particle_fn, inst_name)
+                if entry["type"] == "garment":
+                    if self._garment_mesh_fn is None or inst_name is None:
+                        raise RobodojoJudgeError(
+                            f"garment {inst_name!r} needs a mesh provider"
+                        )
+                    return _GarmentStub(self._garment_mesh_fn, inst_name)
                 return _SceneObjectStub()
         return None
 

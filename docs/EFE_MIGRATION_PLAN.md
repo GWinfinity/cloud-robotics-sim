@@ -301,7 +301,19 @@ data/efe/packs/*.manifest.json  # 锚：全文件 sha256 + tar 包 sha256（入�
   需 TetGen 四面体化全部刚性网格，瓶 STL 触发 TetGen split_segment
   内部错误。可行绕行（未实施）：瓶体静态化 + 抓取吸附（2b interact
   的跨 sim grasp-attach 机制推广到策略抓取）——静态瓶持液已实测稳定。
-  Garment（桌平面布料，无动态容器问题）先行。
+  Garment 实施（2026-11-25，2 任务全链路通）：导出器 Garment 布局产索引
+  OBJ（保顶点序——判据 keypoint id 直索引）+ meta garments 块，
+  _PENDING_KINDS 清空；checks objects 表加 garment 条目 + 静态网格供给
+  （冻结 OBJ 顶点@布局位姿）；resolver 产 pbd_cloth deformable 资产条目
+  （density 200，particle_size 0.003 同液体）；shim `_GarmentStub`
+  （sample_mesh_vertices 四元组契约）+ 运行时布料提供者——Genesis 把
+  9665 顶点布料重采样为 36728 重序粒子，关键映射=冻结位姿下原顶点对
+  活体粒子的最近邻匹配（实测 max 2.3mm/40 冲突可接受），每次建判官算
+  一次；pose_fn 对 fluid/garment 走 meta 冻结位姿（无 MJCF body）。
+  fold-clothes×2 spec 提取（54/54 零失败）+ 引擎实测：布料 30 步内
+  沉降到桌面（z max 0.896→0.784）稳定、nop 判 False；引擎冒烟对 3 个
+  pour 任务显式断言「必须以已记录的耦合阻塞签名失败」（非静默跳过——
+  阻塞消失即测试失败提醒移除）。
 - robolab Phase 0（2026-11-25）：T3 第二套件启动，全部输入本地化。53 个
   standard 实例目录镜像入 `data/efe/upstream/tasks/robolab/`（instance.json
   直接携带冻结全状态：机器人 13 关节 + 各物体 root_pose/velocity + bounds，

@@ -133,6 +133,54 @@ def _frozen_particles(shim_objects: dict, pose_fn):
     return _particles
 
 
+def _frozen_garment_mesh(config_path: Path, shim_objects: dict, pose_fn):
+    """Frozen garment mesh provider: exported OBJ verts at the layout pose."""
+    import yaml
+
+    data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    world_cfg = (data.get("task") or {}).get("world") or {}
+    meta = json.loads((REPO_ROOT / world_cfg["meta_path"]).read_text(encoding="utf-8"))
+    obj_by_label = {str(g["inst_name"]): g["obj"] for g in (meta.get("garments") or [])}
+    cache: dict[str, np.ndarray] = {}
+
+    def _load_verts(path_rel: str) -> np.ndarray:
+        verts = []
+        with open(REPO_ROOT / path_rel, encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith("v "):
+                    verts.append([float(x) for x in line.split()[1:4]])
+        return np.asarray(verts, dtype=float).reshape(-1, 3)
+
+    def _mesh(inst_name: str):
+        entry = shim_objects.get(inst_name)
+        if entry is None or entry["type"] != "garment":
+            raise KeyError(f"unknown garment instance {inst_name!r}")
+        obj_rel = obj_by_label.get(inst_name)
+        if obj_rel is None:
+            raise KeyError(f"garment {inst_name!r} missing from world meta garments")
+        if obj_rel not in cache:
+            cache[obj_rel] = _load_verts(obj_rel)
+        verts = cache[obj_rel]
+        pos, quat = pose_fn(inst_name)
+        w, x, y, z = (float(v) for v in quat)
+        rot = np.array(
+            [
+                [1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+                [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+                [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)],
+            ]
+        )
+        transformed = verts @ rot.T + np.asarray(pos, dtype=float)
+        return (
+            transformed,
+            verts,
+            np.asarray(pos, dtype=float),
+            np.asarray(quat, dtype=float),
+        )
+
+    return _mesh
+
+
 def _frozen_pose_provider(config_path: Path, spec: dict):
     """Label -> (pos, quat wxyz) at the frozen start, from pack files only.
 
@@ -169,6 +217,16 @@ def _frozen_pose_provider(config_path: Path, spec: dict):
         )
         for f in (meta.get("fluids") or [])
     }
+    # Garments are separate PBD cloth entities; same frozen-pose source.
+    fluid_poses.update(
+        {
+            str(g["inst_name"]): (
+                np.asarray(g["default_pos"], dtype=float),
+                np.asarray(g["default_ori"], dtype=float),
+            )
+            for g in (meta.get("garments") or [])
+        }
+    )
 
     def _free_pose(label: str, body: str) -> tuple[np.ndarray, np.ndarray]:
         if label in fluid_poses:
@@ -288,6 +346,7 @@ def test_frozen_state_judge_verdict_false() -> None:
                 joint_pos_fn=joint_pos_fn,
                 link_pose_fn=link_pose_fn,
                 particle_fn=_frozen_particles(shim_objects, pose_fn),
+                garment_mesh_fn=_frozen_garment_mesh(path, shim_objects, pose_fn),
             ),
             manager,
         )

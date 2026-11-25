@@ -71,7 +71,7 @@ MASS_CAP = 0.5
 DEFAULT_FRICTION = 0.6
 
 #: Layout sections Phase 1 cannot bake yet.
-_PENDING_KINDS = ("Garment",)
+_PENDING_KINDS: tuple[str, ...] = ()
 
 
 class RobodojoWorldError(Exception):
@@ -414,6 +414,47 @@ def _export_fluid(task_name: str, label: str, cat: str, idx: int, obj: dict) -> 
         "default_ori": [float(v) for v in obj["default_ori"]],
         "particle_system": physics.get("particle_system") or {},
         "particle_material": physics.get("particle_material") or {},
+    }
+
+
+def _export_garment(task_name: str, label: str, cat: str, idx: int, obj: dict) -> dict:
+    """One Garment layout entry -> indexed OBJ + meta block (PBD cloth).
+
+    The cloth is a separate Genesis PBD entity (never baked into the MJCF).
+    The OBJ preserves the source mesh's vertex ORDER — the judge's garment
+    keypoints index into that array, and the runtime maps them onto the live
+    particle set by nearest-neighbour at the frozen spawn pose.
+    """
+    geom = load_object_geometry(_object_usd_path("Garment", cat, idx))
+    meshes = [m for part in geom.parts for m in part.meshes]
+    if not meshes:
+        raise RobodojoWorldError(f"布料资产无网格：Garment/{cat}/{idx:05d}")
+    import numpy as np
+
+    vertices = np.concatenate([np.asarray(m.vertices) for m in meshes])
+    tris = []
+    offset = 0
+    for m in meshes:
+        tris.extend((np.asarray(m.triangles) + offset).tolist())
+        offset += len(m.vertices)
+    MESHDIR.mkdir(parents=True, exist_ok=True)
+    obj_path = MESHDIR / f"{task_name}_garment_{label}.obj"
+    with obj_path.open("w", encoding="utf-8") as fh:
+        for p in vertices:
+            fh.write(f"v {p[0]:.8f} {p[1]:.8f} {p[2]:.8f}\n")
+        for t in tris:
+            fh.write(f"f {int(t[0]) + 1} {int(t[1]) + 1} {int(t[2]) + 1}\n")
+    physics = obj.get("physics") or {}
+    return {
+        "label": label,
+        "inst_name": label,
+        "category": cat,
+        "category_idx": idx,
+        "obj": f"assets/robodojo/assets/{obj_path.name}",
+        "n_vertices": int(len(vertices)),
+        "default_pos": [float(v) for v in obj["default_pos"]],
+        "default_ori": [float(v) for v in obj["default_ori"]],
+        "cloth_physics": physics,
     }
 
 
@@ -992,6 +1033,19 @@ def export_one(task_name: str) -> str:
                 )
             )
 
+    garments_meta: list[dict] = []
+    for cat, objs in (layout.get("Garment") or {}).items():
+        for i, obj in enumerate(objs):
+            label = obj.get("label") or f"{cat}_{i}"
+            while label in used_labels:
+                label = f"{label}_x"
+            used_labels.add(label)
+            garments_meta.append(
+                _export_garment(
+                    task_name, label, cat, int(obj.get("category_idx", 0)), obj
+                )
+            )
+
     OUT.mkdir(parents=True, exist_ok=True)
     header = (
         f"<!-- RoboDojo {task_name}: composed from mirrored assets by "
@@ -1039,6 +1093,7 @@ def export_one(task_name: str) -> str:
         "actuators": actuator_meta,
         "support_arm": support_arm_meta,
         "fluids": fluids_meta,
+        "garments": garments_meta,
         "fidelity": (
             "structural: world composed from mirrored assets (X5A URDF "
             "byte-equivalent to RoboDojo's; object mass/friction from the "

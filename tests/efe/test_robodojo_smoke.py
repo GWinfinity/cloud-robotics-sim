@@ -47,6 +47,18 @@ def test_compiled_tasks_compose_and_nop_fails() -> None:
     tasks = _task_paths()
     assert tasks, "suite lists no tasks"
 
+    # Documented engine blocker (EFE_MIGRATION_PLAN P3): Genesis 1.5.0's
+    # legacy PBD<->dynamic-thin-shell coupling destabilises the pour tasks'
+    # liquid-filled free bottle during the reset stabilisation — the reset
+    # MUST fail with exactly this signature until the static-bottle +
+    # grasp-attach workaround lands. Anything else is a real failure.
+    fluid_blocker_tasks = {
+        "robodojo-pour-by-language-i00.yaml",
+        "robodojo-pour-liquid-into-cup-i00.yaml",
+        "robodojo-pour-liquid-into-cup-random-i00.yaml",
+    }
+    blocker_seen: set[str] = set()
+
     failures = []
     for path in tasks:
         print(f"[smoke] {path.name}", flush=True)
@@ -56,7 +68,16 @@ def test_compiled_tasks_compose_and_nop_fails() -> None:
             base, EfeRobodojoTask
         ), f"{path}: expected EfeRobodojoTask, got {type(base).__name__}"
         try:
-            obs, info = lt.reset_episode(seed=0)
+            try:
+                obs, info = lt.reset_episode(seed=0)
+            except Exception as exc:
+                if (
+                    path.name in fluid_blocker_tasks
+                    and "Invalid constraint forces" in str(exc)
+                ):
+                    blocker_seen.add(path.name)
+                    continue
+                raise
             assert obs is not None, f"{path}: reset returned no observation"
             condition = lt.success_condition
             assert condition is not None, f"{path}: no success condition"
@@ -71,6 +92,12 @@ def test_compiled_tasks_compose_and_nop_fails() -> None:
     assert not failures, (
         f"{len(failures)} task(s) score under the nop policy on the engine: "
         f"{failures}"
+    )
+    assert blocker_seen == fluid_blocker_tasks, (
+        "fluid tasks must hit the documented PBD-coupling blocker exactly "
+        f"(missing: {sorted(fluid_blocker_tasks - blocker_seen)}); a task that "
+        "starts passing here means the engine coupling was fixed — remove it "
+        "from fluid_blocker_tasks"
     )
 
 

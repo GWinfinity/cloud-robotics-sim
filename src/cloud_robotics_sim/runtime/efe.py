@@ -2778,6 +2778,7 @@ class EfeRobodojoTask(EfePandadynTask):
         super().__init__(config, world=world, pandadyn=robodojo)
         self._robodojo = robodojo or {}
         self._judge: RobodojoJudge | None = None
+        self._deformable_poses: dict[str, tuple[np.ndarray, np.ndarray]] | None = None
         self._support_replay: dict | None = None
 
     def _apply_frozen_state(self, scene: Any) -> None:
@@ -2844,6 +2845,106 @@ class EfeRobodojoTask(EfePandadynTask):
 
         return _particles
 
+    def _deformable_spawn_poses(self) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+        """Frozen spawn poses of the fluid/garment entities (from world meta)."""
+        import json
+
+        if self._deformable_poses is None:
+            meta_path = (self._world_cfg or {}).get("meta_path")
+            meta = (
+                json.loads(Path(str(meta_path)).read_text(encoding="utf-8"))
+                if meta_path
+                else {}
+            )
+            poses: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+            for block in ("fluids", "garments"):
+                for entry in meta.get(block) or []:
+                    poses[str(entry["inst_name"])] = (
+                        np.asarray(entry["default_pos"], dtype=float).reshape(3),
+                        np.asarray(entry["default_ori"], dtype=float).reshape(4),
+                    )
+            self._deformable_poses = poses
+        return self._deformable_poses
+
+    def _garment_meshes(self, scene: Any, shim_objects: dict[str, dict]):
+        """Mesh provider for the judge's garment stubs (live PBD cloth reads).
+
+        Genesis resamples the cloth mesh into a larger, reordered particle
+        set, so the source-mesh vertex order the keypoint ids index is
+        recovered once per episode by nearest-neighbour matching the rest
+        mesh (at the frozen spawn pose) against the live particles.
+        """
+        import json
+
+        from scipy.spatial import cKDTree
+
+        entities = getattr(scene, "entities", None) or {}
+        meta_path = (self._world_cfg or {}).get("meta_path")
+        meta = (
+            json.loads(Path(str(meta_path)).read_text(encoding="utf-8"))
+            if meta_path
+            else {}
+        )
+        garments = {str(g["inst_name"]): g for g in (meta.get("garments") or [])}
+        state: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = {}
+
+        def _load_verts(path_rel: str) -> np.ndarray:
+            verts = []
+            with open(_REPO_ROOT / path_rel, encoding="utf-8") as fh:
+                for line in fh:
+                    if line.startswith("v "):
+                        verts.append([float(x) for x in line.split()[1:4]])
+            return np.asarray(verts, dtype=float).reshape(-1, 3)
+
+        def _mesh(inst_name: str):
+            entry = garments.get(inst_name)
+            if entry is None:
+                raise RobodojoJudgeError(
+                    f"garment {inst_name!r} missing from the world meta garments block"
+                )
+            cloth = entities.get(f"garment_{inst_name}")
+            if cloth is None:
+                raise RobodojoJudgeError(
+                    f"garment entity 'garment_{inst_name}' missing from the scene; "
+                    f"available: {sorted(entities)}"
+                )
+            if inst_name not in state:
+                verts = _load_verts(str(entry["obj"]))
+                pos = np.asarray(entry["default_pos"], dtype=float).reshape(3)
+                quat = np.asarray(entry["default_ori"], dtype=float).reshape(4)
+                w, x, y, z = (float(v) for v in quat)
+                rot = np.array(
+                    [
+                        [
+                            1 - 2 * (y * y + z * z),
+                            2 * (x * y - w * z),
+                            2 * (x * z + w * y),
+                        ],
+                        [
+                            2 * (x * y + w * z),
+                            1 - 2 * (x * x + z * z),
+                            2 * (y * z - w * x),
+                        ],
+                        [
+                            2 * (x * z - w * y),
+                            2 * (y * z + w * x),
+                            1 - 2 * (x * x + y * y),
+                        ],
+                    ]
+                )
+                particles = np.asarray(
+                    cloth.get_particle_positions(), dtype=float
+                ).reshape(-1, 3)
+                _, idx = cKDTree(particles).query(verts @ rot.T + pos)
+                state[inst_name] = (verts, idx, pos, quat)
+            verts, idx, pos, quat = state[inst_name]
+            particles = np.asarray(cloth.get_particle_positions(), dtype=float).reshape(
+                -1, 3
+            )
+            return particles[idx], verts, pos, quat
+
+        return _mesh
+
     def _build_judge(self, scene: Any, spec: dict) -> RobodojoJudge:
         world = self._world(scene)
         objects = spec.get("objects") or {}
@@ -2866,6 +2967,16 @@ class EfeRobodojoTask(EfePandadynTask):
             entry = objects.get(inst_name)
             if entry is None:
                 raise RobodojoJudgeError(f"judge spec has no object {inst_name!r}")
+            if entry["type"] in ("fluid", "garment"):
+                # Deformable entities live outside the world MJCF; their pose
+                # is the frozen spawn pose from the world meta.
+                deformable_pose = self._deformable_spawn_poses()
+                if inst_name not in deformable_pose:
+                    raise RobodojoJudgeError(
+                        f"{entry['type']} {inst_name!r} missing from the world "
+                        "meta fluids/garments blocks"
+                    )
+                return deformable_pose[inst_name]
             return self._link_pose(world, entry["body"])
 
         def joint_pos_fn(qpos_index: int) -> float:
@@ -2878,6 +2989,7 @@ class EfeRobodojoTask(EfePandadynTask):
             joint_pos_fn=joint_pos_fn,
             link_pose_fn=lambda body: self._link_pose(world, body),
             particle_fn=self._fluid_particles(scene, shim_objects),
+            garment_mesh_fn=self._garment_meshes(scene, shim_objects),
         )
 
         arms = (spec.get("robot") or {}).get("arms") or []
