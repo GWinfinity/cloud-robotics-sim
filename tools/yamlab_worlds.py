@@ -40,9 +40,37 @@ UPSTREAM = ROOT / "data/efe/upstream/tasks/yamlab"
 OBJECTS = ROOT / "assets/yamlab/objects"
 TEMPLATE = ROOT / "assets/yamlab/arm_template.json"
 WORKSTATION = ROOT / ".efe_stage/yamlab_repo/yamlab/robot/yam/workstation/workstation.usd"
+YAM_ROBOT_CFG = ROOT / ".efe_stage/yamlab-ec0455d/yamlab/configs/robot/yam.yaml"
 OUT = ROOT / "assets/yamlab/worlds"
 MESHDIR = ROOT / "assets/yamlab/assets"
 TASK_TYPE = {"hang_mug_on_tree": "HangMugOnTree", "put_pot_on_cooktop": "PutPotOnCooktop"}
+
+
+def _table_spec() -> dict:
+    """The YAM workstation table block (top-surface pose + corner extents).
+
+    The workstation USD carries only the gantry/walls — the tabletop the task
+    objects rest on is spawned by the Isaac env from ``configs/robot/yam.yaml``
+    (``table:`` block), so the exporter re-emits it here as a static box.
+    Parsed with a line scanner (the export venv has no pyyaml).
+    """
+    import re
+
+    table: dict[str, list[float]] = {}
+    in_table = False
+    for line in YAM_ROBOT_CFG.read_text(encoding="utf-8").splitlines():
+        if re.match(r"^table:\s*$", line):
+            in_table = True
+            continue
+        if in_table:
+            m = re.match(r"^\s+(position|bottom_left|top_right):\s*\[([^\]]+)\]", line)
+            if m:
+                table[m.group(1)] = [float(v) for v in m.group(2).split(",")]
+            elif line and not line.startswith((" ", "#")):
+                break
+    if not all(k in table for k in ("position", "bottom_left", "top_right")):
+        raise ValueError(f"{YAM_ROBOT_CFG}: incomplete table block")
+    return table
 
 
 def _sub(parent, tag, **attrs):
@@ -94,8 +122,6 @@ def _meshes_to_geom(parent, asset_el, meshes, prefix, rgba):
 
 def _emit_arm(parent, asset_el, template, prefix, root_pose, joint_values, qpos_parts, qpos_names):
     """Instantiate one arm: base body at root_pose, then the joint tree."""
-    import numpy as np
-
     pos, quat = root_pose[:3], root_pose[3:7]
     base = _sub(parent, "body", name=f"{prefix}_arm", pos=pos, quat=_quat_wxyz_to_xyzw(quat))
     qvals = list(joint_values)
@@ -156,6 +182,24 @@ def export_one(task_name: str) -> str:
         rel = _write_stl(name, m.vertices, m.triangles)
         _sub(asset, "mesh", name=name, file=rel)
         _sub(static_body, "geom", type="mesh", mesh=name, rgba=[0.72, 0.72, 0.75, 1])
+
+    # Tabletop: the Isaac env spawns it from the robot config's table block
+    # (the workstation USD has no tabletop mesh) — emit it as a static box
+    # with its top at the configured surface height.
+    table = _table_spec()
+    bl, tr = table["bottom_left"], table["top_right"]
+    top_z = float(table["position"][2])
+    thickness = 0.04
+    _sub(
+        static_body,
+        "geom",
+        name="table",
+        type="box",
+        pos=[(bl[0] + tr[0]) / 2.0, (bl[1] + tr[1]) / 2.0, top_z - thickness / 2.0],
+        size=[abs(tr[0] - bl[0]) / 2.0, abs(tr[1] - bl[1]) / 2.0, thickness / 2.0],
+        friction="0.8 0.005 0.0001",
+        rgba=[0.72, 0.72, 0.75, 1],
+    )
 
     # arms (both in the one world entity)
     art = inst["initial_state"]["articulation"]

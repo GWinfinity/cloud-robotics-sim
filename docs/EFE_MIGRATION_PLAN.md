@@ -320,6 +320,24 @@ data/efe/packs/*.manifest.json  # 锚：全文件 sha256 + tar 包 sha256（入�
   `EfeRobolabTask` reset 建判官、step 发布 `robolab_verdict_pass`。
   25 个离线单测（假世界实体）+ 引擎冒烟（banana-in-bowl 传送香蕉入碗
   翻 True、移出翻回 False）。
+- yamlab Phase 2（2026-11-25）：判据桥接落地 + 两处 Phase 1 世界缺陷修复。
+  判据=`runtime/yamlab_judge/`：按上游 manager `update_stage_success`
+  （ARISE-Initiative/yamlab @ ec0455d）标量转写两族分阶段状态机
+  （put_pot_on_cooktop=pick（双手抓+抬 5cm×8 步）→place（XY/Z/直立/
+  释放×30 步）；hang_mug_on_tree=pick（左抓+抬×8）→handover（右抓左放
+  ×30）→hang（树位/高度/释放/Z 稳定锚×30），后段仅在前段锁存后计数）；
+  grasp=上游 Gripper.is_grasping 语义（该臂双指各自净接触力范数≥0.1N，
+  垫带 [0,1] 无附加约束），力读自后端 get_self_contacts。resolver 嵌入
+  `yamlab.judge` 块（stages+success_params 自 meta）；`EfeYamlabTask`
+  reset 建判官、step 发布 `yamlab_verdict_pass`。修复（均引擎实测暴露）：
+  ①工作台 USD 无桌面网格（Isaac 环境由 yam.yaml table 块生成）——导出器
+  补静态桌盒（顶面 0.7517、角点范围同上游），此前物体悬空穿桌下落；
+  ②`tools/yamlab_arm.py` 网格局部化公式把 USD 行约定矩阵当列约定转置
+  使用（p@M.T 且 inv(O)@v.T），深链臂模板网格散架（"手指"跨 55cm）——
+  改为 p@M_mesh@inv(M_owner)（与 USD 原生 Transform 逐点一致），11 个
+  离线单测（假世界实体覆盖两族状态机+grasp 语义）+ 引擎桥接（垫键点
+  世界坐标传送杯子→左抓注册、抬离→释放、pick 的 AND 举升腿不成立故
+  不锁存）。已知缺口：世界暂无执行器（策略动作通路），为下一阶段事项。
 
 **P× — 决策项**
 - MyoSuite：**已决策永久排除**（2026-11-19）。肌肉骨骼本体不属于五类，

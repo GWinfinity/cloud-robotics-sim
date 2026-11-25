@@ -17,13 +17,29 @@ task:
   yamlab:
     task: hang_mug_on_tree
     yamlab_env: HangMugOnTree-v0
-    stages:
+    stages: &id001
     - pick
     - handover
     - hang
     expected_state_sha: 70790879bed91fef
     nq_world: 30
     table_top_z: 0.7517
+    judge:
+      version: 1
+      task: hang_mug_on_tree
+      stages: *id001
+      success_params:
+        table_z: 0.7517
+        mug_height: 0.07673
+        mug_rest_z: 0.79507
+        pick_lift_m: 0.05
+        pick_steps: 8
+        handover_lift_m: 0.05
+        handover_steps: 30
+        hang_xy_tol_m: 0.11404
+        hang_min_z: 0.84007
+        hang_z_stability_m: 0.03
+        hang_steps: 30
 
 assets:
   task_relevant:

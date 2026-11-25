@@ -56,6 +56,10 @@ from cloud_robotics_sim.runtime.robolab_judge import (
     RobolabJudge,
     RobolabWorldState,
 )
+from cloud_robotics_sim.runtime.yamlab_judge import (
+    YamlabJudge,
+    YamlabWorldState,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -2644,9 +2648,11 @@ class EfeYamlabTask(EfePandadynTask):
 
     Same world-entity architecture as :class:`EfePandadynTask` (frozen qpos
     vector with named components, verdict published as
-    ``info['yamlab_verdict_pass']`` — nop-safe); the staged pick/handover/
-    hang (resp. pick/place) predicates with the instance's own
-    ``success_params`` are bridged in Phase 2.
+    ``info['yamlab_verdict_pass']`` — nop-safe). The ``yamlab`` block carries
+    the Phase 2 ``judge`` spec — the task's staged success check (YAMLab
+    manager ``update_stage_success`` with the instance's ``success_params``)
+    evaluated each step by :class:`~.yamlab_judge.YamlabJudge` over the live
+    world entity.
     """
 
     _VERDICT_KEY = "yamlab_verdict_pass"
@@ -2659,17 +2665,41 @@ class EfeYamlabTask(EfePandadynTask):
     ):
         super().__init__(config, world=world, pandadyn=yamlab)
         self._yamlab = yamlab or {}
+        self._judge: YamlabJudge | None = None
+        self._yamlab_meta: dict | None = None
 
     def reset(self, scene: Any, robot: Any, seed: int) -> dict:
         info = super().reset(scene, robot, seed)
         info.pop("pandadyn_verdict_pass", None)
         info[self._VERDICT_KEY] = False
+        self._judge = None
+        spec = self._yamlab.get("judge")
+        if spec:
+            # A spec that cannot build is a data/code defect, not an optional
+            # dependency — fail loudly rather than judge nothing all episode.
+            world = self._world(scene)
+            state = YamlabWorldState(world, self._world_meta(scene))
+            self._judge = YamlabJudge(spec, state)
         return info
+
+    def _world_meta(self, scene: Any) -> dict:
+        """The world pack's meta.json (qpos table + success params)."""
+        if self._yamlab_meta is None:
+            import json
+
+            meta_path = (self._world_cfg or {}).get("meta_path")
+            if not meta_path:
+                raise KeyError("efe_yamlab world.meta_path missing")
+            self._yamlab_meta = json.loads(
+                Path(str(meta_path)).read_text(encoding="utf-8")
+            )
+        return self._yamlab_meta
 
     def step(self, scene: Any, robot: Any, action: np.ndarray):
         reward, terminated, truncated, info = super().step(scene, robot, action)
         info.pop("pandadyn_verdict_pass", None)
-        info[self._VERDICT_KEY] = False
+        passed = bool(self._judge.evaluate()) if self._judge is not None else False
+        info[self._VERDICT_KEY] = passed
         return reward, terminated, truncated, info
 
 

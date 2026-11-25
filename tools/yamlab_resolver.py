@@ -34,7 +34,13 @@ Reason = YamlabBindingError
 
 
 def _instance(task_name: str) -> dict[str, Any]:
-    path = UPSTREAM_TASKS / f"{task_name}-standard" / "environment" / "sim" / "instance.json"
+    path = (
+        UPSTREAM_TASKS
+        / f"{task_name}-standard"
+        / "environment"
+        / "sim"
+        / "instance.json"
+    )
     if not path.is_file():
         raise Reason("EFE instance.json 缺失（先镜像上游任务目录）")
     return json.loads(path.read_text(encoding="utf-8"))
@@ -61,6 +67,8 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                 )
             if not meta.get("qpos_names"):
                 raise Reason("meta 缺 qpos_names（导出失败？）")
+            if not meta.get("success_params"):
+                raise Reason("meta 缺 success_params（重跑 tools/yamlab_worlds.py）")
             world_rel = f"assets/yamlab/worlds/{name}.xml"
             tasks[name] = {
                 "family": meta.get("task") or entry.get("family", ""),
@@ -91,6 +99,15 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                     "expected_state_sha": meta.get("expected_state_sha", ""),
                     "nq_world": meta.get("nq_world", 0),
                     "table_top_z": meta.get("table_top_z", 0.0),
+                    # Phase 2 判据：YAMLab 分阶段成功检查（manager
+                    # update_stage_success 转写），运行时由
+                    # runtime/yamlab_judge 对照活体世界逐步评估。
+                    "judge": {
+                        "version": 1,
+                        "task": meta.get("task", ""),
+                        "stages": meta.get("stages", []),
+                        "success_params": meta.get("success_params") or {},
+                    },
                 },
                 "success": {"type": "yamlab_verdict"},
                 "max_episode_steps": 1000,

@@ -169,8 +169,14 @@ def extract():
         xf = UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(
             Usd.TimeCode.Default()
         )
-        verts_w = np.c_[pts, np.ones(len(pts))] @ np.asarray(xf).T
-        local = np.linalg.inv(body_frame(owner)) @ verts_w.T
+        # USD matrices are row-vector convention (v_world = v_local @ M), so
+        # mesh-local -> owner-local is p @ M_mesh @ inv(M_owner) — transposing
+        # here scatters parts across the arm (the 55 cm "finger" bug).
+        local = (
+            np.c_[pts, np.ones(len(pts))]
+            @ np.asarray(xf)
+            @ np.linalg.inv(body_frame(owner))
+        )
         counts = np.asarray(mesh.GetFaceVertexCountsAttr().Get(), dtype=np.int64)
         indices = np.asarray(mesh.GetFaceVertexIndicesAttr().Get(), dtype=np.int64)
         tris = []
@@ -184,7 +190,7 @@ def extract():
             {
                 "name": f"{prim.GetName()}_{len(tris)}",
                 "collider": "/colliders/" in path,
-                "vertices": local[:3].T.tolist(),
+                "vertices": local[:, :3].tolist(),
                 "triangles": [[int(i) for i in t] for t in tris],
             }
         )
