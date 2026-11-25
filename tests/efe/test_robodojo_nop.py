@@ -107,8 +107,10 @@ def _frozen_pose_provider(config_path: Path, spec: dict):
     """Label -> (pos, quat wxyz) at the frozen start, from pack files only.
 
     Free bodies (``obj_<label>``) read their ``<label>.pos.*``/``<label>.quat.*``
-    slice of the frozen qpos vector; welded ``static_<label>`` bodies read
-    their ``pos``/``quat`` attributes from the world MJCF.
+    slice of the frozen qpos vector; welded bodies (``static_<label>``,
+    anchored articulation roots) read their ``pos``/``quat`` attributes from
+    the world MJCF. Articulation link poses come from offline FK at the
+    exported joint rest values.
     """
     import xml.etree.ElementTree as ET
 
@@ -124,29 +126,54 @@ def _frozen_pose_provider(config_path: Path, spec: dict):
     static_poses: dict[str, tuple[np.ndarray, np.ndarray]] = {}
     for body in tree.getroot().iter("body"):
         name = body.get("name") or ""
-        if not name.startswith("static_"):
-            continue
         pos = [float(v) for v in (body.get("pos") or "0 0 0").split()]
         quat = [float(v) for v in (body.get("quat") or "1 0 0 0").split()]
         static_poses[name] = (np.asarray(pos), np.asarray(quat))
 
-    def _free_pose(label: str) -> tuple[np.ndarray, np.ndarray]:
+    def _free_pose(label: str, body: str) -> tuple[np.ndarray, np.ndarray]:
         try:
             pos = [qpos[names.index(f"{label}.pos.{a}")] for a in "xyz"]
             quat = [qpos[names.index(f"{label}.quat.{a}")] for a in "wxyz"]
-        except ValueError as exc:
+            return np.asarray(pos, dtype=float), np.asarray(quat, dtype=float)
+        except ValueError:
+            if body in static_poses:
+                return static_poses[body]
             raise AssertionError(
                 f"{config_path.name}: {label} 既非自由体也非静态体"
-            ) from exc
-        return np.asarray(pos, dtype=float), np.asarray(quat, dtype=float)
+            ) from None
 
     def pose_fn(inst_name: str) -> tuple[np.ndarray, np.ndarray]:
         body = (spec.get("objects") or {})[inst_name]["body"]
-        if body in static_poses:
-            return static_poses[body]
-        return _free_pose(inst_name)
+        return _free_pose(inst_name, body)
 
-    return pose_fn, qpos
+    def joint_pos_fn(qpos_index: int) -> float:
+        return float(qpos[int(qpos_index)])
+
+    # Articulation child links: world poses via offline FK at rest qpos (the
+    # MJCF XML stores nested bodies in the parent frame, not world).
+    from cloud_robotics_sim.runtime.robodojo_judge.shim import (
+        articulation_link_poses,
+    )
+
+    fk_poses: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+    for label, entry in (spec.get("objects") or {}).items():
+        if entry.get("type") != "articulation":
+            continue
+        fk_poses.update(
+            articulation_link_poses(
+                pose_fn(label),
+                entry["root_part"],
+                entry["joints"],
+                root_body=entry["body"],
+            )
+        )
+
+    def link_pose_fn(body: str) -> tuple[np.ndarray, np.ndarray]:
+        if body in fk_poses:
+            return fk_poses[body]
+        return static_poses[body]
+
+    return pose_fn, qpos, joint_pos_fn, link_pose_fn
 
 
 def test_frozen_state_judge_verdict_false() -> None:
@@ -177,13 +204,18 @@ def test_frozen_state_judge_verdict_false() -> None:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
         spec = ((data.get("task") or {}).get("robodojo") or {}).get("judge")
         assert spec, f"{path.name}: robodojo.judge block missing"
-        pose_fn, qpos = _frozen_pose_provider(path, spec)
+        pose_fn, qpos, joint_pos_fn, link_pose_fn = _frozen_pose_provider(path, spec)
         shim_objects = {
             label: {
                 "inst_name": entry["inst_name"],
                 "type": entry["type"],
                 "metadata": entry.get("metadata") or {},
                 "record": {"inst_name": entry["inst_name"], "label": label},
+                **(
+                    {"joints": entry["joints"], "links": entry["links"]}
+                    if entry["type"] == "articulation"
+                    else {}
+                ),
             }
             for label, entry in (spec.get("objects") or {}).items()
         }
@@ -206,7 +238,16 @@ def test_frozen_state_judge_verdict_false() -> None:
                 else qpos[np.asarray(gripper_idx[arm], dtype=int)]
             ),
         )
-        judge = RobodojoJudge(spec, ShimLayoutManager(shim_objects, pose_fn), manager)
+        judge = RobodojoJudge(
+            spec,
+            ShimLayoutManager(
+                shim_objects,
+                pose_fn,
+                joint_pos_fn=joint_pos_fn,
+                link_pose_fn=link_pose_fn,
+            ),
+            manager,
+        )
         judge.start_episode()
         if judge.step() is not False:
             failures.append(path.name)

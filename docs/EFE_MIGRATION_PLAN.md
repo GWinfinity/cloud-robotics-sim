@@ -259,6 +259,23 @@ data/efe/packs/*.manifest.json  # 锚：全文件 sha256 + tar 包 sha256（入�
   抬物→查询锁死失败、nop→False）。interact 任务的支撑臂演示回放未移植
   （虚拟原点臂，判据语义=支撑臂从未移动）；生成期+离线 nop 门+引擎冒烟
   三层均断言冻结初始态判据为 False。
+- RoboDojo Phase 2b（2026-11-25）：49/54 任务（+Dynamic 2 / Articulation 7），
+  臂 PD 保持与 interact 支撑臂回放落地。Dynamic（传送带）= mass-0 静态
+  运动学盒（上游 dynamic.py 仅 apply_saved_pose）；Articulation = USD 关节
+  树→嵌套 MJCF（hinge/slide/限位/质量按网格体积分摊），DriveAPI→
+  `<position>` 执行器（弹簧按钮引擎实测按下回弹至限位，同 reset_drive），
+  关节谓词 shim（get_joint_info/base_link 功能点）+ 离线 FK；臂 PD 保持 =
+  gravcomp + 16 执行器（kp4400/2300 同上游 ImplicitActuator），运行时
+  reset 钉 ctrl（引擎实测 ee 零漂移），夹爪冻结值修正 0.044（上游 init）；
+  interact = Franka 支撑臂烘焙（dual_x5_and_franka_competition 配置）+
+  演示回放（固定轨迹 10 条目/策略步 = collect_interval；tic_tac_toe 反应式
+  对手逐字移植 check_chessboard_state + 种子化选格 + 36 段轨迹）+ 跨 sim
+  grasp-attach（夹爪闭合沿吸附最近刚体到 ee 坐标系、张开释放——上游靠同
+  sim 复现，跨 sim 开环抓取不重建接触）。引擎实测：imitate 支撑臂按轨迹
+  运动且 5/5 aim 抓取、4/5 放置入篮（首个抓取受臂初期跟踪未收敛影响）；
+  make_kong 的推牌为纯接触式，跨 sim 部分复现。Garment 2 / Fluid 3 留
+  Phase 3（需 Genesis 原生 cloth/MPM 实体路径与冻结粒子态再生，非 MJCF
+  可承载）。
 
 **P× — 决策项**
 - MyoSuite：**已决策永久排除**（2026-11-19）。肌肉骨骼本体不属于五类，

@@ -147,6 +147,19 @@ class RobodojoJudge:
                 [deserialize_check_item(item, fp) for item in query["checks"]],
                 int(query["aim"]),
             )
+        for trigger in self._spec.get("trigger_checks") or []:
+            self._rm.trigger_check(
+                [deserialize_check_item(item, fp) for item in trigger["condition"]],
+                [deserialize_check_item(item, fp) for item in trigger["checks"]],
+                trigger_mode=trigger["mode"],
+            )
+        for trigger in self._spec.get("trigger_queries") or []:
+            self._rm.trigger_query(
+                [deserialize_check_item(item, fp) for item in trigger["condition"]],
+                [deserialize_check_item(item, fp) for item in trigger["checks"]],
+                int(trigger["aim"]),
+                trigger_mode=trigger["mode"],
+            )
 
     def start_episode(self) -> None:
         """Capture the initial state baseline (upstream ``init_state``)."""

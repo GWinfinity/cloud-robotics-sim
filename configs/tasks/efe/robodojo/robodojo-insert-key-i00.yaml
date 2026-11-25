@@ -74,6 +74,8 @@ task:
             functional_point_B_type: passive
             project_plane: null
       queries: []
+      trigger_checks: []
+      trigger_queries: []
       objects:
         key:
           inst_name: key
@@ -206,6 +208,40 @@ task:
           gripper_scale:
           - -0.01
           - 0.044
+    actuator_dof_indices:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    actuator_ctrl:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.044
+    - 0.044
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.044
+    - 0.044
 
 assets:
   task_relevant:

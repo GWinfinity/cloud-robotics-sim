@@ -62,6 +62,9 @@ class ObjectJoint:
     axis: np.ndarray
     lower: float
     upper: float
+    drive_kp: float = 0.0  # UsdPhysics.DriveAPI stiffness (0 = no position drive)
+    drive_kd: float = 0.0  # DriveAPI damping
+    drive_target: float = 0.0  # DriveAPI target position
 
 
 @dataclass
@@ -70,6 +73,7 @@ class ObjectGeometry:
 
     parts: list[ObjectPart] = field(default_factory=list)
     joints: list[ObjectJoint] = field(default_factory=list)
+    anchored: bool = False  # a fixed joint ties the root part to the world
 
     @property
     def size(self) -> np.ndarray:
@@ -143,6 +147,10 @@ def load_object_geometry(path: str | Path) -> ObjectGeometry:
         body0 = joint.GetBody0Rel().GetTargets()
         body1 = joint.GetBody1Rel().GetTargets()
         if not body0 or not body1:
+            # A fixed joint with no body0 anchors the root part to the world
+            # (the URDF->USD fixed-base pattern); record it, skip the joint.
+            if body1 and prim.IsA(UsdPhysics.FixedJoint):
+                geom.anchored = True
             continue
         jtype = "fixed"
         if prim.IsA(UsdPhysics.PrismaticJoint):
@@ -185,6 +193,15 @@ def load_object_geometry(path: str | Path) -> ObjectGeometry:
                 return np.array([1.0, 0.0, 0.0, 0.0])
             return np.array([q.GetReal(), *q.GetImaginary()], dtype=np.float64)
 
+        drive_kp = drive_kd = drive_target = 0.0
+        for drive_type in ("linear", "angular"):
+            if prim.HasAPI(UsdPhysics.DriveAPI, drive_type):
+                drive = UsdPhysics.DriveAPI.Get(prim, drive_type)
+                drive_kp = float(drive.GetStiffnessAttr().Get() or 0.0)
+                drive_kd = float(drive.GetDampingAttr().Get() or 0.0)
+                drive_target = float(drive.GetTargetPositionAttr().Get() or 0.0)
+                break
+
         geom.joints.append(
             ObjectJoint(
                 name=prim.GetName(),
@@ -198,6 +215,9 @@ def load_object_geometry(path: str | Path) -> ObjectGeometry:
                 axis=np.asarray(axis, dtype=np.float64),
                 lower=lower,
                 upper=upper,
+                drive_kp=drive_kp,
+                drive_kd=drive_kd,
+                drive_target=drive_target,
             )
         )
 

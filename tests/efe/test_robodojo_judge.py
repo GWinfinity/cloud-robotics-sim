@@ -386,3 +386,179 @@ class TestTaskFallback:
         assert info["robodojo_verdict_pass"] is False
         _, _, _, info = task.step(_Scene(), None, np.zeros(14))
         assert info["robodojo_verdict_pass"] is False
+
+
+class TestArticulation:
+    """Joint predicates, base_link functional points and static FK."""
+
+    _JOINTS = {
+        "button_joint": {
+            "qpos_index": 3,
+            "type": "prismatic",
+            "lower": -0.005,
+            "upper": 0.005,
+            "rest": 0.005,
+            "parent": "E_body",
+            "part": "E_button",
+            "body": "obj_btn__E_button",
+            "body_pos": [0.0, 0.0, 0.03],
+            "body_quat": [1.0, 0.0, 0.0, 0.0],
+            "axis": [0.0, 0.0, 1.0],
+        }
+    }
+
+    def _world(self, qpos_val: float, metadata: dict | None = None):
+        from cloud_robotics_sim.runtime.robodojo_judge.shim import (
+            articulation_link_poses,
+        )
+
+        state = {"q": qpos_val}
+        entry = {
+            "inst_name": "btn",
+            "type": "articulation",
+            "metadata": metadata or {},
+            "record": {"inst_name": "btn", "label": "btn"},
+            "joints": self._JOINTS,
+            "links": {"E_body": "obj_btn", "E_button": "obj_btn__E_button"},
+        }
+        root = (np.array([0.0, 0.0, 0.765]), np.array([1.0, 0.0, 0.0, 0.0]))
+
+        def link_pose(body):
+            poses = articulation_link_poses(
+                root,
+                "E_body",
+                self._JOINTS,
+                {"button_joint": state["q"]},
+                root_body="obj_btn",
+            )
+            return poses[body]
+
+        layout = ShimLayoutManager(
+            {"btn": entry},
+            lambda inst: root,
+            joint_pos_fn=lambda idx: state["q"],
+            link_pose_fn=link_pose,
+        )
+        robots = [virtual_support_arm()]
+        manager = ShimRobotManager(
+            robots,
+            lambda arm: np.array([0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]),
+            lambda arm: np.zeros(2),
+        )
+        return state, layout, manager
+
+    def test_joint_ratio_predicates_track_qpos(self) -> None:
+        metadata = {
+            "passive": {"functional": {"press": {"parent_joint": "button_joint"}}}
+        }
+        state, layout, manager = self._world(0.005, metadata)
+        spec = _spec(
+            [
+                [
+                    {
+                        "func": "is_joint_position_below_ratio",
+                        "args": {"label": "btn", "percentage": 0.3, "tag": "press"},
+                    }
+                ]
+            ]
+        )
+        spec["objects"] = {
+            "btn": {
+                "inst_name": "btn",
+                "type": "articulation",
+                "metadata": metadata,
+                "joints": self._JOINTS,
+                "links": {"E_body": "obj_btn", "E_button": "obj_btn__E_button"},
+            }
+        }
+        judge = RobodojoJudge(spec, layout, manager)
+        judge.start_episode()
+        assert judge.step() is False  # ratio 1.0 (out) — not below 0.3
+        state["q"] = -0.004  # pressed: ratio ( −0.004+0.005 ) / 0.01 = 0.1
+        assert judge.step() is True
+
+    def test_base_link_functional_point_follows_joint(self) -> None:
+        state, layout, manager = self._world(0.005)
+        points = layout.get_functional_points(
+            tag="press",
+            type="passive",
+            config={
+                "passive": {
+                    "functional": {
+                        "press": {
+                            "base_link": "E_button",
+                            "frame": [[0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]],
+                        }
+                    }
+                }
+            },
+            obj_name="btn",
+            env_idx=0,
+        )
+        assert points[0][2] == pytest.approx(0.765 + 0.03 + 0.005)
+        state["q"] = -0.005
+        points = layout.get_functional_points(
+            tag="press",
+            type="passive",
+            config={
+                "passive": {
+                    "functional": {
+                        "press": {
+                            "base_link": "E_button",
+                            "frame": [[0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]],
+                        }
+                    }
+                }
+            },
+            obj_name="btn",
+            env_idx=0,
+        )
+        assert points[0][2] == pytest.approx(0.765 + 0.03 - 0.005)
+
+
+class TestTriggerChecks:
+    """trigger_check/trigger_query registration and rising-edge gating.
+
+    Upstream tasks register triggers with ``trigger_mode="rising_edge"``
+    (fold_clothes/pour_by_language): the condition's False->True transition
+    arms the checks for that step; "level" would fire every step.
+    """
+
+    def test_trigger_check_gated_by_rising_edge(self) -> None:
+        world = _StaticWorld(_CUBE_POSES)
+        spec = _spec(
+            [[_not_lift("cube0")]],
+        )
+        spec["trigger_checks"] = [
+            {
+                "condition": [_lift("cube0")],
+                "checks": [_lift("cube1")],
+                "mode": "rising_edge",
+            }
+        ]
+        judge = world.build_judge(spec)
+        judge.start_episode()
+        world.set_pos("cube1", [0.05, 0.0, 0.05])
+        assert judge.step() is False  # no edge yet: trigger stays pending
+        world.set_pos("cube0", [0.0, 0.0, 0.05])  # condition rising edge
+        assert judge.step() is True  # edge fires, check holds -> popped
+
+    def test_trigger_query_counts_on_edge_only(self) -> None:
+        world = _StaticWorld(_CUBE_POSES)
+        spec = _spec([[_not_lift("cube0")]])
+        spec["trigger_queries"] = [
+            {
+                "condition": [_lift("cube1")],
+                "checks": [_lift("cube0")],
+                "mode": "rising_edge",
+                "aim": 0,
+            }
+        ]
+        judge = world.build_judge(spec)
+        judge.start_episode()
+        assert judge.step() is True  # nothing triggered, stage holds
+        # Edge step with the check passing: count 1 > aim 0 -> latched fail.
+        world.set_pos("cube1", [0.05, 0.0, 0.05])
+        world.set_pos("cube0", [0.0, 0.0, 0.05])
+        assert judge.step() is False
+        assert judge.env_failed is True

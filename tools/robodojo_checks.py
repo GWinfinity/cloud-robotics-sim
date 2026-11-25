@@ -223,17 +223,24 @@ def _slim_metadata(metadata: dict, cat: str, idx: int) -> dict:
     return slim
 
 
-def _objects_table(layout: dict) -> dict[str, dict]:
+def _objects_table(layout: dict, articulations_meta: dict | None = None) -> dict[str, dict]:
     """Label -> {inst_name/type/body/metadata/record} for Rigid + Geometry.
 
     Mirrors upstream ``load_saved_layout``: asset metadata.json overlaid with
     ``model_name``/``model_id`` from the layout entry; clutter entries carry
     no label and are skipped (task-irrelevant, unaddressable by predicates).
+    Dynamic entries (conveyor) are kinematic props — included so predicates
+    could address them, though ``init_state`` never tracks them upstream.
+    Articulation entries merge the world pack's joint/link tables (exported
+    from the asset USD by ``tools/robodojo_worlds.py``).
     """
+    articulations_meta = articulations_meta or {}
     objects: dict[str, dict] = {}
     for section, type_name, body_prefix in (
         ("Rigid", "rigid", "obj_"),
         ("Geometry", "geometry", "static_"),
+        ("Dynamic", "dynamic", "static_"),
+        ("Articulation", "articulation", "obj_"),
     ):
         for cat, entries in (layout.get(section) or {}).items():
             for obj in entries:
@@ -244,7 +251,7 @@ def _objects_table(layout: dict) -> dict[str, dict]:
                     raise RobodojoChecksError(f"标签重复：{label}")
                 idx = int(obj.get("category_idx", 0))
                 metadata = _slim_metadata(_asset_metadata(section, cat, idx), cat, idx)
-                objects[label] = {
+                entry = {
                     "inst_name": label,
                     "type": type_name,
                     "body": f"{body_prefix}{label}",
@@ -255,30 +262,39 @@ def _objects_table(layout: dict) -> dict[str, dict]:
                         [float(v) for v in obj["default_ori"]],
                     ],
                 }
+                if type_name == "articulation":
+                    art = articulations_meta.get(label)
+                    if art is None:
+                        raise RobodojoChecksError(
+                            f"{label}: 世界包 meta 缺 articulations 块"
+                            "（先重跑 tools/robodojo_worlds.py）"
+                        )
+                    entry["body"] = art["root_body"]
+                    entry["root_part"] = art["root_part"]
+                    entry["joints"] = art["joints"]
+                    entry["links"] = art["links"]
+                objects[label] = entry
     return objects
 
 
-def _static_pose_fn(objects: dict[str, dict]):
-    def _pose(inst_name: str):
-        entry = objects.get(inst_name)
-        if entry is None:
-            raise RobodojoJudgeError(f"unknown instance {inst_name!r}")
-        pos, quat = entry["pose"]
-        import numpy as np
-
-        return np.asarray(pos, dtype=float), np.asarray(quat, dtype=float)
-
-    return _pose
-
-
-def _robot_section(config_name: str) -> dict:
-    """Gripper DOF indices from the exported world's qpos_names + X5 consts."""
+def _world_meta(config_name: str) -> dict:
     meta_path = WORLDS / f"{config_name}.meta.json"
     if not meta_path.is_file():
         raise RobodojoChecksError(
             f"世界包缺失：{meta_path.name}（先跑 tools/robodojo_worlds.py --all）"
         )
-    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    return json.loads(meta_path.read_text(encoding="utf-8"))
+
+
+def _robot_section(config_name: str) -> dict:
+    """Gripper DOF indices from the exported world's qpos_names + X5 consts.
+
+    Interact tasks (imitate/make_kong/tic_tac_toe) additionally carry the
+    baked Franka support arm (meta ``support_arm``): its ee link and finger
+    DOF indices let the judge read the real demonstration arm instead of the
+    virtual origin-pinned one.
+    """
+    meta = _world_meta(config_name)
     qpos_names = meta.get("qpos_names") or []
     arms = []
     for side in ARM_SIDES:
@@ -296,7 +312,62 @@ def _robot_section(config_name: str) -> dict:
                 "gripper_scale": list(X5_GRIPPER_SCALE),
             }
         )
-    return {"arms": arms}
+    section: dict[str, Any] = {"arms": arms}
+    support = meta.get("support_arm")
+    if support:
+        finger_idx = []
+        for joint in support["gripper_joints"]:
+            name = f"support/{joint}"
+            if name not in qpos_names:
+                raise RobodojoChecksError(f"{config_name} 世界 qpos 缺 {name}")
+            finger_idx.append(qpos_names.index(name))
+        arm_joint_idx = [
+            qpos_names.index(f"support/panda_joint{i}") for i in range(1, 8)
+        ]
+        section["support_arm"] = {
+            "arm_name": support["arm_name"],
+            "ee_link": support["ee_link"],
+            "gripper_qpos_indices": finger_idx,
+            "gripper_scale": support["gripper_scale"],
+            # All 9 DOFs (7 arm + 2 finger) in pkl joint order, for the
+            # runtime demonstration replay's position control.
+            "qpos_indices": arm_joint_idx + finger_idx,
+        }
+    return section
+
+
+def _articulation_sections(config_name: str) -> dict[str, dict]:
+    """Per-label joint tables with world-qpos indices (from the pack meta)."""
+    meta = _world_meta(config_name)
+    qpos_names = meta.get("qpos_names") or []
+    out: dict[str, dict] = {}
+    for label, art in (meta.get("articulations") or {}).items():
+        joints = {}
+        for name, joint in (art.get("joints") or {}).items():
+            qpos_name = joint["qpos_name"]
+            if qpos_name not in qpos_names:
+                raise RobodojoChecksError(f"{config_name} 世界 qpos 缺 {qpos_name}")
+            joints[name] = {
+                "qpos_index": qpos_names.index(qpos_name),
+                "type": joint["type"],
+                "lower": joint["lower"],
+                "upper": joint["upper"],
+                "rest": joint["rest"],
+                "parent": joint["parent"],
+                "part": joint["part"],
+                "body": joint["body"],
+                "body_pos": joint["body_pos"],
+                "body_quat": joint["body_quat"],
+                "axis": joint["axis"],
+            }
+        out[label] = {
+            "root_body": art["root_body"],
+            "root_part": art["root_part"],
+            "anchored": art["anchored"],
+            "joints": joints,
+            "links": art["links"],
+        }
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -349,10 +420,10 @@ def _assert_frozen_nop(config_name: str, spec: dict, objects: dict[str, dict]) -
 def _generate_spec(config_name: str, upstream_task: str) -> dict:
     instance = _load_instance(config_name)
     layout = instance["layout"]
-    for kind in ("Articulation", "Garment", "Fluid", "Dynamic"):
+    for kind in ("Garment", "Fluid"):
         if layout.get(kind):
-            raise RobodojoChecksError(f"{config_name}: 含 {kind} 布局——非 Phase 2a 范围")
-    objects = _objects_table(layout)
+            raise RobodojoChecksError(f"{config_name}: 含 {kind} 布局——Phase 3 范围")
+    objects = _objects_table(layout, _articulation_sections(config_name))
 
     with _UpstreamImports():
         task_cls = _load_task_class(upstream_task)
@@ -365,15 +436,13 @@ def _generate_spec(config_name: str, upstream_task: str) -> dict:
 
     for name, lst in (
         ("final_check_list", rm.final_check_list),
-        ("trigger_check_list", rm.trigger_check_list),
-        ("trigger_query_list", rm.trigger_query_list),
-        ("score_list", rm.score_list),
-        ("final_score_list", rm.final_score_list),
     ):
         if lst and lst[0]:
             raise RobodojoChecksError(
                 f"{config_name}: run_reward 注册了 {name}——序列化暂不支持"
             )
+    # score/final_score/trigger_score 是过程分（get_score），与 verdict 无关，
+    # 不序列化（上游 get_reward 不读它们）。
 
     stages = [
         [serialize_check_item(item) for item in stage] for stage in rm.check_list[0]
@@ -385,6 +454,23 @@ def _generate_spec(config_name: str, upstream_task: str) -> dict:
         }
         for checks, aim, _count in rm.query_list[0]
     ]
+    trigger_checks = [
+        {
+            "condition": [serialize_check_item(item) for item in condition],
+            "checks": [serialize_check_item(item) for item in checks],
+            "mode": str(mode),
+        }
+        for condition, checks, mode, _pre in rm.trigger_check_list[0]
+    ]
+    trigger_queries = [
+        {
+            "condition": [serialize_check_item(item) for item in condition],
+            "checks": [serialize_check_item(item) for item in checks],
+            "mode": str(mode),
+            "aim": int(aim),
+        }
+        for condition, checks, mode, _pre, aim, _count in rm.trigger_query_list[0]
+    ]
     spec = {
         "version": SPEC_VERSION,
         "task": upstream_task,
@@ -393,30 +479,100 @@ def _generate_spec(config_name: str, upstream_task: str) -> dict:
         "layout_sha256": instance.get("layout_sha256"),
         "stages": stages,
         "queries": queries,
+        "trigger_checks": trigger_checks,
+        "trigger_queries": trigger_queries,
         "objects": {
             label: {
                 "inst_name": entry["inst_name"],
                 "type": entry["type"],
                 "body": entry["body"],
                 "metadata": entry["metadata"],
+                **(
+                    {
+                        "root_part": entry["root_part"],
+                        "joints": entry["joints"],
+                        "links": entry["links"],
+                    }
+                    if entry["type"] == "articulation"
+                    else {}
+                ),
             }
             for label, entry in objects.items()
         },
         "robot": _robot_section(config_name),
     }
+    support = _support_section(upstream_task, inst)
+    if support is not None:
+        spec["support"] = support
     _assert_frozen_nop(config_name, spec, objects)
     return spec
+
+
+def _support_section(upstream_task: str, inst: Any) -> dict | None:
+    """Demonstration-replay block for the interact tasks.
+
+    imitate/make_kong replay a FIXED recorded trajectory (the pkl the
+    verbatim ``run_reward`` execution itself loaded — make_kong's push_idx
+    comes from the seeded RNG in ``process_execution_order``); the runtime
+    advances ``rate`` pkl entries per policy step (upstream
+    ``collect_interval`` = 1/(0.004*25) = 10). play_tic_tac_toe's support arm
+    is a REACTIVE opponent (it answers the policy's moves) — not an
+    open-loop replay; left for the interact pipeline follow-up.
+    """
+    if upstream_task == "imitate_sorting_sequence":
+        return {
+            "traj": "Traj/RoboDojo/imitate_sorting_sequence/0/0.pkl",
+            "rate": 10,
+        }
+    if upstream_task == "make_kong":
+        push_idx = int(inst.push_idx[0])
+        return {"traj": f"Traj/RoboDojo/make_kong/{push_idx}.pkl", "rate": 10}
+    if upstream_task == "play_tic_tac_toe":
+        return {"reactive": True, "rate": 10}
+    return None
 
 
 def _static_env(objects: dict[str, dict]):
     from cloud_robotics_sim.runtime.robodojo_judge.shim import (
         ShimEnv,
+        articulation_link_poses,
         virtual_support_arm,
     )
 
-    layout_manager = ShimLayoutManager(objects, _static_pose_fn(objects))
     import numpy as np
 
+    def _pose(inst_name: str):
+        entry = objects.get(inst_name)
+        if entry is None:
+            raise RobodojoJudgeError(f"unknown instance {inst_name!r}")
+        pos, quat = entry["pose"]
+        return np.asarray(pos, dtype=float), np.asarray(quat, dtype=float)
+
+    # Articulation statics: joint positions at their exported rest values and
+    # link poses from offline FK (the frozen-nop assert evaluates base_link
+    # functional points against these).
+    rest_by_qpos_index: dict[int, float] = {}
+    fk_poses: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+    for entry in objects.values():
+        if entry["type"] != "articulation":
+            continue
+        for joint in entry["joints"].values():
+            rest_by_qpos_index[int(joint["qpos_index"])] = float(joint["rest"])
+        fk_poses.update(
+            articulation_link_poses(
+                _pose(entry["inst_name"]),
+                entry["root_part"],
+                entry["joints"],
+                root_body=entry["body"],
+            )
+        )
+
+    layout_manager = ShimLayoutManager(
+        objects,
+        _pose,
+        joint_pos_fn=lambda idx: rest_by_qpos_index[int(idx)],
+        link_pose_fn=lambda body: fk_poses[body],
+    )
     robots = [
         ShimRobot(f"{side}_arm", f"{side}_{X5_EE_LINK}", X5_GRIPPER_SCALE)
         for side in ARM_SIDES
@@ -426,7 +582,7 @@ def _static_env(objects: dict[str, dict]):
     robot_manager = ShimRobotManager(
         robots,
         lambda arm: np.zeros(7),  # endpose never evaluated at registration time
-        lambda arm: np.zeros(2),
+        lambda arm: np.full(2, 0.044),  # frozen gripper = upstream init (open)
     )
     return ShimEnv(layout_manager, robot_manager)
 
@@ -487,6 +643,13 @@ def main() -> int:
             return 1
         print("--check 通过")
         return 0 if not failures else 1
+
+    if args.task and OUT_PATH.is_file():
+        # --task 增量：合并进既有 specs（全量重跑不带 --task 即可重建）。
+        existing = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        merged = dict(existing.get("specs") or {})
+        merged.update(specs)
+        specs = {k: merged[k] for k in sorted(merged)}
 
     payload = {
         "suite": "robodojo",

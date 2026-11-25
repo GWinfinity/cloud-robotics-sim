@@ -44,7 +44,7 @@ task:
     control_hz: 25
     action_dim: 14
     expected_state_sha: 086159f5dfc9832e
-    nq_world: 170
+    nq_world: 179
     judge:
       version: 1
       task: make_kong
@@ -340,6 +340,8 @@ task:
             pos_threshold: 0.3
             rot_threshold: 40
         aim: 0
+      trigger_checks: []
+      trigger_queries: []
       objects:
         mahjong0_0:
           inst_name: mahjong0_0
@@ -1427,6 +1429,80 @@ task:
           gripper_scale:
           - -0.01
           - 0.044
+        support_arm:
+          arm_name: support_arm0
+          ee_link: support_panda_hand
+          gripper_qpos_indices:
+          - 23
+          - 24
+          gripper_scale:
+          - -0.01
+          - 0.04
+          qpos_indices:
+          - 16
+          - 17
+          - 18
+          - 19
+          - 20
+          - 21
+          - 22
+          - 23
+          - 24
+      support:
+        traj: Traj/RoboDojo/make_kong/1.pkl
+        rate: 10
+    actuator_dof_indices:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    actuator_ctrl:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.044
+    - 0.044
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.044
+    - 0.044
+    - 0.0
+    - 0.19634954084936207
+    - 0.0
+    - -2.617993877991494
+    - 0.0
+    - 2.941592653589793
+    - 0.7853981633974483
+    - 0.04
+    - 0.04
 
 assets:
   task_relevant:

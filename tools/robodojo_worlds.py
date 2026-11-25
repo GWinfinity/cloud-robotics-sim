@@ -71,7 +71,7 @@ MASS_CAP = 0.5
 DEFAULT_FRICTION = 0.6
 
 #: Layout sections Phase 1 cannot bake yet.
-_PENDING_KINDS = ("Articulation", "Garment", "Fluid", "Dynamic")
+_PENDING_KINDS = ("Garment", "Fluid")
 
 
 class RobodojoWorldError(Exception):
@@ -257,9 +257,33 @@ def _box_inertia(mass: float, extents) -> list[float]:
 
 
 def _emit_arm(
-    worldbody, asset, template, prefix, base_pos, base_quat_wxyz, qpos_parts, qpos_names
+    worldbody,
+    asset,
+    actuator,
+    template,
+    prefix,
+    base_pos,
+    base_quat_wxyz,
+    qpos_parts,
+    qpos_names,
+    actuator_meta,
+    arm_cfg=None,
 ):
-    """Instantiate one X5 arm: base body at the dual_x5 root pose + joint tree."""
+    """Instantiate one arm: base body at the given root pose + joint tree.
+
+    Upstream holds the arm with ImplicitActuator PD (X5: arm kp=4400/kd=40,
+    gripper kp=2300/kd=100, armature 0.01; Franka: shoulder kp=1000/kd=200,
+    forearm kp=400/kd=80, hand kp=2000/kd=100) and ``disable_gravity=True``
+    on the arm links: every link body gets ``gravcomp="1"`` and every joint a
+    ``<position>`` actuator whose ctrl the runtime pins to the frozen pose at
+    reset (X5 grippers frozen OPEN at 0.044 — the upstream init_state and the
+    instance start_action's 1.0). ``arm_cfg`` overrides gripper joint names,
+    per-joint frozen qpos and per-joint actuator gains (Franka support arm).
+    """
+    cfg = arm_cfg or {}
+    gripper_names = cfg.get("gripper_names", ("joint7", "joint8"))
+    frozen_map = cfg.get("frozen", {})
+    gains_map = cfg.get("gains", {})
     base = _sub(
         worldbody, "body", name=f"{prefix}_arm", pos=base_pos, quat=base_quat_wxyz
     )
@@ -277,17 +301,36 @@ def _emit_arm(
             name=f"{prefix}_{node['child']}",
             pos=node["pos"],
             quat=node["quat_wxyz"],
+            gravcomp="1",
         )
         jtype = "hinge" if node["type"] == "revolute" else "slide"
-        mj = _sub(
-            body,
-            "joint",
-            name=f"{prefix}_{node['name']}",
-            type=jtype,
-            axis=node["axis"],
-        )
-        if node.get("limits") and node["limits"][0] < node["limits"][1]:
-            mj.set("range", f"{node['limits'][0]:.8g} {node['limits'][1]:.8g}")
+        is_fixed = node["type"] == "fixed"
+        if not is_fixed:
+            mj = _sub(
+                body,
+                "joint",
+                name=f"{prefix}_{node['name']}",
+                type=jtype,
+                axis=node["axis"],
+            )
+            if node.get("limits") and node["limits"][0] < node["limits"][1]:
+                mj.set("range", f"{node['limits'][0]:.8g} {node['limits'][1]:.8g}")
+            is_gripper = node["name"] in gripper_names
+            mj.set("armature", "0.01")
+            frozen = float(frozen_map.get(node["name"], 0.044 if is_gripper else 0.0))
+            kp, kv = gains_map.get(
+                node["name"], (2300.0, 100.0) if is_gripper else (4400.0, 40.0)
+            )
+            _sub(
+                actuator,
+                "position",
+                joint=f"{prefix}_{node['name']}",
+                kp=f"{kp:.8g}",
+                kv=f"{kv:.8g}",
+            )
+            actuator_meta.append(
+                {"qpos_name": f"{prefix}/{node['name']}", "ctrl": frozen}
+            )
         iner = info.get("inertial") or {}
         if iner.get("mass", 0.0) > 1e-6:
             inertial = _sub(body, "inertial", mass=iner["mass"], pos=iner["com"])
@@ -315,7 +358,7 @@ def _emit_arm(
                 rgba=[0.75, 0.75, 0.8, 1],
             )
         if node["type"] in ("revolute", "prismatic"):
-            qpos_parts.append(0.0)
+            qpos_parts.append(frozen)
             qpos_names.append(f"{prefix}/{node['name']}")
         for child in node["children"]:
             emit_node(child, body)
@@ -403,6 +446,266 @@ def _emit_rigid_object(
     )
 
 
+#: Interact tasks (dual_x5_and_franka_competition in upstream _task.yml):
+#: a Franka Panda support arm demonstrates behind the table.
+SUPPORT_ARM_TASKS = ("imitate_sorting_sequence", "make_kong", "play_tic_tac_toe")
+SUPPORT_BASE_POS = [0.0, 0.6, 0.765]
+SUPPORT_BASE_QUAT = [0.707, 0.0, 0.0, -0.707]
+FRANKA_URDF = ROOT / "assets_genesis" / "embodiments" / "franka-panda" / "panda.urdf"
+#: env/robot_manager/robot_config/franka.py init_state + ImplicitActuatorCfg.
+FRANKA_ARM_CFG = {
+    "gripper_names": ("panda_finger_joint1", "panda_finger_joint2"),
+    "frozen": {
+        "panda_joint1": 0.0,
+        "panda_joint2": 0.19634954084936207,
+        "panda_joint3": 0.0,
+        "panda_joint4": -2.617993877991494,
+        "panda_joint5": 0.0,
+        "panda_joint6": 2.941592653589793,
+        "panda_joint7": 0.7853981633974483,
+        "panda_finger_joint1": 0.04,
+        "panda_finger_joint2": 0.04,
+    },
+    "gains": {
+        "panda_joint1": (1000.0, 200.0),
+        "panda_joint2": (1000.0, 200.0),
+        "panda_joint3": (1000.0, 200.0),
+        "panda_joint4": (1000.0, 200.0),
+        "panda_joint5": (400.0, 80.0),
+        "panda_joint6": (400.0, 80.0),
+        "panda_joint7": (400.0, 80.0),
+        "panda_finger_joint1": (2000.0, 100.0),
+        "panda_finger_joint2": (2000.0, 100.0),
+    },
+}
+
+
+def _quat_mul_wxyz(q1, q2):
+    w1, x1, y1, z1 = (float(v) for v in q1)
+    w2, x2, y2, z2 = (float(v) for v in q2)
+    return [
+        w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2,
+        w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2,
+        w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2,
+        w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2,
+    ]
+
+
+def _quat_conj(q):
+    return [float(q[0]), -float(q[1]), -float(q[2]), -float(q[3])]
+
+
+def _quat_rot_vec(q, v):
+    """Rotate vector v by wxyz quaternion q."""
+    import numpy as np
+
+    w, x, y, z = (float(c) for c in q)
+    qv = np.array([x, y, z])
+    vv = np.asarray(v, dtype=np.float64)
+    t = 2.0 * np.cross(qv, vv)
+    return vv + w * t + np.cross(qv, t)
+
+
+def _part_mass_volume(part) -> float:
+    """Mesh volume of one part (convex-hull proxy for open shells)."""
+    import trimesh
+
+    vol = 0.0
+    for m in part.meshes:
+        mesh = trimesh.Trimesh(vertices=m.vertices, faces=m.triangles, process=False)
+        try:
+            v = float(mesh.volume)
+        except Exception:  # noqa: BLE001 -- open/degenerate shells
+            v = 0.0
+        if v <= 0:
+            v = float(mesh.convex_hull.volume) if len(mesh.vertices) >= 4 else 0.0
+        vol += abs(v)
+    return vol
+
+
+def _emit_articulation(
+    worldbody,
+    asset,
+    actuator,
+    task_name,
+    label,
+    cat,
+    idx,
+    pos,
+    quat_wxyz,
+    physics,
+    qpos_parts,
+    qpos_names,
+    articulations_meta,
+    actuator_meta,
+):
+    """One articulated layout object (laptop/toaster/button/egg_holder).
+
+    USD part/joint structure -> nested MJCF bodies: the root part sits at the
+    frozen pose (welded when the USD anchors it to the world, free otherwise
+    — laptop), each non-fixed joint becomes a child body at the joint frame
+    with a hinge/slide joint (revolute limits converted deg->rad), DriveAPI
+    joints get a ``<position>`` actuator (kp/kv = DriveAPI stiffness/damping,
+    the identical force law; the runtime pins ctrl to the drive target at
+    reset so spring buttons rest against their range limit exactly like
+    upstream's ``reset_drive``) or plain joint damping when kp == 0 (laptop
+    lid). Joint DOFs append to the world qpos at
+    their drive-rest position (clamp(target, lower, upper)); per-label joint
+    /link tables land in the pack meta for the judge spec.
+    """
+    import numpy as np
+
+    geom = load_object_geometry(_object_usd_path("Articulation", cat, idx))
+    parts = {p.name: p for p in geom.parts}
+    children = {j.body1: j for j in geom.joints if j.joint_type != "fixed"}
+    roots = [name for name in parts if name not in children]
+    if len(roots) != 1:
+        raise RobodojoWorldError(
+            f"{label}: 关节资产 {cat}/{idx:05d} 根部件数={len(roots)}（期望 1）"
+        )
+    root_name = roots[0]
+
+    total_mass = float((physics or {}).get("mass") or 0.1)
+    volumes = {name: _part_mass_volume(p) for name, p in parts.items()}
+    vol_sum = sum(volumes.values()) or 1.0
+
+    def _mass(name: str) -> float:
+        return max(0.01, total_mass * volumes[name] / vol_sum)
+
+    body_names: dict[str, str] = {}
+    joint_meta: dict[str, dict] = {}
+    frozen: list[tuple[str, float]] = []  # (qpos_name, value) in tree order
+
+    def _emit_part(name: str, parent_body, body_pos, body_quat, joint=None):
+        body_name = f"obj_{label}" if joint is None else f"obj_{label}__{name}"
+        body_names[name] = body_name
+        body = _sub(parent_body, "body", name=body_name, pos=body_pos, quat=body_quat)
+        if joint is None and not geom.anchored:
+            _sub(body, "freejoint", name=f"obj_{label}_freej")
+            qpos_parts.extend([*pos, *quat_wxyz])
+            qpos_names.extend(
+                [f"{label}.pos.{a}" for a in "xyz"]
+                + [f"{label}.quat.{a}" for a in "wxyz"]
+            )
+        part = parts[name]
+        mass = _mass(name)
+        inertial = _sub(body, "inertial", mass=f"{mass:.8g}", pos=[0.0, 0.0, 0.0])
+        mins, maxs = _part_bbox(part)
+        extents = np.maximum(maxs - mins, 1e-4)
+        inertial.set(
+            "diaginertia", " ".join(f"{v:.8g}" for v in _box_inertia(mass, extents))
+        )
+        for i, m in enumerate(part.meshes):
+            mesh_name = f"{task_name}_{label}_{name}_{i}"
+            rel = _write_stl(mesh_name, *_collision_mesh(m))
+            _sub(asset, "mesh", name=mesh_name, file=rel)
+            _sub(
+                body,
+                "geom",
+                type="mesh",
+                mesh=mesh_name,
+                friction=f"{float((physics or {}).get('friction') or 0.6):.6g} 0.005 0.0001",
+                rgba=[0.7, 0.72, 0.78, 1],
+            )
+        if joint is not None:
+            axis_child = _quat_rot_vec(_quat_conj(joint.local_rot1), joint.axis)
+            axis_child = axis_child / (np.linalg.norm(axis_child) or 1.0)
+            jtype = "hinge" if joint.joint_type == "revolute" else "slide"
+            lower, upper = float(joint.lower), float(joint.upper)
+            if jtype == "hinge":
+                lower, upper = np.deg2rad(lower), np.deg2rad(upper)
+            jname = f"obj_{label}__{joint.name}"
+            attrs = {
+                "name": jname,
+                "type": jtype,
+                "axis": " ".join(f"{v:.8g}" for v in axis_child),
+                "damping": f"{max(joint.drive_kd, 0.0):.8g}",
+                "armature": "0.001",
+            }
+            if np.isfinite(lower) and np.isfinite(upper):
+                attrs["range"] = f"{lower:.8g} {upper:.8g}"
+            if joint.drive_kp > 0.0:
+                # UsdPhysics.DriveAPI force = kp*(target-pos) - kd*vel: a
+                # <position> actuator with kv=kd is the identical law (Genesis
+                # joint stiffness proved ~100x too weak on the engine). The
+                # runtime pins ctrl to the drive target at reset; ctrlrange
+                # must include the target so spring buttons rest against
+                # their range limit exactly like upstream's reset_drive.
+                attrs["damping"] = "0"
+                target = float(joint.drive_target)
+                lo = min(lower, target) if np.isfinite(lower) else target
+                hi = max(upper, target) if np.isfinite(upper) else target
+                _sub(
+                    actuator,
+                    "position",
+                    joint=jname,
+                    kp=f"{joint.drive_kp:.8g}",
+                    kv=f"{max(joint.drive_kd, 0.0):.8g}",
+                    ctrlrange=f"{lo:.8g} {hi:.8g}",
+                )
+                actuator_meta.append(
+                    {"qpos_name": f"{label}.{joint.name}", "ctrl": target}
+                )
+            _sub(body, "joint", **attrs)
+            rest = 0.0
+            if joint.drive_kp > 0.0:
+                target = float(joint.drive_target)
+                rest = min(max(target, lower), upper) if np.isfinite(lower) else target
+            qpos_name = f"{label}.{joint.name}"
+            qpos_parts.append(float(rest))
+            qpos_names.append(qpos_name)
+            frozen.append((qpos_name, float(rest)))
+            joint_meta[joint.name] = {
+                "qpos_name": qpos_name,
+                "type": joint.joint_type,
+                "lower": float(lower) if np.isfinite(lower) else None,
+                "upper": float(upper) if np.isfinite(upper) else None,
+                "rest": float(rest),
+                # Static-FK data for the judge's offline articulation poses:
+                # the child body frame in the parent part frame plus the
+                # joint axis in the child frame (MJCF joint semantics).
+                "parent": joint.body0,
+                "part": joint.body1,
+                "body": body_name,
+                "body_pos": [float(v) for v in body_pos],
+                "body_quat": [float(v) for v in body_quat],
+                "axis": [float(v) for v in axis_child],
+            }
+        for child_joint in geom.joints:
+            if child_joint.body0 != name or child_joint.joint_type == "fixed":
+                continue
+            child_pos = np.asarray(child_joint.local_pos0, dtype=np.float64)
+            child_quat = _quat_mul_wxyz(child_joint.local_rot0, _quat_conj(child_joint.local_rot1))
+            # body pos must also account for the child-frame offset pos1.
+            offset = _quat_rot_vec(child_quat, child_joint.local_pos1)
+            _emit_part(
+                child_joint.body1,
+                body,
+                (child_pos - offset).tolist(),
+                child_quat,
+                joint=child_joint,
+            )
+
+    _emit_part(root_name, worldbody, list(pos), list(quat_wxyz))
+    articulations_meta[label] = {
+        "root_body": body_names[root_name],
+        "root_part": root_name,
+        "anchored": bool(geom.anchored),
+        "joints": joint_meta,
+        "links": {name: body_names[name] for name in parts},
+    }
+
+
+def _part_bbox(part):
+    import numpy as np
+
+    all_v = [m.vertices for m in part.meshes]
+    if not all_v:
+        return np.zeros(3), np.ones(3) * 1e-3
+    v = np.concatenate(all_v)
+    return v.min(axis=0), v.max(axis=0)
+
+
 def export_one(task_name: str) -> str:
     """Compose one task's whole-world pack (xml + qpos/qvel + meta)."""
     _hulled_parts.clear()
@@ -424,6 +727,8 @@ def export_one(task_name: str) -> str:
     ET.SubElement(mujoco, "option").set("timestep", "0.004")  # RoboDojo physics dt
     asset = ET.SubElement(mujoco, "asset")
     worldbody = ET.SubElement(mujoco, "worldbody")
+    actuator = ET.SubElement(mujoco, "actuator")
+    actuator_meta: list[dict] = []
 
     ground = layout.get("Ground", {})
     thickness = float(ground.get("thickness", 0.1))
@@ -481,17 +786,78 @@ def export_one(task_name: str) -> str:
                 obj["default_ori"],
             )
 
+    # Dynamic entries (the conveyor) are mass-0 kinematic props upstream
+    # (dynamic.py only ever applies the saved pose) — bake the physics.size
+    # box as a welded static body, like the table.
+    for label, objs in (layout.get("Dynamic") or {}).items():
+        for obj in objs:
+            obj_label = obj.get("label", label)
+            while obj_label in used_labels:
+                obj_label = f"{obj_label}_x"
+            used_labels.add(obj_label)
+            size = (obj.get("physics") or {}).get("size")
+            if not size:
+                raise RobodojoWorldError(
+                    f"Dynamic 条目 {obj_label} 缺 physics.size（无法烘焙静态盒）"
+                )
+            dyn = _sub(
+                worldbody,
+                "body",
+                name=f"static_{obj_label}",
+                pos=obj["default_pos"],
+                quat=obj.get("default_ori", [1, 0, 0, 0]),
+            )
+            _sub(
+                dyn,
+                "geom",
+                name=f"static_{obj_label}_box",
+                type="box",
+                size=[size[0] / 2, size[1] / 2, size[2] / 2],
+                friction="0.8 0.005 0.0001",
+                rgba=[0.35, 0.37, 0.4, 1],
+            )
+
     for side, base_pos, base_quat in ARM_BASES:
         _emit_arm(
             worldbody,
             asset,
+            actuator,
             template,
             side,
             base_pos,
             base_quat,
             qpos_parts,
             qpos_names,
+            actuator_meta,
         )
+
+    support_arm_meta = None
+    if inst.get("task") in SUPPORT_ARM_TASKS:
+        # Interact tasks: bake the Franka demonstration arm behind the table
+        # (dual_x5_and_franka_competition); the runtime replays its recorded
+        # trajectory open-loop through the position actuators.
+        franka_template = load_arm_template(FRANKA_URDF)
+        _emit_arm(
+            worldbody,
+            asset,
+            actuator,
+            franka_template,
+            "support",
+            SUPPORT_BASE_POS,
+            SUPPORT_BASE_QUAT,
+            qpos_parts,
+            qpos_names,
+            actuator_meta,
+            arm_cfg=FRANKA_ARM_CFG,
+        )
+        support_arm_meta = {
+            "arm_name": "support_arm0",
+            "ee_link": "support_panda_hand",
+            "gripper_joints": ["panda_finger_joint1", "panda_finger_joint2"],
+            "gripper_scale": [-0.01, 0.04],
+            "base_pos": SUPPORT_BASE_POS,
+            "base_quat": SUPPORT_BASE_QUAT,
+        }
 
     # Task-irrelevant clutter distractors go to a separate MJCF entity so the
     # runtime can load it with the xuvdb SDF collision path (no CoACD) while
@@ -551,6 +917,30 @@ def export_one(task_name: str) -> str:
                     asset_kind="Rigid",
                 )
 
+    articulations_meta: dict[str, dict] = {}
+    for cat, objs in (layout.get("Articulation") or {}).items():
+        for obj in objs:
+            label = obj.get("label") or cat
+            while label in used_labels:
+                label = f"{label}_x"
+            used_labels.add(label)
+            _emit_articulation(
+                worldbody,
+                asset,
+                actuator,
+                task_name,
+                label,
+                obj.get("category", cat),
+                int(obj.get("category_idx", 0)),
+                obj["default_pos"],
+                obj["default_ori"],
+                obj.get("physics"),
+                qpos_parts,
+                qpos_names,
+                articulations_meta,
+                actuator_meta,
+            )
+
     OUT.mkdir(parents=True, exist_ok=True)
     header = (
         f"<!-- RoboDojo {task_name}: composed from mirrored assets by "
@@ -594,6 +984,9 @@ def export_one(task_name: str) -> str:
         "qpos_names": qpos_names,
         "nq_world": int(len(world_qpos)),
         "clutter": clutter_meta,
+        "articulations": articulations_meta,
+        "actuators": actuator_meta,
+        "support_arm": support_arm_meta,
         "fidelity": (
             "structural: world composed from mirrored assets (X5A URDF "
             "byte-equivalent to RoboDojo's; object mass/friction from the "

@@ -425,6 +425,33 @@ class GenesisEntityBackend(EntityBackend):
             raise KeyError(f"entity {self._name!r} joint {joint_name!r} has no qpos")
         return float(qpos[indices[0]])
 
+    def control_dofs_position(
+        self,
+        targets: np.ndarray,
+        stiffness: np.ndarray | None = None,
+        damping: np.ndarray | None = None,
+        dofs_idx_local: list[int] | None = None,
+        **kwargs: Any,
+    ) -> None:
+        """Position-control the entity's actuator DOFs (PD-hold pinning).
+
+        Whole-world MJCF spawns (RoboDojo) carry ``<position>`` actuators
+        whose ctrls the task pins at reset; the raw Genesis entity owns the
+        actuator interface regardless of how the wrapper is specialized.
+        """
+        entity = self._resolve_entity()
+        control = getattr(entity, "control_dofs_position", None)
+        if control is None:
+            raise TypeError(
+                f"wrapped entity of {self._name!r} has no control_dofs_position()"
+            )
+        forward: dict[str, Any] = {"dofs_idx_local": dofs_idx_local}
+        if stiffness is not None:
+            forward["stiffness"] = np.asarray(stiffness)
+        if damping is not None:
+            forward["damping"] = np.asarray(damping)
+        control(np.asarray(targets, dtype=np.float64), **forward)
+
     def set_color(self, color: tuple[float, float, float, float]) -> None:
         entity = self._resolve_entity()
         if hasattr(entity, "set_color"):

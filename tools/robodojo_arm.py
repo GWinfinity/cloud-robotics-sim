@@ -121,8 +121,16 @@ def load_arm_template(urdf_path: str | Path = DEFAULT_URDF) -> dict[str, Any]:
         }
 
     children_of: dict[str, list[ET.Element]] = {}
+    child_links: set[str] = set()
     for joint in root.findall("joint"):
-        children_of.setdefault(joint.find("parent").get("link"), []).append(joint)
+        parent_link = joint.find("parent").get("link")
+        child_link = joint.find("child").get("link")
+        children_of.setdefault(parent_link, []).append(joint)
+        child_links.add(child_link)
+
+    # The URDF root link is the one no joint points at (``base_link`` on the
+    # X5A, ``panda_link0`` on the Franka).
+    root_links = [name for name in children_of if name not in child_links]
 
     def emit(joint: ET.Element) -> dict[str, Any]:
         origin = joint.find("origin")
@@ -149,7 +157,7 @@ def load_arm_template(urdf_path: str | Path = DEFAULT_URDF) -> dict[str, Any]:
         }
         return node
 
-    tree_nodes = [emit(j) for j in children_of.get("base_link", [])]
+    tree_nodes = [emit(j) for rl in root_links for j in children_of.get(rl, [])]
     return {"links": links, "tree": tree_nodes, "urdf": str(urdf_path)}
 
 

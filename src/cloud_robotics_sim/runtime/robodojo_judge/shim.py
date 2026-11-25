@@ -118,6 +118,104 @@ class _SceneObjectStub:
         raise RobodojoJudgeError("articulation joint state is Phase 2b scope")
 
 
+class _ArticulationStub:
+    """Articulation scene object: live joint state + link poses.
+
+    Mirrors ``articulation.py``'s ``get_joint_info``/``get_all_joints_info``/
+    ``get_link_pose``: joint positions come from the live world qpos (via
+    ``joint_pos_fn``), limits from the exported USD joint table, link poses
+    from the world entity's nested bodies (``links`` maps USD part names to
+    MJCF body names).
+    """
+
+    def __init__(self, entry: dict, joint_pos_fn, link_pose_fn):
+        self._joints = entry.get("joints") or {}
+        self._links = entry.get("links") or {}
+        self._joint_pos_fn = joint_pos_fn
+        self._link_pose_fn = link_pose_fn
+
+    def get_joint_info(self, joint_name: str = "button_joint") -> dict:
+        joint = self._joints.get(joint_name)
+        if joint is None:
+            raise RobodojoJudgeError(f"joint {joint_name!r} not in judge spec")
+        names = list(self._joints)
+        return {
+            "index": names.index(joint_name),
+            "position": float(self._joint_pos_fn(joint["qpos_index"])),
+            "lower": joint["lower"],
+            "upper": joint["upper"],
+        }
+
+    def get_all_joints_info(self) -> dict:
+        return {name: self.get_joint_info(name) for name in self._joints}
+
+    def get_link_pose(self, link_name: str) -> np.ndarray:
+        body = self._links.get(link_name)
+        if body is None:
+            raise RobodojoJudgeError(f"link {link_name!r} not in judge spec")
+        pos, quat = self._link_pose_fn(body)
+        return np.concatenate(
+            [
+                np.asarray(pos, dtype=float).reshape(3),
+                np.asarray(quat, dtype=float).reshape(4),
+            ]
+        )
+
+
+def articulation_link_poses(
+    root_pose: tuple[np.ndarray, np.ndarray],
+    root_part: str,
+    joints: dict[str, dict],
+    positions: dict[str, float] | None = None,
+    root_body: str | None = None,
+) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """Static FK over one articulation's exported joint table.
+
+    Reproduces MJCF joint semantics offline (slide = translate along the
+    child-frame axis, hinge = rotate about it) so the generator's frozen-nop
+    assert and the offline nop gate can evaluate base_link functional points
+    without an engine. ``joints`` is the spec table (insertion order =
+    parent-before-child); ``positions`` maps joint name -> qpos (defaults to
+    each joint's exported ``rest``). Returns MJCF body name -> (pos, quat);
+    ``root_body`` (when given) maps the root part's body name to root_pose.
+    """
+    from .vendor_t3d import quaternions as _quat
+    from .vendor_transformer import pose_to_matrix
+
+    positions = positions or {}
+    matrices: dict[str, np.ndarray] = {
+        root_part: pose_to_matrix([*root_pose[0], *root_pose[1]])
+    }
+    bodies: dict[str, str] = {}
+    if root_body is not None:
+        bodies[root_part] = root_body
+    for name, joint in joints.items():
+        parent = joint["parent"]
+        if parent not in matrices:
+            raise RobodojoJudgeError(
+                f"articulation FK: parent {parent!r} of joint {name!r} not resolved"
+            )
+        q = float(positions.get(name, joint.get("rest", 0.0)))
+        body_matrix = pose_to_matrix([*joint["body_pos"], *joint["body_quat"]])
+        axis = np.asarray(joint["axis"], dtype=float)
+        motion = np.eye(4)
+        if joint["type"] == "prismatic":
+            motion[:3, 3] = axis * q
+        else:
+            motion[:3, :3] = _quat.quat2mat(
+                np.concatenate([[np.cos(q / 2)], axis * np.sin(q / 2)])
+            )
+        matrices[joint["part"]] = matrices[parent] @ body_matrix @ motion
+        bodies[joint["part"]] = joint["body"]
+    poses: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+    for part, matrix in matrices.items():
+        body = bodies.get(part)
+        if body is None:
+            continue
+        poses[body] = (matrix[:3, 3].copy(), _quat.mat2quat(matrix[:3, :3]))
+    return poses
+
+
 class ShimLayoutManager:
     """``layout_manager.py`` surface used by the vendored func_parser.
 
@@ -133,9 +231,17 @@ class ShimLayoutManager:
     ``pose_fn`` resolves an instance name to its current world-frame pose.
     """
 
-    def __init__(self, objects: dict[str, dict], pose_fn: PoseFn):
+    def __init__(
+        self,
+        objects: dict[str, dict],
+        pose_fn: PoseFn,
+        joint_pos_fn: Callable[[int], float] | None = None,
+        link_pose_fn: Callable[[str], tuple[np.ndarray, np.ndarray]] | None = None,
+    ):
         self._objects = dict(objects)
         self._pose_fn = pose_fn
+        self._joint_pos_fn = joint_pos_fn
+        self._link_pose_fn = link_pose_fn
         self.instance_type_by_env: list[dict[str, str]] = [
             {o["inst_name"]: o["type"] for o in self._objects.values()}
         ]
@@ -159,6 +265,14 @@ class ShimLayoutManager:
     def get_scene_object(self, env_idx: int = 0, inst_name: str | None = None) -> Any:
         for entry in self._objects.values():
             if entry["inst_name"] == inst_name:
+                if entry["type"] == "articulation":
+                    if self._joint_pos_fn is None or self._link_pose_fn is None:
+                        raise RobodojoJudgeError(
+                            f"articulation {inst_name!r} needs joint/link providers"
+                        )
+                    return _ArticulationStub(
+                        entry, self._joint_pos_fn, self._link_pose_fn
+                    )
                 return _SceneObjectStub()
         return None
 
@@ -233,17 +347,29 @@ class ShimLayoutManager:
         for key, item in data.get("functional", {}).items():
             if key != tag:
                 continue
-            if item.get("base_link") is not None:
-                raise RobodojoJudgeError(
-                    f"functional point {tag!r} uses base_link (articulation) — Phase 2b scope"
-                )
+            base_link = item.get("base_link", None)
             pose_list = item.get("frame", None)
-            pos, rot = self.get_instance_pose(inst_name=obj_name, env_idx=env_idx or 0)
-            if pos is None or rot is None:
-                raise RobodojoJudgeError(
-                    f"functional point {tag!r}: instance {obj_name!r} has no pose"
+            if base_link is not None:
+                # layout_manager.get_functional_points base_link path: the
+                # actor matrix comes from the live link pose (env origin = 0).
+                inst = self.get_scene_object(env_idx=env_idx or 0, inst_name=obj_name)
+                if inst is None:
+                    raise RobodojoJudgeError(
+                        f"functional point {tag!r}: instance {obj_name!r} not found"
+                    )
+                link_pose = np.asarray(
+                    inst.get_link_pose(base_link), dtype=float
+                ).reshape(-1)
+                actor_matrix = pose_to_matrix(link_pose)
+            else:
+                pos, rot = self.get_instance_pose(
+                    inst_name=obj_name, env_idx=env_idx or 0
                 )
-            actor_matrix = self._to_matrix(pos, rot)
+                if pos is None or rot is None:
+                    raise RobodojoJudgeError(
+                        f"functional point {tag!r}: instance {obj_name!r} has no pose"
+                    )
+                actor_matrix = self._to_matrix(pos, rot)
             if pose_list is not None:
                 for pose in pose_list:
                     world_matrix = actor_matrix @ pose_to_matrix(pose)

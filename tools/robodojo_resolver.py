@@ -59,6 +59,41 @@ def _instance(task_name: str) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _dof_index_map(meta: dict, world_xml: Path) -> dict[str, int]:
+    """qpos name -> solver DOF index (free joints: 7 qpos entries, 6 DOFs).
+
+    The runtime pins actuator ctrls by DOF index, but the pack meta names
+    actuators by qpos name; free bodies before an actuated joint shift the
+    numbering. Rebuilt from the qpos_names order + the world XML's free
+    bodies so already-exported packs need no re-export.
+    """
+    import xml.etree.ElementTree as ET
+
+    free_labels = {
+        (body.get("name") or "")[4:]
+        for body in ET.parse(world_xml).getroot().iter("body")
+        if (body.get("name") or "").startswith("obj_")
+        and any(j.tag == "freejoint" for j in body)
+    }
+    out: dict[str, int] = {}
+    names = meta.get("qpos_names") or []
+    di = 0
+    i = 0
+    while i < len(names):
+        name = names[i]
+        label = name.split(".", 1)[0] if "." in name else None
+        if label is not None and label in free_labels and name == f"{label}.pos.x":
+            for k in range(7):
+                out[names[i + k]] = di
+            di += 6
+            i += 7
+        else:
+            out[name] = di
+            di += 1
+            i += 1
+    return out
+
+
 def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
     """Resolve the robodojo suite to the compile KB."""
     if suite != SUITE:
@@ -136,6 +171,16 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                 # plan (tools/robodojo_checks.py), evaluated at runtime by
                 # runtime/robodojo_judge against the live scene.
                 robodojo_block["judge"] = judge_spec
+            actuators = meta.get("actuators") or []
+            if actuators:
+                # PD-hold / drive ctrl init: DOF indices (free joints shift
+                # qpos vs dof numbering) + ctrl values the runtime pins at
+                # reset (arm PD hold, spring drive targets).
+                dof_map = _dof_index_map(meta, WORLDS / f"{name}.xml")
+                robodojo_block["actuator_dof_indices"] = [
+                    dof_map[a["qpos_name"]] for a in actuators
+                ]
+                robodojo_block["actuator_ctrl"] = [a["ctrl"] for a in actuators]
             tasks[name] = {
                 "family": meta.get("task") or entry.get("family", ""),
                 "goal": (inst.get("instruction") or meta.get("task") or name)[:120],
