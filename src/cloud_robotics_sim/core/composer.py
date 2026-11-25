@@ -124,9 +124,16 @@ class ComposedEnvironment:
 
         # Stabilize simulation. If the very first steps are unstable (e.g.
         # inter-penetration or bad initial state), surface a clear message
-        # instead of an opaque NaN crash.
+        # instead of an opaque NaN crash. Tasks may hook each stabilization
+        # step (e.g. the RoboDojo pour workaround re-pins its kinematic
+        # fluid containers — unpinned they destabilise within these steps).
+        stab_hook = getattr(
+            getattr(self.task, "base_task", self.task), "on_stabilization_step", None
+        )
         try:
             for _ in range(10):
+                if stab_hook is not None:
+                    stab_hook(self.scene)
                 self.scene_backend.step()
         except Exception as exc:
             logger.error(
@@ -155,6 +162,14 @@ class ComposedEnvironment:
             A tuple of (observation, reward, terminated, truncated, info).
         """
         self.robot.apply_action(action)
+        # Same per-step hook as the reset stabilisation: the RoboDojo pour
+        # workaround re-pins its kinematic fluid containers before the
+        # engine integrates (unpinned steps destabilise the PBD coupling).
+        stab_hook = getattr(
+            getattr(self.task, "base_task", self.task), "on_stabilization_step", None
+        )
+        if stab_hook is not None:
+            stab_hook(self.scene)
         self.scene_backend.step()
         self.step_count += 1
 

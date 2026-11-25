@@ -3054,6 +3054,18 @@ class EfeRobodojoTask(EfePandadynTask):
             # dependency — fail loudly rather than judge nothing all episode.
             self._judge = self._build_judge(scene, spec)
             self._judge.start_episode()
+        self._init_kinematic_state(scene)
+        if self._kinematic_state:
+            # Settle the liquid with the container pinned, then freeze the
+            # settled particles in the container frame (the per-step fluid
+            # (the pour-fluid fidelity note lives in the plan doc).
+            backend = getattr(scene, "scene", None)
+            step = getattr(backend, "step", None)
+            if step is not None:
+                for _ in range(self._KINEMATIC_SETTLE_STEPS):
+                    self._pin_kinematic_containers(scene)
+                    step()
+                self._pin_kinematic_containers(scene)
         return info
 
     def _load_support_replay(self) -> dict | None:
@@ -3344,10 +3356,152 @@ class EfeRobodojoTask(EfePandadynTask):
         reward, terminated, truncated, info = super().step(scene, robot, action)
         info.pop("pandadyn_verdict_pass", None)
         self._step_support_replay(scene)
+        self._pin_kinematic_containers(scene)
         info[self._VERDICT_KEY] = (
             self._judge.step() if self._judge is not None else False
         )
         return reward, terminated, truncated, info
+
+    # -- kinematic fluid-container pinning (P3 pour workaround) -----------
+    #
+    # Genesis 1.5.0's legacy PBD<->dynamic-thin-shell coupling cannot hold
+    # liquid inside the free 0.15 kg bottle (measured: topples within ~1 s
+    # under every parameter combination; see the P3 notes in the plan doc).
+    # The pour tasks therefore run the bottle KINEMATICALLY: its qpos slice
+    # is rewritten every step — pinned at the frozen pose while ungrasped,
+    # following the grasping arm's ee frame after a close-proximity attach
+    # (the 2b grasp-attach math), re-pinned where it is released. Per-step
+    # re-pinning keeps the single-step drift from ever accumulating, which
+    # is exactly the measured-stable fixed-bottle configuration.
+
+    _KINEMATIC_SETTLE_STEPS = 60
+    _KINEMATIC_GRASP_RADIUS = 0.10
+    _KINEMATIC_GRIPPER_CLOSED = 0.02
+
+    def _kinematic_containers(self, scene: Any) -> dict[str, list[int]]:
+        """Fluid-container free-body qpos indices (from the world meta)."""
+        cached: dict[str, list[int]] | None = getattr(self, "_kinematic_idx", None)
+        if cached is not None:
+            return cached
+        out: dict[str, list[int]] = {}
+        meta_rel = self._world_cfg.get("meta_path")
+        if meta_rel:
+            meta = json.loads((_REPO_ROOT / meta_rel).read_text(encoding="utf-8"))
+            names = meta.get("qpos_names") or []
+            free_labels = [
+                name[: -len(".pos.x")] for name in names if name.endswith(".pos.x")
+            ]
+            n_arm_dofs = names.index(f"{free_labels[0]}.pos.x") if free_labels else 0
+            for fluid in meta.get("fluids") or []:
+                label = fluid.get("container")
+                if not label or label in out:
+                    continue
+                try:
+                    qpos_idx = [names.index(f"{label}.pos.{a}") for a in "xyz"] + [
+                        names.index(f"{label}.quat.{a}") for a in "wxyz"
+                    ]
+                except ValueError:
+                    continue
+                # Each free body contributes 6 dofs (3 lin + 3 ang) after the
+                # arm joints; the pin must zero these too or the container
+                # keeps integrating fluid forces between re-pins.
+                order = free_labels.index(label)
+                qvel_idx = list(
+                    range(n_arm_dofs + 6 * order, n_arm_dofs + 6 * order + 6)
+                )
+                out[label] = qpos_idx + [qvel_idx]
+        self._kinematic_idx = out
+        return out
+
+    def _init_kinematic_state(self, scene: Any) -> None:
+        """Capture per-container frozen poses at reset (post state restore)."""
+        self._kinematic_state: dict[str, dict] | None = None
+        containers = self._kinematic_containers(scene)
+        if not containers:
+            return
+        world = self._world(scene)
+        qpos = np.asarray(world.get_qpos(), dtype=float).reshape(-1)
+        self._kinematic_state = {
+            label: {
+                "frozen_pos": qpos[np.asarray(idx[:3], dtype=int)].copy(),
+                "frozen_quat": qpos[np.asarray(idx[3:7], dtype=int)].copy(),
+                "attached": None,
+                "offset_pos": None,
+                "offset_quat": None,
+            }
+            for label, idx in containers.items()
+        }
+
+    def _kinematic_arms(self) -> list[dict]:
+        return ((self._robodojo.get("judge") or {}).get("robot") or {}).get(
+            "arms"
+        ) or []
+
+    def _pin_kinematic_containers(self, scene: Any) -> None:
+        """Rewrite pinned/attached container poses (the kinematic emulation)."""
+        state = getattr(self, "_kinematic_state", None)
+        if not state:
+            return
+        world = self._world(scene)
+        qpos = np.asarray(world.get_qpos(), dtype=float).reshape(-1).copy()
+        containers = self._kinematic_containers(scene)
+        arms = self._kinematic_arms()
+        changed = False
+        for label, st in state.items():
+            idx = containers[label]
+            pos_sl = np.asarray(idx[:3], dtype=int)
+            quat_sl = np.asarray(idx[3:7], dtype=int)
+            if st["attached"] is None:
+                obj_pos = qpos[pos_sl]
+                for arm in arms:
+                    grip = qpos[np.asarray(arm["gripper_qpos_indices"], dtype=int)]
+                    if float(np.mean(grip)) >= self._KINEMATIC_GRIPPER_CLOSED:
+                        continue
+                    ee_pos = np.asarray(
+                        world.get_link_pos(arm["ee_link"]), dtype=float
+                    ).reshape(3)
+                    if np.linalg.norm(ee_pos - obj_pos) > self._KINEMATIC_GRASP_RADIUS:
+                        continue
+                    ee_quat = np.asarray(
+                        world.get_link_quat(arm["ee_link"]), dtype=float
+                    ).reshape(4)
+                    rot = _quat_to_mat(ee_quat)
+                    st["attached"] = arm["arm_name"]
+                    st["offset_pos"] = rot.T @ (obj_pos - ee_pos)
+                    st["offset_quat"] = _quat_mul(_quat_conj(ee_quat), qpos[quat_sl])
+                    break
+                if st["attached"] is None:
+                    qpos[pos_sl] = st["frozen_pos"]
+                    qpos[quat_sl] = st["frozen_quat"]
+                    changed = True
+                    continue
+            holder = next(
+                (a for a in arms if a["arm_name"] == st["attached"]),
+                None,
+            )
+            grip = (
+                qpos[np.asarray(holder["gripper_qpos_indices"], dtype=int)]
+                if holder is not None
+                else np.ones(2)
+            )
+            if holder is None or float(np.mean(grip)) >= self._KINEMATIC_GRIPPER_CLOSED:
+                # Released: re-pin where the container currently is.
+                st["frozen_pos"] = qpos[pos_sl].copy()
+                st["frozen_quat"] = qpos[quat_sl].copy()
+                st["attached"] = None
+                continue
+            ee_pos = np.asarray(
+                world.get_link_pos(holder["ee_link"]), dtype=float
+            ).reshape(3)
+            ee_quat = np.asarray(
+                world.get_link_quat(holder["ee_link"]), dtype=float
+            ).reshape(4)
+            rot = _quat_to_mat(ee_quat)
+            qpos[pos_sl] = ee_pos + rot @ st["offset_pos"]
+            qpos[quat_sl] = _quat_mul(ee_quat, st["offset_quat"])
+            changed = True
+        if changed:
+            world.set_qpos(qpos)
 
 
 @register_task("efe_robodojo")

@@ -1052,6 +1052,16 @@ class GenesisDeformableEntityBackend(DeformableEntityBackend):
             )
         set_pos(np.asarray(positions, dtype=np.float64))
 
+    def set_particle_velocities(self, velocities: np.ndarray) -> None:
+        """Write particle velocities (pinned fluids must not accumulate)."""
+        entity = self._resolve_entity()
+        set_vel = getattr(entity, "set_particles_vel", None)
+        if set_vel is None:
+            raise TypeError(
+                f"wrapped deformable of {self._name!r} exposes no set_particles_vel()"
+            )
+        set_vel(np.asarray(velocities, dtype=np.float64))
+
     def get_particle_velocities(self) -> np.ndarray | None:
         entity = self._resolve_entity()
         velocities = getattr(entity, "get_velocities", lambda: None)()

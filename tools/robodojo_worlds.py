@@ -412,6 +412,10 @@ def _export_fluid(task_name: str, label: str, cat: str, idx: int, obj: dict) -> 
         "stl": f"assets/robodojo/assets/{Path(stl_rel).name}",
         "default_pos": [float(v) for v in obj["default_pos"]],
         "default_ori": [float(v) for v in obj["default_ori"]],
+        # The container the liquid spawns in (layout relative_plane) — the
+        # runtime pins it kinematically (Genesis legacy PBD<->dynamic-thin-
+        # shell coupling is unstable, see the P3 notes in the plan doc).
+        "container": obj.get("relative_plane"),
         "particle_system": physics.get("particle_system") or {},
         "particle_material": physics.get("particle_material") or {},
     }
@@ -493,10 +497,11 @@ def _emit_rigid_object(
     else the layout section name (``Rigid``).
     """
     geom = load_object_geometry(_object_usd_path(asset_kind, cat, idx))
-    mass = min(float((physics or {}).get("mass", 0.5)), MASS_CAP)
+    physics = physics or {}
+    mass = min(float(physics.get("mass", 0.5)), MASS_CAP)
     if mass <= 0:
         mass = 0.05  # upstream rigid.py: mass<=0 falls back to 0.05 kg
-    friction = float((physics or {}).get("friction", DEFAULT_FRICTION))
+    friction = float(physics.get("friction", DEFAULT_FRICTION))
     lo, hi = geom.bbox
     extents = hi - lo
     centre = (hi + lo) / 2.0
@@ -947,6 +952,17 @@ def export_one(task_name: str) -> str:
     clutter_qpos_parts: list[float] = []
     clutter_qpos_names: list[str] = []
 
+    # Fluid containers are kinematically pinned by the runtime (Genesis
+    # legacy PBD<->dynamic-thin-shell coupling cannot hold liquid in a free
+    # light bottle); with pinning active the mass is never exercised, so a
+    # heavy bottle keeps the composer's unpinned reset stabilisation stable.
+    fluid_containers = {
+        obj.get("relative_plane")
+        for objs in (layout.get("Fluid") or {}).values()
+        for obj in objs
+        if obj.get("relative_plane")
+    }
+
     for cat, objs in (layout.get("Rigid") or {}).items():
         for i, obj in enumerate(objs):
             # Clutter entries carry no ``label``; synthesize a unique one.
@@ -954,6 +970,14 @@ def export_one(task_name: str) -> str:
             while label in used_labels:
                 label = f"{label}_x"
             used_labels.add(label)
+            if label in fluid_containers:
+                obj = {
+                    **obj,
+                    "physics": {
+                        **(obj.get("physics") or {}),
+                        "_kinematic_container": True,
+                    },
+                }
             if obj.get("type") == "cluttered":
                 if clutter_mujoco is None:
                     clutter_mujoco = ET.Element("mujoco", model=f"{task_name}-clutter")

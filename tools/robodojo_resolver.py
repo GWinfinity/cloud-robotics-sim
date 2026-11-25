@@ -162,6 +162,9 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                 # (Genesis PBD cannot live inside the world MJCF). The frozen
                 # spawn pose comes from the layout; the judge reads particle
                 # positions from the live entity (robodojo.judge fluid stubs).
+                # Scale 0.85: the full-scale volume's top corners graze the
+                # bottle's neck walls at spawn and the PBD contact ejects the
+                # blob (measured); the percentage-based judge is scale-free.
                 assets.append(
                     {
                         "name": f"fluid_{fluid['label']}",
@@ -169,6 +172,7 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                         "mesh_path": fluid["stl"],
                         "position": fluid["default_pos"],
                         "orientation": fluid["default_ori"],
+                        "scale": [0.85, 0.85, 0.85],
                         "deformable_config": {
                             "material": "pbd_liquid",
                             "density": 1000.0,

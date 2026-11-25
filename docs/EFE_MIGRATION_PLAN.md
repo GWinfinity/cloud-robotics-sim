@@ -313,7 +313,18 @@ data/efe/packs/*.manifest.json  # 锚：全文件 sha256 + tar 包 sha256（入�
   fold-clothes×2 spec 提取（54/54 零失败）+ 引擎实测：布料 30 步内
   沉降到桌面（z max 0.896→0.784）稳定、nop 判 False；引擎冒烟对 3 个
   pour 任务显式断言「必须以已记录的耦合阻塞签名失败」（非静默跳过——
-  阻塞消失即测试失败提醒移除）。
+  阻塞消失即测试失败提醒移除）。Fluid 绕行实施与定论（2026-11-25）：
+  瓶体逐步 qpos 钉住 + 策略抓取吸附状态机已落地（composer 新增
+  on_stabilization_step 钩子贯通 reset 稳定化与逐步前钉、导出器 meta
+  fluids 块补 relative_plane 容器标签、复用 2b 吸附阈值/偏移数学、
+  容器 qvel 清零）——**但实测为边界数值稳定**：同配置一次 reset 通过
+  （71 钉住调用）后续运行即 NaN（CUDA 归约非确定性使临界配置翻转），
+  30 步 episode 内 80% 粒子逸出瓶外；粒子逐帧钉住（含速度清零、
+  抬离壁面）反而引入新的 NaN 路径。结论：Genesis 1.5.0 legacy
+  PBD↔动态薄壳耦合对本场景**不可绕行**，pour 3 任务维持 nop 安全 +
+  冒烟显式阻塞断言（reset 必须以已记录签名失败），判据/管线/资产
+  全部就位，解锁条件=引擎耦合修复（SAP 需 TetGen 可用的水密资产，
+  或上游修 legacy 耦合）。钉住/吸附机构保留为基础设施。
 - robolab Phase 0（2026-11-25）：T3 第二套件启动，全部输入本地化。53 个
   standard 实例目录镜像入 `data/efe/upstream/tasks/robolab/`（instance.json
   直接携带冻结全状态：机器人 13 关节 + 各物体 root_pose/velocity + bounds，
