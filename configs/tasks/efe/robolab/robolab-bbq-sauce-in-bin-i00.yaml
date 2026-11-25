@@ -1,0 +1,197 @@
+# EFE 迁移编译物（robolab）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: bbq_sauce_in_bin | goal: Put the red BBQ sauce bottles in the grey bin
+# fidelity: spec | notes: 世界=冻结实例状态恢复（DROID Franka+Robotiq 13 关节 + task=bbq_sauce_in_bin，物体位姿=instance root_pose，质量/摩擦取 object_catalog）；判据=RoboLab 任务类 success termination 转写（conditionals 谓词）
+version: 1
+
+task:
+  name: robolab-bbq-sauce-in-bin-i00
+  type: efe_robolab
+  robot: robolab_baked
+  scene: efe_world
+  max_episode_steps: 500
+  world:
+    mjcf_path: assets/robolab/worlds/robolab-bbq-sauce-in-bin-i00.xml
+    qpos_path: assets/robolab/worlds/robolab-bbq-sauce-in-bin-i00.qpos.npy
+    qvel_path: assets/robolab/worlds/robolab-bbq-sauce-in-bin-i00.qvel.npy
+    meta_path: assets/robolab/worlds/robolab-bbq-sauce-in-bin-i00.meta.json
+  robolab:
+    task: bbq_sauce_in_bin
+    robolab_task: BBQSauceInBinTask
+    labels:
+    - bbq_sauce_bottle
+    - bbq_sauce_bottle_01
+    - bowl
+    - canned_tuna
+    - coffee_pot
+    - grey_bin
+    - mug
+    - mustard
+    - oatmeal_raisin_cookies
+    - ranch_dressing
+    - soft_scrub
+    - table
+    - wood_block
+    step_lim: 500
+    control_hz: 15.0
+    action_dim: 8
+    state_sha: 42da8608349f9025
+    nq_world: 97
+    robot_joints:
+      panda_joint1:
+        qpos_index: 0
+        state_index: 0
+      panda_joint2:
+        qpos_index: 1
+        state_index: 1
+      panda_joint3:
+        qpos_index: 2
+        state_index: 2
+      panda_joint4:
+        qpos_index: 3
+        state_index: 3
+      panda_joint5:
+        qpos_index: 4
+        state_index: 4
+      panda_joint6:
+        qpos_index: 5
+        state_index: 5
+      panda_joint7:
+        qpos_index: 6
+        state_index: 6
+      finger_joint:
+        qpos_index: 7
+        state_index: 7
+      left_inner_finger_joint:
+        qpos_index: 11
+        state_index: 11
+      left_inner_finger_knuckle_joint:
+        qpos_index: 12
+        state_index: 12
+      right_outer_knuckle_joint:
+        qpos_index: 8
+        state_index: 8
+      right_inner_finger_joint:
+        qpos_index: 9
+        state_index: 9
+      right_inner_finger_knuckle_joint:
+        qpos_index: 10
+        state_index: 10
+    objects:
+      table:
+        body: table
+        free: false
+        usd: null
+        bbox:
+          min:
+          - 0.19714
+          - -0.5
+          - -0.695
+          max:
+          - 0.89714
+          - 0.5
+          - 0.005
+      bbq_sauce_bottle:
+        body: obj_bbq_sauce_bottle
+        free: true
+        usd: assets/objects/hope/bbq_sauce_bottle.usd
+      bbq_sauce_bottle_01:
+        body: obj_bbq_sauce_bottle_01
+        free: true
+        usd: assets/objects/hot3d/bbq_sauce_bottle.usd
+      bowl:
+        body: obj_bowl
+        free: true
+        usd: assets/objects/ycb/bowl.usd
+      canned_tuna:
+        body: obj_canned_tuna
+        free: true
+        usd: assets/objects/hope/canned_tuna.usd
+      coffee_pot:
+        body: obj_coffee_pot
+        free: true
+        usd: assets/objects/hot3d/coffee_pot.usd
+      grey_bin:
+        body: obj_grey_bin
+        free: true
+        usd: assets/fixtures/grey_bin.usd
+      mug:
+        body: obj_mug
+        free: true
+        usd: assets/objects/ycb/mug.usd
+      mustard:
+        body: obj_mustard
+        free: true
+        usd: assets/objects/ycb/mustard.usd
+      oatmeal_raisin_cookies:
+        body: obj_oatmeal_raisin_cookies
+        free: true
+        usd: assets/objects/hope/oatmeal_raisin_cookies.usd
+      ranch_dressing:
+        body: obj_ranch_dressing
+        free: true
+        usd: assets/objects/hope/ranch_dressing.usd
+      soft_scrub:
+        body: obj_soft_scrub
+        free: true
+        usd: assets/objects/ycb/soft_scrub.usd
+      wood_block:
+        body: obj_wood_block
+        free: true
+        usd: assets/objects/ycb/wood_block.usd
+    actuator_dof_indices:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    actuator_ctrl:
+    - 0.0
+    - -0.6283185482025146
+    - 0.0
+    - -2.5132741928100586
+    - 0.0
+    - 1.884955644607544
+    - 0.0
+    - 0.0
+    - 0.0
+    judge:
+      func: object_in_container
+      params:
+        container: grey_bin
+        logical: all
+        object:
+        - bbq_sauce_bottle
+        - bbq_sauce_bottle_01
+        require_gripper_detached: true
+      version: 1
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robolab/worlds/robolab-bbq-sauce-in-bin-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: robolab_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

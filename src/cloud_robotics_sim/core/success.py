@@ -96,6 +96,7 @@ SUCCESS_TYPES = (
     "pandadyn_verdict",
     "yamlab_verdict",
     "robodojo_verdict",
+    "robolab_verdict",
     "all",
     "any",
     "not",
@@ -3148,6 +3149,23 @@ class RobodojoVerdictCondition(SuccessCondition):
 
 
 @dataclass
+class RobolabVerdictCondition(SuccessCondition):
+    """RoboLab verdict: the task's success termination term holds.
+
+    ``EfeRobolabTask`` publishes ``info['robolab_verdict_pass']`` once
+    RoboLab's per-task success predicate (the ``DoneTerm(func=...)`` from
+    the task class — ``object_in_container`` / ``object_on_top`` / ... from
+    ``robolab/core/task/conditionals.py``, transcribed per task) has judged
+    the episode; missing info is a failure (nop-safe).
+    """
+
+    failure_stage: str = "error"
+
+    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
+        return bool((info or {}).get("robolab_verdict_pass"))
+
+
+@dataclass
 class RobopaintVerdictCondition(SuccessCondition):
     """RoboPaint verdict: the picture scorer's metrics pass every threshold.
 
@@ -3727,6 +3745,8 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return YamlabVerdictCondition()
     if success_type == "robodojo_verdict":
         return RobodojoVerdictCondition()
+    if success_type == "robolab_verdict":
+        return RobolabVerdictCondition()
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":

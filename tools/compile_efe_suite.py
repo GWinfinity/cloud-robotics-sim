@@ -1743,6 +1743,20 @@ def _resolve_robodojo(predicates: dict[str, Any]) -> dict[str, Any]:
 RESOLVERS["robodojo"] = _resolve_robodojo
 
 
+def _resolve_robolab(predicates: dict[str, Any]) -> dict[str, Any]:
+    """RoboLab resolves from the frozen-state whole-world packs."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import robolab_resolver
+
+        return robolab_resolver.resolve_suite("robolab", load_inventory("robolab"))
+    finally:
+        sys.path.remove(str(Path(__file__).resolve().parent))
+
+
+RESOLVERS["robolab"] = _resolve_robolab
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
@@ -1794,6 +1808,7 @@ def render_task_yaml(suite: str, name: str, record: dict[str, Any]) -> str:
         "pandadyn",
         "yamlab",
         "robodojo",
+        "robolab",
     ):
         value = record.get(block)
         if value:

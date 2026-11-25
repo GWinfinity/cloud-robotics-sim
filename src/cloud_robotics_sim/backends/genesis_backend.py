@@ -417,6 +417,14 @@ class GenesisEntityBackend(EntityBackend):
             return
         set_qvel(np.asarray(qvel, dtype=np.float64))
 
+    def get_qvel(self) -> np.ndarray:
+        """Full qvel vector of the wrapped entity (judge stationary checks)."""
+        entity = self._resolve_entity()
+        get_qvel = getattr(entity, "get_qvel", None)
+        if get_qvel is None:
+            raise TypeError(f"wrapped entity of {self._name!r} exposes no get_qvel()")
+        return _to_numpy_f64(get_qvel()).reshape(-1)
+
     def get_joint_position(self, joint_name: str) -> float:
         """Position of one named joint (articulated spawns)."""
         indices = self.get_joint_qs_idx_local(joint_name)
@@ -495,11 +503,15 @@ class GenesisEntityBackend(EntityBackend):
         pairs by the two bodies' link sets.
         """
         entity = self._resolve_entity()
-        raw = entity.get_contacts(with_entity=entity)
+        # get_contacts returns None right after a configuration/model change
+        # (set_qpos, ctrl pinning) until the next step, and for zero contacts.
+        raw = entity.get_contacts(with_entity=entity) or {}
         contacts: dict[str, np.ndarray] = {}
         for key, value in raw.items():
             if value is None:
                 continue
+            if hasattr(value, "detach"):  # torch tensor (CUDA on gpu backend)
+                value = value.detach().cpu().numpy()
             arr = np.asarray(value)
             if arr.ndim >= 1 and arr.shape[0] == 1:
                 arr = arr[0]

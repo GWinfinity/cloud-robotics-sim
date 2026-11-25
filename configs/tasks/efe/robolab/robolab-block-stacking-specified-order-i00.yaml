@@ -1,0 +1,157 @@
+# EFE 迁移编译物（robolab）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: block_stacking_specified_order | goal: Stack the blocks in the order from bottom to top: red, blue, green, yellow
+# fidelity: spec | notes: 世界=冻结实例状态恢复（DROID Franka+Robotiq 13 关节 + task=block_stacking_specified_order，物体位姿=instance root_pose，质量/摩擦取 object_catalog）；判据=RoboLab 任务类 success termination 转写（conditionals 谓词）
+version: 1
+
+task:
+  name: robolab-block-stacking-specified-order-i00
+  type: efe_robolab
+  robot: robolab_baked
+  scene: efe_world
+  max_episode_steps: 500
+  world:
+    mjcf_path: assets/robolab/worlds/robolab-block-stacking-specified-order-i00.xml
+    qpos_path: assets/robolab/worlds/robolab-block-stacking-specified-order-i00.qpos.npy
+    qvel_path: assets/robolab/worlds/robolab-block-stacking-specified-order-i00.qvel.npy
+    meta_path: assets/robolab/worlds/robolab-block-stacking-specified-order-i00.meta.json
+  robolab:
+    task: block_stacking_specified_order
+    robolab_task: BlockStackingSpecifiedOrderTask
+    labels:
+    - blue_block
+    - green_block
+    - red_block
+    - table
+    - yellow_block
+    step_lim: 500
+    control_hz: 15.0
+    action_dim: 8
+    state_sha: ebbbaa8f117ea2c3
+    nq_world: 41
+    robot_joints:
+      panda_joint1:
+        qpos_index: 0
+        state_index: 0
+      panda_joint2:
+        qpos_index: 1
+        state_index: 1
+      panda_joint3:
+        qpos_index: 2
+        state_index: 2
+      panda_joint4:
+        qpos_index: 3
+        state_index: 3
+      panda_joint5:
+        qpos_index: 4
+        state_index: 4
+      panda_joint6:
+        qpos_index: 5
+        state_index: 5
+      panda_joint7:
+        qpos_index: 6
+        state_index: 6
+      finger_joint:
+        qpos_index: 7
+        state_index: 7
+      left_inner_finger_joint:
+        qpos_index: 11
+        state_index: 11
+      left_inner_finger_knuckle_joint:
+        qpos_index: 12
+        state_index: 12
+      right_outer_knuckle_joint:
+        qpos_index: 8
+        state_index: 8
+      right_inner_finger_joint:
+        qpos_index: 9
+        state_index: 9
+      right_inner_finger_knuckle_joint:
+        qpos_index: 10
+        state_index: 10
+    objects:
+      table:
+        body: table
+        free: false
+        usd: null
+        bbox:
+          min:
+          - 0.1972
+          - -0.50006
+          - -0.697
+          max:
+          - 0.8972
+          - 0.49994
+          - 0.003
+      blue_block:
+        body: obj_blue_block
+        free: true
+        usd: assets/objects/basic/blue_block.usd
+      green_block:
+        body: obj_green_block
+        free: true
+        usd: assets/objects/basic/green_block.usd
+      red_block:
+        body: obj_red_block
+        free: true
+        usd: assets/objects/basic/red_block.usd
+      yellow_block:
+        body: obj_yellow_block
+        free: true
+        usd: assets/objects/basic/yellow_block.usd
+    actuator_dof_indices:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    actuator_ctrl:
+    - 0.0
+    - -0.6283185482025146
+    - 0.0
+    - -2.5132741928100586
+    - 0.0
+    - 1.884955644607544
+    - 0.0
+    - 0.0
+    - 0.0
+    judge:
+      func: stacked
+      params:
+        objects:
+        - red_block
+        - blue_block
+        - green_block
+        - yellow_block
+        order: bottom_to_top
+      version: 1
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robolab/worlds/robolab-block-stacking-specified-order-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: robolab_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

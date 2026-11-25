@@ -52,6 +52,10 @@ from cloud_robotics_sim.runtime.robodojo_judge.vendor_t3d import (
 from cloud_robotics_sim.runtime.robodojo_judge.vendor_t3d import (
     quat2mat as _quat_to_mat,
 )
+from cloud_robotics_sim.runtime.robolab_judge import (
+    RobolabJudge,
+    RobolabWorldState,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -3192,6 +3196,109 @@ def _make_robodojo_baked(**kwargs: Any) -> Any:
     """RoboDojo's dual X5 arms live inside the whole-world MJCF (no spawn)."""
     kwargs.pop("type", None)
     return _WorldEmbeddedRobot("robodojo_baked")
+
+
+class EfeRobolabTask(EfePandadynTask):
+    """RoboLab frozen-scene task (DROID Franka+Robotiq + task objects).
+
+    Same world-entity architecture as :class:`EfePandadynTask` (frozen qpos
+    vector with named components, verdict published as
+    ``info['robolab_verdict_pass']`` — nop-safe). The ``robolab`` block
+    carries the actuator DOF table (the 8 actuated Franka/Robotiq joints)
+    whose ctrls are pinned to the frozen pose at reset (upstream's PD-held
+    init), and the Phase 2 ``judge`` spec — the task's success termination
+    term (``robolab/core/task/conditionals.py``) serialized by
+    ``tools/robolab_checks.py`` and evaluated each step by
+    :class:`~.robolab_judge.RobolabJudge` over the live world entity.
+    """
+
+    _VERDICT_KEY = "robolab_verdict_pass"
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        robolab: dict | None = None,
+    ):
+        super().__init__(config, world=world, pandadyn=robolab)
+        self._robolab = robolab or {}
+        self._judge: RobolabJudge | None = None
+        self._robolab_meta: dict | None = None
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        info.pop("pandadyn_verdict_pass", None)
+        info[self._VERDICT_KEY] = False
+        self._apply_actuator_ctrl(scene)
+        self._judge = None
+        spec = self._robolab.get("judge")
+        if spec:
+            # A spec that cannot build is a data/code defect, not an optional
+            # dependency — fail loudly rather than judge nothing all episode.
+            world = self._world(scene)
+            state = RobolabWorldState(world, self._world_meta(scene))
+            self._judge = RobolabJudge(spec, state)
+            self._judge.start_episode()
+        return info
+
+    def _apply_actuator_ctrl(self, scene: Any) -> None:
+        """Pin the 8 actuated Franka/Robotiq joints' ctrls to the frozen pose."""
+        indices = self._robolab.get("actuator_dof_indices") or []
+        ctrl = self._robolab.get("actuator_ctrl") or []
+        if not indices:
+            return
+        world = self._world(scene)
+        control = getattr(world, "control_dofs_position", None)
+        if control is None:
+            raise TypeError(
+                "efe_robolab world entity exposes no control_dofs_position(); "
+                "cannot pin PD-hold actuator ctrls"
+            )
+        control(
+            np.asarray(ctrl, dtype=np.float64),
+            dofs_idx_local=[int(i) for i in indices],
+        )
+
+    def _world_meta(self, scene: Any) -> dict:
+        """The world pack's meta.json (object table + baked hulls)."""
+        if self._robolab_meta is None:
+            import json
+
+            meta_path = (self._world_cfg or {}).get("meta_path")
+            if not meta_path:
+                raise KeyError("efe_robolab world.meta_path missing")
+            self._robolab_meta = json.loads(
+                Path(str(meta_path)).read_text(encoding="utf-8")
+            )
+        return self._robolab_meta
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        info.pop("pandadyn_verdict_pass", None)
+        passed = bool(self._judge.evaluate()) if self._judge is not None else False
+        info[self._VERDICT_KEY] = passed
+        return reward, terminated, truncated, info
+
+
+@register_task("efe_robolab")
+def _make_efe_robolab(**kwargs: Any) -> EfeRobolabTask:
+    """RoboLab frozen-scene task with world/robolab YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    robolab = kwargs.pop("robolab", None)
+    return EfeRobolabTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        robolab=robolab,
+    )
+
+
+@register_robot("robolab_baked")
+def _make_robolab_baked(**kwargs: Any) -> Any:
+    """RoboLab's Franka+Robotiq lives inside the whole-world MJCF (no spawn)."""
+    kwargs.pop("type", None)
+    return _WorldEmbeddedRobot("robolab_baked")
 
 
 @register_robot("aloha_agilex")

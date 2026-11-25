@@ -276,6 +276,50 @@ data/efe/packs/*.manifest.json  # 锚：全文件 sha256 + tar 包 sha256（入�
   make_kong 的推牌为纯接触式，跨 sim 部分复现。Garment 2 / Fluid 3 留
   Phase 3（需 Genesis 原生 cloth/MPM 实体路径与冻结粒子态再生，非 MJCF
   可承载）。
+- robolab Phase 0（2026-11-25）：T3 第二套件启动，全部输入本地化。53 个
+  standard 实例目录镜像入 `data/efe/upstream/tasks/robolab/`（instance.json
+  直接携带冻结全状态：机器人 13 关节 + 各物体 root_pose/velocity + bounds，
+  世界管线为「状态恢复」而非 robodojo 的 layout 组合）；NVlabs/RoboLab
+  仓库经 codeload 镜像入 `.efe_stage/robolab-git`（github 直连被重置时
+  codeload 可达），判据=`robolab/core/task/conditionals.py` 40 个组合式
+  谓词（object_in_container/on_top/left_of/...，任务以
+  `success = DoneTerm(func=谓词, params={object, container,
+  require_contact_with, require_gripper_detached})` 组装，谓词经
+  `WorldState` 接口读位姿/AABB/质心/接触/关节），物体 USD 随仓库
+  （assets/objects + object_catalog.json），机器人=franka_robotiq_2f_85
+  整机 USD（7 panda + finger_joint 驱动 + 5 Robotiq 被动连杆 = 13 关节，
+  动作 8 维 = 7 臂位置 + 1 夹爪二值，15Hz）；LFS 资产经
+  media.githubusercontent.com 镜像（github 主域被重置时该宿主可达）。
+  判据桥接需 WorldState 的 Genesis shim（接触经后端 get_self_contacts），
+  管线复用 robodojo 的 vendor+转写+运行时模式。
+- robolab Phase 1（2026-11-25）：世界导出器落地，53/53 任务编译并过 nop 门
+  + 引擎冒烟。与 robodojo 不同，世界是「冻结实例状态恢复」：
+  `tools/robolab_worlds.py` 从 instance.json 的 initial_state 直接还原
+  （桌面=bounds 静态命名刚体（供接触 link 过滤）、物体=root_pose 自由体、
+  质量/摩擦取 object_catalog、物体凸包 vertices/centroid/开顶与全封闭
+  平面组烘进 meta 供容器判据）；机器人=`tools/robolab_robot.py` 把
+  franka_robotiq_2f_85_flattened.usd 解析为 18 link/13 可动关节模板烘进
+  MJCF（7 臂 + Robotiq finger_joint/right_outer_knuckle 驱动 + 4 被动
+  内连杆，8 个 `<position>` 执行器，运行时 reset 钉 ctrl 同 robodojo PD
+  保持）。9 个截断 LFS 物体 USD 经 media.githubusercontent.com 断点续传
+  补齐；3 个无匹配资产物体走 bbox 兜底。已知保真度项：Robotiq 左内连杆
+  被动关节在冻结态漂移 ~1.5rad（几何/接触，抓取保真度议题，判据不受影响）。
+- robolab Phase 2（2026-11-25）：判据桥接落地（按 conditionals 语义重实现，
+  非 robodojo 式逐字 vendor——conditionals/predicate_logic/world_state
+  深度耦合 isaaclab.utils.math 与 ManagerBasedRLEnv，无法直接 vendor）。
+  `tools/robolab_checks.py` AST 提取 53 个任务类 `success = DoneTerm(
+  func=谓词, params={字面量})` 为 `robolab.checks.json`（按任务类名键控，
+  与临时提取全量一致），resolver 嵌入 `robolab.judge` 块；
+  `runtime/robolab_judge/`：`RobolabWorldState`（Genesis 后端标量
+  WorldState：位姿/OBB/质心/速度经 meta qpos 表，接触经后端
+  get_self_contacts 的 link_a/link_b + force_a/force_b（genesis-world
+  1.5.0 原生返回逐触点力），"gripper" 别名按上游 droid.py 解析到
+  left_inner_finger）+ 14 个谓词标量转写（容器=质心入凸包（开顶/全封闭
+  平面组，hull_check vendored），on_top=支持力锥+足印，方向=机器人系
+  45° 锥+level，placed_in_order 首放步锁存）+ `RobolabJudge` 每步评估；
+  `EfeRobolabTask` reset 建判官、step 发布 `robolab_verdict_pass`。
+  25 个离线单测（假世界实体）+ 引擎冒烟（banana-in-bowl 传送香蕉入碗
+  翻 True、移出翻回 False）。
 
 **P× — 决策项**
 - MyoSuite：**已决策永久排除**（2026-11-19）。肌肉骨骼本体不属于五类，

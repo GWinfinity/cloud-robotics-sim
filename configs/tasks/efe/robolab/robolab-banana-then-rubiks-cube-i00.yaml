@@ -1,0 +1,153 @@
+# EFE 迁移编译物（robolab）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: banana_then_rubiks_cube | goal: put the banana then the cube in the bowl
+# fidelity: spec | notes: 世界=冻结实例状态恢复（DROID Franka+Robotiq 13 关节 + task=banana_then_rubiks_cube，物体位姿=instance root_pose，质量/摩擦取 object_catalog）；判据=RoboLab 任务类 success termination 转写（conditionals 谓词）
+version: 1
+
+task:
+  name: robolab-banana-then-rubiks-cube-i00
+  type: efe_robolab
+  robot: robolab_baked
+  scene: efe_world
+  max_episode_steps: 500
+  world:
+    mjcf_path: assets/robolab/worlds/robolab-banana-then-rubiks-cube-i00.xml
+    qpos_path: assets/robolab/worlds/robolab-banana-then-rubiks-cube-i00.qpos.npy
+    qvel_path: assets/robolab/worlds/robolab-banana-then-rubiks-cube-i00.qvel.npy
+    meta_path: assets/robolab/worlds/robolab-banana-then-rubiks-cube-i00.meta.json
+  robolab:
+    task: banana_then_rubiks_cube
+    robolab_task: BananaThenRubiksCubeTask
+    labels:
+    - banana
+    - bowl
+    - rubiks_cube
+    - table
+    step_lim: 500
+    control_hz: 15.0
+    action_dim: 8
+    state_sha: bc5eac3c583bc3df
+    nq_world: 34
+    robot_joints:
+      panda_joint1:
+        qpos_index: 0
+        state_index: 0
+      panda_joint2:
+        qpos_index: 1
+        state_index: 1
+      panda_joint3:
+        qpos_index: 2
+        state_index: 2
+      panda_joint4:
+        qpos_index: 3
+        state_index: 3
+      panda_joint5:
+        qpos_index: 4
+        state_index: 4
+      panda_joint6:
+        qpos_index: 5
+        state_index: 5
+      panda_joint7:
+        qpos_index: 6
+        state_index: 6
+      finger_joint:
+        qpos_index: 7
+        state_index: 7
+      left_inner_finger_joint:
+        qpos_index: 11
+        state_index: 11
+      left_inner_finger_knuckle_joint:
+        qpos_index: 12
+        state_index: 12
+      right_outer_knuckle_joint:
+        qpos_index: 8
+        state_index: 8
+      right_inner_finger_joint:
+        qpos_index: 9
+        state_index: 9
+      right_inner_finger_knuckle_joint:
+        qpos_index: 10
+        state_index: 10
+    objects:
+      table:
+        body: table
+        free: false
+        usd: null
+        bbox:
+          min:
+          - 0.19858
+          - -0.47793
+          - -0.65
+          max:
+          - 0.89858
+          - 0.52207
+          - 0.05
+      banana:
+        body: obj_banana
+        free: true
+        usd: assets/objects/ycb/banana.usd
+      bowl:
+        body: obj_bowl
+        free: true
+        usd: assets/objects/ycb/bowl.usd
+      rubiks_cube:
+        body: obj_rubiks_cube
+        free: true
+        usd: assets/objects/hot3d/rubiks_cube.usd
+    actuator_dof_indices:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    actuator_ctrl:
+    - 0.0
+    - -0.6283185482025146
+    - 0.0
+    - -2.5132741928100586
+    - 0.0
+    - 1.884955644607544
+    - 0.0
+    - 0.0
+    - 0.0
+    judge:
+      func: objects_placed_in_container_in_order
+      params:
+        container: bowl
+        objects:
+        - banana
+        - rubiks_cube
+        require_contact_with: true
+        require_gripper_detached: true
+        tolerance: 0.0
+      version: 1
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robolab/worlds/robolab-banana-then-rubiks-cube-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: robolab_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

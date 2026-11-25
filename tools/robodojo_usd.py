@@ -98,6 +98,17 @@ def _part_root(path: str) -> str:
     return parts[1] if len(parts) >= 2 else (parts[0] if parts else "root")
 
 
+#: Scene scaffolding roots some asset USDs ship alongside the object (e.g.
+#: RoboLab's objaverse apples carry a ``/GroundPlane/CollisionMesh`` plane);
+#: never part of the manipulable object — a flat plane has no convex hull.
+_SCAFFOLD_ROOTS = frozenset({"groundplane"})
+
+
+def _is_scaffold(path: str) -> bool:
+    parts = [p for p in path.split("/") if p]
+    return bool(parts) and parts[0].lower() in _SCAFFOLD_ROOTS
+
+
 def load_object_geometry(path: str | Path) -> ObjectGeometry:
     """Load one ``object.usdz`` into parts + joints (part-frame vertices)."""
     from pxr import Usd, UsdGeom, UsdPhysics
@@ -117,6 +128,8 @@ def load_object_geometry(path: str | Path) -> ObjectGeometry:
 
     for prim in stage.Traverse():
         if not prim.IsA(UsdGeom.Mesh):
+            continue
+        if _is_scaffold(str(prim.GetPath())):
             continue
         mesh = UsdGeom.Mesh(prim)
         pts = np.asarray(mesh.GetPointsAttr().Get(), dtype=np.float64)
