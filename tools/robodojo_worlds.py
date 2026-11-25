@@ -26,8 +26,9 @@ Worlds are composed from the mirrored assets (no simulator image needed):
 
 Phase 1 covers Rigid + Geometry; Articulation / Garment / Fluid / Dynamic
 tasks raise :class:`RobodojoWorldError` and stay pending in the resolver.
-Success is ``robodojo_verdict`` (RoboDojo's reward-manager check list,
-transcribed per task in ``data/efe/compile/robodojo.predicates.yaml``).
+Success is ``robodojo_verdict`` (RoboDojo's reward-manager check list;
+Phase 2a bridges it at runtime — see ``tools/robodojo_checks.py`` and
+``runtime/robodojo_judge/``).
 
 Run inside ``.usdvenv`` (usd-core + numpy + scipy + trimesh +
 fast_simplification + scikit-image; no project deps).

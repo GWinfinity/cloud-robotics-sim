@@ -241,6 +241,16 @@ ignore = [
 # q quaternions) and omits docstrings on short numerical helpers and test
 # functions; kept verbatim on purpose, same policy as the qd_* kernels.
 "plugins/learn/supermimic/**/*.py" = ["D101", "D102", "D103", "N803", "N812"]
+# robodojo_judge/vendor_* is the RoboDojo reward-manager stack vendored verbatim
+# (RoboDojo-Benchmark/RoboDojo @ cb2a37d, MIT): upstream naming (Func_Parser,
+# N8xx domain notation), star imports and docstring style are kept so future
+# upstream diffs stay reviewable; only the import lines are patched (plus
+# project black formatting).
+"src/cloud_robotics_sim/runtime/robodojo_judge/vendor_*.py" = [
+    "D101", "D103", "D212", "D301", "D403",
+    "F403", "F405", "I001",
+    "N801", "N802", "N803", "N806", "N814", "N817",
+]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
@@ -272,6 +282,18 @@ ignore_missing_imports = true
 [[tool.mypy.overrides]]
 module = ["cloud_robotics_sim.meshy_t2", "cloud_robotics_sim.meshy_t2.*"]
 warn_return_any = false
+
+# The vendored RoboDojo reward-manager stack is upstream-verbatim (MIT,
+# RoboDojo-Benchmark/RoboDojo @ cb2a37d): it predates type annotations and is
+# kept diff-minimal on purpose (same policy as the ruff per-file ignores), so
+# it is exempt from the type gate. The shim/judge modules around it are not.
+[[tool.mypy.overrides]]
+module = [
+    "cloud_robotics_sim.runtime.robodojo_judge.vendor_func_parser",
+    "cloud_robotics_sim.runtime.robodojo_judge.vendor_reward_manager",
+    "cloud_robotics_sim.runtime.robodojo_judge.vendor_transformer",
+]
+ignore_errors = true
 
 [tool.pytest.ini_options]
 minversion = "8.0"

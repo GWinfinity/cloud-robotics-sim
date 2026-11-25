@@ -30,7 +30,11 @@
 # static 0.6/dynamic 1.5（env/scene_manager/objects/rigid.py）。
 # 世界由 tools/robodojo_worlds.py 从镜像资产组合（X5A URDF 与 RoboDojo
 # Assets/Robots/x5/X5A.urdf 逐字节等价；HF 数据集 Apache-2.0 匿名 LFS，
-# pin 35efbc7d）；判据运行时桥接见 EfeRobodojoTask docstring（Phase 2）。
+# pin 35efbc7d）；判据运行时桥接（Phase 2a 已落地）：上游 reward_manager/
+# func_parser 逐字 vendor 于 runtime/robodojo_judge/，tools/robodojo_checks.py
+# 逐字执行各任务 run_reward() 生成序列化检查表（data/efe/compile/
+# robodojo.checks.json，生成物），经 resolver 内嵌任务配置 robodojo.judge，
+# EfeRobodojoTask 每动作边界评估真实 robodojo_verdict。
 source:
   benchmark: RoboDojo (RoboDojo-Benchmark/RoboDojo @ cb2a37d, MIT)
   repo: mll-lab-nu/embodied-first-exam (tasks/robodojo)

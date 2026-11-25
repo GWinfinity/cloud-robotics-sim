@@ -101,3 +101,116 @@ def test_compiled_robodojo_nop_fails() -> None:
         f"{len(failures)} RoboDojo task(s) already satisfy the verdict at the "
         f"frozen start (nop would score): {failures}"
     )
+
+
+def _frozen_pose_provider(config_path: Path, spec: dict):
+    """Label -> (pos, quat wxyz) at the frozen start, from pack files only.
+
+    Free bodies (``obj_<label>``) read their ``<label>.pos.*``/``<label>.quat.*``
+    slice of the frozen qpos vector; welded ``static_<label>`` bodies read
+    their ``pos``/``quat`` attributes from the world MJCF.
+    """
+    import xml.etree.ElementTree as ET
+
+    import yaml
+
+    data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    world_cfg = (data.get("task") or {}).get("world") or {}
+    meta = json.loads((REPO_ROOT / world_cfg["meta_path"]).read_text(encoding="utf-8"))
+    qpos = np.load(REPO_ROOT / world_cfg["qpos_path"])
+    names = meta["qpos_names"]
+    tree = ET.parse(REPO_ROOT / world_cfg["mjcf_path"])
+
+    static_poses: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+    for body in tree.getroot().iter("body"):
+        name = body.get("name") or ""
+        if not name.startswith("static_"):
+            continue
+        pos = [float(v) for v in (body.get("pos") or "0 0 0").split()]
+        quat = [float(v) for v in (body.get("quat") or "1 0 0 0").split()]
+        static_poses[name] = (np.asarray(pos), np.asarray(quat))
+
+    def _free_pose(label: str) -> tuple[np.ndarray, np.ndarray]:
+        try:
+            pos = [qpos[names.index(f"{label}.pos.{a}")] for a in "xyz"]
+            quat = [qpos[names.index(f"{label}.quat.{a}")] for a in "wxyz"]
+        except ValueError as exc:
+            raise AssertionError(
+                f"{config_path.name}: {label} 既非自由体也非静态体"
+            ) from exc
+        return np.asarray(pos, dtype=float), np.asarray(quat, dtype=float)
+
+    def pose_fn(inst_name: str) -> tuple[np.ndarray, np.ndarray]:
+        body = (spec.get("objects") or {})[inst_name]["body"]
+        if body in static_poses:
+            return static_poses[body]
+        return _free_pose(inst_name)
+
+    return pose_fn, qpos
+
+
+def test_frozen_state_judge_verdict_false() -> None:
+    """Phase 2a: the real check plan must NOT hold at the frozen start.
+
+    Builds each task's serialized judge over the frozen pack state (offline —
+    no engine) and evaluates one action boundary: the verdict must be False,
+    i.e. a nop policy cannot score. Robot endposes are constant here (the
+    frozen state IS the episode origin, so back-to-origin predicates hold
+    exactly as they do at upstream episode start).
+    """
+    import yaml
+
+    from cloud_robotics_sim.runtime.robodojo_judge import (
+        SUPPORT_ARM_NAME,
+        SUPPORT_ARM_ORIGIN_POSE,
+        RobodojoJudge,
+        ShimLayoutManager,
+        ShimRobot,
+        ShimRobotManager,
+        virtual_support_arm,
+    )
+
+    configs = _suite_configs()
+    assert configs, f"{SUITE}: no compiled configs"
+    failures = []
+    for path in configs:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        spec = ((data.get("task") or {}).get("robodojo") or {}).get("judge")
+        assert spec, f"{path.name}: robodojo.judge block missing"
+        pose_fn, qpos = _frozen_pose_provider(path, spec)
+        shim_objects = {
+            label: {
+                "inst_name": entry["inst_name"],
+                "type": entry["type"],
+                "metadata": entry.get("metadata") or {},
+                "record": {"inst_name": entry["inst_name"], "label": label},
+            }
+            for label, entry in (spec.get("objects") or {}).items()
+        }
+        arms = (spec.get("robot") or {}).get("arms") or []
+        robots = [
+            ShimRobot(a["arm_name"], a["ee_link"], a["gripper_scale"]) for a in arms
+        ]
+        robots.append(virtual_support_arm())
+        gripper_idx = {a["arm_name"]: a["gripper_qpos_indices"] for a in arms}
+        manager = ShimRobotManager(
+            robots,
+            lambda arm: (
+                SUPPORT_ARM_ORIGIN_POSE.copy()
+                if arm == SUPPORT_ARM_NAME
+                else np.array([0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0])
+            ),
+            lambda arm: (
+                np.zeros(2)
+                if arm == SUPPORT_ARM_NAME
+                else qpos[np.asarray(gripper_idx[arm], dtype=int)]
+            ),
+        )
+        judge = RobodojoJudge(spec, ShimLayoutManager(shim_objects, pose_fn), manager)
+        judge.start_episode()
+        if judge.step() is not False:
+            failures.append(path.name)
+    assert not failures, (
+        f"{len(failures)} RoboDojo task(s) satisfy the bridged judge at the "
+        f"frozen start (nop would score): {failures}"
+    )

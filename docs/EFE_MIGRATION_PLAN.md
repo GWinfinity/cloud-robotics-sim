@@ -246,8 +246,19 @@ data/efe/packs/*.manifest.json  # 锚：全文件 sha256 + tar 包 sha256（入�
   落地（Rigid+Geometry；Articulation/Garment/Fluid/Dynamic 14 任务待
   Phase 2/3）。资产走 HF 数据集匿名 LFS（pin 35efbc7d，无需 sim 镜像）；
   任务无关 clutter 拆独立实体经 xuvdb SDF 接触（避开百万级网格 CoACD），
-  超大网格导出期体素重网格 ≤2 万三角形；判据运行时桥接（verdict 恒
-  False，nop-safe）与臂 PD 保持留 Phase 2。
+  超大网格导出期体素重网格 ≤2 万三角形；臂 PD 保持留 Phase 2。
+- RoboDojo Phase 2a（2026-11-25）：判据运行时桥接完成。上游
+  reward_manager/func_parser 逐字 vendor（MIT，
+  `runtime/robodojo_judge/`，仅补丁 import 行），
+  `tools/robodojo_checks.py` 对冻结 layout 逐字执行 40 个上游
+  `run_reward()` 并序列化检查表（5 个实例相关动态任务在编译期解析；
+  make_kong/play_tic_tac_toe/imitate_sorting_sequence 的支撑臂轨迹 pkl
+  已镜像入 `assets/robodojo/traj/`），spec 内嵌任务配置
+  `robodojo.judge`；运行时 `EfeRobodojoTask` 每动作边界以 vendored
+  reward manager 评估真实 `robodojo_verdict`（引擎实测：对齐注入→True、
+  抬物→查询锁死失败、nop→False）。interact 任务的支撑臂演示回放未移植
+  （虚拟原点臂，判据语义=支撑臂从未移动）；生成期+离线 nop 门+引擎冒烟
+  三层均断言冻结初始态判据为 False。
 
 **P× — 决策项**
 - MyoSuite：**已决策永久排除**（2026-11-19）。肌肉骨骼本体不属于五类，

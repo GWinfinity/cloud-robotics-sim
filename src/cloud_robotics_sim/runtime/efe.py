@@ -33,6 +33,16 @@ from cloud_robotics_sim.core.registry import (
 )
 from cloud_robotics_sim.core.scene import Scene, SceneConfig
 from cloud_robotics_sim.core.task import Task, TaskConfig
+from cloud_robotics_sim.runtime.robodojo_judge import (
+    SUPPORT_ARM_NAME,
+    SUPPORT_ARM_ORIGIN_POSE,
+    RobodojoJudge,
+    RobodojoJudgeError,
+    ShimLayoutManager,
+    ShimRobot,
+    ShimRobotManager,
+    virtual_support_arm,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -2697,9 +2707,17 @@ class EfeRobodojoTask(EfePandadynTask):
 
     Same world-entity architecture as :class:`EfePandadynTask` (frozen qpos
     vector with named components, verdict published as
-    ``info['robodojo_verdict_pass']`` — nop-safe); RoboDojo's reward-manager
-    check list (staged checks + never-lifted-style queries, transcribed in
-    ``data/efe/compile/robodojo.predicates.yaml``) is bridged in Phase 2.
+    ``info['robodojo_verdict_pass']``). Phase 2a bridges the verdict: the
+    task YAML's ``robodojo.judge`` block carries the serialized
+    reward-manager check plan (``tools/robodojo_checks.py`` executed each
+    upstream ``run_reward()`` verbatim against the frozen layout), and each
+    reset builds a :class:`~.robodojo_judge.RobodojoJudge` over the live
+    scene — object poses from the world entity's ``obj_<label>``/
+    ``static_<label>`` links, arm endposes from ``left/right_link6``
+    (X5 ``ee_link``), gripper openness from the ``joint7``/``joint8`` DOFs,
+    and a virtual origin-pinned ``support_arm0`` for the interact tasks
+    (our port bakes no demonstration arm; "support arm never moved" holds).
+    Tasks without a ``judge`` block keep the Phase 1 nop-safe constant False.
 
     Task-irrelevant clutter distractors live in a separate ``clutter`` MJCF
     entity (frozen qpos applied here) so the backend can collide them through
@@ -2716,6 +2734,7 @@ class EfeRobodojoTask(EfePandadynTask):
     ):
         super().__init__(config, world=world, pandadyn=robodojo)
         self._robodojo = robodojo or {}
+        self._judge: RobodojoJudge | None = None
 
     def _apply_frozen_state(self, scene: Any) -> None:
         super()._apply_frozen_state(scene)
@@ -2735,16 +2754,91 @@ class EfeRobodojoTask(EfePandadynTask):
         if qvel_path and set_qvel is not None:
             set_qvel(np.load(qvel_path))
 
+    @staticmethod
+    def _link_pose(world: Any, body: str) -> tuple[np.ndarray, np.ndarray]:
+        """World-frame (pos, quat wxyz) of one link, backend- or raw-entity."""
+        get_pos = getattr(world, "get_link_pos", None)
+        get_quat = getattr(world, "get_link_quat", None)
+        if get_pos is not None and get_quat is not None:
+            return (
+                np.asarray(get_pos(body), dtype=float).reshape(3),
+                np.asarray(get_quat(body), dtype=float).reshape(4),
+            )
+        link = world.get_link(body)
+        return (
+            np.asarray(link.get_pos(), dtype=float).reshape(3),
+            np.asarray(link.get_quat(), dtype=float).reshape(4),
+        )
+
+    def _build_judge(self, scene: Any, spec: dict) -> RobodojoJudge:
+        world = self._world(scene)
+        objects = spec.get("objects") or {}
+        shim_objects = {
+            label: {
+                "inst_name": entry["inst_name"],
+                "type": entry["type"],
+                "metadata": entry.get("metadata") or {},
+                "record": {"inst_name": entry["inst_name"], "label": label},
+            }
+            for label, entry in objects.items()
+        }
+
+        def pose_fn(inst_name: str):
+            entry = objects.get(inst_name)
+            if entry is None:
+                raise RobodojoJudgeError(f"judge spec has no object {inst_name!r}")
+            return self._link_pose(world, entry["body"])
+
+        arms = (spec.get("robot") or {}).get("arms") or []
+        robots = []
+        arm_links: dict[str, str] = {}
+        arm_gripper_idx: dict[str, list[int]] = {}
+        for arm in arms:
+            robots.append(
+                ShimRobot(arm["arm_name"], arm["ee_link"], arm["gripper_scale"])
+            )
+            arm_links[arm["arm_name"]] = arm["ee_link"]
+            arm_gripper_idx[arm["arm_name"]] = [
+                int(i) for i in arm["gripper_qpos_indices"]
+            ]
+        robots.append(virtual_support_arm())
+
+        def endpose_fn(arm_name: str) -> np.ndarray:
+            if arm_name == SUPPORT_ARM_NAME:
+                return SUPPORT_ARM_ORIGIN_POSE.copy()
+            pos, quat = self._link_pose(world, arm_links[arm_name])
+            return np.concatenate([pos, quat])
+
+        def gripper_fn(arm_name: str) -> np.ndarray:
+            if arm_name == SUPPORT_ARM_NAME:
+                return np.zeros(2)
+            qpos = np.asarray(world.get_qpos(), dtype=float).reshape(-1)
+            vals: np.ndarray = qpos[np.asarray(arm_gripper_idx[arm_name], dtype=int)]
+            return vals
+
+        layout_manager = ShimLayoutManager(shim_objects, pose_fn)
+        robot_manager = ShimRobotManager(robots, endpose_fn, gripper_fn)
+        return RobodojoJudge(spec, layout_manager, robot_manager)
+
     def reset(self, scene: Any, robot: Any, seed: int) -> dict:
         info = super().reset(scene, robot, seed)
         info.pop("pandadyn_verdict_pass", None)
         info[self._VERDICT_KEY] = False
+        self._judge = None
+        spec = self._robodojo.get("judge")
+        if spec:
+            # A spec that cannot build is a data/code defect, not an optional
+            # dependency — fail loudly rather than judge nothing all episode.
+            self._judge = self._build_judge(scene, spec)
+            self._judge.start_episode()
         return info
 
     def step(self, scene: Any, robot: Any, action: np.ndarray):
         reward, terminated, truncated, info = super().step(scene, robot, action)
         info.pop("pandadyn_verdict_pass", None)
-        info[self._VERDICT_KEY] = False
+        info[self._VERDICT_KEY] = (
+            self._judge.step() if self._judge is not None else False
+        )
         return reward, terminated, truncated, info
 
 

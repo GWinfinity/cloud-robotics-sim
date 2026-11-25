@@ -16,6 +16,7 @@
 - 可选依赖必须延迟导入或加保护，缺失时明确降级或报错，不得破坏基础包的导入。新增测试的跳过标记统一放在 `tests/optional_deps.py`。
 - 大尺寸资产放 E: 盘：仓库内 `assets/` 与 `.efe_stage/` 是 Windows junction，指向 `E:\genesis-cloud-sim-assets\{assets,efe-stage}`（2026-11-22 迁移，D: 盘只剩约 20GB 时执行）。所有工具/测试按原相对路径访问，junction 透明；新的大体积产物（镜像根、pack、导出缓存）直接写 `.efe_stage/` 即可落到 E:。重建机器时：先 `robocopy` 目录到 E: 对应位置，再用 `New-Item -ItemType Junction` 建链接。
 - SAPIEN 导出宿主（robotwin-2/pandadyn 用）：`.rwvenv`（SAPIEN 3.0.0b1 Windows 轮，与镜像同版）+ `tools/robotwin2_stubs`（mplib/curobo 存根）。**必须设 `VR_PATHREG_OVERRIDE` 指向不存在路径**（已内建 `robotwin2_worlds.py:boot()`）：svulkan2 静态链接 OpenVR 客户端，`sapien.SapienRenderer()` 每次都会经 SteamVR 路径注册表拉起 vrserver/vrmonitor，杀进程会触发看门狗报错弹窗中断批量任务。产物运行侧零 SAPIEN 依赖（`src/` 无引用，世界=转储 MJCF+STL，机器人=镜像 URDF）。
+- RoboDojo 判据栈（`src/cloud_robotics_sim/runtime/robodojo_judge/`）：上游 reward_manager/func_parser/transformer 逐字 vendor（RoboDojo-Benchmark/RoboDojo @ cb2a37d，MIT，文件头有出处），仅补丁 import 行（transforms3d→vendor_t3d numpy shim）+ 项目 black 格式化；ruff/mypy 对 vendor_* 三文件豁免（pyproject 有注释），改动务必保持与上游可 diff。判据生成链：`tools/robodojo_checks.py`（逐字执行上游 run_reward → `data/efe/compile/robodojo.checks.json`，生成物不入库）→ resolver 内嵌 config `robodojo.judge` → `EfeRobodojoTask` 运行时评估；支撑臂轨迹 pkl 镜像在 `assets/robodojo/traj/`（imitate/make_kong/tic_tac_toe 三个 interact 任务需要）。
 - 安装开发依赖：`uv sync --extra dev`。
 
 ## 质量要求

@@ -1,6 +1,6 @@
 # EFE 迁移编译物（robodojo）；由 tools/compile_efe_suite.py 生成，--check 门禁。
 # family: pour_balls_into_vase | goal: Pour all the balls from the cup into the vase.
-# fidelity: spec | notes: 世界=镜像资产组合（双臂 X5A URDF 与 RoboDojo 逐字节等价，task=pour_balls_into_vase，质量/摩擦取冻结 layout，质量上限 0.5kg 同 rigid.py）；位姿=冻结实例几何（wxyz）；判据=RoboDojo reward_manager 检查表逐字转写
+# fidelity: spec | notes: 世界=镜像资产组合（双臂 X5A URDF 与 RoboDojo 逐字节等价，task=pour_balls_into_vase，质量/摩擦取冻结 layout，质量上限 0.5kg 同 rigid.py）；位姿=冻结实例几何（wxyz）；判据=RoboDojo reward_manager 检查表逐字转写并已桥接运行时（robodojo.judge，vendored func_parser 逐动作边界评估）
 version: 1
 
 task:
@@ -32,6 +32,414 @@ task:
     action_dim: 14
     expected_state_sha: 5c01aafc51777743
     nq_world: 72
+    judge:
+      version: 1
+      task: pour_balls_into_vase
+      source: "RoboDojo-Benchmark/RoboDojo @ cb2a37d task/RoboDojo/tasks/pour_balls_into_vase.py\
+        \ run_reward()\uFF08\u9010\u5B57\u6267\u884C\u8F6C\u5199\uFF09"
+      layout_sha256: 171eb88834b95edeb1e90a5786802400ad3c924f4c9e4ed412d318e98fd69000
+      stages:
+      - - func: is_A_in_B
+          args:
+            label_A: sphere_0
+            label_B: vase
+        - func: is_A_in_B
+          args:
+            label_A: sphere_1
+            label_B: vase
+        - func: is_A_in_B
+          args:
+            label_A: sphere_2
+            label_B: vase
+        - func: is_A_in_B
+          args:
+            label_A: sphere_3
+            label_B: vase
+        - func: is_A_in_B
+          args:
+            label_A: sphere_4
+            label_B: vase
+        - func: is_A_in_B
+          args:
+            label_A: sphere_5
+            label_B: vase
+        - func: is_A_in_B
+          args:
+            label_A: sphere_6
+            label_B: vase
+        - func: is_axis_up
+          args:
+            label: cup
+            axis:
+            - 0.0
+            - 0.0
+            - 1.0
+            label_args: null
+            threshold: 15
+        - func: all_robot_back_to_origin
+          args:
+            pos_threshold: 0.15
+            rot_threshold: 20
+      queries: []
+      objects:
+        cup:
+          inst_name: cup
+          type: rigid
+          body: obj_cup
+          metadata:
+            model_name: cup
+            model_id: 6
+            geometry:
+              oriented_bbox:
+                vertices:
+                - - 0.0401
+                  - -0.0314
+                  - -0.038
+                - - 0.0312
+                  - 0.04
+                  - -0.038
+                - - 0.0402
+                  - -0.0315
+                  - 0.034
+                - - 0.0312
+                  - 0.04
+                  - 0.034
+                - - -0.0312
+                  - -0.0404
+                  - -0.038
+                - - -0.0402
+                  - 0.0311
+                  - -0.038
+                - - -0.0312
+                  - -0.0404
+                  - 0.034
+                - - -0.0402
+                  - 0.0311
+                  - 0.034
+        sphere_0:
+          inst_name: sphere_0
+          type: rigid
+          body: obj_sphere_0
+          metadata:
+            model_name: sphere
+            model_id: 0
+            geometry:
+              oriented_bbox:
+                vertices:
+                - - 0.0071
+                  - 0.0045
+                  - 0.0034
+                - - -0.0016
+                  - 0.0057
+                  - -0.0012
+                - - 0.0024
+                  - 0.0041
+                  - 0.0122
+                - - -0.0063
+                  - 0.0053
+                  - 0.0076
+                - - 0.0063
+                  - -0.0053
+                  - 0.0024
+                - - -0.0024
+                  - -0.0041
+                  - -0.0022
+                - - 0.0016
+                  - -0.0057
+                  - 0.0112
+                - - -0.0071
+                  - -0.0045
+                  - 0.0066
+        sphere_1:
+          inst_name: sphere_1
+          type: rigid
+          body: obj_sphere_1
+          metadata:
+            model_name: sphere
+            model_id: 0
+            geometry:
+              oriented_bbox:
+                vertices:
+                - - 0.0071
+                  - 0.0045
+                  - 0.0034
+                - - -0.0016
+                  - 0.0057
+                  - -0.0012
+                - - 0.0024
+                  - 0.0041
+                  - 0.0122
+                - - -0.0063
+                  - 0.0053
+                  - 0.0076
+                - - 0.0063
+                  - -0.0053
+                  - 0.0024
+                - - -0.0024
+                  - -0.0041
+                  - -0.0022
+                - - 0.0016
+                  - -0.0057
+                  - 0.0112
+                - - -0.0071
+                  - -0.0045
+                  - 0.0066
+        sphere_2:
+          inst_name: sphere_2
+          type: rigid
+          body: obj_sphere_2
+          metadata:
+            model_name: sphere
+            model_id: 0
+            geometry:
+              oriented_bbox:
+                vertices:
+                - - 0.0071
+                  - 0.0045
+                  - 0.0034
+                - - -0.0016
+                  - 0.0057
+                  - -0.0012
+                - - 0.0024
+                  - 0.0041
+                  - 0.0122
+                - - -0.0063
+                  - 0.0053
+                  - 0.0076
+                - - 0.0063
+                  - -0.0053
+                  - 0.0024
+                - - -0.0024
+                  - -0.0041
+                  - -0.0022
+                - - 0.0016
+                  - -0.0057
+                  - 0.0112
+                - - -0.0071
+                  - -0.0045
+                  - 0.0066
+        sphere_3:
+          inst_name: sphere_3
+          type: rigid
+          body: obj_sphere_3
+          metadata:
+            model_name: sphere
+            model_id: 0
+            geometry:
+              oriented_bbox:
+                vertices:
+                - - 0.0071
+                  - 0.0045
+                  - 0.0034
+                - - -0.0016
+                  - 0.0057
+                  - -0.0012
+                - - 0.0024
+                  - 0.0041
+                  - 0.0122
+                - - -0.0063
+                  - 0.0053
+                  - 0.0076
+                - - 0.0063
+                  - -0.0053
+                  - 0.0024
+                - - -0.0024
+                  - -0.0041
+                  - -0.0022
+                - - 0.0016
+                  - -0.0057
+                  - 0.0112
+                - - -0.0071
+                  - -0.0045
+                  - 0.0066
+        sphere_4:
+          inst_name: sphere_4
+          type: rigid
+          body: obj_sphere_4
+          metadata:
+            model_name: sphere
+            model_id: 0
+            geometry:
+              oriented_bbox:
+                vertices:
+                - - 0.0071
+                  - 0.0045
+                  - 0.0034
+                - - -0.0016
+                  - 0.0057
+                  - -0.0012
+                - - 0.0024
+                  - 0.0041
+                  - 0.0122
+                - - -0.0063
+                  - 0.0053
+                  - 0.0076
+                - - 0.0063
+                  - -0.0053
+                  - 0.0024
+                - - -0.0024
+                  - -0.0041
+                  - -0.0022
+                - - 0.0016
+                  - -0.0057
+                  - 0.0112
+                - - -0.0071
+                  - -0.0045
+                  - 0.0066
+        sphere_5:
+          inst_name: sphere_5
+          type: rigid
+          body: obj_sphere_5
+          metadata:
+            model_name: sphere
+            model_id: 0
+            geometry:
+              oriented_bbox:
+                vertices:
+                - - 0.0071
+                  - 0.0045
+                  - 0.0034
+                - - -0.0016
+                  - 0.0057
+                  - -0.0012
+                - - 0.0024
+                  - 0.0041
+                  - 0.0122
+                - - -0.0063
+                  - 0.0053
+                  - 0.0076
+                - - 0.0063
+                  - -0.0053
+                  - 0.0024
+                - - -0.0024
+                  - -0.0041
+                  - -0.0022
+                - - 0.0016
+                  - -0.0057
+                  - 0.0112
+                - - -0.0071
+                  - -0.0045
+                  - 0.0066
+        sphere_6:
+          inst_name: sphere_6
+          type: rigid
+          body: obj_sphere_6
+          metadata:
+            model_name: sphere
+            model_id: 0
+            geometry:
+              oriented_bbox:
+                vertices:
+                - - 0.0071
+                  - 0.0045
+                  - 0.0034
+                - - -0.0016
+                  - 0.0057
+                  - -0.0012
+                - - 0.0024
+                  - 0.0041
+                  - 0.0122
+                - - -0.0063
+                  - 0.0053
+                  - 0.0076
+                - - 0.0063
+                  - -0.0053
+                  - 0.0024
+                - - -0.0024
+                  - -0.0041
+                  - -0.0022
+                - - 0.0016
+                  - -0.0057
+                  - 0.0112
+                - - -0.0071
+                  - -0.0045
+                  - 0.0066
+        vase:
+          inst_name: vase
+          type: geometry
+          body: static_vase
+          metadata:
+            model_name: vase
+            model_id: 2
+            geometry:
+              oriented_bbox:
+                vertices:
+                - - 0.1256
+                  - 0.0224
+                  - -0.0019
+                - - 0.0121
+                  - 0.0023
+                  - 0.1165
+                - - 0.0657
+                  - -0.1029
+                  - -0.0806
+                - - -0.0478
+                  - -0.1229
+                  - 0.0378
+                - - 0.0265
+                  - 0.1193
+                  - -0.0805
+                - - -0.0871
+                  - 0.0992
+                  - 0.0379
+                - - -0.0335
+                  - -0.0059
+                  - -0.1593
+                - - -0.147
+                  - -0.026
+                  - -0.0409
+        camera_stand:
+          inst_name: camera_stand
+          type: geometry
+          body: static_camera_stand
+          metadata:
+            model_name: camera_stand
+            model_id: 0
+            geometry:
+              oriented_bbox:
+                vertices:
+                - - -0.15
+                  - -0.5855
+                  - -0.0798
+                - - -0.15
+                  - -0.5855
+                  - 0.045
+                - - -0.15
+                  - 0.0145
+                  - -0.0798
+                - - -0.15
+                  - 0.0145
+                  - 0.045
+                - - 0.15
+                  - -0.5855
+                  - -0.0798
+                - - 0.15
+                  - -0.5855
+                  - 0.045
+                - - 0.15
+                  - 0.0145
+                  - -0.0798
+                - - 0.15
+                  - 0.0145
+                  - 0.045
+      robot:
+        arms:
+        - arm_name: left_arm
+          ee_link: left_link6
+          gripper_qpos_indices:
+          - 6
+          - 7
+          gripper_scale:
+          - -0.01
+          - 0.044
+        - arm_name: right_arm
+          ee_link: right_link6
+          gripper_qpos_indices:
+          - 14
+          - 15
+          gripper_scale:
+          - -0.01
+          - 0.044
 
 assets:
   task_relevant:
