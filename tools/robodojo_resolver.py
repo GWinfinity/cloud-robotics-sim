@@ -156,6 +156,25 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                         "properties": {"sdf_collision": True},
                     }
                 )
+            fluids = meta.get("fluids") or []
+            for fluid in fluids:
+                # PBD particle liquid: a separate deformable scene entity
+                # (Genesis PBD cannot live inside the world MJCF). The frozen
+                # spawn pose comes from the layout; the judge reads particle
+                # positions from the live entity (robodojo.judge fluid stubs).
+                assets.append(
+                    {
+                        "name": f"fluid_{fluid['label']}",
+                        "shape_type": "deformable",
+                        "mesh_path": fluid["stl"],
+                        "position": fluid["default_pos"],
+                        "orientation": fluid["default_ori"],
+                        "deformable_config": {
+                            "material": "pbd_liquid",
+                            "density": 1000.0,
+                        },
+                    }
+                )
             robodojo_block: dict[str, Any] = {
                 "task": meta.get("task", ""),
                 "labels": meta.get("labels", []),
@@ -202,7 +221,13 @@ def resolve_suite(suite: str, inventory: dict[str, Any]) -> dict[str, Any]:
                         f"（robodojo.judge，vendored func_parser 逐动作边界评估）"
                     ),
                 },
-                "simulation_overrides": {},
+                "simulation_overrides": (
+                    # Upstream rest_offset 0.002 -> ~3 mm particle spacing;
+                    # the judge's scatter radius (0.0065) assumes that scale.
+                    {"pbd_options": {"particle_size": 0.003}}
+                    if fluids
+                    else {}
+                ),
             }
         except Reason as exc:
             pending.append(name)

@@ -71,7 +71,7 @@ MASS_CAP = 0.5
 DEFAULT_FRICTION = 0.6
 
 #: Layout sections Phase 1 cannot bake yet.
-_PENDING_KINDS = ("Garment", "Fluid")
+_PENDING_KINDS = ("Garment",)
 
 
 class RobodojoWorldError(Exception):
@@ -377,6 +377,44 @@ def _object_usd_path(kind: str, cat: str, idx: int) -> Path:
     raise RobodojoWorldError(
         f"资产缺失：{kind}/{cat}/{idx:05d}（先跑 tools/fetch_robodojo_assets.py）"
     )
+
+
+def _export_fluid(task_name: str, label: str, cat: str, idx: int, obj: dict) -> dict:
+    """One Fluid layout entry -> volume STL + meta block (PBD particle liquid).
+
+    The liquid is NOT baked into the world MJCF: Genesis PBD entities are
+    separate scene entities (the runtime spawns them from the task config's
+    deformable asset entry). The exporter freezes the volume mesh (the same
+    mesh upstream's FluidObject samples its particle system from) and the
+    instance's spawn pose + particle physics parameters.
+    """
+    geom = load_object_geometry(_object_usd_path("Fluid", cat, idx))
+    meshes = [m for part in geom.parts for m in part.meshes]
+    if not meshes:
+        raise RobodojoWorldError(f"流体资产无网格：Fluid/{cat}/{idx:05d}")
+    import numpy as np
+
+    vertices = np.concatenate([np.asarray(m.vertices) for m in meshes])
+    tris = []
+    offset = 0
+    for m in meshes:
+        tris.extend((np.asarray(m.triangles) + offset).tolist())
+        offset += len(m.vertices)
+    stl_rel = _write_stl(f"{task_name}_fluid_{label}", vertices, tris)
+    physics = obj.get("physics") or {}
+    return {
+        "label": label,
+        "inst_name": label,
+        "category": cat,
+        "category_idx": idx,
+        # Repo-relative path for the task config's deformable asset entry
+        # (the MJCF-relative "../assets/..." form is for XML consumers).
+        "stl": f"assets/robodojo/assets/{Path(stl_rel).name}",
+        "default_pos": [float(v) for v in obj["default_pos"]],
+        "default_ori": [float(v) for v in obj["default_ori"]],
+        "particle_system": physics.get("particle_system") or {},
+        "particle_material": physics.get("particle_material") or {},
+    }
 
 
 def _emit_static_object(
@@ -941,6 +979,19 @@ def export_one(task_name: str) -> str:
                 actuator_meta,
             )
 
+    fluids_meta: list[dict] = []
+    for cat, objs in (layout.get("Fluid") or {}).items():
+        for i, obj in enumerate(objs):
+            label = obj.get("label") or f"{cat}_{i}"
+            while label in used_labels:
+                label = f"{label}_x"
+            used_labels.add(label)
+            fluids_meta.append(
+                _export_fluid(
+                    task_name, label, cat, int(obj.get("category_idx", 0)), obj
+                )
+            )
+
     OUT.mkdir(parents=True, exist_ok=True)
     header = (
         f"<!-- RoboDojo {task_name}: composed from mirrored assets by "
@@ -987,6 +1038,7 @@ def export_one(task_name: str) -> str:
         "articulations": articulations_meta,
         "actuators": actuator_meta,
         "support_arm": support_arm_meta,
+        "fluids": fluids_meta,
         "fidelity": (
             "structural: world composed from mirrored assets (X5A URDF "
             "byte-equivalent to RoboDojo's; object mass/friction from the "

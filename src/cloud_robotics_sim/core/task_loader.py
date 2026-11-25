@@ -46,7 +46,7 @@ logger = logging.getLogger(__name__)
 
 _TASK_KEYS = ("name", "type", "robot", "scene", "max_episode_steps")
 _SPAWN_FIELD_NAMES = {f.name for f in dataclass_fields(ObjectSpawn)}
-_SPAWN_SUPPORTED = _SPAWN_FIELD_NAMES - {"deformable_config"}
+_SPAWN_SUPPORTED = _SPAWN_FIELD_NAMES
 _SHAPE_TYPES = ("box", "sphere", "cylinder", "mesh", "deformable", "mjcf")
 _MESH_EXTENSIONS = {".glb", ".gltf", ".obj", ".stl", ".dae", ".ply"}
 _MJCF_EXTENSIONS = {".xml"}
@@ -221,6 +221,52 @@ def _plain_mapping(value: Any, name: str, problems: list[str]) -> dict[str, Any]
     return dict(value)
 
 
+def _parse_deformable_config(
+    value: Any, shape_type: str, label: str, problems: list[str]
+) -> Any:
+    """Parse an asset entry's ``deformable_config`` mapping into DeformableConfig."""
+    from cloud_robotics_sim.backend.types import (
+        DeformableConfig,
+        DeformableMaterialType,
+    )
+
+    if value is None:
+        if shape_type == "deformable":
+            problems.append(
+                f"{label}.deformable_config is required for shape_type='deformable'"
+            )
+        return None
+    if shape_type != "deformable":
+        problems.append(
+            f"{label}.deformable_config only valid for shape_type='deformable'"
+        )
+        return None
+    if not isinstance(value, dict):
+        problems.append(f"{label}.deformable_config must be a mapping")
+        return None
+    known = {f.name for f in dataclass_fields(DeformableConfig)}
+    unknown = sorted(set(value) - known)
+    if unknown:
+        problems.append(f"{label}.deformable_config has unknown keys: {unknown}")
+        return None
+    kwargs = dict(value)
+    material = kwargs.get("material")
+    if material is not None:
+        try:
+            kwargs["material"] = DeformableMaterialType(str(material))
+        except ValueError:
+            problems.append(
+                f"{label}.deformable_config.material must be one of "
+                f"{[m.value for m in DeformableMaterialType]}"
+            )
+            return None
+    try:
+        return DeformableConfig(**kwargs)
+    except (TypeError, ValueError) as exc:
+        problems.append(f"{label}.deformable_config: {exc}")
+        return None
+
+
 def _parse_simulation(value: Any, problems: list[str]) -> dict[str, Any]:
     section = _plain_mapping(value, "simulation", problems)
     for key in section:
@@ -350,6 +396,11 @@ def _parse_object_spawn(
         resolved_mjcf_path = _resolve_mjcf_path(mjcf_path, label, problems)
         if resolved_mjcf_path is None:
             return None
+    deformable_config = _parse_deformable_config(
+        entry.get("deformable_config"), shape_type, label, problems
+    )
+    if shape_type == "deformable" and deformable_config is None:
+        return None
 
     try:
         size = _float_tuple(entry.get("size", (1.0, 1.0, 1.0)), None, f"{label}.size")
@@ -396,6 +447,7 @@ def _parse_object_spawn(
             color=color,
             tags=[str(tag) for tag in tags],
             properties=dict(properties),
+            deformable_config=deformable_config,
         )
     except (ConfigError, TypeError, ValueError) as exc:
         problems.append(str(exc))

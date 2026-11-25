@@ -118,6 +118,29 @@ class _SceneObjectStub:
         raise RobodojoJudgeError("articulation joint state is Phase 2b scope")
 
 
+class _FluidStub:
+    """Fluid scene object: particle positions + spawn pose.
+
+    Mirrors ``fluid.py``'s surface the vendored ``is_A_fluid_in_B`` reads:
+    ``get_particle_positions()[0]`` (positions in the fluid's LOCAL frame,
+    which the check transforms by ``init_ori``/``init_pos``) plus the
+    ``init_pos``/``init_ori`` attributes. The particle provider supplies all
+    three — the static nop env serves the frozen volume sample at the layout
+    pose; the runtime serves live world positions with an identity pose.
+    """
+
+    def __init__(self, particle_fn, inst_name: str):
+        self._particle_fn = particle_fn
+        self._inst_name = inst_name
+        positions, init_pos, init_ori = particle_fn(inst_name)
+        self._positions = np.asarray(positions, dtype=float).reshape(-1, 3)
+        self.init_pos = np.asarray(init_pos, dtype=float).reshape(3)
+        self.init_ori = np.asarray(init_ori, dtype=float).reshape(4)
+
+    def get_particle_positions(self):
+        return (self._positions,)
+
+
 class _ArticulationStub:
     """Articulation scene object: live joint state + link poses.
 
@@ -237,11 +260,13 @@ class ShimLayoutManager:
         pose_fn: PoseFn,
         joint_pos_fn: Callable[[int], float] | None = None,
         link_pose_fn: Callable[[str], tuple[np.ndarray, np.ndarray]] | None = None,
+        particle_fn: Callable[[str], tuple] | None = None,
     ):
         self._objects = dict(objects)
         self._pose_fn = pose_fn
         self._joint_pos_fn = joint_pos_fn
         self._link_pose_fn = link_pose_fn
+        self._particle_fn = particle_fn
         self.instance_type_by_env: list[dict[str, str]] = [
             {o["inst_name"]: o["type"] for o in self._objects.values()}
         ]
@@ -273,6 +298,12 @@ class ShimLayoutManager:
                     return _ArticulationStub(
                         entry, self._joint_pos_fn, self._link_pose_fn
                     )
+                if entry["type"] == "fluid":
+                    if self._particle_fn is None or inst_name is None:
+                        raise RobodojoJudgeError(
+                            f"fluid {inst_name!r} needs a particle provider"
+                        )
+                    return _FluidStub(self._particle_fn, inst_name)
                 return _SceneObjectStub()
         return None
 

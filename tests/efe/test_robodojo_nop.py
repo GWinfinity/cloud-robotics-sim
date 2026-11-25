@@ -103,6 +103,36 @@ def test_compiled_robodojo_nop_fails() -> None:
     )
 
 
+def _frozen_particles(shim_objects: dict, pose_fn):
+    """Frozen fluid particle provider for the nop judge evaluation.
+
+    Serves the fluid asset's bbox vertices (from the spec's metadata) at the
+    frozen layout pose — any in-bottle sample keeps ``is_A_fluid_in_B``
+    False at the start state (the residual leg fails), so nop stays safe.
+    """
+
+    def _particles(inst_name: str):
+        entry = shim_objects.get(inst_name)
+        if entry is None or entry["type"] != "fluid":
+            raise KeyError(f"unknown fluid instance {inst_name!r}")
+        vertices = (
+            entry.get("metadata", {})
+            .get("geometry", {})
+            .get("oriented_bbox", {})
+            .get("vertices")
+        )
+        if not vertices:
+            raise KeyError(f"fluid {inst_name!r} metadata has no bbox vertices")
+        pos, quat = pose_fn(inst_name)
+        return (
+            np.asarray(vertices, dtype=float).reshape(-1, 3),
+            np.asarray(pos, dtype=float),
+            np.asarray(quat, dtype=float),
+        )
+
+    return _particles
+
+
 def _frozen_pose_provider(config_path: Path, spec: dict):
     """Label -> (pos, quat wxyz) at the frozen start, from pack files only.
 
@@ -130,7 +160,19 @@ def _frozen_pose_provider(config_path: Path, spec: dict):
         quat = [float(v) for v in (body.get("quat") or "1 0 0 0").split()]
         static_poses[name] = (np.asarray(pos), np.asarray(quat))
 
+    # Fluids are separate deformable scene entities (never MJCF bodies); their
+    # frozen spawn pose lives in the meta's fluids block.
+    fluid_poses: dict[str, tuple[np.ndarray, np.ndarray]] = {
+        str(f["inst_name"]): (
+            np.asarray(f["default_pos"], dtype=float),
+            np.asarray(f["default_ori"], dtype=float),
+        )
+        for f in (meta.get("fluids") or [])
+    }
+
     def _free_pose(label: str, body: str) -> tuple[np.ndarray, np.ndarray]:
+        if label in fluid_poses:
+            return fluid_poses[label]
         try:
             pos = [qpos[names.index(f"{label}.pos.{a}")] for a in "xyz"]
             quat = [qpos[names.index(f"{label}.quat.{a}")] for a in "wxyz"]
@@ -245,6 +287,7 @@ def test_frozen_state_judge_verdict_false() -> None:
                 pose_fn,
                 joint_pos_fn=joint_pos_fn,
                 link_pose_fn=link_pose_fn,
+                particle_fn=_frozen_particles(shim_objects, pose_fn),
             ),
             manager,
         )

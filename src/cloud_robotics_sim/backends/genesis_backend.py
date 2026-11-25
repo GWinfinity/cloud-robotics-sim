@@ -1029,11 +1029,28 @@ class GenesisDeformableEntityBackend(DeformableEntityBackend):
         apply_entity_force(self._resolve_entity(), force, pos)
 
     def get_particle_positions(self) -> np.ndarray:
+        """World-frame particle positions (PBD/SPH fluid, FEM soft bodies)."""
         entity = self._resolve_entity()
-        positions = getattr(entity, "get_positions", lambda: None)()
-        if positions is None:
-            positions = getattr(entity, "init_positions", None)
-        return np.asarray(positions, dtype=np.float64)
+        get_pbd = getattr(entity, "get_particles_pos", None)
+        if get_pbd is not None:
+            value = get_pbd()
+        else:
+            value = getattr(entity, "get_positions", lambda: None)()
+            if value is None:
+                value = getattr(entity, "init_positions", None)
+        if hasattr(value, "detach"):  # torch tensor (CUDA on gpu backend)
+            value = value.detach().cpu().numpy()
+        return np.asarray(value, dtype=np.float64).reshape(-1, 3)
+
+    def set_particle_positions(self, positions: np.ndarray) -> None:
+        """Write world-frame particle positions (PBD frozen-state restore)."""
+        entity = self._resolve_entity()
+        set_pos = getattr(entity, "set_particles_pos", None)
+        if set_pos is None:
+            raise TypeError(
+                f"wrapped deformable of {self._name!r} exposes no set_particles_pos()"
+            )
+        set_pos(np.asarray(positions, dtype=np.float64))
 
     def get_particle_velocities(self) -> np.ndarray | None:
         entity = self._resolve_entity()
@@ -1482,6 +1499,8 @@ class GenesisBackend(SimulatorBackend):
         if fem_options is not None:
             scene_kwargs["fem_options"] = fem_options
         if pbd_options is not None:
+            if isinstance(pbd_options, dict):
+                pbd_options = gs.options.PBDOptions(**pbd_options)
             scene_kwargs["pbd_options"] = pbd_options
         if sph_options is not None:
             scene_kwargs["sph_options"] = sph_options

@@ -2814,6 +2814,36 @@ class EfeRobodojoTask(EfePandadynTask):
             np.asarray(link.get_quat(), dtype=float).reshape(4),
         )
 
+    @staticmethod
+    def _fluid_particles(scene: Any, shim_objects: dict[str, dict]):
+        """Particle provider for the judge's fluid stubs (live PBD reads).
+
+        Serves world-frame positions with an identity spawn pose — the
+        vendored ``is_A_fluid_in_B`` applies the init transform to whatever
+        the stub returns, so identity keeps the live coordinates intact.
+        """
+        entities = getattr(scene, "entities", None) or {}
+
+        def _particles(inst_name: str):
+            fluid = entities.get(f"fluid_{inst_name}")
+            if fluid is None:
+                raise RobodojoJudgeError(
+                    f"fluid entity 'fluid_{inst_name}' missing from the scene; "
+                    f"available: {sorted(entities)}"
+                )
+            get = getattr(fluid, "get_particle_positions", None)
+            if get is None:
+                raise RobodojoJudgeError(
+                    f"fluid entity 'fluid_{inst_name}' exposes no particle read"
+                )
+            return (
+                np.asarray(get(), dtype=float).reshape(-1, 3),
+                np.zeros(3),
+                np.array([1.0, 0.0, 0.0, 0.0]),
+            )
+
+        return _particles
+
     def _build_judge(self, scene: Any, spec: dict) -> RobodojoJudge:
         world = self._world(scene)
         objects = spec.get("objects") or {}
@@ -2847,6 +2877,7 @@ class EfeRobodojoTask(EfePandadynTask):
             pose_fn,
             joint_pos_fn=joint_pos_fn,
             link_pose_fn=lambda body: self._link_pose(world, body),
+            particle_fn=self._fluid_particles(scene, shim_objects),
         )
 
         arms = (spec.get("robot") or {}).get("arms") or []

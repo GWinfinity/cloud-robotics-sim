@@ -241,6 +241,7 @@ def _objects_table(layout: dict, articulations_meta: dict | None = None) -> dict
         ("Geometry", "geometry", "static_"),
         ("Dynamic", "dynamic", "static_"),
         ("Articulation", "articulation", "obj_"),
+        ("Fluid", "fluid", ""),
     ):
         for cat, entries in (layout.get(section) or {}).items():
             for obj in entries:
@@ -420,7 +421,7 @@ def _assert_frozen_nop(config_name: str, spec: dict, objects: dict[str, dict]) -
 def _generate_spec(config_name: str, upstream_task: str) -> dict:
     instance = _load_instance(config_name)
     layout = instance["layout"]
-    for kind in ("Garment", "Fluid"):
+    for kind in ("Garment",):
         if layout.get(kind):
             raise RobodojoChecksError(f"{config_name}: 含 {kind} 布局——Phase 3 范围")
     objects = _objects_table(layout, _articulation_sections(config_name))
@@ -532,6 +533,40 @@ def _support_section(upstream_task: str, inst: Any) -> dict | None:
     return None
 
 
+def _static_particles(objects: dict[str, dict]):
+    """Frozen particle provider for the nop assert.
+
+    Serves the fluid asset's bbox vertices as the local particle sample at
+    the layout pose — enough for ``is_A_fluid_in_B`` to judge "still in the
+    bottle" at the frozen state (the check is a residual/percentage test;
+    any in-bottle sample fails it, keeping nop safe).
+    """
+    import numpy as np
+
+    def _particles(inst_name: str):
+        entry = objects.get(inst_name)
+        if entry is None or entry["type"] != "fluid":
+            raise RobodojoJudgeError(f"unknown fluid instance {inst_name!r}")
+        vertices = (
+            entry.get("metadata", {})
+            .get("geometry", {})
+            .get("oriented_bbox", {})
+            .get("vertices")
+        )
+        if not vertices:
+            raise RobodojoJudgeError(
+                f"fluid {inst_name!r} metadata has no bbox vertices"
+            )
+        pos, quat = entry["pose"]
+        return (
+            np.asarray(vertices, dtype=float).reshape(-1, 3),
+            np.asarray(pos, dtype=float),
+            np.asarray(quat, dtype=float),
+        )
+
+    return _particles
+
+
 def _static_env(objects: dict[str, dict]):
     from cloud_robotics_sim.runtime.robodojo_judge.shim import (
         ShimEnv,
@@ -572,6 +607,7 @@ def _static_env(objects: dict[str, dict]):
         _pose,
         joint_pos_fn=lambda idx: rest_by_qpos_index[int(idx)],
         link_pose_fn=lambda body: fk_poses[body],
+        particle_fn=_static_particles(objects),
     )
     robots = [
         ShimRobot(f"{side}_arm", f"{side}_{X5_EE_LINK}", X5_GRIPPER_SCALE)
@@ -593,7 +629,7 @@ def _static_env(objects: dict[str, dict]):
 
 
 def _task_map() -> dict[str, str]:
-    """config task name -> upstream task name (from the compiled suite)."""
+    """config task name -> upstream task name (compiled suite + pending)."""
     import yaml
 
     compile_yaml = ROOT / "data/efe/compile/robodojo.yaml"
@@ -602,6 +638,16 @@ def _task_map() -> dict[str, str]:
     for name, entry in (data.get("tasks") or {}).items():
         robodojo = entry.get("robodojo") or {}
         task = robodojo.get("task")
+        if task:
+            out[name] = task
+    # Pending tasks (e.g. Phase 3 fluid/garment) are absent from the compiled
+    # tasks table; read their upstream names from the mirrored instances.
+    upstream = ROOT / "data/efe/upstream/tasks/robodojo"
+    for path in sorted(upstream.glob("*-standard/environment/sim/instance.json")):
+        name = path.parents[2].name.removesuffix("-standard")
+        if name in out:
+            continue
+        task = json.loads(path.read_text(encoding="utf-8")).get("task")
         if task:
             out[name] = task
     return out
