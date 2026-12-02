@@ -1,0 +1,191 @@
+# EFE 迁移编译物（embodiedswe）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: packing.tool_packing.franka.osc | goal: Success: the stapler is in the top drawer, the scissors in the second and the utility knife in the third, and all four drawers are shut, everything at rest.
+# fidelity: frozen_state | notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+version: 1
+
+task:
+  name: embodiedswe-packing-tool-packing-franka-osc-i00
+  type: efe_embodiedswe
+  robot: franka_panda
+  scene: efe_world
+  max_episode_steps: 20000
+  world:
+    mjcf_path: assets/embodiedswe/worlds/embodiedswe-packing-tool-packing-franka-osc-i00.xml
+    meta_path: assets/embodiedswe/worlds/embodiedswe-packing-tool-packing-franka-osc-i00.meta.json
+  embodiedswe:
+    control:
+      mode: franka.osc
+      action_dim: 8
+      control_dt: 0.066667
+      physics_dt: 0.008333333333333333
+      pos_scale: 0.02
+      rot_scale: 0.097
+      torque_limit: 100.0
+    instance:
+      seed: 0
+      state_sha: 5c2af60ab1190eecf6dc04126712cd44f9ac4cefbefc424b7aa1bbf30333259c
+      gpu_model: NVIDIA L40S
+      start_state:
+        layout:
+        - - /articulation/robot/joint_position
+          - - 1
+            - 9
+        - - /articulation/robot/joint_velocity
+          - - 1
+            - 9
+        - - /articulation/robot/root_pose
+          - - 1
+            - 7
+        - - /articulation/robot/root_velocity
+          - - 1
+            - 6
+        - - /articulation/toolbox/joint_position
+          - - 1
+            - 4
+        - - /articulation/toolbox/joint_velocity
+          - - 1
+            - 4
+        - - /articulation/toolbox/root_pose
+          - - 1
+            - 7
+        - - /articulation/toolbox/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/knife/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/knife/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/scissors/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/scissors/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/stapler/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/stapler/root_velocity
+          - - 1
+            - 6
+        vector:
+        - 0.001500000013038516
+        - -0.19699999690055847
+        - -0.00139999995008111
+        - -1.9759999513626099
+        - -0.0002800000074785203
+        - 1.7799999713897705
+        - 0.7860000133514404
+        - 0.03999999910593033
+        - 0.03999999910593033
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.4300000071525574
+        - 0.0
+        - 0.550000011920929
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.10000000149011612
+        - 0.1599999964237213
+        - 0.550000011920929
+        - 0.7071067690849304
+        - 0.0
+        - 0.0
+        - -0.7071068286895752
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.27000001072883606
+        - -0.41999998688697815
+        - 0.5540000200271606
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.33000001311302185
+        - -0.36000001430511475
+        - 0.5559999942779541
+        - 1.0
+        - 0.0
+        - 0.0
+        - -0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.28999999165534973
+        - -0.2800000011920929
+        - 0.5550000071525574
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+    grader:
+      grader_file: grader/tool_packing.py
+      scene_module: robobench.suites.packing.scenes.tool_packing
+      scene_class: ToolPackingScene
+      scene_mirrored: true
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/embodiedswe/worlds/embodiedswe-packing-tool-packing-franka-osc-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

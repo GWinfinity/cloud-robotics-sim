@@ -1,0 +1,196 @@
+# EFE 迁移编译物（embodiedswe）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: packing.pen_holder.franka.osc | goal: Success: every pencil stands in the holder tip up, its button end well down in the cup, and the holder stands upright on the table, everything at rest.
+# fidelity: frozen_state | notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+version: 1
+
+task:
+  name: embodiedswe-packing-pen-holder-franka-osc-i00
+  type: efe_embodiedswe
+  robot: franka_panda
+  scene: efe_world
+  max_episode_steps: 20000
+  world:
+    mjcf_path: assets/embodiedswe/worlds/embodiedswe-packing-pen-holder-franka-osc-i00.xml
+    meta_path: assets/embodiedswe/worlds/embodiedswe-packing-pen-holder-franka-osc-i00.meta.json
+  embodiedswe:
+    control:
+      mode: franka.osc
+      action_dim: 8
+      control_dt: 0.066667
+      physics_dt: 0.008333333333333333
+      pos_scale: 0.02
+      rot_scale: 0.097
+      torque_limit: 100.0
+    instance:
+      seed: 0
+      state_sha: a9c3f0f1187b7c750e827eff2165efacdc50c865df571169af7c0a43a1b34e49
+      gpu_model: NVIDIA L40S
+      start_state:
+        layout:
+        - - /articulation/robot/joint_position
+          - - 1
+            - 9
+        - - /articulation/robot/joint_velocity
+          - - 1
+            - 9
+        - - /articulation/robot/root_pose
+          - - 1
+            - 7
+        - - /articulation/robot/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/holder/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/holder/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/pencil_0/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/pencil_0/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/pencil_1/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/pencil_1/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/pencil_2/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/pencil_2/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/pencil_3/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/pencil_3/root_velocity
+          - - 1
+            - 6
+        vector:
+        - 0.001500000013038516
+        - -0.19699999690055847
+        - -0.00139999995008111
+        - -1.9759999513626099
+        - -0.0002800000074785203
+        - 1.7799999713897705
+        - 0.7860000133514404
+        - 0.03999999910593033
+        - 0.03999999910593033
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.30000001192092896
+        - 0.550000011920929
+        - 0.7071068286895752
+        - 0.0
+        - 0.0
+        - 0.7071068286895752
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.08155594766139984
+        - 0.20186777412891388
+        - 0.6119999885559082
+        - 0.6194201707839966
+        - 0.0
+        - 0.0
+        - 0.7850596904754639
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 1.0
+        - 1.0
+        - -0.4352000057697296
+        - 0.6985141038894653
+        - 0.1099000945687294
+        - 0.6985141038894653
+        - -0.1099000945687294
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 1.1399999856948853
+        - 1.0
+        - -0.4352000057697296
+        - 0.6207275390625
+        - -0.33866989612579346
+        - 0.6207275390625
+        - 0.33866989612579346
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.25887227058410645
+        - 0.18763157725334167
+        - 0.5587999820709229
+        - 0.679343581199646
+        - -0.19619454443454742
+        - 0.679343581199646
+        - 0.19619454443454742
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.1837357133626938
+        - 0.07024850696325302
+        - 0.5587999820709229
+        - 0.650046169757843
+        - -0.2782803177833557
+        - 0.650046169757843
+        - 0.2782803177833557
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+    grader:
+      grader_file: grader/pen_holder.py
+      scene_module: robobench.suites.packing.scenes.pen_holder
+      scene_class: PenHolderScene
+      scene_mirrored: true
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/embodiedswe/worlds/embodiedswe-packing-pen-holder-franka-osc-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

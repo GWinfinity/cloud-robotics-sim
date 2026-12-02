@@ -1,0 +1,17 @@
+# EFE embodiedswe 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-embodiedswe
+tasks:
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-assembly-allen-bolt-franka-osc-i00.yaml
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-assembly-bulb-franka-osc-i00.yaml
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-assembly-nut-thread-franka-osc-i00.yaml
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-assembly-pc-gpu-franka-osc-i00.yaml
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-assembly-pc-gpu-ram-franka-osc-i00.yaml
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-assembly-pc-motherboard-franka-osc-i00.yaml
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-assembly-pc-ram-franka-osc-i00.yaml
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-cutting-dice-franka-osc-i00.yaml
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-cutting-slice-franka-osc-i00.yaml
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-packing-pen-holder-franka-osc-i00.yaml
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-packing-tool-packing-franka-osc-i00.yaml
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-puzzle-coffee-franka-osc-i00.yaml
+  - ../../configs/tasks/efe/embodiedswe/embodiedswe-puzzle-spatula-franka-osc-i00.yaml

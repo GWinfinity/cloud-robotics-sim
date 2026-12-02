@@ -1,0 +1,158 @@
+# EFE 迁移编译物（embodiedswe）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: assembly.allen_bolt.franka.osc | goal: Success: the bolt is screwed all the way down and seated in its hole, standing upright in it.
+# fidelity: frozen_state | notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+version: 1
+
+task:
+  name: embodiedswe-assembly-allen-bolt-franka-osc-i00
+  type: efe_embodiedswe
+  robot: franka_panda
+  scene: efe_world
+  max_episode_steps: 20000
+  world:
+    mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-allen-bolt-franka-osc-i00.xml
+    meta_path: assets/embodiedswe/worlds/embodiedswe-assembly-allen-bolt-franka-osc-i00.meta.json
+  embodiedswe:
+    control:
+      mode: franka.osc
+      action_dim: 8
+      control_dt: 0.066667
+      physics_dt: 0.004166666666666667
+      pos_scale: 0.02
+      rot_scale: 0.097
+      torque_limit: 100.0
+    instance:
+      seed: 0
+      state_sha: ead190de941f16a71c3118edd1ff72f1ed4820d1c204114e7978930c076ed7ce
+      gpu_model: NVIDIA L40S
+      start_state:
+        layout:
+        - - /articulation/robot/joint_position
+          - - 1
+            - 9
+        - - /articulation/robot/joint_velocity
+          - - 1
+            - 9
+        - - /articulation/robot/root_pose
+          - - 1
+            - 7
+        - - /articulation/robot/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/bolt_0/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/bolt_0/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/key_0/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/key_0/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/platform_0/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/platform_0/root_velocity
+          - - 1
+            - 6
+        vector:
+        - 0.001500000013038516
+        - -0.19699999690055847
+        - -0.00139999995008111
+        - -1.9759999513626099
+        - -0.0002800000074785203
+        - 1.7799999713897705
+        - 0.7860000133514404
+        - 0.03999999910593033
+        - 0.03999999910593033
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.41999998688697815
+        - 0.0
+        - 0.03310199826955795
+        - 0.9479636549949646
+        - 0.0
+        - 0.0
+        - 0.3183785080909729
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.25999999046325684
+        - 0.18000000715255737
+        - 0.007499999832361937
+        - 0.5
+        - 0.5
+        - 0.5
+        - 0.5
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.41999998688697815
+        - 0.0
+        - 0.0
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+    grader:
+      grader_file: grader/allen_bolt_assembly.py
+      scene_module: robobench.suites.assembly.scenes.allen_bolt_assembly
+      scene_class: AllenBoltAssemblyScene
+      scene_mirrored: true
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-allen-bolt-franka-osc-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

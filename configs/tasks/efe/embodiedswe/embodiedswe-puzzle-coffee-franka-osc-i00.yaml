@@ -1,0 +1,462 @@
+# EFE 迁移编译物（embodiedswe）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: puzzle.coffee.franka.osc | goal: Success: a brew ran to completion (the pod-bay cover closed, capsule in the bay, mug under the spout, left undisturbed until it finished), and the filled mug now stands upright on the serving tray, at rest.
+# fidelity: frozen_state | notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+version: 1
+
+task:
+  name: embodiedswe-puzzle-coffee-franka-osc-i00
+  type: efe_embodiedswe
+  robot: franka_panda
+  scene: efe_world
+  max_episode_steps: 20000
+  world:
+    mjcf_path: assets/embodiedswe/worlds/embodiedswe-puzzle-coffee-franka-osc-i00.xml
+    meta_path: assets/embodiedswe/worlds/embodiedswe-puzzle-coffee-franka-osc-i00.meta.json
+  embodiedswe:
+    control:
+      mode: franka.osc
+      action_dim: 8
+      control_dt: 0.066667
+      physics_dt: 0.008333333333333333
+      pos_scale: 0.02
+      rot_scale: 0.097
+      torque_limit: 100.0
+    instance:
+      seed: 0
+      state_sha: 18ee32a1d26f71fcebff471dce858fe3821c25dbc88fa4ca640ccd18a9fa6f08
+      gpu_model: NVIDIA L40S
+      start_state:
+        layout:
+        - - /articulation/robot/joint_position
+          - - 1
+            - 9
+        - - /articulation/robot/joint_velocity
+          - - 1
+            - 9
+        - - /articulation/robot/root_pose
+          - - 1
+            - 7
+        - - /articulation/robot/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/btn_start/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/btn_start/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_chest_floor/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_chest_floor/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_head/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_head/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_nook_e/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_nook_e/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_nook_w/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_nook_w/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_platform/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_platform/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_pocket_e/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_pocket_e/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_pocket_floor/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_pocket_floor/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_pocket_n/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_pocket_n/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_pocket_s/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_pocket_s/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_pocket_w/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_pocket_w/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_rail_e/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_rail_e/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_rail_w/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_rail_w/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_spine/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_spine/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cm_tank/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cm_tank/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cover/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cover/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/cup/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/cup/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/pod/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/pod/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/tray/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/tray/root_velocity
+          - - 1
+            - 6
+        vector:
+        - 0.001500000013038516
+        - -0.19699999690055847
+        - -0.00139999995008111
+        - -1.9759999513626099
+        - -0.0002800000074785203
+        - 1.7799999713897705
+        - 0.7860000133514404
+        - 0.03999999910593033
+        - 0.03999999910593033
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.550000011920929
+        - 0.550000011920929
+        - 0.7071068286895752
+        - 0.0
+        - 0.0
+        - 0.7071068286895752
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.11999999731779099
+        - 0.550000011920929
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.007499999832361937
+        - 0.026000000536441803
+        - 0.7174999713897705
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.007499999832361937
+        - -0.06549999862909317
+        - 0.871999979019165
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.06949999928474426
+        - -0.06650000065565109
+        - 0.699999988079071
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.07850000262260437
+        - -0.06650000065565109
+        - 0.699999988079071
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.007000000216066837
+        - -0.12349999696016312
+        - 0.5899999737739563
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.026000000536441803
+        - 0.019999999552965164
+        - 0.9154999852180481
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.007000000216066837
+        - 0.019999999552965164
+        - 0.8920000195503235
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.007000000216066837
+        - 0.05299999937415123
+        - 0.9154999852180481
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.007000000216066837
+        - -0.013000000268220901
+        - 0.9154999852180481
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.03999999910593033
+        - 0.019999999552965164
+        - 0.9154999852180481
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.05299999937415123
+        - 0.026000000536441803
+        - 0.7429999709129333
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.06750000268220901
+        - 0.026000000536441803
+        - 0.7429999709129333
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.007000000216066837
+        - 0.125
+        - 0.7429999709129333
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - -0.007000000216066837
+        - 0.28949999809265137
+        - 0.7210000157356262
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.11999999731779099
+        - 0.550000011920929
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.30596184730529785
+        - -0.09933283179998398
+        - 0.6079999804496765
+        - 0.0870961844921112
+        - 0.0
+        - 0.0
+        - 0.996199905872345
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.42077797651290894
+        - -0.16906611621379852
+        - 0.5857999920845032
+        - 0.6194201707839966
+        - 0.0
+        - 0.0
+        - 0.7850596904754639
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.3799999952316284
+        - -0.14000000059604645
+        - 0.550000011920929
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+    grader:
+      grader_file: grader/coffee_service.py
+      scene_module: robobench.suites.puzzle.scenes.coffee_service
+      scene_class: CoffeeServiceScene
+      scene_mirrored: true
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/embodiedswe/worlds/embodiedswe-puzzle-coffee-franka-osc-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

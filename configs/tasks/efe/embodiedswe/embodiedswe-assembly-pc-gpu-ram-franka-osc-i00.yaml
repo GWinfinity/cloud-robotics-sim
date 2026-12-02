@@ -1,0 +1,177 @@
+# EFE 迁移编译物（embodiedswe）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: assembly.pc_gpu_ram.franka.osc | goal: Success: the card and both sticks are pressed fully into their slots, each straight and square: the card in the x16 slot, a quarter turn clockwise (seen from above) from the way it stands in its holder; the stick from the farther holder in the outermost memory slot and the other in the second slot from the CPU socket, each facing the way it stands in its holder (not reversed).
+# fidelity: frozen_state | notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+version: 1
+
+task:
+  name: embodiedswe-assembly-pc-gpu-ram-franka-osc-i00
+  type: efe_embodiedswe
+  robot: franka_panda
+  scene: efe_world
+  max_episode_steps: 20000
+  world:
+    mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-gpu-ram-franka-osc-i00.xml
+    meta_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-gpu-ram-franka-osc-i00.meta.json
+  embodiedswe:
+    control:
+      mode: franka.osc
+      action_dim: 8
+      control_dt: 0.066667
+      physics_dt: 0.004166666666666667
+      pos_scale: 0.02
+      rot_scale: 0.097
+      torque_limit: 100.0
+    instance:
+      seed: 0
+      state_sha: a8390afd1722bc53a2dda155dff52099589c17a899bb16660ab110e2a8c528e9
+      gpu_model: NVIDIA L40S
+      start_state:
+        layout:
+        - - /articulation/robot/joint_position
+          - - 1
+            - 9
+        - - /articulation/robot/joint_velocity
+          - - 1
+            - 9
+        - - /articulation/robot/root_pose
+          - - 1
+            - 7
+        - - /articulation/robot/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/card/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/card/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/case/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/case/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/ram_0/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/ram_0/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/ram_1/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/ram_1/root_velocity
+          - - 1
+            - 6
+        vector:
+        - 0.001500000013038516
+        - -0.19699999690055847
+        - -0.00139999995008111
+        - -1.9759999513626099
+        - -0.0002800000074785203
+        - 1.7799999713897705
+        - 0.7860000133514404
+        - 0.03999999910593033
+        - 0.03999999910593033
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.7200000286102295
+        - -0.30000001192092896
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.36500000953674316
+        - -0.32100000977516174
+        - 0.029999999329447746
+        - 0.7071099877357483
+        - 0.0
+        - 0.0
+        - 0.7071099877357483
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.550000011920929
+        - 0.03999999910593033
+        - 0.02889999933540821
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.28999999165534973
+        - -0.3199999928474426
+        - 0.029999999329447746
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.4399999976158142
+        - -0.3199999928474426
+        - 0.029999999329447746
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+    grader:
+      grader_file: grader/pc_gpu_ram_assembly.py
+      scene_module: robobench.suites.assembly.scenes.pc_gpu_ram_assembly
+      scene_class: PcGpuRamAssemblyScene
+      scene_mirrored: true
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-gpu-ram-franka-osc-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

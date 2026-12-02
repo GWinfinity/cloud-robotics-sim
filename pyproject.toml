@@ -251,6 +251,11 @@ ignore = [
     "F403", "F405", "I001",
     "N801", "N802", "N803", "N806", "N814", "N817",
 ]
+# tools/labutopia_* 是 USD→MJCF 的刚体变换管线：R/T/R_h/R_m/T0/T1 等单字母
+# 名是旋转矩阵/齐次变换的领域记号（同 qd_* 内核的豁免政策）。
+"tools/labutopia_usd.py" = ["N803", "N806"]
+"tools/labutopia_worlds.py" = ["N803", "N806"]
+"tools/embodiedswe_usd.py" = ["N803", "N806"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

@@ -1,0 +1,158 @@
+# EFE 迁移编译物（embodiedswe）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: assembly.pc_ram.franka.osc | goal: Success: both sticks are pressed fully into their slots, straight and square: the stick from the farther holder in the outermost slot (farthest from the CPU socket), the other in the second slot from the socket, each facing the way it stands in its holder (not reversed).
+# fidelity: frozen_state | notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+version: 1
+
+task:
+  name: embodiedswe-assembly-pc-ram-franka-osc-i00
+  type: efe_embodiedswe
+  robot: franka_panda
+  scene: efe_world
+  max_episode_steps: 20000
+  world:
+    mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-ram-franka-osc-i00.xml
+    meta_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-ram-franka-osc-i00.meta.json
+  embodiedswe:
+    control:
+      mode: franka.osc
+      action_dim: 8
+      control_dt: 0.066667
+      physics_dt: 0.004166666666666667
+      pos_scale: 0.02
+      rot_scale: 0.097
+      torque_limit: 100.0
+    instance:
+      seed: 0
+      state_sha: 73177cb91acf9b0e5a6b6c23bc55a1ffe4d9b4de9df6f8644d33d3e448a8b3ee
+      gpu_model: NVIDIA L40S
+      start_state:
+        layout:
+        - - /articulation/robot/joint_position
+          - - 1
+            - 9
+        - - /articulation/robot/joint_velocity
+          - - 1
+            - 9
+        - - /articulation/robot/root_pose
+          - - 1
+            - 7
+        - - /articulation/robot/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/case/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/case/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/ram_0/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/ram_0/root_velocity
+          - - 1
+            - 6
+        - - /rigid_object/ram_1/root_pose
+          - - 1
+            - 7
+        - - /rigid_object/ram_1/root_velocity
+          - - 1
+            - 6
+        vector:
+        - 0.001500000013038516
+        - -0.19699999690055847
+        - -0.00139999995008111
+        - -1.9759999513626099
+        - -0.0002800000074785203
+        - 1.7799999713897705
+        - 0.7860000133514404
+        - 0.03999999910593033
+        - 0.03999999910593033
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.7200000286102295
+        - -0.3400000035762787
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.550000011920929
+        - 0.0
+        - 0.02889999933540821
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.30000001192092896
+        - -0.36000001430511475
+        - 0.029999999329447746
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.41999998688697815
+        - -0.36000001430511475
+        - 0.029999999329447746
+        - 1.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+    grader:
+      grader_file: grader/pc_ram_assembly.py
+      scene_module: robobench.suites.assembly.scenes.pc_ram_assembly
+      scene_class: PcRamAssemblyScene
+      scene_mirrored: true
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-ram-franka-osc-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

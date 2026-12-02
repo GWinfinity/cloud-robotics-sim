@@ -1,0 +1,2792 @@
+suite: embodiedswe
+robot: franka_panda
+scene: efe_world
+source:
+  benchmark: EmbodiedSWE (robobench @ 67f44e8a; EFE tasks/embodiedswe)
+  repo: mll-lab-nu/embodied-first-exam (tasks/embodiedswe)
+  ref: esw-instance/1 frozen start_state (seed 0)
+  simulator: embodiedswe
+  robot: franka-panda (OSC); bimanual/g1 pending
+  note: 程序判分（solve(env)）套件：无 oracle 轨迹；判官=EFE grader + robobench 场景类移植
+pending_tasks:
+- embodiedswe-assembly-ikea-table-bimanual-franka-osc-i00
+- embodiedswe-assembly-so101-bimanual-franka-osc-i00
+- embodiedswe-locomanip-box-to-bin-g1-loco-pink-ik-i00
+- embodiedswe-locomanip-fruit-delivery-g1-loco-pink-ik-i00
+- embodiedswe-locomanip-wheel-carry-g1-loco-pink-ik-i00
+- embodiedswe-packing-clear-organic-objects-g1-pink-ik-i00
+- embodiedswe-packing-egg-carton-g1-pink-ik-i00
+- embodiedswe-puzzle-classify-objects-g1-pink-ik-i00
+- embodiedswe-puzzle-push-shapes-g1-pink-ik-i00
+- embodiedswe-puzzle-stack-blocks-g1-pink-ik-i00
+- embodiedswe-puzzle-syringe-bimanual-franka-osc-i00
+pending_reasons:
+  embodiedswe-assembly-ikea-table-bimanual-franka-osc-i00: 双臂 Franka 台架未落地（P1 后续 track）
+  embodiedswe-assembly-so101-bimanual-franka-osc-i00: 双臂 Franka 台架未落地（P1 后续 track）
+  embodiedswe-locomanip-box-to-bin-g1-loco-pink-ik-i00: G1 行走策略未移植（loco_policy RL track，风险最高）
+  embodiedswe-locomanip-fruit-delivery-g1-loco-pink-ik-i00: G1 行走策略未移植（loco_policy RL track，风险最高）
+  embodiedswe-locomanip-wheel-carry-g1-loco-pink-ik-i00: G1 行走策略未移植（loco_policy RL track，风险最高）
+  embodiedswe-packing-clear-organic-objects-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink QP track）
+  embodiedswe-packing-egg-carton-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink QP track）
+  embodiedswe-puzzle-classify-objects-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink QP track）
+  embodiedswe-puzzle-push-shapes-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink QP track）
+  embodiedswe-puzzle-stack-blocks-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink QP track）
+  embodiedswe-puzzle-syringe-bimanual-franka-osc-i00: 双臂 Franka 台架未落地（P1 后续 track）
+tasks:
+  embodiedswe-assembly-allen-bolt-franka-osc-i00:
+    family: assembly.allen_bolt.franka.osc
+    goal: 'Success: the bolt is screwed all the way down and seated in its hole, standing upright in it.'
+    text: Use the allen key to screw the bolt in the steel platform all the way down.
+    title: Drive an allen bolt home with an L-key (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.004166666666666667
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: ead190de941f16a71c3118edd1ff72f1ed4820d1c204114e7978930c076ed7ce
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/bolt_0/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/bolt_0/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/key_0/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/key_0/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/platform_0/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/platform_0/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.41999998688697815
+          - 0.0
+          - 0.03310199826955795
+          - 0.9479636549949646
+          - 0.0
+          - 0.0
+          - 0.3183785080909729
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.25999999046325684
+          - 0.18000000715255737
+          - 0.007499999832361937
+          - 0.5
+          - 0.5
+          - 0.5
+          - 0.5
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.41999998688697815
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/allen_bolt_assembly.py
+        scene_module: robobench.suites.assembly.scenes.allen_bolt_assembly
+        scene_class: AllenBoltAssemblyScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-allen-bolt-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-assembly-allen-bolt-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-allen-bolt-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+  embodiedswe-assembly-bulb-franka-osc-i00:
+    family: assembly.bulb.franka.osc
+    goal: 'Success: the bulb is screwed all the way into the socket and seated (it then glows fully bright), standing upright
+      in it.'
+    text: Pick up the light bulb and screw it into the lamp socket.
+    title: Screw a light bulb into its socket (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.004166666666666667
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: 57ccacd9ddad53b98d180579a301c994eba44b77aa3db8c305ea515c10a17526
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /articulation/socket_0/joint_position
+            - - 1
+              - 0
+          - - /articulation/socket_0/joint_velocity
+            - - 1
+              - 0
+          - - /articulation/socket_0/root_pose
+            - - 1
+              - 7
+          - - /articulation/socket_0/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/bulb_0/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/bulb_0/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.4099999964237213
+          - 2.2737367544323206e-13
+          - 0.0
+          - 1.0
+          - -6.251449011229759e-13
+          - -5.737126268848258e-14
+          - 1.3771561668818322e-09
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.25798091292381287
+          - 0.2503335773944855
+          - 0.024000000208616257
+          - 0.7071067690849304
+          - 0.7071067690849304
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/bulb_assembly.py
+        scene_module: robobench.suites.assembly.scenes.bulb_assembly
+        scene_class: BulbAssemblyScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-bulb-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-assembly-bulb-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-bulb-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+  embodiedswe-assembly-nut-thread-franka-osc-i00:
+    family: assembly.nut_thread.franka.osc
+    goal: 'Success: the nut is screwed down the bolt and seated near its base, level, with the same face up as at the start.'
+    text: Pick up the nut and screw it all the way down onto the bolt.
+    title: Thread a nut onto a bolt (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.0020833333333333333
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: d3ace57f86b6b24c0ef9d94dd43400d34fcbff5a13905a3654061a4e6f657249
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/bolt_0/joint_position
+            - - 1
+              - 0
+          - - /articulation/bolt_0/joint_velocity
+            - - 1
+              - 0
+          - - /articulation/bolt_0/root_pose
+            - - 1
+              - 7
+          - - /articulation/bolt_0/root_velocity
+            - - 1
+              - 6
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/nut_0/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/nut_0/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.5
+          - -3.637978807091713e-12
+          - -6.51925802230835e-09
+          - 1.0000001192092896
+          - -4.161558250781461e-12
+          - -5.29941888982588e-12
+          - -1.5299113087507976e-09
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.37798091769218445
+          - 0.00033358336077071726
+          - 0.019999999552965164
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/nut_thread_assembly.py
+        scene_module: robobench.suites.assembly.scenes.nut_thread_assembly
+        scene_class: NutThreadAssemblyScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-nut-thread-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-assembly-nut-thread-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-nut-thread-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+  embodiedswe-assembly-pc-gpu-franka-osc-i00:
+    family: assembly.pc_gpu.franka.osc
+    goal: 'Success: the card is pressed fully into the x16 slot, straight and square in it, facing the way it stands in its
+      holder.'
+    text: 'Install the graphics card in the PC: press it fully into the motherboard''s PCIe x16 slot.'
+    title: Install a graphics card in a PC case (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.004166666666666667
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: eaeb5d2158d74e48c8f9062897c9d0b7e0b63d9e6930dc1343351ea1cdc3d382
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/card/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/card/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/case/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/case/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.6399999856948853
+          - -0.3400000035762787
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.2800000011920929
+          - -0.36000001430511475
+          - 0.029999999329447746
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.5
+          - 0.0
+          - 0.02889999933540821
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/pc_gpu_assembly.py
+        scene_module: robobench.suites.assembly.scenes.pc_gpu_assembly
+        scene_class: PcGpuAssemblyScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-gpu-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-gpu-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-gpu-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+  embodiedswe-assembly-pc-gpu-ram-franka-osc-i00:
+    family: assembly.pc_gpu_ram.franka.osc
+    goal: 'Success: the card and both sticks are pressed fully into their slots, each straight and square: the card in the
+      x16 slot, a quarter turn clockwise (seen from above) from the way it stands in its holder; the stick from the farther
+      holder in the outermost memory slot and the other in the second slot from the CPU socket, each facing the way it stands
+      in its holder (not reversed).'
+    text: Install the graphics card and the two RAM sticks in the PC. The card goes in the PCIe x16 slot, the stick from the
+      holder farther from the robot in the outermost memory slot, and the other stick in the second slot from the CPU socket.
+    title: Install a graphics card and two RAM sticks (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.004166666666666667
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: a8390afd1722bc53a2dda155dff52099589c17a899bb16660ab110e2a8c528e9
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/card/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/card/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/case/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/case/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/ram_0/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/ram_0/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/ram_1/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/ram_1/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.7200000286102295
+          - -0.30000001192092896
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.36500000953674316
+          - -0.32100000977516174
+          - 0.029999999329447746
+          - 0.7071099877357483
+          - 0.0
+          - 0.0
+          - 0.7071099877357483
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.550000011920929
+          - 0.03999999910593033
+          - 0.02889999933540821
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.28999999165534973
+          - -0.3199999928474426
+          - 0.029999999329447746
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.4399999976158142
+          - -0.3199999928474426
+          - 0.029999999329447746
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/pc_gpu_ram_assembly.py
+        scene_module: robobench.suites.assembly.scenes.pc_gpu_ram_assembly
+        scene_class: PcGpuRamAssemblyScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-gpu-ram-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-gpu-ram-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-gpu-ram-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+  embodiedswe-assembly-pc-motherboard-franka-osc-i00:
+    family: assembly.pc_motherboard.franka.osc
+    goal: 'Success: all seven bolts in the motherboard''s holes are screwed down and seated, standing upright.'
+    text: Use the allen key to screw the seven bolts already started in the motherboard's holes all the way down.
+    title: Drive the seven motherboard bolts with an allen key (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.004166666666666667
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: 79688b548fb961f196bc235a495b8e7d2f0883d18c2ba3f21265803880534c9c
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/bolt_0/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/bolt_0/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/bolt_1/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/bolt_1/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/bolt_2/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/bolt_2/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/bolt_3/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/bolt_3/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/bolt_4/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/bolt_4/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/bolt_5/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/bolt_5/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/bolt_6/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/bolt_6/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/case/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/case/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/key/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/key/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.07000000029802322
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.5776000022888184
+          - -0.14480000734329224
+          - 0.02290000021457672
+          - -4.371138828673793e-08
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.375
+          - -0.1444000005722046
+          - 0.02290000021457672
+          - -4.371138828673793e-08
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.37490004301071167
+          - 0.010900000110268593
+          - 0.02290000021457672
+          - -4.371138828673793e-08
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.6014000177383423
+          - 0.01080000028014183
+          - 0.02290000021457672
+          - -4.371138828673793e-08
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.601900041103363
+          - 0.13449999690055847
+          - 0.02290000021457672
+          - -4.371138828673793e-08
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.44690001010894775
+          - 0.1347000002861023
+          - 0.02290000021457672
+          - -4.371138828673793e-08
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.3752000331878662
+          - 0.13429999351501465
+          - 0.02290000021457672
+          - -4.371138828673793e-08
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.5400000214576721
+          - 0.0
+          - 0.02889999933540821
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.30000001192092896
+          - -0.30000001192092896
+          - 0.0010000000474974513
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/pc_motherboard_assembly.py
+        scene_module: robobench.suites.assembly.scenes.pc_motherboard_assembly
+        scene_class: PcMotherboardAssemblyScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-motherboard-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-motherboard-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-motherboard-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+  embodiedswe-assembly-pc-ram-franka-osc-i00:
+    family: assembly.pc_ram.franka.osc
+    goal: 'Success: both sticks are pressed fully into their slots, straight and square: the stick from the farther holder
+      in the outermost slot (farthest from the CPU socket), the other in the second slot from the socket, each facing the
+      way it stands in its holder (not reversed).'
+    text: 'Install the two RAM sticks in the PC: the stick from the holder farther from the robot in the outermost memory
+      slot, the other in the second slot from the CPU socket.'
+    title: Install two RAM sticks (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.004166666666666667
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: 73177cb91acf9b0e5a6b6c23bc55a1ffe4d9b4de9df6f8644d33d3e448a8b3ee
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/case/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/case/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/ram_0/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/ram_0/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/ram_1/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/ram_1/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.7200000286102295
+          - -0.3400000035762787
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.550000011920929
+          - 0.0
+          - 0.02889999933540821
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.30000001192092896
+          - -0.36000001430511475
+          - 0.029999999329447746
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.41999998688697815
+          - -0.36000001430511475
+          - 0.029999999329447746
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/pc_ram_assembly.py
+        scene_module: robobench.suites.assembly.scenes.pc_ram_assembly
+        scene_class: PcRamAssemblyScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-ram-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-ram-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-assembly-pc-ram-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+  embodiedswe-cutting-dice-franka-osc-i00:
+    family: cutting.dice.franka.osc
+    goal: 'Success: the tomato is cut into all nine pieces and every piece lies on the chopping board.'
+    text: Pick up the knife and dice the tomato along its scored lines, keeping every piece on the chopping board.
+    title: Dice the food with a chef knife (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.004166666666666667
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: a92b77cdf142e1bdfdebceebc842c260e216579cc1786d010d97b5b9b4639dd3
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/board/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/board/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/knife/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/knife/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_0/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_0/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_1/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_1/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_2/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_2/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_3/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_3/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_4/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_4/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_5/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_5/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_6/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_6/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_7/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_7/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_8/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_8/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.5799999833106995
+          - 0.8579999804496765
+          - 0.7071067690849304
+          - 0.0
+          - 0.0
+          - 0.7071067690849304
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.8700000047683716
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.10000000149011612
+          - -0.2736485004425049
+          - 0.923056960105896
+          - 0.36312851309776306
+          - 0.6067435145378113
+          - 0.36312851309776306
+          - 0.6067435145378113
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.02114235609769821
+          - -0.02156459353864193
+          - 0.9040476083755493
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.025944489985704422
+          - 0.002757108537480235
+          - 0.9091457724571228
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.017994791269302368
+          - 0.0256203506141901
+          - 0.9054352045059204
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.0016107341507449746
+          - -0.027542568743228912
+          - 0.9108569622039795
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.000662905047647655
+          - 0.005087577272206545
+          - 0.9319012761116028
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.00015908165369182825
+          - 0.027681469917297363
+          - 0.9033148884773254
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.020952876657247543
+          - -0.021006044000387192
+          - 0.9047247171401978
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.025551119819283485
+          - 0.0026869180146604776
+          - 0.9067657589912415
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.01442672312259674
+          - 0.025718392804265022
+          - 0.9023453593254089
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/dice_food.py
+        scene_module: robobench.suites.cutting.scenes.dice_food
+        scene_class: DiceFoodScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-cutting-dice-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-cutting-dice-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-cutting-dice-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+  embodiedswe-cutting-slice-franka-osc-i00:
+    family: cutting.slice.franka.osc
+    goal: 'Success: the carrot is cut into all eight pieces and every piece lies on the chopping board.'
+    text: Pick up the knife and cut the carrot into slices along its scored lines, keeping every piece on the chopping board.
+    title: Slice the food with a chef knife (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.004166666666666667
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: f7ef5fb015317427134974ddcdd09c40b5b379fcfcfd0ec2b1e30c92c27393a8
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/board/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/board/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/knife/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/knife/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_0/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_0/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_1/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_1/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_2/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_2/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_3/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_3/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_4/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_4/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_5/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_5/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_6/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_6/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/piece_7/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/piece_7/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.5799999833106995
+          - 0.8579999804496765
+          - 0.7071067690849304
+          - 0.0
+          - 0.0
+          - 0.7071067690849304
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.8700000047683716
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.10000000149011612
+          - -0.2736485004425049
+          - 0.923056960105896
+          - 0.36312851309776306
+          - 0.6067435145378113
+          - 0.36312851309776306
+          - 0.6067435145378113
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.07558400928974152
+          - 0.0005210351082496345
+          - 0.8981127738952637
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.04757993668317795
+          - -0.00012431092909537256
+          - 0.9008064270019531
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.024032164365053177
+          - -0.0008916323422454298
+          - 0.9019894599914551
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.00013416247384157032
+          - -0.0006178170442581177
+          - 0.9014658331871033
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.025195427238941193
+          - 0.0004911758005619049
+          - 0.9012535810470581
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.049077294766902924
+          - 0.0007258327677845955
+          - 0.90040522813797
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.07350704818964005
+          - 0.0008993648225441575
+          - 0.8991332054138184
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.09790591895580292
+          - -0.0010726850014179945
+          - 0.898447573184967
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/slice_food.py
+        scene_module: robobench.suites.cutting.scenes.slice_food
+        scene_class: SliceFoodScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-cutting-slice-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-cutting-slice-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-cutting-slice-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+  embodiedswe-packing-pen-holder-franka-osc-i00:
+    family: packing.pen_holder.franka.osc
+    goal: 'Success: every pencil stands in the holder tip up, its button end well down in the cup, and the holder stands upright
+      on the table, everything at rest.'
+    text: Put every pencil in the pen holder, writing tip up, and leave the holder standing upright on the table.
+    title: Fill the pen holder with pencils, tips up (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.008333333333333333
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: a9c3f0f1187b7c750e827eff2165efacdc50c865df571169af7c0a43a1b34e49
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/holder/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/holder/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/pencil_0/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/pencil_0/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/pencil_1/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/pencil_1/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/pencil_2/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/pencil_2/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/pencil_3/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/pencil_3/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.30000001192092896
+          - 0.550000011920929
+          - 0.7071068286895752
+          - 0.0
+          - 0.0
+          - 0.7071068286895752
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.08155594766139984
+          - 0.20186777412891388
+          - 0.6119999885559082
+          - 0.6194201707839966
+          - 0.0
+          - 0.0
+          - 0.7850596904754639
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 1.0
+          - 1.0
+          - -0.4352000057697296
+          - 0.6985141038894653
+          - 0.1099000945687294
+          - 0.6985141038894653
+          - -0.1099000945687294
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 1.1399999856948853
+          - 1.0
+          - -0.4352000057697296
+          - 0.6207275390625
+          - -0.33866989612579346
+          - 0.6207275390625
+          - 0.33866989612579346
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.25887227058410645
+          - 0.18763157725334167
+          - 0.5587999820709229
+          - 0.679343581199646
+          - -0.19619454443454742
+          - 0.679343581199646
+          - 0.19619454443454742
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.1837357133626938
+          - 0.07024850696325302
+          - 0.5587999820709229
+          - 0.650046169757843
+          - -0.2782803177833557
+          - 0.650046169757843
+          - 0.2782803177833557
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/pen_holder.py
+        scene_module: robobench.suites.packing.scenes.pen_holder
+        scene_class: PenHolderScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-packing-pen-holder-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-packing-pen-holder-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-packing-pen-holder-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+  embodiedswe-packing-tool-packing-franka-osc-i00:
+    family: packing.tool_packing.franka.osc
+    goal: 'Success: the stapler is in the top drawer, the scissors in the second and the utility knife in the third, and all
+      four drawers are shut, everything at rest.'
+    text: Put the stapler in the top drawer of the chest, the scissors in the second drawer and the utility knife in the third,
+      then close all four drawers.
+    title: Pack three tools into their drawers (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.008333333333333333
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: 5c2af60ab1190eecf6dc04126712cd44f9ac4cefbefc424b7aa1bbf30333259c
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /articulation/toolbox/joint_position
+            - - 1
+              - 4
+          - - /articulation/toolbox/joint_velocity
+            - - 1
+              - 4
+          - - /articulation/toolbox/root_pose
+            - - 1
+              - 7
+          - - /articulation/toolbox/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/knife/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/knife/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/scissors/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/scissors/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/stapler/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/stapler/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.4300000071525574
+          - 0.0
+          - 0.550000011920929
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.10000000149011612
+          - 0.1599999964237213
+          - 0.550000011920929
+          - 0.7071067690849304
+          - 0.0
+          - 0.0
+          - -0.7071068286895752
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.27000001072883606
+          - -0.41999998688697815
+          - 0.5540000200271606
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.33000001311302185
+          - -0.36000001430511475
+          - 0.5559999942779541
+          - 1.0
+          - 0.0
+          - 0.0
+          - -0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.28999999165534973
+          - -0.2800000011920929
+          - 0.5550000071525574
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/tool_packing.py
+        scene_module: robobench.suites.packing.scenes.tool_packing
+        scene_class: ToolPackingScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-packing-tool-packing-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-packing-tool-packing-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-packing-tool-packing-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+  embodiedswe-puzzle-coffee-franka-osc-i00:
+    family: puzzle.coffee.franka.osc
+    goal: 'Success: a brew ran to completion (the pod-bay cover closed, capsule in the bay, mug under the spout, left undisturbed
+      until it finished), and the filled mug now stands upright on the serving tray, at rest.'
+    text: Make a cup of coffee with the machine, using the capsule and the green mug, then stand the filled mug upright on
+      the serving tray.
+    title: Make and serve a capsule coffee (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.008333333333333333
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: 18ee32a1d26f71fcebff471dce858fe3821c25dbc88fa4ca640ccd18a9fa6f08
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/btn_start/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/btn_start/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_chest_floor/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_chest_floor/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_head/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_head/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_nook_e/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_nook_e/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_nook_w/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_nook_w/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_platform/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_platform/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_pocket_e/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_pocket_e/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_pocket_floor/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_pocket_floor/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_pocket_n/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_pocket_n/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_pocket_s/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_pocket_s/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_pocket_w/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_pocket_w/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_rail_e/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_rail_e/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_rail_w/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_rail_w/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_spine/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_spine/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cm_tank/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cm_tank/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cover/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cover/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/cup/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/cup/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/pod/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/pod/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/tray/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/tray/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.550000011920929
+          - 0.550000011920929
+          - 0.7071068286895752
+          - 0.0
+          - 0.0
+          - 0.7071068286895752
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.11999999731779099
+          - 0.550000011920929
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.007499999832361937
+          - 0.026000000536441803
+          - 0.7174999713897705
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.007499999832361937
+          - -0.06549999862909317
+          - 0.871999979019165
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.06949999928474426
+          - -0.06650000065565109
+          - 0.699999988079071
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.07850000262260437
+          - -0.06650000065565109
+          - 0.699999988079071
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.007000000216066837
+          - -0.12349999696016312
+          - 0.5899999737739563
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.026000000536441803
+          - 0.019999999552965164
+          - 0.9154999852180481
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.007000000216066837
+          - 0.019999999552965164
+          - 0.8920000195503235
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.007000000216066837
+          - 0.05299999937415123
+          - 0.9154999852180481
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.007000000216066837
+          - -0.013000000268220901
+          - 0.9154999852180481
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.03999999910593033
+          - 0.019999999552965164
+          - 0.9154999852180481
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.05299999937415123
+          - 0.026000000536441803
+          - 0.7429999709129333
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.06750000268220901
+          - 0.026000000536441803
+          - 0.7429999709129333
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.007000000216066837
+          - 0.125
+          - 0.7429999709129333
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.007000000216066837
+          - 0.28949999809265137
+          - 0.7210000157356262
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.11999999731779099
+          - 0.550000011920929
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.30596184730529785
+          - -0.09933283179998398
+          - 0.6079999804496765
+          - 0.0870961844921112
+          - 0.0
+          - 0.0
+          - 0.996199905872345
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.42077797651290894
+          - -0.16906611621379852
+          - 0.5857999920845032
+          - 0.6194201707839966
+          - 0.0
+          - 0.0
+          - 0.7850596904754639
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.3799999952316284
+          - -0.14000000059604645
+          - 0.550000011920929
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/coffee_service.py
+        scene_module: robobench.suites.puzzle.scenes.coffee_service
+        scene_class: CoffeeServiceScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-puzzle-coffee-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-puzzle-coffee-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-puzzle-coffee-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+  embodiedswe-puzzle-spatula-franka-osc-i00:
+    family: puzzle.spatula.franka.osc
+    goal: 'Success: the bread was flipped in the pan at some point (browned side up), then carried onto the plate on the spatula
+      and set down from it, and it now lies flat on the plate (either side up), at rest.'
+    text: Flip the bread in the pan with the spatula, then lift it out on the spatula and set it down flat on the plate.
+    title: Flip a slice of bread in the pan with a spatula, then serve it onto the plate (Franka, operational-space control)
+    robot: franka_panda
+    scene: efe_world
+    task_type: efe_embodiedswe
+    max_episode_steps: 20000
+    embodiedswe:
+      control:
+        mode: franka.osc
+        action_dim: 8
+        control_dt: 0.066667
+        physics_dt: 0.008333333333333333
+        pos_scale: 0.02
+        rot_scale: 0.097
+        torque_limit: 100.0
+      instance:
+        seed: 0
+        state_sha: 1df7ac9890d56d6265350c45620c3f7d31de03f94137893aff6753257b3d867c
+        gpu_model: NVIDIA L40S
+        start_state:
+          layout:
+          - - /articulation/robot/joint_position
+            - - 1
+              - 9
+          - - /articulation/robot/joint_velocity
+            - - 1
+              - 9
+          - - /articulation/robot/root_pose
+            - - 1
+              - 7
+          - - /articulation/robot/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/bread_l/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/bread_l/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/bread_m/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/bread_m/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/bread_s/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/bread_s/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/pan/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/pan/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/plate/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/plate/root_velocity
+            - - 1
+              - 6
+          - - /rigid_object/spatula/root_pose
+            - - 1
+              - 7
+          - - /rigid_object/spatula/root_velocity
+            - - 1
+              - 6
+          vector:
+          - 0.001500000013038516
+          - -0.19699999690055847
+          - -0.00139999995008111
+          - -1.9759999513626099
+          - -0.0002800000074785203
+          - 1.7799999713897705
+          - 0.7860000133514404
+          - 0.03999999910593033
+          - 0.03999999910593033
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.6000000238418579
+          - 0.05000000074505806
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 1.3200000524520874
+          - 1.0
+          - 0.018587499856948853
+          - 0.987848162651062
+          - 0.0
+          - 0.0
+          - -0.15542221069335938
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.16883303225040436
+          - 0.09640082716941833
+          - 0.019474999979138374
+          - 0.6194201707839966
+          - 0.0
+          - 0.0
+          - 0.7850596904754639
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 1.0
+          - 1.0
+          - 0.015362500213086605
+          - 0.0870961844921112
+          - 0.0
+          - 0.0
+          - 0.996199905872345
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - -0.14000000059604645
+          - 0.07999999821186066
+          - 0.0
+          - 0.7071067690849304
+          - 0.0
+          - 0.0
+          - 0.7071067690849304
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.1570889800786972
+          - 0.06445534527301788
+          - 0.0
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.02953898161649704
+          - -0.1649862825870514
+          - 0.003000000026077032
+          - 0.9978439211845398
+          - 0.0
+          - 0.0
+          - -0.0656316950917244
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.0
+      grader:
+        grader_file: grader/spatula_flip_serve.py
+        scene_module: robobench.suites.puzzle.scenes.spatula_flip_serve
+        scene_class: SpatulaFlipServeScene
+        scene_mirrored: true
+    world:
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-puzzle-spatula-franka-osc-i00.xml
+      meta_path: assets/embodiedswe/worlds/embodiedswe-puzzle-spatula-franka-osc-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/embodiedswe/worlds/embodiedswe-puzzle-spatula-franka-osc-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    efe:
+      fidelity: frozen_state
+      notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
