@@ -1,6 +1,6 @@
 # 云端机器人仿真平台
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 [![Documentation](https://img.shields.io/badge/docs-latest-blue.svg)](https://gwinfinity.github.io/cloud-robotics-sim/)
@@ -13,7 +13,8 @@
 - **可组合设计** - 场景（Scene）、机器人（Robot）、任务（Task）可自由组合
 - **大规模并行** - 可同时训练多达 4,096 个并行环境
 - **Agent 就绪** - 内置技能注册表与任务执行引擎
-- **兼容 Gymnasium** - 可与主流 RL/IL 库无缝集成
+- **可运行训练链路** - 批量 `VecTask` + rsl-rl PPO，支持自描述 checkpoint 与基线评估（[学习架构](docs/architecture/learning.md)）
+- **兼容 Gymnasium** - 环境采用标准 reset/step 语义，可按任务接入外部学习库
 - **多物理场求解器** - 插件化网格场求解器：热传导（FTCS）、焦耳热（电势-热源耦合）、时域声学（leapfrog 波动方程）、1D-3D CFD 耦合（水锤/绕流），随 `scene.step()` 一起积分，支持麦克风录音与 SPL 频谱后处理（[plugins/solvers/](plugins/solvers/)）
 
 ## 快速开始
@@ -59,11 +60,12 @@ for _ in range(100):
 安装后提供 `crs`（短别名）和 `cloud-robotics-sim` 两个等价的命令：
 
 ```bash
-# 训练
-crs train --config configs/franka_pickplace.yaml
+# 安装可选 PPO 依赖并训练批量 Franka 任务
+uv sync --extra rl
+uv run python tools/train_vec_rl.py --device cuda --envs 256 --iterations 200
 
-# 评估
-crs eval --checkpoint checkpoints/latest.pt --num-episodes 100
+# 评估自描述 checkpoint（路径以训练输出为准）
+uv run python tools/eval_vec_policy.py --checkpoint outputs/rl/runs/exp1/model_200.pt
 
 # 交互式 Agent
 crs agent --goal "pick up the red cube"
@@ -96,8 +98,8 @@ crs test
 ┌─────────────────────────────────────────────────────────────┐
 │                   学习层 (Learning)                          │
 │  ┌─────────────────┐  ┌──────────────────────────────────┐ │
-│  │  RL 算法        │  │    模仿学习                      │ │
-│  │  (PPO, SAC)     │  │    （行为克隆、扩散策略）        │ │
+│  │ VecTask + PPO   │  │    SuperMimic 插件               │ │
+│  │ (rsl-rl)        │  │    （世界模型 + 动作模仿）       │ │
 │  └─────────────────┘  └──────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -112,13 +114,16 @@ cloud-robotics-sim/
 │       │   ├── composer.py     # 环境组合
 │       │   ├── scene.py        # 场景定义
 │       │   ├── embodiment.py   # 机器人实现
-│       │   ├── task.py         # 任务定义
+│       │   ├── task.py         # 单环境任务定义
 │       │   ├── registry.py     # 组件注册表
-│       │   └── vectorized.py   # 并行环境
-│       ├── runtime/            # Agent 运行时
-│       └── learning/           # RL/IL 框架
-├── configs/                    # 配置文件
-├── plugins/                    # 插件（求解器 / 环境 / 控制器 / 数据集，见 plugins/ 各 README）
+│       │   ├── vectorized.py   # VecTask 与批量环境
+│       │   ├── vec_tasks.py    # Franka 批量参考任务
+│       │   └── vec_rsl_rl.py   # rsl-rl 适配与 checkpoint
+│       └── runtime/            # Agent 运行时
+├── tools/                      # 实际训练、评估与资产工具
+├── configs/                    # 场景与任务配置
+├── plugins/                    # 插件（学习 / 求解器 / 环境 / 控制器 / 数据集）
+│   └── learn/supermimic/       # 世界模型 + 动作模仿核心
 ├── tests/                      # 测试套件
 ├── examples/                   # 示例脚本（索引见 examples/README.md）
 └── docs/                       # 文档
@@ -190,6 +195,7 @@ print(mic.spl(dt=4e-6))  # 整体声压级 (dB)
 📖 **完整文档**: [https://gwinfinity.github.io/cloud-robotics-sim/](https://gwinfinity.github.io/cloud-robotics-sim/)
 
 - [架构概述](docs/architecture/overview.md)
+- [学习架构与 Eden 采用边界](docs/architecture/learning.md)
 - [快速上手指南](docs/guides/quickstart.md)
 - [安装指南](docs/guides/installation.md)
 - [配置指南](docs/guides/configuration.md)
@@ -200,10 +206,10 @@ print(mic.spl(dt=4e-6))  # 整体声压级 (dB)
 
 ## 环境要求
 
-- Python 3.10+
-- CUDA 11.8+（用于 GPU 加速）
-- Genesis World 1.4+
-- PyTorch 2.0+
+- Python >=3.12,<3.15
+- Genesis World 1.4.7
+- PyTorch（CUDA 版本由项目 `pytorch-cu128` 索引解析）
+- 可选 `rl` extra：rsl-rl PPO 训练与评估（`uv sync --extra rl`）
 - 可选 `cad` extra：OpenCASCADE（cadquery），用于 cfd_coupling 障碍物管线的 STEP 装配体直解析（`pip install cloud-robotics-sim[cad]`；不装则 STL 网格路径照常可用，STEP 会提示安装）
 
 ## 开发

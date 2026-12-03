@@ -1,0 +1,77 @@
+# EFE 迁移编译物（ambench）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: open_door | goal: OpenDoor
+# fidelity: spec | notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：门 x/y ±0.3、yaw ±15°）；机器人=FA-Hexa URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+version: 1
+
+task:
+  name: ambench-open-door-fahexa-i00
+  type: efe_ambench
+  robot: fahexa
+  scene: efe_world
+  max_episode_steps: 1799
+  world:
+    mjcf_path: assets/ambench/worlds/ambench-open-door-fahexa-i00.xml
+    qpos_path: assets/ambench/worlds/ambench-open-door-fahexa-i00.qpos.npy
+    meta_path: assets/ambench/worlds/ambench-open-door-fahexa-i00.meta.json
+  ambench:
+    task: open_door
+    control_hz: 120
+    action_dim: 8
+    qpos_names:
+    - Hinge
+    joints:
+      Hinge: 0
+    objects:
+      door:
+        pos:
+        - 0.4821818710068982
+        - 0.6057233587073176
+        - 1.2
+        quat_wxyz:
+        - 0.8191520442889918
+        - 0.0
+        - 0.0
+        - -0.5735764363510462
+    arm_init: {}
+    judge:
+      type: joint_threshold
+      joint: Hinge
+      op: '>'
+      value: 0.349066
+    unknowns:
+    - "\u94F0\u94FE\u963B\u5C3C/\u6469\u64E6\uFF08\u5224\u636E\u4E0D\u4F9D\u8D56\uFF0C\
+      \u53D6\u4E0A\u6E38\u540D\u4E49\uFF09"
+
+robot:
+  urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+  base_position:
+  - 0.0
+  - 0.0
+  - 1.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/ambench/worlds/ambench-open-door-fahexa-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: ambench_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

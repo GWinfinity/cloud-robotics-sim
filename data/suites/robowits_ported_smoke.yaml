@@ -1,0 +1,21 @@
+# Ported RoboWits seed suite (schema v2) — cold-start track of
+# docs/ROBOWITS_GAP_ANALYSIS.md. Five seeds ported from the MIT-licensed
+# UMass-Embodied-AGI/RoboWits task definitions (Genesis 1.3.1, bimanual) to
+# this stack (Genesis 1.4.6, single-arm franka, empty_room).
+#
+# Compile to v1 with:
+#   python tools/compile_reasoning_tasks.py \
+#       --suite data/suites/robowits_ported_smoke.yaml --out <dir>
+#
+# Status: seed tasks only. Mutations (pivot/trap/add) are produced by the
+# robowits_gen pipeline / core/task_mutation operators on top of these seeds;
+# several v1 success blocks are documented config-level proxies (see each
+# task's provenance.metric_note) pending reviewed family metrics.
+version: 2
+name: robowits_ported_smoke
+tasks:
+  - ../reasoning_tasks/robowits/align_blocks.yaml
+  - ../reasoning_tasks/robowits/stack_cubes.yaml
+  - ../reasoning_tasks/robowits/dominos.yaml
+  - ../reasoning_tasks/robowits/hold_cup.yaml
+  - ../reasoning_tasks/robowits/water_into_mug.yaml

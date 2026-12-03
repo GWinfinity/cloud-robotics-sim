@@ -1,0 +1,158 @@
+# Asset-annotation work queue for the reasoning-suite data track
+# (docs/ROBOWITS_GAP_ANALYSIS.md W4-8). Consumed by hand curators and the
+# robowits_gen pipeline alike: every reasoning family needs annotated assets
+# to source pivot enablers, trap lookalikes and distractors from
+# (core/task_mutation.py selects by affordance/material from an
+# AnnotationLibrary built via core/asset_annotation.py).
+#
+# Priority order = unblocks the most brief families first
+# (data/reasoning_tasks/brief_library.yaml) and the already-ported seeds.
+# `example_assets` names illustrative placeholders, not finished assets.
+version: 1
+tiers:
+  - tier: 1
+    rationale: >
+      Containers with characterized openings gate every retrieve/pour family
+      (ported align/retrieve lines, briefs geo_narrow_opening_scoop,
+      mat_water_displacement, mat_granular_sieving).
+    asset_classes:
+      - class: narrow_opening_containers
+        needed_affordances: [graspable, containable]
+        required_fields: [opening_size, capacity]
+        example_assets: [jug_glass, narrow_vase, pitcher]
+        unblocks_briefs: [geo_narrow_opening_scoop, mat_water_displacement]
+      - class: pouring_tools
+        needed_affordances: [graspable, insertable]
+        example_assets: [spoon_long, spatula_thin, ladle_small]
+        unblocks_briefs: [geo_narrow_opening_scoop, geo_retrieve_between_rails]
+      - class: lids_and_caps
+        needed_affordances: [graspable]
+        required_fields: [fits_container]
+        note: >
+          Matching and wrong-size lids for seal tasks; the wrong-size member
+          is the natural trap lookalike.
+        example_assets: [lid_matching, lid_wrong_size, cap_threaded]
+        unblocks_briefs: [asm_lid_seal]
+  - tier: 2
+    rationale: >
+      Lever/board pairs plus soft lookalikes are the pivot-trap workhorses
+      (trap mechanism wrong_material, pivot enabler leverable).
+    asset_classes:
+      - class: rigid_levers
+        needed_affordances: [graspable, leverable]
+        example_assets: [board_wood, ruler_metal, plank_short]
+        unblocks_briefs:
+          - geo_blocked_direct_path
+          - geo_two_tool_extension
+          - geo_gap_beyond_reach
+          - geo_lift_over_fence
+          - asm_bridge_over_gap
+      - class: soft_lookalikes
+        material: soft
+        needed_affordances: [graspable]
+        note: >
+          Same bbox as a rigid lookalike so the trap reads as useful until
+          torque is applied.
+        example_assets: [sponge, foam_sheet, rubber_mat]
+  - tier: 3
+    rationale: >
+      Friction pairings for hold_cup and mat_slippery_grasp; low/high
+      friction must be a first-class annotated attribute.
+    asset_classes:
+      - class: friction_pairings
+        needed_affordances: [graspable]
+        required_fields: [friction_class]
+        example_assets: [coaster_cork, glass_slick, cloth_grip]
+        unblocks_briefs: [mat_frictionless_slope, mat_slippery_grasp]
+  - tier: 4
+    rationale: >
+      Differentiation material: buoyancy/granular/fragmentable need native
+      MPM assets, not parameter tricks (gap analysis section 四).
+    asset_classes:
+      - class: buoyant_objects
+        material: rigid
+        needed_affordances: [graspable, buoyant]
+        example_assets: [cork_float, pingpong_ball]
+        unblocks_briefs: [mat_buoyant_retrieval]
+      - class: granular_containers
+        needed_affordances: [containable, pourable]
+        required_fields: [opening_size]
+        example_assets: [colander, sieve_fine, funnel]
+        unblocks_briefs: [mat_granular_sieving]
+      - class: fragmentable_objects
+        material: fragmentable
+        needed_affordances: [graspable]
+        example_assets: [egg_shell, crisp_wafer]
+        unblocks_briefs: [mat_fragile_stack]
+      - class: soft_compliant
+        material: soft
+        needed_affordances: [graspable]
+        required_fields: [crush_threshold]
+        example_assets: [fruit_soft, dough_ball]
+        unblocks_briefs: [mat_compliant_no_crush]
+      - class: open_cups
+        needed_affordances: [graspable, containable, pourable]
+        required_fields: [capacity]
+        example_assets: [cup_open, mug_no_lid]
+        unblocks_briefs: [mat_liquid_carry_no_spill]
+  - tier: 5
+    rationale: >
+      Assembly construction blocks and trap/distractor pool for the
+      assembly category and ported seeds (stack_cubes, dominos).
+    asset_classes:
+      - class: stacking_blocks
+        needed_affordances: [graspable, stackable]
+        example_assets: [cube_5cm, block_wood, plank_long]
+        unblocks_briefs:
+          - asm_two_layer_stack
+          - asm_tower_height
+          - geo_align_with_straightedge
+          - geo_collision_chain
+      - class: assembly_fasteners
+        needed_affordances: [graspable, insertable]
+        example_assets: [chopstick_pair, rod_threaded_set]
+        unblocks_briefs: [asm_chopstick_align, asm_sequential_order]
+      - class: sliding_key_parts
+        needed_affordances: [graspable, insertable]
+        example_assets: [key_half_pitch, slot_rail]
+        unblocks_briefs: [asm_interlocking_insert]
+      - class: ring_stacks
+        needed_affordances: [graspable, insertable]
+        example_assets: [rings_on_peg, peg_stand]
+        unblocks_briefs: [asm_disassemble_to_access]
+      - class: balance_mechanisms
+        needed_affordances: [anchorable]
+        example_assets: [seesaw_arm, counterweight_sliding]
+        unblocks_briefs: [asm_balance_seesaw]
+      - class: insertion_pairs
+        needed_affordances: [graspable, insertable]
+        required_fields: [shaft_diameter, hole_diameter]
+        example_assets: [peg_shaft, hole_plate]
+        unblocks_briefs: [geo_shaft_insertion]
+      - class: mass_pairs_pressables
+        needed_affordances: [graspable, pressable]
+        required_fields: [mass_class]
+        note: >
+          Visually near-identical heavy/light pair plus a depressible
+          platform; the lookalike pair doubles as a trap source.
+        example_assets: [block_heavy, block_light, platform_spring]
+        unblocks_briefs: [mat_heavy_vs_light_choice]
+      - class: enclosure_fixtures
+        needed_affordances: [anchorable]
+        example_assets: [fence_low, enclosure_box]
+        unblocks_briefs: [geo_lift_over_fence]
+      - class: rollables
+        needed_affordances: [graspable, rollable]
+        example_assets: [cylinder_wood, ball_rubber]
+        unblocks_briefs: [mat_roll_vs_slide, geo_funnel_precision]
+      - class: anchorable_fixtures
+        needed_affordances: [anchorable]
+        example_assets: [clamp_c, bolt_plate]
+        note: >
+          Pivot 'blocked' mechanism consumes these: the seed-solution object
+          gets pinned to the table (task_mutation.pivot).
+        unblocks_briefs: [geo_blocked_direct_path, asm_anchor_then_hang]
+      - class: harmless_clutter
+        needed_affordances: [graspable]
+        example_assets: [lemon, box_small, pen]
+        note: Pure distractor pool for the 'add' operator.

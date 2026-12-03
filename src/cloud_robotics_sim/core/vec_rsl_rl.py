@@ -11,7 +11,8 @@ terminated, truncated, infos)``, resets are explicit) to the rsl-rl 5.x
 - ``step(actions)`` returns ``(obs_td, rewards, dones, extras)`` where
   ``extras["time_outs"]`` carries the truncation mask (float) used by PPO for
   value bootstrapping on time limits, keeping it separate from true
-  terminations in ``dones``.
+  terminations in ``dones``. Per-environment ``success`` values are accepted
+  from either a batched extras dict or Gymnasium's list of info dicts.
 - Auto-reset is internal: envs with ``dones`` are reset inside ``step`` and
   the returned observation is the post-reset one (rsl-rl's loop never calls
   ``reset`` between rollout steps).
@@ -197,6 +198,10 @@ class RslRlVecEnvWrapper(_RslRlVecEnv):
 
         extras_out: dict[str, Any] = {"time_outs": time_outs.float(), "log": {}}
         success = extras.get("success") if isinstance(extras, dict) else None
+        if isinstance(extras, list) and any("success" in info for info in extras):
+            success = [info.get("success", False) for info in extras]
+            if success and torch.is_tensor(success[0]):
+                success = torch.stack(success)
         if success is not None:
             success_t = torch.as_tensor(
                 success, device=self.device, dtype=torch.bool

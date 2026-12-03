@@ -1,0 +1,11 @@
+# Reasoning-task smoke suite (schema v2) — retrieve_cube family.
+# Mirrors the running example from docs/ROBOWITS_GAP_ANALYSIS.md: one seed
+# plus one mutation of each strategy (pivot / trap / add). Compile to v1
+# with: python tools/compile_reasoning_tasks.py --suite data/suites/reasoning_smoke.yaml --out <dir>
+version: 2
+name: reasoning_smoke
+tasks:
+  - ../reasoning_tasks/retrieve_cube.yaml
+  - ../reasoning_tasks/retrieve_cube_pivot1.yaml
+  - ../reasoning_tasks/retrieve_cube_trap1.yaml
+  - ../reasoning_tasks/retrieve_cube_add1.yaml

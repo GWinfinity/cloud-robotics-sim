@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://efe.dev/schemas/bundle.schema.json",
+  "title": "EFE bundle manifest",
+  "type": "object",
+  "required": ["schema", "name", "importer_version", "counts", "files", "metadata", "digest"],
+  "properties": {
+    "schema": {"const": "efe.bundle/v1"},
+    "name": {"type": "string", "minLength": 1},
+    "importer_version": {"type": "string", "minLength": 1},
+    "counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "size"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "size": {"type": "integer", "minimum": 0}
+        },
+        "additionalProperties": true
+      }
+    },
+    "metadata": {"type": "object"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "additionalProperties": false
+}

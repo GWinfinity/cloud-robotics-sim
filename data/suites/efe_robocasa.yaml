@@ -16,10 +16,12 @@ tasks:
   - ../../configs/tasks/efe/robocasa/robocasa-pnp-cab-to-counter-i00.yaml
   - ../../configs/tasks/efe/robocasa/robocasa-pnp-counter-to-cab-i00.yaml
   - ../../configs/tasks/efe/robocasa/robocasa-pnp-counter-to-microwave-i00.yaml
+  - ../../configs/tasks/efe/robocasa/robocasa-pnp-counter-to-sink-i00.yaml
   - ../../configs/tasks/efe/robocasa/robocasa-pnp-counter-to-stove-i00.yaml
   - ../../configs/tasks/efe/robocasa/robocasa-pnp-microwave-to-counter-i00.yaml
   - ../../configs/tasks/efe/robocasa/robocasa-pnp-sink-to-counter-i00.yaml
   - ../../configs/tasks/efe/robocasa/robocasa-pnp-stove-to-counter-i00.yaml
+  - ../../configs/tasks/efe/robocasa/robocasa-pre-soak-pan-i00.yaml
   - ../../configs/tasks/efe/robocasa/robocasa-prepare-coffee-i00.yaml
   - ../../configs/tasks/efe/robocasa/robocasa-restock-pantry-i00.yaml
   - ../../configs/tasks/efe/robocasa/robocasa-turn-off-microwave-i00.yaml

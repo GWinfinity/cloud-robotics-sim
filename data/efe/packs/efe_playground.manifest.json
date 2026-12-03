@@ -1,0 +1,1588 @@
+{
+  "compression": "gzip",
+  "file_count": 315,
+  "files": [
+    {
+      "bytes": 1623426,
+      "path": "assets/playground/menagerie/aloha/aloha.png",
+      "sha256": "821b9ba1baf427e4b4cef4279208614ebb4d705eb836bc3685317466554ce809"
+    },
+    {
+      "bytes": 19279,
+      "path": "assets/playground/menagerie/aloha/aloha.xml",
+      "sha256": "c46fe7085ddd0e8e9f2d0549572185cfdcc5587ea94d604ae2f5657415a73c03"
+    },
+    {
+      "bytes": 1959369,
+      "path": "assets/playground/menagerie/aloha/aloha_wrist.png",
+      "sha256": "fa82875ea4f06b027c067659a55dccc62799b4f8509f5d0756790a6183e1f7d7"
+    },
+    {
+      "bytes": 448184,
+      "path": "assets/playground/menagerie/aloha/assets/angled_extrusion.stl",
+      "sha256": "10e6e10a1a5c1efcf743884f7f0dad14c6cc3e15790695bfe5b7038c43f8a4c4"
+    },
+    {
+      "bytes": 234284,
+      "path": "assets/playground/menagerie/aloha/assets/corner_bracket.stl",
+      "sha256": "75e40b0b807f51d238638cd44e787413d8590c1fcd28dff7beaa549c126f1fd0"
+    },
+    {
+      "bytes": 1242284,
+      "path": "assets/playground/menagerie/aloha/assets/d405_solid.stl",
+      "sha256": "8a9a84dd9c9a67687e5ad0b37a7ed334dbfea6b0f995fef28524cc8da5f21ed2"
+    },
+    {
+      "bytes": 40084,
+      "path": "assets/playground/menagerie/aloha/assets/extrusion_1000.stl",
+      "sha256": "7a8b99ef84ffd7e91382af9aa733f815a7747c207f64e0499c5889a58d58c8de"
+    },
+    {
+      "bytes": 40084,
+      "path": "assets/playground/menagerie/aloha/assets/extrusion_1220.stl",
+      "sha256": "5b5203c92dfe03b94ed5a679c6cec1f61e48d6d202b5fa03abb032d63313676e"
+    },
+    {
+      "bytes": 40084,
+      "path": "assets/playground/menagerie/aloha/assets/extrusion_150.stl",
+      "sha256": "39029c2f95faef3dab1340e4beec221d6866e694e4df0b22795eed6f00b5f893"
+    },
+    {
+      "bytes": 84084,
+      "path": "assets/playground/menagerie/aloha/assets/extrusion_2040_1000.stl",
+      "sha256": "acaff3be15f686064b6ec8b985758866b2bf51aed0a9b793d8c8242dde43ee0a"
+    },
+    {
+      "bytes": 84084,
+      "path": "assets/playground/menagerie/aloha/assets/extrusion_2040_880.stl",
+      "sha256": "3bb04a77ca20a14178aa59f8ef1ef50d26695e748639677b24f0be11efc016d8"
+    },
+    {
+      "bytes": 40084,
+      "path": "assets/playground/menagerie/aloha/assets/extrusion_600.stl",
+      "sha256": "25c87bd6a975f1a561e547e8c490ffe4b59d8a962634548242b1f4a5c6607268"
+    },
+    {
+      "bytes": 1994,
+      "path": "assets/playground/menagerie/aloha/assets/interbotix_black.png",
+      "sha256": "4cd224156bbaab1ddf1b92b90d46c54835a8b41f61bc258b2f216c2618e062cf"
+    },
+    {
+      "bytes": 1899284,
+      "path": "assets/playground/menagerie/aloha/assets/overhead_mount.stl",
+      "sha256": "54d031aae8599f7ae69adaa834bd5435928484e5815ce4acce964522a115c2db"
+    },
+    {
+      "bytes": 339701,
+      "path": "assets/playground/menagerie/aloha/assets/small_meta_table_diffuse.png",
+      "sha256": "25b1b7e25fb1066686a15538d6f01caba168a888e5be29679533f789e3da745d"
+    },
+    {
+      "bytes": 10544,
+      "path": "assets/playground/menagerie/aloha/assets/tablelegs.obj",
+      "sha256": "5e2b86a99f0ba2cd5d7e426a3ccaca41da11f24aa77b7e74cfc9d493161af303"
+    },
+    {
+      "bytes": 4892,
+      "path": "assets/playground/menagerie/aloha/assets/tabletop.obj",
+      "sha256": "430f2c1b3db62f70ec79206cf2274573d65e1f24d706a2681b44ad28db83210c"
+    },
+    {
+      "bytes": 99984,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_1_base.stl",
+      "sha256": "d100cafe656671ca8fde98fb6a4cf2d1b746995c51c61c25ad9ea2715635d146"
+    },
+    {
+      "bytes": 63884,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_2_shoulder.stl",
+      "sha256": "139745a74055cb0b23430bb5bc032bf68cf7bea5e4975c8f4c04107ae005f7f0"
+    },
+    {
+      "bytes": 102984,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_3_upper_arm.stl",
+      "sha256": "900f236320dd3d500870c5fde763b2d47502d51e043a5c377875e70237108729"
+    },
+    {
+      "bytes": 49584,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_4_upper_forearm.stl",
+      "sha256": "4104fc54bbfb8a9b533029f1e7e3ade3d54d638372b3195daa0c98f57e0295b5"
+    },
+    {
+      "bytes": 99884,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_5_lower_forearm.stl",
+      "sha256": "66814e27fa728056416e25e02e89eb7d34c51d51c51e7c3df873829037ddc6b8"
+    },
+    {
+      "bytes": 70784,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_6_wrist.stl",
+      "sha256": "90eb145c85627968c3776ae6de23ccff7e112c9dd713c46bc9acdfdaa859a048"
+    },
+    {
+      "bytes": 450084,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_7_gripper.stl",
+      "sha256": "786c1077bfd226f14219581b11d5f19464ca95b17132e0bb7532503568f5af90"
+    },
+    {
+      "bytes": 723384,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_7_gripper_bar.stl",
+      "sha256": "b76420544e84102b1cd30745f3c6c2675f9bf08a656808101f32b6466a33f2ee"
+    },
+    {
+      "bytes": 673384,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_7_gripper_camera.stl",
+      "sha256": "2c6e9cbe7ea071b375255bc2bb21e0bbb3fcdf021148d30caaccb3a0cbb4943e"
+    },
+    {
+      "bytes": 456684,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_7_gripper_prop.stl",
+      "sha256": "4536e8975278953841f25391dccef10907859e69c71b9f06f794fef6dfc5959c"
+    },
+    {
+      "bytes": 1625384,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_7_gripper_prop_bar.stl",
+      "sha256": "4405d670c359652c5d373af9d90326c143b57b0860c3046f7d831826dc1d5b4d"
+    },
+    {
+      "bytes": 2314484,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_7_gripper_wrist_mount.stl",
+      "sha256": "50c54e0486d3e349785163dbce209313f7b4b3feadc252ab2e2c9e55a5d0e7ef"
+    },
+    {
+      "bytes": 1531384,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_8_custom_finger_left.stl",
+      "sha256": "5853af5b66dd9fc954b6705a883d8569c96536d86775d094f3670befaff67a93"
+    },
+    {
+      "bytes": 1530484,
+      "path": "assets/playground/menagerie/aloha/assets/vx300s_8_custom_finger_right.stl",
+      "sha256": "9a1bbd942b887f27e2680b4c99dd3b3d2f73578fa9a87cc0f4dd1da3cf88b2e2"
+    },
+    {
+      "bytes": 1955684,
+      "path": "assets/playground/menagerie/aloha/assets/wormseye_mount.stl",
+      "sha256": "0c939865a1adfc8a148817d6e12d8a04541a192ab9b6af37c94e3cae8330aa64"
+    },
+    {
+      "bytes": 144,
+      "path": "assets/playground/menagerie/aloha/CHANGELOG.md",
+      "sha256": "64a7bff34d6c2ce0574f970d3afbc0a3a5c2d4f70feaba1693840239c7ace8e8"
+    },
+    {
+      "bytes": 3100,
+      "path": "assets/playground/menagerie/aloha/filtered_cartesian_actuators.xml",
+      "sha256": "5f4a2cde4d6e1e066dbbf70b9a8c467908b7801d08611b9459f2322ac5470091"
+    },
+    {
+      "bytes": 1174,
+      "path": "assets/playground/menagerie/aloha/joint_position_actuators.xml",
+      "sha256": "574fc2bb1a85f8c728ee7e2a77f8428ed6cfd16c75c84388e8716559ee458351"
+    },
+    {
+      "bytes": 255,
+      "path": "assets/playground/menagerie/aloha/keyframe_ctrl.xml",
+      "sha256": "eac370c189afd6ec0f2e52b46fc8b156e7e42339fbddf72540151aaf8d7ddacd"
+    },
+    {
+      "bytes": 172,
+      "path": "assets/playground/menagerie/aloha/keyframe_no_act.xml",
+      "sha256": "cca5e416fc03146565b6bf8dab86d4f20bdb5558ea9d7959a039e98266ce7eed"
+    },
+    {
+      "bytes": 1529,
+      "path": "assets/playground/menagerie/aloha/LICENSE",
+      "sha256": "a6f1bde1043b461fa45e6a89c293c53108e592c7b019685ec4d4ac05842fcfbe"
+    },
+    {
+      "bytes": 8816,
+      "path": "assets/playground/menagerie/aloha/mjx_aloha.patch",
+      "sha256": "f962fd05335cc0f840847a84187a2e105f0ad2806a8e20aa687668bb1c19a59e"
+    },
+    {
+      "bytes": 1639,
+      "path": "assets/playground/menagerie/aloha/mjx_filtered_cartesian_actuators.patch",
+      "sha256": "6c5515e280599e8700bbd3c236e657cd61f8a94a8ace94603675bff8b61f3a95"
+    },
+    {
+      "bytes": 1760,
+      "path": "assets/playground/menagerie/aloha/mjx_scene.patch",
+      "sha256": "1052cdafb195733533a72f1b9a04141541c25f3122482106be0e1cf618237f4a"
+    },
+    {
+      "bytes": 2249,
+      "path": "assets/playground/menagerie/aloha/README.md",
+      "sha256": "f3e7b949e54a67c1db0bb516ad1c23e5bbec9f6004741b4519019f4700f0f9da"
+    },
+    {
+      "bytes": 5452,
+      "path": "assets/playground/menagerie/aloha/scene.xml",
+      "sha256": "0727f7a6aec5f9fde0bfbb91d28dd1857b10bdc05a3d960c3735cfa9e9429178"
+    },
+    {
+      "bytes": 1332224,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_el0.obj",
+      "sha256": "3c0ca22803e462d724db3d32e8a41fca451cdf6eef0ada91e1c1d21e031da45a"
+    },
+    {
+      "bytes": 27783,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_el0_coll.obj",
+      "sha256": "09cf328052c10712bbef15bfb870b881f724c3614b545803860d660dac4e2139"
+    },
+    {
+      "bytes": 279542,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_el1_0.obj",
+      "sha256": "40dcee1ed427bcb91ed076f67e5d26137a20c3c10ac0a4fbe52de2aea5a87587"
+    },
+    {
+      "bytes": 1635728,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_el1_1.obj",
+      "sha256": "38ff71f426a8afc84c64339dce6812bec5402970746a5be285f5f33f777fe588"
+    },
+    {
+      "bytes": 41301,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_el1_lip.obj",
+      "sha256": "dd06f6fe6a7684da2283217f4631058d79ab22596765bdfb191baf41119c5ad3"
+    },
+    {
+      "bytes": 21547,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_el1_main.obj",
+      "sha256": "2caedeb1eda7c3cc993035c9ed9bbf633ebc49a0a570875c1b05866d76c2cd4b"
+    },
+    {
+      "bytes": 174061,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_fngr_0.obj",
+      "sha256": "c1f087131468c98425537d7085dae9cc1a0e4a060837619ee02553bef85bb745"
+    },
+    {
+      "bytes": 743785,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_fngr_1.obj",
+      "sha256": "dd6aefa047a9c0f5b06de09b2a1de6ea6f42b824ebad6b3a0a1f00d7ca02657a"
+    },
+    {
+      "bytes": 1275818,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_hr0.obj",
+      "sha256": "6f63c490a3716d7752f82895550d80bd87f307629e101c94a14b87f335f90c02"
+    },
+    {
+      "bytes": 59925,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_hr0_coll.obj",
+      "sha256": "f630efad7088ce689925dbd07f46ebd47c51c508879a16c4b2e334a3ed013452"
+    },
+    {
+      "bytes": 370510,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_sh0.obj",
+      "sha256": "35916e24ee772043bd3e411f4617486072303691e0610eaac9ecb5b867b8342b"
+    },
+    {
+      "bytes": 6516,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_sh0_base.obj",
+      "sha256": "cb109f6295a33cb86df5d05f2d8ebc7fdbbf115bef7e1998a8ecbf0af34fbe44"
+    },
+    {
+      "bytes": 14153,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_sh0_left_motor.obj",
+      "sha256": "88b74551eb881741c956bcda5cfa7a9eb1ebbc767d7d72fda56794754f895e43"
+    },
+    {
+      "bytes": 10375,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_sh0_right_motor.obj",
+      "sha256": "d46fb0d64155ead2ee40439417c2f413ab13eb201cc4e7a0f89920d4e200f968"
+    },
+    {
+      "bytes": 137992,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_sh1_0.obj",
+      "sha256": "d51d128d86e0cc9bca91e49abc50979ffb22d8fbfebfada68139d465dc23c5e4"
+    },
+    {
+      "bytes": 1573674,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_sh1_1.obj",
+      "sha256": "40ad75546e49dbe63ada9bb7f90402face6c73cf32063951eeaf0045b35190cf"
+    },
+    {
+      "bytes": 10426,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_wr0.obj",
+      "sha256": "4910ba86decb5209a8ea90a4760c31b59140e317f457c2e974dbf42c3d4004ae"
+    },
+    {
+      "bytes": 72244,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_wr0_0.obj",
+      "sha256": "840ce425b467dd379a2ea4615d98f8112b180860a1c3b316c97117c9c54230e3"
+    },
+    {
+      "bytes": 392340,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_wr0_1.obj",
+      "sha256": "ca4c954b49b7002de963522c6b3fc4e96ca7ffb961d8a9f948f0b5f1f28a5a71"
+    },
+    {
+      "bytes": 70528,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_wr1.obj",
+      "sha256": "a2bf21ea977ced30940a787ca5f99d3eb06c4b9ca646d2535a7cdf82066ba3c9"
+    },
+    {
+      "bytes": 112535,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_wr1_0.obj",
+      "sha256": "9a50a939240eba5d0615511aaedf71f2d329138670952243bcbe48c938c64c25"
+    },
+    {
+      "bytes": 807319,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/arm_link_wr1_1.obj",
+      "sha256": "859f0c03b6ba1bd8ff664863caa959de713c1e223cae129a993113cd440a9a72"
+    },
+    {
+      "bytes": 2256905,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/body_0.obj",
+      "sha256": "21c78502052bb85a68ec8518c2a35dc637982c9c0e8b94e3d4a95c6241aec915"
+    },
+    {
+      "bytes": 9550488,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/body_1.obj",
+      "sha256": "30bd5f9368eacaf61c04fdc2b8418f4fa8b7a8a986a6fe13e8591d1fc83b8347"
+    },
+    {
+      "bytes": 15072,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/body_collision.obj",
+      "sha256": "8464bc1c6b9d260d42d91b3c735a65e093a4ab7049b6942a9659e36c0bc162b8"
+    },
+    {
+      "bytes": 6680,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/front_jaw.obj",
+      "sha256": "9f56fecd38431d78da9275c4cef452d40554c43406eec4206f295e2efa940026"
+    },
+    {
+      "bytes": 2828415,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/front_left_hip.obj",
+      "sha256": "f56e54d3eabc68b8846a1b3fbff3d25c67539c71eac2a9661f55ffe599cc077b"
+    },
+    {
+      "bytes": 2714354,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/front_left_lower_leg.obj",
+      "sha256": "707ec64eee00e7b1d06ba6fd190ee2811dbd6ad0d9e980c75ae26f16d347ba1e"
+    },
+    {
+      "bytes": 368603,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/front_left_upper_leg_0.obj",
+      "sha256": "0e8c3ac875a497c151a92b82ccfdd32c3555975dba36363c1d4ace3eb7945121"
+    },
+    {
+      "bytes": 2516563,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/front_left_upper_leg_1.obj",
+      "sha256": "4bca4a01868911d9c417bfe6e3422fe01d488d9ed811f44e0f4424b151ce8a82"
+    },
+    {
+      "bytes": 2821890,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/front_right_hip.obj",
+      "sha256": "cb946756b8f311e3c160fc05b558151c4150fc0acc8cf4fedb5db5cfab503379"
+    },
+    {
+      "bytes": 2716103,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/front_right_lower_leg.obj",
+      "sha256": "1fc5aa9662df5bd59f09cb0704a67986196329d89a57361c0055688f1a1341b1"
+    },
+    {
+      "bytes": 401493,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/front_right_upper_leg_0.obj",
+      "sha256": "05cc63f4825200a46e15ea7f7fb6dc59ec07cd878948b49f7ac203e0610b8e72"
+    },
+    {
+      "bytes": 2475783,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/front_right_upper_leg_1.obj",
+      "sha256": "bd785ba2d5ca1fb2b736277441ede71690dc93874581f42906b0a478a6f3dab5"
+    },
+    {
+      "bytes": 2113,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/jaw_tooth.obj",
+      "sha256": "d30a774d57d87c579d995bfea47ecd5cf0a93b8c1b0741203318552f73cff8d5"
+    },
+    {
+      "bytes": 28320,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/left_finger.obj",
+      "sha256": "9045a4543ce1e271c2d0ebafa9e98bc03a9a443ac53db4247bdd38ccf7d6d04a"
+    },
+    {
+      "bytes": 24410,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/left_hinge.obj",
+      "sha256": "45a4616fa699c17fbc1570f8a1f75ef1d62d6a9c3297293e34327b26fed63d3e"
+    },
+    {
+      "bytes": 23049,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/left_lower_leg_collision.obj",
+      "sha256": "026f5ee811efaa04c919be1ee7ec29b3ea52e00f2709d4bb97671ca9bc61ff75"
+    },
+    {
+      "bytes": 8386,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/left_tooth.obj",
+      "sha256": "3a5174b376a223dc13d4d9072aa0eaeb4ffac6e5d26149cb90d014869bcda106"
+    },
+    {
+      "bytes": 13465,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/left_upper_leg_collision.obj",
+      "sha256": "5db1444cf4c842945412b55190810c688f641f46f68036262b0afdd86539a977"
+    },
+    {
+      "bytes": 8505,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/middle_jaw.obj",
+      "sha256": "a4961577d2d3ac5f5b9632de39181810a8040610e8de246c0e60682541ddf726"
+    },
+    {
+      "bytes": 2833982,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/rear_left_hip.obj",
+      "sha256": "7ebed60e58f4add2cca129e34dc47f6f86091250d4e3bd398ff284b596ce5ba6"
+    },
+    {
+      "bytes": 2721565,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/rear_left_lower_leg.obj",
+      "sha256": "c7be7e92e5c141670285e2c06a58c9abaa04b3d1e84762679a7fa994a7ccbf9c"
+    },
+    {
+      "bytes": 347034,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/rear_left_upper_leg_0.obj",
+      "sha256": "a24e289314d9a2871ae627dabf7ad327b434d1994ddaf31f1805850d044b7f58"
+    },
+    {
+      "bytes": 2544969,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/rear_left_upper_leg_1.obj",
+      "sha256": "21cda30bccaa3a19a7fc8a4811ae8ea4a2c8f49038284826fc9e50828d03e599"
+    },
+    {
+      "bytes": 2827288,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/rear_right_hip.obj",
+      "sha256": "18594422c356a09e1dd9e234d4de746d633074311b1de8b77e56e89b323a2193"
+    },
+    {
+      "bytes": 2713902,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/rear_right_lower_leg.obj",
+      "sha256": "4bb334e081c4d0192270c71e8848c40bd2034f9edcd57d4ba8e68f359d0b5419"
+    },
+    {
+      "bytes": 398764,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/rear_right_upper_leg_0.obj",
+      "sha256": "bbe451cd1f62d419685693155844c91c92951857d5f7230b824c47a332d5d1ea"
+    },
+    {
+      "bytes": 2480119,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/rear_right_upper_leg_1.obj",
+      "sha256": "f9918e7ad111a5e911ebcfb033e5defeaf440d23920bc9d43712b3bb91aad619"
+    },
+    {
+      "bytes": 27084,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/right_finger.obj",
+      "sha256": "e2286de2193f1679ab272bcc48c9a0da551508a40b1125e74479c5383f4eba44"
+    },
+    {
+      "bytes": 23381,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/right_hinge.obj",
+      "sha256": "abdeb8446a0bf08e4cd6514b53a3aeb57270801e87688470a3760a8bdcbfd85e"
+    },
+    {
+      "bytes": 25562,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/right_lower_leg_collision.obj",
+      "sha256": "52f8e1158a9fd65c8c8b5943722ca1707beff953d9e4628737dd303ee5fa3ee0"
+    },
+    {
+      "bytes": 7781,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/right_tooth.obj",
+      "sha256": "97265ed6d702ea4ede7553f9b6534755fc4a8e5d0e2cc2ef577d71a55feaed4b"
+    },
+    {
+      "bytes": 13592,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/assets/right_upper_leg_collision.obj",
+      "sha256": "ff37d20957d591d127a1e719445c96570b17eac817f38c2b81c16e1240abe0b3"
+    },
+    {
+      "bytes": 159,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/CHANGELOG.md",
+      "sha256": "27f70e2ffa72911eb9e091ec920e5f0ce36f2a7c4bef1741f60e34e89c190c11"
+    },
+    {
+      "bytes": 1560,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/LICENSE",
+      "sha256": "8abc1c2e012b2cd3b2e38a46c5c2d5e801eee6965d206f71de556779fcc005f2"
+    },
+    {
+      "bytes": 1719,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/README.md",
+      "sha256": "761219ba6ce6287d557641fb81acffd74b027c56e0e6fa9002b246f1fa0c8940"
+    },
+    {
+      "bytes": 881,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/scene.xml",
+      "sha256": "ba4f6543bfe5f61d93befc197b0899f7a13deaeb8fbd878b648299c4a56da1fd"
+    },
+    {
+      "bytes": 894,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/scene_arm.xml",
+      "sha256": "2b5d8dacc20674b7c417ae0d894117d99b72c0b94d249e4457315b40c8004bbf"
+    },
+    {
+      "bytes": 1750451,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/spot.png",
+      "sha256": "9dbd73a5db541f9ef7ef9adaf3f57e18d7d6d9a15c82fe6869ed18a4e9c0c0ca"
+    },
+    {
+      "bytes": 9115,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/spot.xml",
+      "sha256": "7fd1b6f1d9b87cee57c109d09ceeac2471f9afd3891c3cf07a15f4c18a0bb5dc"
+    },
+    {
+      "bytes": 15953,
+      "path": "assets/playground/menagerie/boston_dynamics_spot/spot_arm.xml",
+      "sha256": "659d0467897780f8f6003c0327ea9f7249829f94c4fd7c38091f0e0e6b297d2c"
+    },
+    {
+      "bytes": 90360,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/finger_0.obj",
+      "sha256": "07478de3ac3f20a03c6aaae6e1162241cd40c2626f869f8b6300214b84e39993"
+    },
+    {
+      "bytes": 66487,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/finger_1.obj",
+      "sha256": "723674cdfa74e3c502d83d695e76db713679d0209899e5dfb0cb7fc99ca883c0"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/hand.stl",
+      "sha256": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed"
+    },
+    {
+      "bytes": 9355,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/hand_0.obj",
+      "sha256": "6108861e452533528ede1f96ac849b2b82464709241de9d060f7811542f22cb5"
+    },
+    {
+      "bytes": 125223,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/hand_1.obj",
+      "sha256": "20aefc64bec54c4435c488a841836f90c68f8d049c955878734fa8e58cbca303"
+    },
+    {
+      "bytes": 612111,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/hand_2.obj",
+      "sha256": "0030f19e5401af70f3d3e2d495657122f5ad5b4ed80123fac54eb1de1a57e7aa"
+    },
+    {
+      "bytes": 926779,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/hand_3.obj",
+      "sha256": "45d8b5e2dd8538ababdf7e595e5b3a3c47c5275da0148281bafcbb33cf0292d8"
+    },
+    {
+      "bytes": 156224,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/hand_4.obj",
+      "sha256": "04b433d44ab6d0c35022ad20bc101eaa5817cf7eca4cc53995e16fd0f0bc2199"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link0.stl",
+      "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa"
+    },
+    {
+      "bytes": 304687,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link0_0.obj",
+      "sha256": "b27078c9e1feb6eaea65df4210e63cec26055407f438fb6c651cd2a26ecc944b"
+    },
+    {
+      "bytes": 106898,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link0_1.obj",
+      "sha256": "cd41413866654b119cd940bd7e53d6bd1b600bce57cbb2b3a66cf50cf01d5e3e"
+    },
+    {
+      "bytes": 352663,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link0_10.obj",
+      "sha256": "7a55588817ce6381a9e7f7dd67a1a6a80f453ebfb9047afed34062dc6ee05b92"
+    },
+    {
+      "bytes": 22941,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link0_11.obj",
+      "sha256": "05699cd6c858814fe0509ef723f588e01126128a5809e44f8bea04341e6f7320"
+    },
+    {
+      "bytes": 606944,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link0_2.obj",
+      "sha256": "1546699b6ae8ba13bc3a881f455d9b6967b7d66b61a17c91e502067e8dbcb3f0"
+    },
+    {
+      "bytes": 48906,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link0_3.obj",
+      "sha256": "a7d5778cf2e5c4b2e6d947a7cafc538d211365469457138f41535ca67531f54d"
+    },
+    {
+      "bytes": 217010,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link0_4.obj",
+      "sha256": "a5c22dd5ca62ca2347c9dead46fd0a2083cec1ca6b014d4f45b6a2bf72662c14"
+    },
+    {
+      "bytes": 17508,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link0_5.obj",
+      "sha256": "85b08f6c19abf49b894e3e5c9cd646acd29cef723019cbd885f1b397af9243fa"
+    },
+    {
+      "bytes": 31569,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link0_7.obj",
+      "sha256": "c4bb67ddf29f5510789e1c9e21b8dc41280ad00858d1a5d13ccba5519ef14aec"
+    },
+    {
+      "bytes": 3351185,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link0_8.obj",
+      "sha256": "658bd4effeb44b10c62e8f74eb1a71bb5d3d42dc72d7f64215dca4401a834cbc"
+    },
+    {
+      "bytes": 108535,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link0_9.obj",
+      "sha256": "546794c9e0fbdfff309ddbe94bbdf92186370935de7cf9ba62c5f0ba4e897500"
+    },
+    {
+      "bytes": 3362025,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link1.obj",
+      "sha256": "e471edf2075a419213365285144b8759e6b6f7178b1bd556cc0afdc2ebb72153"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link1.stl",
+      "sha256": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2"
+    },
+    {
+      "bytes": 3383842,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link2.obj",
+      "sha256": "61d778ec01a499a5ab08e3cd81bfa7d05614120474921f4e484aa8eac062b554"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link2.stl",
+      "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link3.stl",
+      "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1"
+    },
+    {
+      "bytes": 3129111,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link3_0.obj",
+      "sha256": "bf3ee138bed84e9df7820ab7346ea2673bef7b081d49393574f778e5b05e668f"
+    },
+    {
+      "bytes": 67075,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link3_1.obj",
+      "sha256": "d58142af5e93ed0960f0c170b10b29dc30a8869bccaca7575dbb284bb8c24e64"
+    },
+    {
+      "bytes": 85917,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link3_2.obj",
+      "sha256": "06a3150f719582233cfbc1741072597081c701e30defcb62b244fb7c3efb1ee6"
+    },
+    {
+      "bytes": 470331,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link3_3.obj",
+      "sha256": "8d2a7b47309d0375d9ffa116a90d9ff92d7cf90c94ce4db3f24f62bb6ef49c76"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link4.stl",
+      "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d"
+    },
+    {
+      "bytes": 85819,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link4_0.obj",
+      "sha256": "fbddcbda74b9fb5052a0591fcf377cef2acee8fa2ff8638982309284aea34c88"
+    },
+    {
+      "bytes": 3232698,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link4_1.obj",
+      "sha256": "ed6edd7072e74d6b3b1ba7508256aa01950066d74d945836f20f4afe990a76b3"
+    },
+    {
+      "bytes": 468074,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link4_2.obj",
+      "sha256": "1e09136da7bb325651bba4e0951af946eb650233654583c3ec194a63ce30bf97"
+    },
+    {
+      "bytes": 69354,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link4_3.obj",
+      "sha256": "ff7084c63cbf3240a382f33dc6f2284a11652e670bc22a07f11448eb56fd0dc3"
+    },
+    {
+      "bytes": 846795,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link5_0.obj",
+      "sha256": "4fb4ea24fc8c83e2a0aaa30cf0336b5e66935892e8b10e48b9118fbc38c4f85c"
+    },
+    {
+      "bytes": 64922,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link5_1.obj",
+      "sha256": "961b25796b301896979a946c90a301ff3d871e4b005e1d061c3280b929e60f1d"
+    },
+    {
+      "bytes": 3959847,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link5_2.obj",
+      "sha256": "ed5e8dc11b90a72904d5d5aeedf2c230b2970b9556184799dc9d30b1ef5aa1af"
+    },
+    {
+      "bytes": 4049,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link5_collision_0.obj",
+      "sha256": "9f05f0c305b8445ff9857dc7370bc8bcd435ebdbafb090f9d43789b4fd6b3988"
+    },
+    {
+      "bytes": 2531,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link5_collision_1.obj",
+      "sha256": "c9b2e0b36a0614126b0067551be4f903c1cf0465d47ad689a392222eaeb1b6cb"
+    },
+    {
+      "bytes": 3974,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link5_collision_2.obj",
+      "sha256": "7ff733d0babd8651eda633dfbb3323c2e3b1e536e63f5a6bf664653b4d0b2d19"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6.stl",
+      "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77"
+    },
+    {
+      "bytes": 161909,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_0.obj",
+      "sha256": "902cf514cd7f601de754d60aef8bf03abfb6cc2de2ea87ae21f716a24b0bec93"
+    },
+    {
+      "bytes": 27879,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_1.obj",
+      "sha256": "57f55c5a1ecd4290de49e629ff65f58247a5adeeefbff167954dbde4daea7045"
+    },
+    {
+      "bytes": 378804,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_10.obj",
+      "sha256": "a002320736e73707e998d61e9fa8cd85a2f350b06e57a36d72b2f73b5a7026d9"
+    },
+    {
+      "bytes": 33593,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_11.obj",
+      "sha256": "9ce6c90aa16a0f6a7c93870e0e7768af2d8a16ef46758b4547e855f9f6d9cf3f"
+    },
+    {
+      "bytes": 4008,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_12.obj",
+      "sha256": "619f03b4c218c2d3c12fa0a69a632038da3ee0a94770c31d2067a86e15565ae2"
+    },
+    {
+      "bytes": 3912,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_13.obj",
+      "sha256": "23bb4d531b4f0564a49cd639b8421218d4bfdb6fca25f49747d6456cf8efbbb8"
+    },
+    {
+      "bytes": 456755,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_14.obj",
+      "sha256": "ebdd009a84f1d8a29efa22703811bab0db78a911f978a52708cf948d7c9f8f5b"
+    },
+    {
+      "bytes": 687184,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_15.obj",
+      "sha256": "b18583b353d7c565d6ce8b972ba76afda8b5849dc79c7489e3ab9870e9b2e452"
+    },
+    {
+      "bytes": 3774517,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_16.obj",
+      "sha256": "94aa55fe21b990c76d294ad48683b96838822808392d82f4cad9ab11d9bc4c6d"
+    },
+    {
+      "bytes": 10205,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_2.obj",
+      "sha256": "ad4aa11e1b824ddd58b5ebb5bd60d5391fe2f6c566f5e7250e106df1b81e8447"
+    },
+    {
+      "bytes": 12288,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_3.obj",
+      "sha256": "93d42375fd8b9e307de87fc93985c466d5e7d41fff2ffb3bef8e405fcd845888"
+    },
+    {
+      "bytes": 14247,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_4.obj",
+      "sha256": "7c5593a873b4faded71ffd218853f0ede03878be3af0cea993d8dc8f79736e4b"
+    },
+    {
+      "bytes": 12186,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_5.obj",
+      "sha256": "fb8860a3ed1840f563b1ecf06de31daa1941a2cecaad348f893c7c183beb0096"
+    },
+    {
+      "bytes": 12963,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_6.obj",
+      "sha256": "7842cd39a2ab542e2af46d21b9c2b4a6e13060b716b6c6a3ce9079cce8acd0af"
+    },
+    {
+      "bytes": 4510,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_7.obj",
+      "sha256": "bb49ae82f8ea91ad854b5409379a5773f7c9b63baf3ceac229a569d7ccd1dba4"
+    },
+    {
+      "bytes": 9399,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_8.obj",
+      "sha256": "95e21cf52f75de64a112111cc72026a88a2ad28127b0e8249264c13212ad0c21"
+    },
+    {
+      "bytes": 18118,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link6_9.obj",
+      "sha256": "a6e914bfbe305dc26995e54043b70a70ef41654903d23efb9eb395da5dbe5540"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link7.stl",
+      "sha256": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c"
+    },
+    {
+      "bytes": 1399813,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link7_0.obj",
+      "sha256": "6c45c2d72bee4b9f76a7cb8ce495095f66837522362381ef7dd8332fd6504d37"
+    },
+    {
+      "bytes": 124785,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link7_1.obj",
+      "sha256": "09bac69cc6ebf22cf0b7b41e5d5e5c94be1ab986b59e59dc01fa0891cfa4c70a"
+    },
+    {
+      "bytes": 214613,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link7_2.obj",
+      "sha256": "8a49b056e21f69b8e3ef512d4106d9c76e81357473c718bec29bc0e27595a3b8"
+    },
+    {
+      "bytes": 127095,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link7_3.obj",
+      "sha256": "ef63541f12b2b440f0ad6b11dc0fbec1447a0da030fad827cb18e8ca8cd2043e"
+    },
+    {
+      "bytes": 88107,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link7_4.obj",
+      "sha256": "c7b273306967759cf197247486197ab12ded1b92d13112b185fb25e4202503c5"
+    },
+    {
+      "bytes": 232742,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link7_5.obj",
+      "sha256": "83733d3b94caf2a61f752942ca9dc7cf6cf403bb4f4ab953c24157c240dae92c"
+    },
+    {
+      "bytes": 102723,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link7_6.obj",
+      "sha256": "6c4f4d7528eb4b5dbd4be1e0c7dbd5b83e44ef14c9991d4e67bd6d8e1e23cf04"
+    },
+    {
+      "bytes": 814020,
+      "path": "assets/playground/menagerie/franka_emika_panda/assets/link7_7.obj",
+      "sha256": "69f1a8efeaf8c4f8ef7c3265981ac5b1d03faa8d9e07c5b22d9628afae16bf41"
+    },
+    {
+      "bytes": 244,
+      "path": "assets/playground/menagerie/franka_emika_panda/CHANGELOG.md",
+      "sha256": "d992a29b21dced2da82854d207d53bc5c1d860f603ec865d4cc3aac26617a350"
+    },
+    {
+      "bytes": 4661,
+      "path": "assets/playground/menagerie/franka_emika_panda/hand.xml",
+      "sha256": "c9d8bc3ea6bfe6efb4335a24492757b911389fbf20964afd143d261e688c627a"
+    },
+    {
+      "bytes": 10349,
+      "path": "assets/playground/menagerie/franka_emika_panda/LICENSE",
+      "sha256": "6d1d968fb225eca367cb7f0b8831ab012a35d92b547e945e17ef8e7b05c3e5cc"
+    },
+    {
+      "bytes": 14706,
+      "path": "assets/playground/menagerie/franka_emika_panda/mjx_panda.xml",
+      "sha256": "e525949ffe73b88e21f4d62edf118784134671b78ab448b24f80d981ad62361b"
+    },
+    {
+      "bytes": 10702,
+      "path": "assets/playground/menagerie/franka_emika_panda/mjx_panda_nohand.xml",
+      "sha256": "dc50a5b7560ed61a03fbd3b16d2fb732e0717cce1cdf78da63bd2ebb3c03dada"
+    },
+    {
+      "bytes": 1241,
+      "path": "assets/playground/menagerie/franka_emika_panda/mjx_scene.xml",
+      "sha256": "924dba3351c1278d1ac95544d3b5e4f65b8db8d451b56ae24bfd7bd97ce8133b"
+    },
+    {
+      "bytes": 1211,
+      "path": "assets/playground/menagerie/franka_emika_panda/mjx_single_cube.xml",
+      "sha256": "af259296b0bac472459ac644a1501421f520a253a213ae4e59641d6d3dacc3b9"
+    },
+    {
+      "bytes": 2192427,
+      "path": "assets/playground/menagerie/franka_emika_panda/panda.png",
+      "sha256": "d6ad5fcfc60237f0f006cf22d6e0b70febb559f609d915cd4316e9f1ad383c2d"
+    },
+    {
+      "bytes": 14725,
+      "path": "assets/playground/menagerie/franka_emika_panda/panda.xml",
+      "sha256": "c5a92e6ff47e7282ea303ffe13530ffe150248a22bb4b349a9369881e52facf0"
+    },
+    {
+      "bytes": 11467,
+      "path": "assets/playground/menagerie/franka_emika_panda/panda_nohand.xml",
+      "sha256": "9c00a40fd4d24272517975ec7702a0016708fa080923c86397701d11302addb1"
+    },
+    {
+      "bytes": 2970,
+      "path": "assets/playground/menagerie/franka_emika_panda/README.md",
+      "sha256": "85cdebf8f4dd52e29b77984e934b815b488b24717a350521b44827680dbbf085"
+    },
+    {
+      "bytes": 888,
+      "path": "assets/playground/menagerie/franka_emika_panda/scene.xml",
+      "sha256": "be1a71c066ba7c4a03d4128b7947ce55494593937d0df26c903cee6bede68600"
+    },
+    {
+      "bytes": 143584,
+      "path": "assets/playground/menagerie/google_barkour_vb/assets/abduction.stl",
+      "sha256": "cd771c943e41526f386fe924a35be4ff5e76979eeced6f6443887e18499f6807"
+    },
+    {
+      "bytes": 91284,
+      "path": "assets/playground/menagerie/google_barkour_vb/assets/camera_cover.stl",
+      "sha256": "b12b652589b6bcf2040c6de4fa86dd49315106c4cd240f84b0c0abe7bc630e18"
+    },
+    {
+      "bytes": 814384,
+      "path": "assets/playground/menagerie/google_barkour_vb/assets/foot.stl",
+      "sha256": "46a54c1b4bbcb6e05cb67f036cd40442f91ec8641901ce891f3df54311d6fe6f"
+    },
+    {
+      "bytes": 470384,
+      "path": "assets/playground/menagerie/google_barkour_vb/assets/handle.stl",
+      "sha256": "cb3d5b9febcca8be95c1406e8597b25c3a8c39ca0d67fa07f0d462e2730da1ff"
+    },
+    {
+      "bytes": 169681,
+      "path": "assets/playground/menagerie/google_barkour_vb/assets/hfield.png",
+      "sha256": "9e2fc5b8a1979fec9fc8f9c72aa0c249aaecb5876813f739bc3a1e675450e926"
+    },
+    {
+      "bytes": 416434,
+      "path": "assets/playground/menagerie/google_barkour_vb/assets/intel_realsense_depth_camera_d435.stl",
+      "sha256": "141aba70e223d0fd8a96c088501c6743deabd54111fb749fcb0e56fd4f395625"
+    },
+    {
+      "bytes": 184284,
+      "path": "assets/playground/menagerie/google_barkour_vb/assets/lower_leg.stl",
+      "sha256": "965278b8c71ae06b13eb9e58942dfa356aab6ef04be6e60a119e866bf972aa70"
+    },
+    {
+      "bytes": 381484,
+      "path": "assets/playground/menagerie/google_barkour_vb/assets/neck.stl",
+      "sha256": "6f13e1fbd509b51238bb4a598b1302448f8d06d4af84903ecbf7f30a182bf96b"
+    },
+    {
+      "bytes": 938934,
+      "path": "assets/playground/menagerie/google_barkour_vb/assets/torso.stl",
+      "sha256": "e6b7c4e3ca98383f781190c437675c8ea9333afd4385f6c24bc232d42e8dabde"
+    },
+    {
+      "bytes": 135884,
+      "path": "assets/playground/menagerie/google_barkour_vb/assets/upper_leg.stl",
+      "sha256": "d1d828f38f76e865363b74c9490f3411c3c5a592e10a8ae3f732c4cf4bb37a1e"
+    },
+    {
+      "bytes": 148684,
+      "path": "assets/playground/menagerie/google_barkour_vb/assets/upper_leg_left.stl",
+      "sha256": "7603ca7604973d122a9de64d2e819ba3eaeb1e60cefe35b28418c30ba690b1b8"
+    },
+    {
+      "bytes": 148634,
+      "path": "assets/playground/menagerie/google_barkour_vb/assets/upper_leg_right.stl",
+      "sha256": "a523fe8b1742e2420dec8d48919fa257c1a116b843875072071d23c52123c1fb"
+    },
+    {
+      "bytes": 2033875,
+      "path": "assets/playground/menagerie/google_barkour_vb/barkour_vb.png",
+      "sha256": "996a82de97b4f20c2206f3c7e713b1920321ecab7a038a81ba15cafb236e8409"
+    },
+    {
+      "bytes": 14990,
+      "path": "assets/playground/menagerie/google_barkour_vb/barkour_vb.xml",
+      "sha256": "6d7732d60609f09b02e7f3e274762bcfdb55b32f300321fd24526e1cc8e83a35"
+    },
+    {
+      "bytes": 15805,
+      "path": "assets/playground/menagerie/google_barkour_vb/barkour_vb_mjx.xml",
+      "sha256": "aeef41cbb3fbac4818836c1a99622288eead8c68974e9a467f94883c4275c80f"
+    },
+    {
+      "bytes": 41422,
+      "path": "assets/playground/menagerie/google_barkour_vb/barkour_vb_rev_1_0_head_straight.urdf",
+      "sha256": "fefde35508eaa857a2b86ac34a8a049e29316b8cb2b8ff442bedce8f4ac0921e"
+    },
+    {
+      "bytes": 156,
+      "path": "assets/playground/menagerie/google_barkour_vb/CHANGELOG.md",
+      "sha256": "5675df674dc634e27a484ec37d49070eb718995fc71ffdc5091e8a17058a0623"
+    },
+    {
+      "bytes": 11560,
+      "path": "assets/playground/menagerie/google_barkour_vb/LICENSE",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    {
+      "bytes": 2244,
+      "path": "assets/playground/menagerie/google_barkour_vb/README.md",
+      "sha256": "de94e8f6523d931ba3b770482f8dfc252a9ad49529f792156f461964f7f5b642"
+    },
+    {
+      "bytes": 1373,
+      "path": "assets/playground/menagerie/google_barkour_vb/scene.xml",
+      "sha256": "296890a11ac0a4a3f5fd08f7dd39861af9b7a392b9cd3b946f407262f0ad5ff3"
+    },
+    {
+      "bytes": 1394,
+      "path": "assets/playground/menagerie/google_barkour_vb/scene_hfield_mjx.xml",
+      "sha256": "c94b1a302b3cba6cf3523ae15f8a0aeed53b90114d17bed34b5216983abf79c9"
+    },
+    {
+      "bytes": 1303,
+      "path": "assets/playground/menagerie/google_barkour_vb/scene_mjx.xml",
+      "sha256": "a770cba2aa2c31a32e69b28a6710140979f085f504b0f53da47c4deb6cc124e6"
+    },
+    {
+      "bytes": 1447984,
+      "path": "assets/playground/menagerie/unitree_go1/assets/calf.stl",
+      "sha256": "ad3685e132454fd64e4ca3e5089f0d812fb53958e95c14913a22e3193e9e9ed8"
+    },
+    {
+      "bytes": 1505284,
+      "path": "assets/playground/menagerie/unitree_go1/assets/hip.stl",
+      "sha256": "b6599b9dd2751ebd87449203223f5683a6c235268b76fcc443e00e0d974a06c0"
+    },
+    {
+      "bytes": 793584,
+      "path": "assets/playground/menagerie/unitree_go1/assets/thigh.stl",
+      "sha256": "bbf7c0a441323088c59276dbec8a32e708a1c61f42d30a6f6775176366ea23f8"
+    },
+    {
+      "bytes": 950834,
+      "path": "assets/playground/menagerie/unitree_go1/assets/thigh_mirror.stl",
+      "sha256": "1a90b89de47a57cb12a2d703f6b008a6ace8a1890a381c27723296fd0d00b9d8"
+    },
+    {
+      "bytes": 5619284,
+      "path": "assets/playground/menagerie/unitree_go1/assets/trunk.stl",
+      "sha256": "051a57995dc6f892fc9bc53cd94e9a894f3dc209fd646e94d55d764150013970"
+    },
+    {
+      "bytes": 150,
+      "path": "assets/playground/menagerie/unitree_go1/CHANGELOG.md",
+      "sha256": "996a8d9399c8d9d9e8bd884af5f887d0d121e6889d105397793bc1d06ba56b5f"
+    },
+    {
+      "bytes": 1723423,
+      "path": "assets/playground/menagerie/unitree_go1/go1.png",
+      "sha256": "51df2197a322d6c7b6f690fe2d133438cc079c1f27d8a79c8c4fb93168b4a443"
+    },
+    {
+      "bytes": 11103,
+      "path": "assets/playground/menagerie/unitree_go1/go1.xml",
+      "sha256": "758e7454de6ed08707f6e79c3964c521ed03b0c251403a9720d6097ffd2282ac"
+    },
+    {
+      "bytes": 1588,
+      "path": "assets/playground/menagerie/unitree_go1/LICENSE",
+      "sha256": "ddd855c253ccc075cd16b7e1c460dfa5841d21a82647faffd96d1363161e5223"
+    },
+    {
+      "bytes": 1048,
+      "path": "assets/playground/menagerie/unitree_go1/README.md",
+      "sha256": "18ef3a05f6ebfe953fb334b760c9ecb6594b608b3051e6d72adfb88ab50a7e6c"
+    },
+    {
+      "bytes": 884,
+      "path": "assets/playground/menagerie/unitree_go1/scene.xml",
+      "sha256": "29dc532a281011ad5dd5a45cbf47a3332aab89e87034e44e87f953fdd99d894f"
+    },
+    {
+      "bytes": 3008,
+      "path": "assets/playground/playground/mujoco_playground/_src/gait.py",
+      "sha256": "f01d4998ced7883bc73198c59d7574407d74b6a52e3270ccf9ff9b5fd2e3b395"
+    },
+    {
+      "bytes": 169681,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/assets/hfield.png",
+      "sha256": "9e2fc5b8a1979fec9fc8f9c72aa0c249aaecb5876813f739bc3a1e675450e926"
+    },
+    {
+      "bytes": 1608904,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/assets/rocky_texture.png",
+      "sha256": "7dd26e7b94d1a95d8d1e09aadaf08caeb0026b084f9cf9e6cb255e24552ebf56"
+    },
+    {
+      "bytes": 12203,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/go1_mjx.xml",
+      "sha256": "474d4a2392b8fc9da1fd25d886db6e1cef379f708b41d69ae570749ab58294b5"
+    },
+    {
+      "bytes": 12612,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/go1_mjx_feetonly.xml",
+      "sha256": "01291721c68123e150cddad28b00e59428eaa4dddc5dd1ae40aaf4697576b173"
+    },
+    {
+      "bytes": 12302,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/go1_mjx_fullcollisions.xml",
+      "sha256": "2f8e031147d0fc8248a2aedd153d28dd5532bce78373d3823459e73bdfb6a1e5"
+    },
+    {
+      "bytes": 1372,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/scene_mjx_feetonly_bowl.xml",
+      "sha256": "0855817bbcdfe6c9305023a43a3a358fc5d78b6f0513ed302130d7f7984992ba"
+    },
+    {
+      "bytes": 2250,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/scene_mjx_feetonly_flat_terrain.xml",
+      "sha256": "7881fc577e3209eba5bc50c3958d71efd42434fef2ad484362adb5455bbb3c1d"
+    },
+    {
+      "bytes": 1352,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/scene_mjx_feetonly_rough_terrain.xml",
+      "sha256": "b20dc0c8e93a226cec80a49bb67636d93474f29becab975afac25c78fa205d0a"
+    },
+    {
+      "bytes": 2765,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/scene_mjx_feetonly_stairs.xml",
+      "sha256": "4e9fe15de82ff96bcd2f8f49b3d7e1d2bf17ca0ab63314332a44502aea06e544"
+    },
+    {
+      "bytes": 2206,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/scene_mjx_flat_terrain.xml",
+      "sha256": "84a5ff99c3982122453e798fbe380ac1139d9e0c17542260a7dffadd2343bce0"
+    },
+    {
+      "bytes": 2221,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/scene_mjx_fullcollisions_flat_terrain.xml",
+      "sha256": "93f493b8588a3e3f1cbc0c774ad6cbe6a1c297cecf2f2f9ef86bcfa3299b6ea7"
+    },
+    {
+      "bytes": 448,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/sensor_feet.xml",
+      "sha256": "83ea696ef750c388df4a869c6d6425276647ee2b996451799daa3ff0c0afaad8"
+    },
+    {
+      "bytes": 1404,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/go1/xmls/sensor_fullcollision.xml",
+      "sha256": "893d1077017dca21e0bce8b62d64cae4371d9d3b04954dd5092998e7da7d8fcd"
+    },
+    {
+      "bytes": 1314,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/spot/xmls/scene_mjx_feetonly_flat_terrain.xml",
+      "sha256": "157d031cba8a7fcda139663fe85d49b3859c53614b93d79b69e798de5cddc6d1"
+    },
+    {
+      "bytes": 1296,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/spot/xmls/scene_mjx_flat_terrain.xml",
+      "sha256": "3f02a1ed8284beb2aa9309cd87dda71f4c06aca7ff9065af0b707653d0c018bc"
+    },
+    {
+      "bytes": 448,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/spot/xmls/sensor.xml",
+      "sha256": "6b8cb699cb4dabca4473a83032d7ca97c7d3331660541bc71de2d11cecdf0b5c"
+    },
+    {
+      "bytes": 10714,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/spot/xmls/spot_mjx.xml",
+      "sha256": "6a466ab41a1ce983611be119845145f6a6c1b23544fc2151c7fe64b1b59db128"
+    },
+    {
+      "bytes": 9872,
+      "path": "assets/playground/playground/mujoco_playground/_src/locomotion/spot/xmls/spot_mjx_feetonly.xml",
+      "sha256": "e3c45e50db16d473a48cab32c3daa6170bc4fa1218a38ed8f52d2891a32e72ab"
+    },
+    {
+      "bytes": 589,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/aloha/xmls/assets/socket_blue.png",
+      "sha256": "58823fcc9bed560651b2633efa74be31c39961719a752459d379d19f012fcc64"
+    },
+    {
+      "bytes": 589,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/aloha/xmls/assets/socket_white.png",
+      "sha256": "c3f5efc687fc0ed6be5a5d7f1ca295654459bdfc88f89bcbfb27164edff3e0c8"
+    },
+    {
+      "bytes": 1174,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/aloha/xmls/joint_position_actuators.xml",
+      "sha256": "574fc2bb1a85f8c728ee7e2a77f8428ed6cfd16c75c84388e8716559ee458351"
+    },
+    {
+      "bytes": 20204,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/aloha/xmls/mjx_aloha.xml",
+      "sha256": "afda53a17bf332a76d0662a1bfdee3651782f41308546e83a611ef71e3ed7872"
+    },
+    {
+      "bytes": 2478,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/aloha/xmls/mjx_hand_over.xml",
+      "sha256": "143b1cbf36ff771f75f0d42004e9e0b28ccb097c99eaadef272f799395db2004"
+    },
+    {
+      "bytes": 6983,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/aloha/xmls/mjx_scene.xml",
+      "sha256": "bb3b551ebb61a9dd10598cf491c2421079c3d0cdd3e380a7f32d62d842a41172"
+    },
+    {
+      "bytes": 3149,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/aloha/xmls/mjx_single_peg_insertion.xml",
+      "sha256": "fa87bcb04718c02936184135e41e9f42cf0502d978973b7ec6bf259b23fb2f3d"
+    },
+    {
+      "bytes": 1776,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/franka_emika_panda/xmls/mjx_cabinet.xml",
+      "sha256": "5ebf0961e6b2458f1c6fc25c243566cc456f0b3006916eb5c21ef4a764bff85f"
+    },
+    {
+      "bytes": 1259,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/franka_emika_panda/xmls/mjx_scene.xml",
+      "sha256": "42716b64f06ac65160df2c79ab72a65be585dab00e6861653c49402d06a1cc9e"
+    },
+    {
+      "bytes": 1251,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/franka_emika_panda/xmls/mjx_single_cube.xml",
+      "sha256": "ff8d40f3b4af5630d934198bb1776a8c45c7cd0b97b7dd2dccf85bee9d83f233"
+    },
+    {
+      "bytes": 3573,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/franka_emika_panda/xmls/mjx_single_cube_camera.xml",
+      "sha256": "7ba9841b4b9cdf7071ffe76f90401ff8e9bb39f7cb42ca7f2954c210427adb92"
+    },
+    {
+      "bytes": 532,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/franka_emika_panda/xmls/sensor.xml",
+      "sha256": "abaff04602e6d1cbf6236ec567574d72e313a079ae10f5db7c77d19886f334c0"
+    },
+    {
+      "bytes": 23731,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/franka_emika_panda_robotiq/xmls/panda_updated_robotiq_2f85.xml",
+      "sha256": "d966b0c7399770cede7104b9c679c9a4a0a34a540cd588e49d2efe0bd30e36ae"
+    },
+    {
+      "bytes": 4588,
+      "path": "assets/playground/playground/mujoco_playground/_src/manipulation/franka_emika_panda_robotiq/xmls/scene_panda_robotiq_cube.xml",
+      "sha256": "338c8402f8908a7d5bcaeea291e56da6e88d847221422ef7a80bbc2a3b95a0d1"
+    },
+    {
+      "bytes": 32441,
+      "path": "assets/playground/worlds/mujoco_playground_aloha_hand_over-static-v8-6aa26ba06da7.xml",
+      "sha256": "d8c47043f0304c4751ac930777ea728d2b7700b2747c75c1cf1ce5f2e45c64a2"
+    },
+    {
+      "bytes": 1445,
+      "path": "assets/playground/worlds/mujoco_playground_aloha_hand_over.meta.json",
+      "sha256": "f136f876a79a01129beff2c3cfbfe958236422e81a6bf02d60f4c41d3a0a1b9d"
+    },
+    {
+      "bytes": 312,
+      "path": "assets/playground/worlds/mujoco_playground_aloha_hand_over.qpos.npy",
+      "sha256": "96765c802070fc0cfd67e58ce7b30e26a40a3dc2894976f8f9539d9d0a79557b"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/playground/worlds/mujoco_playground_aloha_hand_over.qvel.npy",
+      "sha256": "78c3cf5abd27548eb763b8fd3d3031546b98f412ef78f7a610e912deed94c119"
+    },
+    {
+      "bytes": 32171,
+      "path": "assets/playground/worlds/mujoco_playground_aloha_hand_over.xml",
+      "sha256": "6aa26ba06da74087d83e42da12c8dcc6b2f95cbe8e683d817d33e39f05acbfca"
+    },
+    {
+      "bytes": 33630,
+      "path": "assets/playground/worlds/mujoco_playground_aloha_single_peg_insertion-static-v8-ba327a497ce7.xml",
+      "sha256": "55e16d38ef8d351f0bd893015fd27100eb9632669bab6f997528fbeba4207472"
+    },
+    {
+      "bytes": 1724,
+      "path": "assets/playground/worlds/mujoco_playground_aloha_single_peg_insertion.meta.json",
+      "sha256": "d602b4b14d88231ceea448940372cc269237502852cfc92a4d41582eeef49eb5"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/playground/worlds/mujoco_playground_aloha_single_peg_insertion.qpos.npy",
+      "sha256": "5d23bc4ed73c89508b383f7bd0f1400cb53f71569223ff79c2a2561887d6b228"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/playground/worlds/mujoco_playground_aloha_single_peg_insertion.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 33360,
+      "path": "assets/playground/worlds/mujoco_playground_aloha_single_peg_insertion.xml",
+      "sha256": "ba327a497ce7750539ca13a6793c585aaeed41d576a418ba925caf6592548042"
+    },
+    {
+      "bytes": 19922,
+      "path": "assets/playground/worlds/mujoco_playground_barkour_joystick-static-v8-d8296b21eb78.xml",
+      "sha256": "7e752c53f5a2b3997536a0ca00e0cf0802ac363b34647b348c3e80b131882fda"
+    },
+    {
+      "bytes": 6234,
+      "path": "assets/playground/worlds/mujoco_playground_barkour_joystick.meta.json",
+      "sha256": "3b2d6118647ad51f99404a0f1f2240cb2c0e794ea77978020316814ff307a9d3"
+    },
+    {
+      "bytes": 280,
+      "path": "assets/playground/worlds/mujoco_playground_barkour_joystick.qpos.npy",
+      "sha256": "9e884a7fcad8ecf0155a87ba38c3d452410e7e53dbd13f51d2bddcbcde20e184"
+    },
+    {
+      "bytes": 272,
+      "path": "assets/playground/worlds/mujoco_playground_barkour_joystick.qvel.npy",
+      "sha256": "219879b6c98090879cba7bed52040a5d5c5bc1b03623b9798c7b87c294b63e95"
+    },
+    {
+      "bytes": 19831,
+      "path": "assets/playground/worlds/mujoco_playground_barkour_joystick.xml",
+      "sha256": "d8296b21eb78c1a685548ed1ef1f53e3e45cf59e1e2e3776771705d0831458d4"
+    },
+    {
+      "bytes": 17778,
+      "path": "assets/playground/worlds/mujoco_playground_go1_footstand-static-v8-a48787769136.xml",
+      "sha256": "703db29cd5534637ced8a718f2e453e6e42a62a0862a84ec0a6caa909130733c"
+    },
+    {
+      "bytes": 3275,
+      "path": "assets/playground/worlds/mujoco_playground_go1_footstand.meta.json",
+      "sha256": "6d851cadbbf48725cb2a115181e9f001e9a1739bd7cf05aad5e865a5032c3560"
+    },
+    {
+      "bytes": 280,
+      "path": "assets/playground/worlds/mujoco_playground_go1_footstand.qpos.npy",
+      "sha256": "16f6fcee2acceec0a5ba2e87f1f4ff487f48f81b5c2d5d9bda198b57199f7a4f"
+    },
+    {
+      "bytes": 272,
+      "path": "assets/playground/worlds/mujoco_playground_go1_footstand.qvel.npy",
+      "sha256": "599f3f7ba1e9586c29eafde7ac15b5b2350faf30be4dcb8994aa9703c67d1103"
+    },
+    {
+      "bytes": 17789,
+      "path": "assets/playground/worlds/mujoco_playground_go1_footstand.xml",
+      "sha256": "a487877691366b00755422e606a583a16cd727e209b0ad2c5d3ad31de762cc4f"
+    },
+    {
+      "bytes": 17795,
+      "path": "assets/playground/worlds/mujoco_playground_go1_getup-static-v8-b1f803fd3145.xml",
+      "sha256": "65fd5434f40f241efd8cc73aec175241d534696ce5470be55c9ed2f3e667051f"
+    },
+    {
+      "bytes": 3197,
+      "path": "assets/playground/worlds/mujoco_playground_go1_getup.meta.json",
+      "sha256": "2e488042fd307a85578650b694a64351979acecd6e84c670d23cdc500a496db4"
+    },
+    {
+      "bytes": 280,
+      "path": "assets/playground/worlds/mujoco_playground_go1_getup.qpos.npy",
+      "sha256": "288eef19cbec8c6dc747ed102d8ff6101fb93e803c366071193cbb80976a5118"
+    },
+    {
+      "bytes": 272,
+      "path": "assets/playground/worlds/mujoco_playground_go1_getup.qvel.npy",
+      "sha256": "998d44c6cd6ab5caf777bdacd0d90363a76dbc638955d29f5f42b433beae1219"
+    },
+    {
+      "bytes": 17809,
+      "path": "assets/playground/worlds/mujoco_playground_go1_getup.xml",
+      "sha256": "b1f803fd3145f7c15aec24132833c4fd351fb5486c2e52598f2df1b6ab1d60ee"
+    },
+    {
+      "bytes": 17653,
+      "path": "assets/playground/worlds/mujoco_playground_go1_handstand-static-v8-7f161a98a94f.xml",
+      "sha256": "609dc5ab28f789c2f519c20e1adacec176a5c2c3e8a7988bef5ac1165364e840"
+    },
+    {
+      "bytes": 3276,
+      "path": "assets/playground/worlds/mujoco_playground_go1_handstand.meta.json",
+      "sha256": "12ff8b55c75c22c23bfeaac0f232dc6c428318f1d8cf4295a47777d76a4adc0f"
+    },
+    {
+      "bytes": 280,
+      "path": "assets/playground/worlds/mujoco_playground_go1_handstand.qpos.npy",
+      "sha256": "16f6fcee2acceec0a5ba2e87f1f4ff487f48f81b5c2d5d9bda198b57199f7a4f"
+    },
+    {
+      "bytes": 272,
+      "path": "assets/playground/worlds/mujoco_playground_go1_handstand.qvel.npy",
+      "sha256": "599f3f7ba1e9586c29eafde7ac15b5b2350faf30be4dcb8994aa9703c67d1103"
+    },
+    {
+      "bytes": 17664,
+      "path": "assets/playground/worlds/mujoco_playground_go1_handstand.xml",
+      "sha256": "7f161a98a94fa8030b6fcc3fa810cd969ceb7751b954a1bf9556fa15d2c80f4b"
+    },
+    {
+      "bytes": 16767,
+      "path": "assets/playground/worlds/mujoco_playground_go1_joystick_flat_terrain-static-v8-2a80a6aaec4d.xml",
+      "sha256": "e7aff2eb6384085a7207183fa53ab872a88945ef56e4cfa046a693656e18666b"
+    },
+    {
+      "bytes": 3723,
+      "path": "assets/playground/worlds/mujoco_playground_go1_joystick_flat_terrain.meta.json",
+      "sha256": "09f11e837196ef3bf47839e43a4968b8f27cfc1052fd45655d7c0c47d489f4a9"
+    },
+    {
+      "bytes": 280,
+      "path": "assets/playground/worlds/mujoco_playground_go1_joystick_flat_terrain.qpos.npy",
+      "sha256": "2f3902a8251ac2a992990a830438f8790df56d6b65cd8b85925a1cde7c4bcfc3"
+    },
+    {
+      "bytes": 272,
+      "path": "assets/playground/worlds/mujoco_playground_go1_joystick_flat_terrain.qvel.npy",
+      "sha256": "fd22117c80fb793874e9221cf1907aaad0cfd1832f0ae8ce9a3850a47da871df"
+    },
+    {
+      "bytes": 16778,
+      "path": "assets/playground/worlds/mujoco_playground_go1_joystick_flat_terrain.xml",
+      "sha256": "2a80a6aaec4d2343a945c1d0d15f170e8e36533b601832293f89d9f91a07c4bb"
+    },
+    {
+      "bytes": 16004,
+      "path": "assets/playground/worlds/mujoco_playground_go1_joystick_rough_terrain-static-v8-db6ee28a058d.xml",
+      "sha256": "cdd529e8850c968c83e7954e53209d98ebbdae8eb0113ddad91accbdc8e86d7f"
+    },
+    {
+      "bytes": 4071,
+      "path": "assets/playground/worlds/mujoco_playground_go1_joystick_rough_terrain.meta.json",
+      "sha256": "84e7ab536cd1c0967efcf4e919d882a5afe5e8f4221dbec9f5c7acc926dfab13"
+    },
+    {
+      "bytes": 280,
+      "path": "assets/playground/worlds/mujoco_playground_go1_joystick_rough_terrain.qpos.npy",
+      "sha256": "5fe1749a251d4c022996cb4d9a293db9421894c2103fe3b127baa3a0c3afbfe4"
+    },
+    {
+      "bytes": 272,
+      "path": "assets/playground/worlds/mujoco_playground_go1_joystick_rough_terrain.qvel.npy",
+      "sha256": "1b01861cc78f7e7d82673e7b19cb307496a0ac4395a1625d8ad0f98c9e7b4461"
+    },
+    {
+      "bytes": 16015,
+      "path": "assets/playground/worlds/mujoco_playground_go1_joystick_rough_terrain.xml",
+      "sha256": "db6ee28a058d97a4267fa14df2a1855b7b43aed6dcd447aec1e168c5fa01b07a"
+    },
+    {
+      "bytes": 26412,
+      "path": "assets/playground/worlds/mujoco_playground_panda_open_cabinet-static-v8-bc68851cc181.xml",
+      "sha256": "bd4d16246c9f874770441f212eccec4d1bc567a9b2eb990c1bd986bc6ce1536a"
+    },
+    {
+      "bytes": 913,
+      "path": "assets/playground/worlds/mujoco_playground_panda_open_cabinet.meta.json",
+      "sha256": "58afda593be2b786e0d4cdd3f19443896729e2cfe1d872f884295f66c61d841a"
+    },
+    {
+      "bytes": 208,
+      "path": "assets/playground/worlds/mujoco_playground_panda_open_cabinet.qpos.npy",
+      "sha256": "626f4197baad9c8319f05420adf4d5edf2f921f5e9ae98f222a3253234de656e"
+    },
+    {
+      "bytes": 208,
+      "path": "assets/playground/worlds/mujoco_playground_panda_open_cabinet.qvel.npy",
+      "sha256": "13d75dcf284910dce64b25aae78e3a7a4e62391a5f47fb945fce62e34f3429b5"
+    },
+    {
+      "bytes": 25424,
+      "path": "assets/playground/worlds/mujoco_playground_panda_open_cabinet.xml",
+      "sha256": "bc68851cc1818aa5c1efbcc3a00299273919ff090f3552c86f63ccf90806938b"
+    },
+    {
+      "bytes": 26495,
+      "path": "assets/playground/worlds/mujoco_playground_panda_pick_cube_orientation-static-v8-3a4ed65b82e2.xml",
+      "sha256": "f5ba221a4154c8a1358d91b1517e6c05b93e3bab14be61480373f13bfa95dcdd"
+    },
+    {
+      "bytes": 1068,
+      "path": "assets/playground/worlds/mujoco_playground_panda_pick_cube_orientation.meta.json",
+      "sha256": "0c3f3547134341dfcbcddeff73078a640d706f64cb9194db0b83097dbff041bb"
+    },
+    {
+      "bytes": 256,
+      "path": "assets/playground/worlds/mujoco_playground_panda_pick_cube_orientation.qpos.npy",
+      "sha256": "b933e9914cf8ca887c58b01458e78a682a7f74ffa3ac40da07fac02272093bca"
+    },
+    {
+      "bytes": 248,
+      "path": "assets/playground/worlds/mujoco_playground_panda_pick_cube_orientation.qvel.npy",
+      "sha256": "a42a69d0384b3f2c2abe76b18f0e4d899d35e489f6cb5faa7cb2fcffa73945d7"
+    },
+    {
+      "bytes": 25505,
+      "path": "assets/playground/worlds/mujoco_playground_panda_pick_cube_orientation.xml",
+      "sha256": "3a4ed65b82e240139397d5e146a963fdffe21eb38c708b206fa16a61957a709d"
+    },
+    {
+      "bytes": 15112,
+      "path": "assets/playground/worlds/mujoco_playground_spot_flat_terrain_joystick-static-v8-3b0b33a4904f.xml",
+      "sha256": "3badf502fa010ce96130e7f65e010f6f491d75b22619297381821bad8d919ed4"
+    },
+    {
+      "bytes": 3805,
+      "path": "assets/playground/worlds/mujoco_playground_spot_flat_terrain_joystick.meta.json",
+      "sha256": "5dc5329333461b569c3bfe7953600aa08c1829c73d92c10faf92814dbe28184c"
+    },
+    {
+      "bytes": 280,
+      "path": "assets/playground/worlds/mujoco_playground_spot_flat_terrain_joystick.qpos.npy",
+      "sha256": "e320412b55276f05f8b3b536e767dcaf881f0768c590dd076ca64bc1e51475cd"
+    },
+    {
+      "bytes": 272,
+      "path": "assets/playground/worlds/mujoco_playground_spot_flat_terrain_joystick.qvel.npy",
+      "sha256": "219879b6c98090879cba7bed52040a5d5c5bc1b03623b9798c7b87c294b63e95"
+    },
+    {
+      "bytes": 14890,
+      "path": "assets/playground/worlds/mujoco_playground_spot_flat_terrain_joystick.xml",
+      "sha256": "3b0b33a4904f90df2326f3ee45da8196931e48dbb2b23801d9bbf32009d77a82"
+    },
+    {
+      "bytes": 15723,
+      "path": "assets/playground/worlds/mujoco_playground_spot_getup-static-v8-e376f9b74721.xml",
+      "sha256": "3a7da568a7ce56f4b3b1d77f7aaf7e224d99ff236b9af2f268909fdb7d888042"
+    },
+    {
+      "bytes": 3156,
+      "path": "assets/playground/worlds/mujoco_playground_spot_getup.meta.json",
+      "sha256": "030c94cc70d4c768963e447920d76602e2e3aec2eda220320a92074c441616ff"
+    },
+    {
+      "bytes": 280,
+      "path": "assets/playground/worlds/mujoco_playground_spot_getup.qpos.npy",
+      "sha256": "57fdd11d4f211c20d325c7a37c2a273b476259ee9353462ec28fd49d6ffa0474"
+    },
+    {
+      "bytes": 272,
+      "path": "assets/playground/worlds/mujoco_playground_spot_getup.qvel.npy",
+      "sha256": "731e0a275ad4b762066c0b1a15c72e31284de7cf4282c4ce2d9cc8d7cb217749"
+    },
+    {
+      "bytes": 15501,
+      "path": "assets/playground/worlds/mujoco_playground_spot_getup.xml",
+      "sha256": "e376f9b74721fd1c7cf0d14cb70b67fa5ce4baeab741487802f7ea6f24f873ca"
+    },
+    {
+      "bytes": 14752,
+      "path": "assets/playground/worlds/mujoco_playground_spot_joystick_gait_tracking-static-v8-9b3e42ef7db2.xml",
+      "sha256": "84ec7ca8e47e8340670a39010b9ceec1ff369eac546a6a39a7e9d08324b47326"
+    },
+    {
+      "bytes": 4144,
+      "path": "assets/playground/worlds/mujoco_playground_spot_joystick_gait_tracking.meta.json",
+      "sha256": "9f47008bd55685163a8f2c5e3ed5567ba5abe6f1b450b0c9444e902e5f8e5d5f"
+    },
+    {
+      "bytes": 280,
+      "path": "assets/playground/worlds/mujoco_playground_spot_joystick_gait_tracking.qpos.npy",
+      "sha256": "e320412b55276f05f8b3b536e767dcaf881f0768c590dd076ca64bc1e51475cd"
+    },
+    {
+      "bytes": 272,
+      "path": "assets/playground/worlds/mujoco_playground_spot_joystick_gait_tracking.qvel.npy",
+      "sha256": "219879b6c98090879cba7bed52040a5d5c5bc1b03623b9798c7b87c294b63e95"
+    },
+    {
+      "bytes": 14530,
+      "path": "assets/playground/worlds/mujoco_playground_spot_joystick_gait_tracking.xml",
+      "sha256": "9b3e42ef7db2b62b6ccd1d04cee638d093d342f2a7d232d8e67d62a2486c7bb2"
+    }
+  ],
+  "packed_files": 315,
+  "schema": 1,
+  "tar": "efe_playground.tar.gz",
+  "tar_bytes": 35594732,
+  "tar_sha256": "5db76ab95e7ea22aeeedf0a2477231485e6f8569f48537183a54ee6b6b6e27e6",
+  "total_bytes": 134803357,
+  "unit": "playground"
+}

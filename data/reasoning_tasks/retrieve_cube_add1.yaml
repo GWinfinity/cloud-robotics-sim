@@ -1,0 +1,55 @@
+# Add mutation: two irrelevant distractor objects clutter the workspace.
+version: 2
+id: retrieve_cube_add1
+family_id: retrieve_cube
+instruction: Retrieve the cube from the narrow-opening container and place it on the green area.
+category: geometry
+difficulty: 2
+mutation:
+  parent: retrieve_cube
+  type: add
+  rationale: clutter with two distractor objects
+objects:
+  - name: cube
+    role: target
+    shape_type: box
+    size: [0.04, 0.04, 0.04]
+    position: [0.5, 0.0, 0.2]
+    material: rigid
+  - name: container
+    role: container
+    shape_type: box
+    size: [0.12, 0.12, 0.18]
+    position: [0.5, 0.0, 0.09]
+    material: rigid
+    attributes:
+      opening_size: [0.05, 0.05]
+  - name: goal_area
+    role: goal_region
+    shape_type: box
+    size: [0.15, 0.15, 0.01]
+    position: [0.7, 0.2, 0.005]
+    material: rigid
+  - name: lemon
+    role: distractor
+    shape_type: box
+    size: [0.06, 0.04, 0.04]
+    position: [0.35, 0.25, 0.02]
+    material: rigid
+  - name: jug_glass
+    role: distractor
+    shape_type: box
+    size: [0.12, 0.12, 0.20]
+    position: [0.85, -0.3, 0.1]
+    material: rigid
+success:
+  type: distance_threshold
+  params:
+    object: cube
+    target_position: [0.7, 0.2, 0.05]
+    threshold: 0.05
+solutions:
+  - lift the container and pour the cube out onto the green area
+evaluation:
+  seeds: [0, 1, 2]
+  episodes_per_seed: 1

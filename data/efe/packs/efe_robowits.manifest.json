@@ -1,0 +1,298 @@
+{
+  "compression": "gzip",
+  "file_count": 57,
+  "files": [
+    {
+      "bytes": 440108,
+      "path": "assets/robowits/marvin_bimanual/meshes/45bendpikatomarvinadatperv2.glb",
+      "sha256": "49747ab6e7e3bac47a941555d5f24a3fe7b3e3d3c1776383a98f90a33682e3ef"
+    },
+    {
+      "bytes": 121588,
+      "path": "assets/robowits/marvin_bimanual/meshes/base_l.glb",
+      "sha256": "6927f0ba36551249f0667908f093dac3889c247cb34c21c6050258a30fa798bc"
+    },
+    {
+      "bytes": 121588,
+      "path": "assets/robowits/marvin_bimanual/meshes/base_r.glb",
+      "sha256": "c6443e528bcf03539c3252dafdf948cfe4c24053c6bd601c70ec1e52deb34b5e"
+    },
+    {
+      "bytes": 122624,
+      "path": "assets/robowits/marvin_bimanual/meshes/finger_flatside.glb",
+      "sha256": "4ada2ad624edaad4160d0422803d7499dc64ebb7d2fea78d98c131d8b3283ebc"
+    },
+    {
+      "bytes": 229728,
+      "path": "assets/robowits/marvin_bimanual/meshes/link1_l.glb",
+      "sha256": "71ad83f4390eb2e33a3c5d6106f42d9639683f41015759c7a00e8ada2cb6da81"
+    },
+    {
+      "bytes": 229728,
+      "path": "assets/robowits/marvin_bimanual/meshes/link1_r.glb",
+      "sha256": "5f2ec1a2deb196504184ed2c68cf009c5b2cdf2c02f546cf09025fae4b08fc4d"
+    },
+    {
+      "bytes": 480100,
+      "path": "assets/robowits/marvin_bimanual/meshes/link2_l.glb",
+      "sha256": "10c3d7299cc72118917104a3c8fe842ca7ae85794b4149e7bf3a9f0478f90729"
+    },
+    {
+      "bytes": 480100,
+      "path": "assets/robowits/marvin_bimanual/meshes/link2_r.glb",
+      "sha256": "4528126e35a851bde0b6f20e45cf9d2da0b42da49e92dc440befd97cb31ff96f"
+    },
+    {
+      "bytes": 260288,
+      "path": "assets/robowits/marvin_bimanual/meshes/link3_l.glb",
+      "sha256": "4dc17e73aafe702ff5131e93e879d9778d36bd8c300450357e1332145e199009"
+    },
+    {
+      "bytes": 260288,
+      "path": "assets/robowits/marvin_bimanual/meshes/link3_r.glb",
+      "sha256": "a297cdf13e9ef9175e5e424d93dcde88548ca3a394564c3c52c889f1939dedb6"
+    },
+    {
+      "bytes": 469648,
+      "path": "assets/robowits/marvin_bimanual/meshes/link4_l.glb",
+      "sha256": "71f101c22e2e5d22550b5b0aae9102390d0d2f9ccb597ce8dee07263d704f15b"
+    },
+    {
+      "bytes": 469648,
+      "path": "assets/robowits/marvin_bimanual/meshes/link4_r.glb",
+      "sha256": "fd6dabd5ba4a5a14a8bf64fa22100cf2297619d475091e38873e815c55b9b08a"
+    },
+    {
+      "bytes": 455344,
+      "path": "assets/robowits/marvin_bimanual/meshes/link5_l.glb",
+      "sha256": "98edb16d6be2a11dfae5be633df1355aa1a979d70b5c3fb2741b853c7d926146"
+    },
+    {
+      "bytes": 469000,
+      "path": "assets/robowits/marvin_bimanual/meshes/link5_r.glb",
+      "sha256": "3a71121452683eb6c01fabcda615afb6805fad645bc43e7f6a587eeb8ce62cbe"
+    },
+    {
+      "bytes": 134676,
+      "path": "assets/robowits/marvin_bimanual/meshes/link6_l.glb",
+      "sha256": "400c4fb0aa7c76e019b7bb08ac585bccdbbf09ef66d7533e315157c4787bba0b"
+    },
+    {
+      "bytes": 134676,
+      "path": "assets/robowits/marvin_bimanual/meshes/link6_r.glb",
+      "sha256": "057856c702bb58c1046d2229ef0d1054c977e8c0667b40416d4e961afbe57fb4"
+    },
+    {
+      "bytes": 1060916,
+      "path": "assets/robowits/marvin_bimanual/meshes/link7_l.glb",
+      "sha256": "821997e64df52eb42b7f6b352b09dbfb6bff6b8a1cb5e5a9702301f1eef08962"
+    },
+    {
+      "bytes": 1069484,
+      "path": "assets/robowits/marvin_bimanual/meshes/link7_r.glb",
+      "sha256": "a16f9f3fa174e39ece2e135cb293443550658b2885338ef9fe5a937d58efe577"
+    },
+    {
+      "bytes": 3414956,
+      "path": "assets/robowits/marvin_bimanual/meshes/pika_gripper_base.glb",
+      "sha256": "43c380a056d19f559a113ad1b9f78515806d5a3efa72a45e6df9584e38b1fcd4"
+    },
+    {
+      "bytes": 608260,
+      "path": "assets/robowits/marvin_bimanual/meshes/tianji_mount.glb",
+      "sha256": "ec7385a59211e2a714a2b5c8cce5e55b1cefdbb5252e79fb8ed0e0e9ff6b339e"
+    },
+    {
+      "bytes": 23561,
+      "path": "assets/robowits/marvin_bimanual/urdf/marvin_pika.urdf",
+      "sha256": "aa29aa7c5c73ad5988989bab2fa48017a3764c13820584c9d7dcb0d3476ec03b"
+    },
+    {
+      "bytes": 843969,
+      "path": "assets/robowits/meshes_obj/45bendpikatomarvinadatperv2.obj",
+      "sha256": "46ea3e62031fe0e1a7894088a8b142048aa87375473614e7db94392d42739558"
+    },
+    {
+      "bytes": 218196,
+      "path": "assets/robowits/meshes_obj/base_l.obj",
+      "sha256": "1eccd99c46b4e6eace0809957165bb5d1cab27203b47d0d7ef2a848669da6027"
+    },
+    {
+      "bytes": 218196,
+      "path": "assets/robowits/meshes_obj/base_r.obj",
+      "sha256": "5b7b51b6991348205015ecc90fd38d68b4f2e5457cf8e8a975acc111ead163d7"
+    },
+    {
+      "bytes": 223537,
+      "path": "assets/robowits/meshes_obj/finger_flatside.obj",
+      "sha256": "5098ad28dbf5a8f54914c86eb02f33676c8e3f35fe6bace042bf629842ca8ac8"
+    },
+    {
+      "bytes": 452267,
+      "path": "assets/robowits/meshes_obj/link1_l.obj",
+      "sha256": "a3889dcb86bdd9fbcd7a136a84c10174852c1875a94637c5fcf7e3e49071f8f6"
+    },
+    {
+      "bytes": 452267,
+      "path": "assets/robowits/meshes_obj/link1_r.obj",
+      "sha256": "ba6005ce7657e1ff5aeb70598f7465a8467d8a1fc10242ca6385198e79d07763"
+    },
+    {
+      "bytes": 986767,
+      "path": "assets/robowits/meshes_obj/link2_l.obj",
+      "sha256": "53e8b6ef2810e5b90686e673e7c19bd31cda7a81c60e7f3e5a9db06a2f1a6843"
+    },
+    {
+      "bytes": 986767,
+      "path": "assets/robowits/meshes_obj/link2_r.obj",
+      "sha256": "d7fc9739093d29a7e8f4f4fe762be4367ea19555cdeabf9ae2480f022782ce41"
+    },
+    {
+      "bytes": 513333,
+      "path": "assets/robowits/meshes_obj/link3_l.obj",
+      "sha256": "dfa3613e813b9f72d8f1fc77139aba36af40f26675bbb46a4e71b6e6faa573cc"
+    },
+    {
+      "bytes": 513334,
+      "path": "assets/robowits/meshes_obj/link3_r.obj",
+      "sha256": "c51c7c77596fdf0acbeaa0ea4a1f973909b9b32370aab4f7dfec0ce54db1f4e7"
+    },
+    {
+      "bytes": 962427,
+      "path": "assets/robowits/meshes_obj/link4_l.obj",
+      "sha256": "c76f1aeaaf4c161a0ea27e6e97029b49030fb7e8f8d821d3885f3f1ddf0f7e5c"
+    },
+    {
+      "bytes": 962427,
+      "path": "assets/robowits/meshes_obj/link4_r.obj",
+      "sha256": "f92541d69f41dc3dbd8d8bf52523a78f95058141f4b44c5a4c67a6b3f1c54b62"
+    },
+    {
+      "bytes": 927032,
+      "path": "assets/robowits/meshes_obj/link5_l.obj",
+      "sha256": "adeec6b7cc7a71493345cf527ca21cb62e32a871658f4e741731208d2658c933"
+    },
+    {
+      "bytes": 952777,
+      "path": "assets/robowits/meshes_obj/link5_r.obj",
+      "sha256": "926d0de61510121dec77ee0d1487c9dd847a555af4f5b4027707b2ff8bcdf9a8"
+    },
+    {
+      "bytes": 258321,
+      "path": "assets/robowits/meshes_obj/link6_l.obj",
+      "sha256": "ef9800cb694c1c66e24f5b29c72f32e040397951243218b2e60c42f8223db82d"
+    },
+    {
+      "bytes": 258321,
+      "path": "assets/robowits/meshes_obj/link6_r.obj",
+      "sha256": "b8ab410d25bd5027158a59ca10b561c12b32aa23794150f41b245897d22f9486"
+    },
+    {
+      "bytes": 2173175,
+      "path": "assets/robowits/meshes_obj/link7_l.obj",
+      "sha256": "03318cef9633356996ad671f02b1786809613ee554eb23061e576cf0c0c9e2cf"
+    },
+    {
+      "bytes": 2193237,
+      "path": "assets/robowits/meshes_obj/link7_r.obj",
+      "sha256": "d66cf235eac8d86892fb2ff66a88dcbae5a69365fe883e1332ca50cb1cc8d05f"
+    },
+    {
+      "bytes": 5600279,
+      "path": "assets/robowits/meshes_obj/pika_gripper_base.obj",
+      "sha256": "7b47c8fc569f8118006b3934ab1adb09395e67616d5c730545563b1cb766f1b7"
+    },
+    {
+      "bytes": 1559394,
+      "path": "assets/robowits/meshes_obj/tianji_mount.obj",
+      "sha256": "34522c3d495cd066a4408c2e5e709425bc49c130cbd22d2a7858568431479f47"
+    },
+    {
+      "bytes": 23561,
+      "path": "assets/robowits/worlds/_marvin_pika.urdf",
+      "sha256": "19b6d1e24b693126a0b940827407111dbd44e2ffee0510e8df6e30348111fa29"
+    },
+    {
+      "bytes": 16153,
+      "path": "assets/robowits/worlds/robowits-dominos-i00-static-v8-ee95db4719c5.xml",
+      "sha256": "e9c7e9d38da8835fae79e9ea85d7cdd06f0e6e24fe5ea555231a482c3b38b0b9"
+    },
+    {
+      "bytes": 3146,
+      "path": "assets/robowits/worlds/robowits-dominos-i00.meta.json",
+      "sha256": "f9f879063443e26fe3effb1918e2c0fe997c9cba6dae28ed8d187d51e95a5414"
+    },
+    {
+      "bytes": 552,
+      "path": "assets/robowits/worlds/robowits-dominos-i00.qpos.npy",
+      "sha256": "9a051ca54e3c33361d48eeddf3acadb9d5169907367027e5da379e8a9bd82b79"
+    },
+    {
+      "bytes": 512,
+      "path": "assets/robowits/worlds/robowits-dominos-i00.qvel.npy",
+      "sha256": "ed59b4ffad66f2d0f3e26b7a3bd82a27e9549496a2eaeb0c91780dddcf9e76a3"
+    },
+    {
+      "bytes": 15891,
+      "path": "assets/robowits/worlds/robowits-dominos-i00.xml",
+      "sha256": "ee95db4719c56cad0e638b17608260d4ce153010f863c22a5d3795bab48b162b"
+    },
+    {
+      "bytes": 15530,
+      "path": "assets/robowits/worlds/robowits-stack-cubes-i00-static-v8-bff134947977.xml",
+      "sha256": "b215bff930524ba95a620c611f90100577d59e7f12158cf075956fab13f74f9d"
+    },
+    {
+      "bytes": 2544,
+      "path": "assets/robowits/worlds/robowits-stack-cubes-i00.meta.json",
+      "sha256": "3061118949a36c6d6694ed722c52e2eae89437fe31a5eb8293da6945526f2859"
+    },
+    {
+      "bytes": 440,
+      "path": "assets/robowits/worlds/robowits-stack-cubes-i00.qpos.npy",
+      "sha256": "67f6b8c709c1c32c8c735852b9044b1ca7cb2dd3cb6b57eec3dba003ddb44a6c"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/robowits/worlds/robowits-stack-cubes-i00.qvel.npy",
+      "sha256": "4c9a322c117d29df185117ee720aa1191e9428419d2eab140f7076dad217c03c"
+    },
+    {
+      "bytes": 15264,
+      "path": "assets/robowits/worlds/robowits-stack-cubes-i00.xml",
+      "sha256": "bff134947977696e80130e710f1d8009653e90aa01f945222f599b79959465b2"
+    },
+    {
+      "bytes": 15437,
+      "path": "assets/robowits/worlds/robowits-stand-pages-i00-static-v8-663a554e3cae.xml",
+      "sha256": "e4857ee7c435dba1c4d99ce4e6a9913190dce1f3171edfe08200824eddcc7db7"
+    },
+    {
+      "bytes": 2316,
+      "path": "assets/robowits/worlds/robowits-stand-pages-i00.meta.json",
+      "sha256": "621036be364868a4bc58a08e1eac7f0bfe5b71c92fcac24b60535f3a4b44b133"
+    },
+    {
+      "bytes": 440,
+      "path": "assets/robowits/worlds/robowits-stand-pages-i00.qpos.npy",
+      "sha256": "99368cadfae8ff46d4a15f97069e3eadd88850e9d20b39ab7e889c869bfdf884"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/robowits/worlds/robowits-stand-pages-i00.qvel.npy",
+      "sha256": "4c9a322c117d29df185117ee720aa1191e9428419d2eab140f7076dad217c03c"
+    },
+    {
+      "bytes": 15171,
+      "path": "assets/robowits/worlds/robowits-stand-pages-i00.xml",
+      "sha256": "663a554e3cae88161e3e90959fbe7bb9d9885266fc3615b00716f0a4976a4af0"
+    }
+  ],
+  "packed_files": 57,
+  "schema": 1,
+  "tar": "efe_robowits.tar.gz",
+  "tar_bytes": 10975957,
+  "tar_sha256": "ffbf91dff4748cc505643febb9a529f5e7fc9d9d02a5c508bbe7e453cab6a581",
+  "total_bytes": 32440121,
+  "unit": "robowits"
+}

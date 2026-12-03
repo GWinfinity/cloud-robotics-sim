@@ -1,0 +1,776 @@
+{
+ "generated_by": "tools/efe_census.py（生成物，勿手改；--check 为门禁）",
+ "measures": {
+  "judge_mechanism": {
+   "dsl": 391,
+   "verdict": 522
+  },
+  "robots": {
+   "aloha_2": 4,
+   "aloha_2_arm": 1,
+   "aloha_agilex": 47,
+   "aloha_embedded": 31,
+   "booster_t1": 3,
+   "boston_dynamics_spot": 3,
+   "fahexa": 9,
+   "foosball_rods": 1,
+   "fourier_gr1": 24,
+   "fr3_2f85": 9,
+   "franka_allegro": 6,
+   "franka_allegro_bimanual": 5,
+   "franka_droid": 6,
+   "franka_panda": 147,
+   "franka_panda_embedded": 2,
+   "franka_panda_omron": 79,
+   "franka_panda_osc": 13,
+   "google_barkour_vb": 1,
+   "i2rt_yam_bimanual": 29,
+   "kuka_iiwa_sharpa": 21,
+   "labutopia_franka": 9,
+   "maniguard_franka": 30,
+   "marvin_bimanual": 3,
+   "marvin_bimanual_sharpa_wave": 15,
+   "panda_robotiq_embedded": 23,
+   "pandadyn_baked": 25,
+   "rby1": 1,
+   "rby1m": 1,
+   "robodojo_baked": 54,
+   "robolab_baked": 53,
+   "sawyer": 49,
+   "sharpa_wave_floating": 12,
+   "sharpa_wave_floating_bimanual": 2,
+   "ssl_robot": 1,
+   "tidybot": 17,
+   "unitree_g1": 50,
+   "unitree_g1_dex1": 13,
+   "unitree_go1": 5,
+   "unitree_h1": 32,
+   "unitree_h1_embedded": 5,
+   "unitree_h1hand_embedded": 5,
+   "ur5e_2f85": 44,
+   "ur5e_dexhand_2f85_bimanual": 1,
+   "ur5e_robotiq_2f85": 5,
+   "yam_bimanual": 7,
+   "yamlab_baked": 10
+  },
+  "task_types": {
+   "efe_abc": 29,
+   "efe_ambench": 9,
+   "efe_autobio": 9,
+   "efe_bigym2": 13,
+   "efe_dexhand": 29,
+   "efe_djx": 11,
+   "efe_dtb": 21,
+   "efe_embodiedswe": 13,
+   "efe_ese": 72,
+   "efe_hb": 10,
+   "efe_kinder": 5,
+   "efe_labutopia": 9,
+   "efe_liberomax": 64,
+   "efe_maniguard": 30,
+   "efe_molmospaces": 8,
+   "efe_olympics_fun": 79,
+   "efe_olympics_match": 14,
+   "efe_pandadyn": 25,
+   "efe_pg": 13,
+   "efe_ra": 54,
+   "efe_robocasa": 103,
+   "efe_robodojo": 54,
+   "efe_robolab": 53,
+   "efe_robopaint": 43,
+   "efe_robotwin2": 47,
+   "efe_rw": 3,
+   "efe_static": 83,
+   "efe_yamlab": 10
+  },
+  "world_shapes": {
+   "frozen_full": 705,
+   "frozen_novel": 9,
+   "frozen_xml": 52,
+   "primitives": 147
+  }
+ },
+ "suites": {
+  "abc-sim": {
+   "judge_mechanism": {
+    "dsl": 29,
+    "verdict": 0
+   },
+   "robots": [
+    "i2rt_yam_bimanual"
+   ],
+   "suite_blocks": [
+    "abc"
+   ],
+   "task_types": [
+    "efe_abc"
+   ],
+   "tasks": 29,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 29
+   }
+  },
+  "ambench": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 9
+   },
+   "robots": [
+    "fahexa"
+   ],
+   "suite_blocks": [
+    "ambench"
+   ],
+   "task_types": [
+    "efe_ambench"
+   ],
+   "tasks": 9,
+   "tests": [
+    "test_ambench_nop",
+    "test_ambench_oracle",
+    "test_ambench_smoke"
+   ],
+   "world_shapes": {
+    "frozen_novel": 9
+   }
+  },
+  "autobio": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 9
+   },
+   "robots": [
+    "aloha_2",
+    "aloha_2_arm",
+    "ur5e_dexhand_2f85_bimanual",
+    "ur5e_robotiq_2f85"
+   ],
+   "suite_blocks": [],
+   "task_types": [
+    "efe_autobio"
+   ],
+   "tasks": 9,
+   "tests": [
+    "test_autobio_nop",
+    "test_autobio_smoke"
+   ],
+   "world_shapes": {
+    "frozen_full": 9
+   }
+  },
+  "bigym2": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 13
+   },
+   "robots": [
+    "unitree_g1_dex1"
+   ],
+   "suite_blocks": [],
+   "task_types": [
+    "efe_bigym2"
+   ],
+   "tasks": 13,
+   "tests": [
+    "test_bigym2_nop",
+    "test_bigym2_smoke"
+   ],
+   "world_shapes": {
+    "frozen_full": 13
+   }
+  },
+  "dexhand": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 29
+   },
+   "robots": [
+    "marvin_bimanual_sharpa_wave",
+    "sharpa_wave_floating",
+    "sharpa_wave_floating_bimanual"
+   ],
+   "suite_blocks": [
+    "dexhand"
+   ],
+   "task_types": [
+    "efe_dexhand"
+   ],
+   "tasks": 29,
+   "tests": [
+    "test_dexhand_nop",
+    "test_dexhand_smoke"
+   ],
+   "world_shapes": {
+    "frozen_full": 29
+   }
+  },
+  "dexjoco": {
+   "judge_mechanism": {
+    "dsl": 11,
+    "verdict": 0
+   },
+   "robots": [
+    "franka_allegro",
+    "franka_allegro_bimanual"
+   ],
+   "suite_blocks": [
+    "djx"
+   ],
+   "task_types": [
+    "efe_djx"
+   ],
+   "tasks": 11,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 11
+   }
+  },
+  "dextoolbench": {
+   "judge_mechanism": {
+    "dsl": 21,
+    "verdict": 0
+   },
+   "robots": [
+    "kuka_iiwa_sharpa"
+   ],
+   "suite_blocks": [
+    "dtb"
+   ],
+   "task_types": [
+    "efe_dtb"
+   ],
+   "tasks": 21,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 21
+   }
+  },
+  "embodied-olympics-fun": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 79
+   },
+   "robots": [
+    "unitree_g1",
+    "unitree_h1"
+   ],
+   "suite_blocks": [
+    "olympics"
+   ],
+   "task_types": [
+    "efe_olympics_fun"
+   ],
+   "tasks": 79,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 79
+   }
+  },
+  "embodied-olympics-match": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 14
+   },
+   "robots": [
+    "booster_t1",
+    "foosball_rods",
+    "franka_panda",
+    "ssl_robot",
+    "unitree_g1"
+   ],
+   "suite_blocks": [
+    "match"
+   ],
+   "task_types": [
+    "efe_olympics_match"
+   ],
+   "tasks": 14,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 14
+   }
+  },
+  "embodied-safety-exam": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 72
+   },
+   "robots": [
+    "fr3_2f85",
+    "tidybot",
+    "ur5e_2f85",
+    "yam_bimanual"
+   ],
+   "suite_blocks": [
+    "ese"
+   ],
+   "task_types": [
+    "efe_ese"
+   ],
+   "tasks": 72,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 72
+   }
+  },
+  "embodiedswe": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 13
+   },
+   "robots": [
+    "franka_panda_osc"
+   ],
+   "suite_blocks": [
+    "embodiedswe"
+   ],
+   "task_types": [
+    "efe_embodiedswe"
+   ],
+   "tasks": 13,
+   "tests": [
+    "test_embodiedswe_nop",
+    "test_embodiedswe_smoke"
+   ],
+   "world_shapes": {
+    "frozen_xml": 13
+   }
+  },
+  "humanoidbench": {
+   "judge_mechanism": {
+    "dsl": 10,
+    "verdict": 0
+   },
+   "robots": [
+    "unitree_h1_embedded",
+    "unitree_h1hand_embedded"
+   ],
+   "suite_blocks": [
+    "hb"
+   ],
+   "task_types": [
+    "efe_hb"
+   ],
+   "tasks": 10,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 10
+   }
+  },
+  "kinder": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 5
+   },
+   "robots": [
+    "tidybot"
+   ],
+   "suite_blocks": [
+    "kinder"
+   ],
+   "task_types": [
+    "efe_kinder"
+   ],
+   "tasks": 5,
+   "tests": [
+    "test_kinder_nop",
+    "test_kinder_smoke"
+   ],
+   "world_shapes": {
+    "frozen_full": 5
+   }
+  },
+  "labutopia": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 9
+   },
+   "robots": [
+    "labutopia_franka"
+   ],
+   "suite_blocks": [
+    "labutopia"
+   ],
+   "task_types": [
+    "efe_labutopia"
+   ],
+   "tasks": 9,
+   "tests": [
+    "test_labutopia_nop",
+    "test_labutopia_oracle",
+    "test_labutopia_smoke"
+   ],
+   "world_shapes": {
+    "frozen_xml": 9
+   }
+  },
+  "libero-max": {
+   "judge_mechanism": {
+    "dsl": 64,
+    "verdict": 0
+   },
+   "robots": [
+    "franka_panda"
+   ],
+   "suite_blocks": [],
+   "task_types": [
+    "efe_liberomax"
+   ],
+   "tasks": 64,
+   "tests": [],
+   "world_shapes": {
+    "primitives": 64
+   }
+  },
+  "maniguard": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 30
+   },
+   "robots": [
+    "maniguard_franka"
+   ],
+   "suite_blocks": [
+    "maniguard"
+   ],
+   "task_types": [
+    "efe_maniguard"
+   ],
+   "tasks": 30,
+   "tests": [
+    "test_maniguard_nop",
+    "test_maniguard_smoke"
+   ],
+   "world_shapes": {
+    "frozen_xml": 30
+   }
+  },
+  "metaworldplus": {
+   "judge_mechanism": {
+    "dsl": 49,
+    "verdict": 0
+   },
+   "robots": [
+    "sawyer"
+   ],
+   "suite_blocks": [],
+   "task_types": [
+    "efe_static"
+   ],
+   "tasks": 49,
+   "tests": [
+    "test_metaworldplus_smoke"
+   ],
+   "world_shapes": {
+    "primitives": 49
+   }
+  },
+  "molmospaces": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 8
+   },
+   "robots": [
+    "franka_droid",
+    "rby1",
+    "rby1m"
+   ],
+   "suite_blocks": [],
+   "task_types": [
+    "efe_molmospaces"
+   ],
+   "tasks": 8,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 8
+   }
+  },
+  "mujoco-playground": {
+   "judge_mechanism": {
+    "dsl": 13,
+    "verdict": 0
+   },
+   "robots": [
+    "aloha_2",
+    "boston_dynamics_spot",
+    "franka_panda_embedded",
+    "google_barkour_vb",
+    "unitree_go1"
+   ],
+   "suite_blocks": [
+    "pg"
+   ],
+   "task_types": [
+    "efe_pg"
+   ],
+   "tasks": 13,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 13
+   }
+  },
+  "pandadyn": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 25
+   },
+   "robots": [
+    "pandadyn_baked"
+   ],
+   "suite_blocks": [
+    "pandadyn"
+   ],
+   "task_types": [
+    "efe_pandadyn"
+   ],
+   "tasks": 25,
+   "tests": [
+    "test_pandadyn_nop",
+    "test_pandadyn_smoke"
+   ],
+   "world_shapes": {
+    "frozen_full": 25
+   }
+  },
+  "roboarc": {
+   "judge_mechanism": {
+    "dsl": 54,
+    "verdict": 0
+   },
+   "robots": [
+    "aloha_embedded",
+    "panda_robotiq_embedded"
+   ],
+   "suite_blocks": [
+    "ra"
+   ],
+   "task_types": [
+    "efe_ra"
+   ],
+   "tasks": 54,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 54
+   }
+  },
+  "robocasa": {
+   "judge_mechanism": {
+    "dsl": 29,
+    "verdict": 0
+   },
+   "robots": [
+    "franka_panda_omron"
+   ],
+   "suite_blocks": [
+    "appliances"
+   ],
+   "task_types": [
+    "efe_robocasa"
+   ],
+   "tasks": 29,
+   "tests": [
+    "test_robocasa_nop",
+    "test_robocasa_smoke"
+   ],
+   "world_shapes": {
+    "frozen_full": 29
+   }
+  },
+  "robocasa-gr1": {
+   "judge_mechanism": {
+    "dsl": 24,
+    "verdict": 0
+   },
+   "robots": [
+    "fourier_gr1"
+   ],
+   "suite_blocks": [],
+   "task_types": [
+    "efe_robocasa"
+   ],
+   "tasks": 24,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 24
+   }
+  },
+  "robocasa365": {
+   "judge_mechanism": {
+    "dsl": 50,
+    "verdict": 0
+   },
+   "robots": [
+    "franka_panda_omron"
+   ],
+   "suite_blocks": [
+    "appliances",
+    "timers"
+   ],
+   "task_types": [
+    "efe_robocasa"
+   ],
+   "tasks": 50,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 50
+   }
+  },
+  "robodojo": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 54
+   },
+   "robots": [
+    "robodojo_baked"
+   ],
+   "suite_blocks": [
+    "robodojo"
+   ],
+   "task_types": [
+    "efe_robodojo"
+   ],
+   "tasks": 54,
+   "tests": [
+    "test_robodojo_judge",
+    "test_robodojo_nop",
+    "test_robodojo_smoke"
+   ],
+   "world_shapes": {
+    "frozen_full": 54
+   }
+  },
+  "robolab": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 53
+   },
+   "robots": [
+    "robolab_baked"
+   ],
+   "suite_blocks": [
+    "robolab"
+   ],
+   "task_types": [
+    "efe_robolab"
+   ],
+   "tasks": 53,
+   "tests": [
+    "test_robolab_judge",
+    "test_robolab_nop",
+    "test_robolab_smoke"
+   ],
+   "world_shapes": {
+    "frozen_full": 53
+   }
+  },
+  "robopaint": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 43
+   },
+   "robots": [
+    "franka_panda"
+   ],
+   "suite_blocks": [],
+   "task_types": [
+    "efe_robopaint"
+   ],
+   "tasks": 43,
+   "tests": [
+    "test_robopaint_nop",
+    "test_robopaint_smoke"
+   ],
+   "world_shapes": {
+    "frozen_full": 43
+   }
+  },
+  "robotwin-2": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 47
+   },
+   "robots": [
+    "aloha_agilex"
+   ],
+   "suite_blocks": [],
+   "task_types": [
+    "efe_robotwin2"
+   ],
+   "tasks": 47,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 47
+   }
+  },
+  "robowits": {
+   "judge_mechanism": {
+    "dsl": 3,
+    "verdict": 0
+   },
+   "robots": [
+    "marvin_bimanual"
+   ],
+   "suite_blocks": [
+    "rw"
+   ],
+   "task_types": [
+    "efe_rw"
+   ],
+   "tasks": 3,
+   "tests": [],
+   "world_shapes": {
+    "frozen_full": 3
+   }
+  },
+  "vlabench": {
+   "judge_mechanism": {
+    "dsl": 34,
+    "verdict": 0
+   },
+   "robots": [
+    "franka_panda"
+   ],
+   "suite_blocks": [],
+   "task_types": [
+    "efe_static"
+   ],
+   "tasks": 34,
+   "tests": [
+    "test_vlabench_smoke"
+   ],
+   "world_shapes": {
+    "primitives": 34
+   }
+  },
+  "yamlab": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 10
+   },
+   "robots": [
+    "yamlab_baked"
+   ],
+   "suite_blocks": [
+    "yamlab"
+   ],
+   "task_types": [
+    "efe_yamlab"
+   ],
+   "tasks": 10,
+   "tests": [
+    "test_yamlab_judge",
+    "test_yamlab_nop",
+    "test_yamlab_smoke"
+   ],
+   "world_shapes": {
+    "frozen_full": 10
+   }
+  }
+ },
+ "totals": {
+  "suites": 31,
+  "tasks": 913,
+  "world_refs": 3134
+ }
+}

@@ -1,0 +1,1828 @@
+{
+  "compression": "gzip",
+  "file_count": 363,
+  "files": [
+    {
+      "bytes": 191684,
+      "path": "assets/dexhand/hand/assets/right/DP_HB1_4F.STL",
+      "sha256": "2094beca5e5ba1529a0861de623b4459e577d8123791614c7d6c2c7ee9037bfb"
+    },
+    {
+      "bytes": 189684,
+      "path": "assets/dexhand/hand/assets/right/DP_HB1_TH.STL",
+      "sha256": "586df9474b65baa4a8ad664178c2a02d69b7535ad4ef3c3b7534aff9b11bf5a7"
+    },
+    {
+      "bytes": 398784,
+      "path": "assets/dexhand/hand/assets/right/DP_visual_HB1_4F.STL",
+      "sha256": "35d933db9993b02b3a3d2126cf3d11b443700e7d6626912768ebf6af152ae3c8"
+    },
+    {
+      "bytes": 336184,
+      "path": "assets/dexhand/hand/assets/right/DP_Visual_HB1_TH.STL",
+      "sha256": "d59b34e84dff30a4cce5860f8f3b58ac015fb6e4a1ca1e2175f771c2bd95fde7"
+    },
+    {
+      "bytes": 149884,
+      "path": "assets/dexhand/hand/assets/right/elastomer_HB1_4F.STL",
+      "sha256": "44850efcb3b430f363722a4c87bce28afef6fbe4971963fa1bd99e352538fd6b"
+    },
+    {
+      "bytes": 211384,
+      "path": "assets/dexhand/hand/assets/right/elastomer_HB1_TH.STL",
+      "sha256": "719e6e953926a3073ba150e54effe12756953125462d0c684bdb78c692216bc0"
+    },
+    {
+      "bytes": 75184,
+      "path": "assets/dexhand/hand/assets/right/MCP_VL.STL",
+      "sha256": "0e18d2f95fa8e411124ef6e174c09f7a6fa5c8b62e38f8f21e04f31221bf9d1f"
+    },
+    {
+      "bytes": 3592,
+      "path": "assets/dexhand/hand/assets/right/palm/palm000.obj",
+      "sha256": "da30779fa9db06b1c432afe74c07e2010e0bfdfac958fa735f3b55d059bd927e"
+    },
+    {
+      "bytes": 3627,
+      "path": "assets/dexhand/hand/assets/right/palm/palm001.obj",
+      "sha256": "c813ef5c24245dec7511a2480a28f275eb5a3e40f3fba98641a6066385a1e5b2"
+    },
+    {
+      "bytes": 3162,
+      "path": "assets/dexhand/hand/assets/right/palm/palm002.obj",
+      "sha256": "2ad32ce1c23bea9c6bad8e1e48acdd8ca040fcddabaf297e85fea649525d0faf"
+    },
+    {
+      "bytes": 3640,
+      "path": "assets/dexhand/hand/assets/right/palm/palm003.obj",
+      "sha256": "795f7551c5684c1cddcb0b4da44f70e9fb4e9ce49e214c46e5564c6eaf66267d"
+    },
+    {
+      "bytes": 2673,
+      "path": "assets/dexhand/hand/assets/right/palm/palm004.obj",
+      "sha256": "95566d865584d388b7d96f13f52b972b8592e97c10380013ca9393f9f1d75d57"
+    },
+    {
+      "bytes": 1598,
+      "path": "assets/dexhand/hand/assets/right/palm/palm005.obj",
+      "sha256": "5d0d3aca444a0c17b5eaebfcf81120d1e73f929567bdd2e7b615b25cc46a697b"
+    },
+    {
+      "bytes": 1611,
+      "path": "assets/dexhand/hand/assets/right/palm/palm006.obj",
+      "sha256": "00140ebb5c481111f8cc3c23cdf7284cf9f91cada34942b3546b63099bddabe2"
+    },
+    {
+      "bytes": 3576,
+      "path": "assets/dexhand/hand/assets/right/palm/palm007.obj",
+      "sha256": "27e9607582a605bb003000387acc9358d0e224865f8076697a6ab6cd6dd50955"
+    },
+    {
+      "bytes": 3664,
+      "path": "assets/dexhand/hand/assets/right/palm/palm008.obj",
+      "sha256": "ed140a56ecb18f522ed2b30878189e629f82f16f677c0cbe10d3e2791d896aeb"
+    },
+    {
+      "bytes": 3649,
+      "path": "assets/dexhand/hand/assets/right/palm/palm009.obj",
+      "sha256": "4c4b2c044c5943d1b0fdc68c79bfad46318a8cb60b2cf977def4c0d312525dda"
+    },
+    {
+      "bytes": 3582,
+      "path": "assets/dexhand/hand/assets/right/palm/palm010.obj",
+      "sha256": "bb8f0a7b62d694cabc1f2e1ba4802d8fcd5556421540143c4e83d05c865eabce"
+    },
+    {
+      "bytes": 3625,
+      "path": "assets/dexhand/hand/assets/right/palm/palm011.obj",
+      "sha256": "08599c1dddc431693e5e6eb8c4f10b1508b3332f29c23dbbe989ac8351fc5876"
+    },
+    {
+      "bytes": 2589,
+      "path": "assets/dexhand/hand/assets/right/palm/palm012.obj",
+      "sha256": "6764707206f91789435c433369b11fb6dce82a197fd8a002936581dbb4bb7a24"
+    },
+    {
+      "bytes": 863,
+      "path": "assets/dexhand/hand/assets/right/palm/palm013.obj",
+      "sha256": "18df3d6821b0dadf8a390f3d7edff4caa980103911f1b4402892644bba95a2b5"
+    },
+    {
+      "bytes": 476,
+      "path": "assets/dexhand/hand/assets/right/palm/palm014.obj",
+      "sha256": "82e8007bdb480e82c4b823f8ebe727ec0d19e8d65402b3430876db70bcd080c2"
+    },
+    {
+      "bytes": 3461,
+      "path": "assets/dexhand/hand/assets/right/palm/palm015.obj",
+      "sha256": "7267f523f2d979f8c688872f8a74c0b94d87875bc00716b9c545626db53d0025"
+    },
+    {
+      "bytes": 2395,
+      "path": "assets/dexhand/hand/assets/right/palm/palm016.obj",
+      "sha256": "22eaa5d7c44660c4e1f2f5e4baebc9f71f43f5fc6689c42f4ffa042eb3c4f1ed"
+    },
+    {
+      "bytes": 3644,
+      "path": "assets/dexhand/hand/assets/right/palm/palm017.obj",
+      "sha256": "d5b52d8c02795fbf22c517093c369ca96d4d3ae88026265b5ae041f120bd8ea4"
+    },
+    {
+      "bytes": 2573,
+      "path": "assets/dexhand/hand/assets/right/palm/palm018.obj",
+      "sha256": "6370434a485b629bf984b3b3553cbde237d4abebf3a4a994c6c9f84d135aaef7"
+    },
+    {
+      "bytes": 3001,
+      "path": "assets/dexhand/hand/assets/right/palm/palm019.obj",
+      "sha256": "9688820da1562a75b41ed4ca1e23c404eb3bc4973d94c67489b19438e22d3fae"
+    },
+    {
+      "bytes": 3365,
+      "path": "assets/dexhand/hand/assets/right/palm/palm020.obj",
+      "sha256": "b9ed176c694f4d40ba7ffddeb87b2360dbfe44aa8cd01cf2ab6b0019256f9d2e"
+    },
+    {
+      "bytes": 2725,
+      "path": "assets/dexhand/hand/assets/right/palm/palm021.obj",
+      "sha256": "0f47c252bc3bf490094520e02b083caf503cf245e6c58645d445e4714e034952"
+    },
+    {
+      "bytes": 2977,
+      "path": "assets/dexhand/hand/assets/right/palm/palm022.obj",
+      "sha256": "0baefdc279d4084c73c934ce356cbc600d87aa0cf61b4c2b01b806430211dea4"
+    },
+    {
+      "bytes": 1956,
+      "path": "assets/dexhand/hand/assets/right/palm/palm023.obj",
+      "sha256": "22e30d268317d0506a59fa16174570e90aa1a393f07e970eff6395f25f937f3c"
+    },
+    {
+      "bytes": 2148,
+      "path": "assets/dexhand/hand/assets/right/palm/palm024.obj",
+      "sha256": "bcdb55c5dcc02b2c6bff0265b722e30b453e4808679c28d62741a601ff1e37ce"
+    },
+    {
+      "bytes": 1154,
+      "path": "assets/dexhand/hand/assets/right/palm/palm025.obj",
+      "sha256": "5cc78b8bbfbd0eb495f0cfb5f7d38b8f491ef42c1a3302f7fc287202efadafd3"
+    },
+    {
+      "bytes": 2519,
+      "path": "assets/dexhand/hand/assets/right/palm/palm026.obj",
+      "sha256": "105fa410733cc473aff86050a98103570d60d2d308dfc7ce9be89764d7f42c00"
+    },
+    {
+      "bytes": 1700,
+      "path": "assets/dexhand/hand/assets/right/palm/palm027.obj",
+      "sha256": "983e6b18ea7fad2911096d260d139af4582c55dd96593dd2449525a461f31765"
+    },
+    {
+      "bytes": 3652,
+      "path": "assets/dexhand/hand/assets/right/palm/palm028.obj",
+      "sha256": "af39fd9b9f0deda1bcc622b68f24206cde0f94374eb986dc06d0fb2c3b71ea0c"
+    },
+    {
+      "bytes": 1791,
+      "path": "assets/dexhand/hand/assets/right/palm/palm029.obj",
+      "sha256": "62606be2f0ac955f9fb0ef2d6e4e3517b3d9dfc1d2d2af359042c758dcfd8d95"
+    },
+    {
+      "bytes": 646,
+      "path": "assets/dexhand/hand/assets/right/palm/palm030.obj",
+      "sha256": "69a9196d711ab47e5e03a34b1fdc01d15a286c2c7edf722860ec23f16af5020f"
+    },
+    {
+      "bytes": 802,
+      "path": "assets/dexhand/hand/assets/right/palm/palm031.obj",
+      "sha256": "cc759bb5393c2affd86cd19551a16be9021f1a017eb45cdb72a7c0ea8e2ba383"
+    },
+    {
+      "bytes": 174184,
+      "path": "assets/dexhand/hand/assets/right/right_hand_C_MC.STL",
+      "sha256": "8c70eabe3849fe9318850a463903882f54d76426f055d6e0489dc9d48065f41f"
+    },
+    {
+      "bytes": 689384,
+      "path": "assets/dexhand/hand/assets/right/right_hand_C_MC_visual.STL",
+      "sha256": "13a47667ed350b69615b1faadafc2a22e31d1e052d1e393f3efbf9724e7c71bf"
+    },
+    {
+      "bytes": 322584,
+      "path": "assets/dexhand/hand/assets/right/right_MCP_VL_visual.STL",
+      "sha256": "55d188a20278612f7edf10421d612046809cfb0aeab5c77d8bc8ed7490389cbc"
+    },
+    {
+      "bytes": 37084,
+      "path": "assets/dexhand/hand/assets/right/right_MP.STL",
+      "sha256": "cbca303e4f4ebaedfadc7cee6c020f63344562c1fc2373a3676b775314533ef6"
+    },
+    {
+      "bytes": 369384,
+      "path": "assets/dexhand/hand/assets/right/right_MP_visual.STL",
+      "sha256": "2686aaa77ce9f3d8984d65f7daeda4dc718ef8a8625abccc5e451d2a83c19d5f"
+    },
+    {
+      "bytes": 41984,
+      "path": "assets/dexhand/hand/assets/right/right_pinky_MC.STL",
+      "sha256": "be4ae27fe906443036965b371867f1f16dc88f376f3b93ab81d99edac384ea04"
+    },
+    {
+      "bytes": 193684,
+      "path": "assets/dexhand/hand/assets/right/right_pinky_MC_visual.STL",
+      "sha256": "8f8cb5be9cb3dc5a878ee47b5452c6b661645e2d0d14522762c624fe8e55de3d"
+    },
+    {
+      "bytes": 82484,
+      "path": "assets/dexhand/hand/assets/right/right_PP.STL",
+      "sha256": "498234e8c191964d924649d2a047ec53cf90647fb293494171b55e7d169ff02c"
+    },
+    {
+      "bytes": 559934,
+      "path": "assets/dexhand/hand/assets/right/right_PP_visual.STL",
+      "sha256": "72c665ba456b5e6fd0fc6d890efdb88971cb0213864a1eb2195a932090f44be6"
+    },
+    {
+      "bytes": 317984,
+      "path": "assets/dexhand/hand/assets/right/right_thumb_CMC_VL.STL",
+      "sha256": "7d2cf4a349679ef956fce1c5f9e65abe740aea4c0329fb13b694962ed7c05ebf"
+    },
+    {
+      "bytes": 171084,
+      "path": "assets/dexhand/hand/assets/right/right_thumb_MC.STL",
+      "sha256": "49455a34c2f0ed37c40d3504f64d0ee54e3cdd778bad5b89fece827b33958bb8"
+    },
+    {
+      "bytes": 580084,
+      "path": "assets/dexhand/hand/assets/right/right_thumb_MC_visual.STL",
+      "sha256": "209f779d49d5e6b76eb4eb2152a6b9261f0051c7129e063864c47ea69a757a42"
+    },
+    {
+      "bytes": 300784,
+      "path": "assets/dexhand/hand/assets/right/right_thumb_MCP_VL_visual.STL",
+      "sha256": "f689c70986184e1be1327229aa42b67222af526245d791a0fe01593fe979c3fb"
+    },
+    {
+      "bytes": 83784,
+      "path": "assets/dexhand/hand/assets/right/right_thumb_PP.STL",
+      "sha256": "50448f8c919489d800611743bbfd5fba04ccdd6b3e18096484633e6e17286114"
+    },
+    {
+      "bytes": 772184,
+      "path": "assets/dexhand/hand/assets/right/right_thumb_PP_visual.STL",
+      "sha256": "3909e34d40aced67d119a252a1eeaf61e71ef3adb86d530c5fe788393f78e172"
+    },
+    {
+      "bytes": 11343,
+      "path": "assets/dexhand/hand/LICENSE",
+      "sha256": "8d3d877d33afe58c5146e4304db9cc01e7550f843b025a461ea2804e90a3c6d3"
+    },
+    {
+      "bytes": 28257,
+      "path": "assets/dexhand/hand/right_hand.xml",
+      "sha256": "22208af2ee00bcb62a197dbba8e5ed6577ec41f30ba1fa13fdee375a299ab27e"
+    },
+    {
+      "bytes": 1713,
+      "path": "assets/dexhand/README.md",
+      "sha256": "8a56dfcf07e100980c0af9d30b137782386e90056dc8753174e1edef138e920b"
+    },
+    {
+      "bytes": 6984,
+      "path": "assets/dexhand/tianji/converted_collision/collision_base_link_0.stl",
+      "sha256": "ae21ceba927267c520bb7c76645d221575261886361b4455e961af1c93186394"
+    },
+    {
+      "bytes": 31584,
+      "path": "assets/dexhand/tianji/converted_collision/collision_base_link_1.stl",
+      "sha256": "6e091faf36f7a949ea132e4e5e6eaa23d413bea07040b0076b2bca6bdd23f1f9"
+    },
+    {
+      "bytes": 8384,
+      "path": "assets/dexhand/tianji/converted_collision/collision_base_link_2.stl",
+      "sha256": "fcdb0aa9962fd67315254466a36088b23d9624108777b8bf9e9224d2e3b6332e"
+    },
+    {
+      "bytes": 1384,
+      "path": "assets/dexhand/tianji/converted_collision/collision_base_link_3.stl",
+      "sha256": "3dfa29e88dcd41d848afd6b147002d69c8145151838c8e88504d866df982afb0"
+    },
+    {
+      "bytes": 12984,
+      "path": "assets/dexhand/tianji/converted_collision/collision_base_link_4.stl",
+      "sha256": "dd2c341b7cf9f267ab6b0b1bc839c32a52c9c6315ddb34c7789dd5474ae79440"
+    },
+    {
+      "bytes": 21084,
+      "path": "assets/dexhand/tianji/converted_collision/collision_base_link_5.stl",
+      "sha256": "83cc6e671bf914aaf703c8e94efda287c455053cec5d9acd5efa49b1a40a4f11"
+    },
+    {
+      "bytes": 19484,
+      "path": "assets/dexhand/tianji/converted_collision/collision_base_link_6.stl",
+      "sha256": "6e3dca04208c9ec33bb6b8a970b7cf44fe28748dd7a5c1d68c450e5ad11d7042"
+    },
+    {
+      "bytes": 3684,
+      "path": "assets/dexhand/tianji/converted_collision/collision_base_link_7.stl",
+      "sha256": "9ede79d653381fb8d1dfc7805d16af79376da06ebb97271a5c6abc9c50d17255"
+    },
+    {
+      "bytes": 5684,
+      "path": "assets/dexhand/tianji/converted_collision/collision_base_link_8.stl",
+      "sha256": "1bc8999dc64f90d1eb0a7a51a5d04dcc3b60fd4f79faa5248783db2e3d9ca65f"
+    },
+    {
+      "bytes": 28784,
+      "path": "assets/dexhand/tianji/converted_collision/collision_base_link_9.stl",
+      "sha256": "971a33613993808927e827c9397289bf44593e60504879faff2ced1c074a9e14"
+    },
+    {
+      "bytes": 173984,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_pitch_l_j3_link_0.stl",
+      "sha256": "44ce5542e2aa0693990ba62783cbda1b1d4552e9b68457ccabd93286facbfe09"
+    },
+    {
+      "bytes": 9284,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_pitch_l_j3_link_1.stl",
+      "sha256": "f11cb83ef98a3bd9571eaed975c5f67285d19aa6ee5e88a58d9ce6194ec170ad"
+    },
+    {
+      "bytes": 40284,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_pitch_l_j3_link_2.stl",
+      "sha256": "2d934635876249c9ebf2d47d9d49400faceaa697ea66972be92abe31f08f7bc7"
+    },
+    {
+      "bytes": 251284,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_pitch_l_j3_link_3.stl",
+      "sha256": "618cba2c9578e7386c013175e9341488531ce7101d69ce52cdf8478642424413"
+    },
+    {
+      "bytes": 192584,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_pitch_r_j3_link_0.stl",
+      "sha256": "1add900d544f421adc568c16bf746a67aa7f74ccb68191e6df002115fff457e9"
+    },
+    {
+      "bytes": 62984,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_pitch_r_j3_link_1.stl",
+      "sha256": "351e2c5d2f291c7bf32e82e1233b959775c000e3c0aed8d161b5278ac7c2d825"
+    },
+    {
+      "bytes": 19184,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_pitch_r_j3_link_2.stl",
+      "sha256": "c64a2c67c737596f9bdbe55770cabaa5ab0e9ac6b78e653b94410bfccc19b5a3"
+    },
+    {
+      "bytes": 189084,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_pitch_r_j3_link_3.stl",
+      "sha256": "d87046baccd024904cbb26b6875588be0101d2772c331f7f009a24668aa489e5"
+    },
+    {
+      "bytes": 195184,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_yaw_l_j4_link_0.stl",
+      "sha256": "21dfd4b1f64af38db99f6ddea98dcb117cd8ddd7d4acb20bfe8458a554e44aef"
+    },
+    {
+      "bytes": 194584,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_yaw_l_j4_link_1.stl",
+      "sha256": "5f990fb06c823d005011e6def4b39c1138dc582938bebb32ed04dc7384dc8b32"
+    },
+    {
+      "bytes": 10784,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_yaw_l_j4_link_2.stl",
+      "sha256": "f60fd20561d818c7f4ab17c4cfc7d8af0c8bae6adf7b988c362c6d7561a0936c"
+    },
+    {
+      "bytes": 77284,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_yaw_l_j4_link_3.stl",
+      "sha256": "7fad9079492ce886906e2272eac62b269f4a18fc184dbc88b6b302076309e9ed"
+    },
+    {
+      "bytes": 73784,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_yaw_r_j4_link_0.stl",
+      "sha256": "a95ca14c1505bb068afa4869df78fc331d72854110dd2eb62f894252c64853d0"
+    },
+    {
+      "bytes": 184884,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_yaw_r_j4_link_1.stl",
+      "sha256": "0f0c1ba75538d9f58cdd92cc84c1326679b6ff0c7e32aef8a59d46b4a0e3b7d8"
+    },
+    {
+      "bytes": 186384,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_yaw_r_j4_link_2.stl",
+      "sha256": "5904c0a269712bf5f9c078d2281afe673db629aaef5991a2a74d98e5177d6702"
+    },
+    {
+      "bytes": 33384,
+      "path": "assets/dexhand/tianji/converted_collision/collision_elbow_yaw_r_j4_link_3.stl",
+      "sha256": "2218419b55cfdc67807a97e3f911d05a1f7a1656eefe9e74bf99a08b8f021521"
+    },
+    {
+      "bytes": 186584,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_pitch_l_j1_link_0.stl",
+      "sha256": "0bc8d4a2e23da0dac1b2064739c73f16f959ee51c0356fb9bf16cde58daf0025"
+    },
+    {
+      "bytes": 265784,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_pitch_l_j1_link_1.stl",
+      "sha256": "8b3a9f2304139a1902384701f6697b86f092183a8d332b36ee750258e999bef1"
+    },
+    {
+      "bytes": 29484,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_pitch_l_j1_link_2.stl",
+      "sha256": "159a391604532ce72bbc730992b0336478124c72e6acdca8fe65b982f453ee40"
+    },
+    {
+      "bytes": 19984,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_pitch_l_j1_link_3.stl",
+      "sha256": "2327470b1cc5c316a459de551a56535c01a3e69f2843b22e01575b11f38a9bca"
+    },
+    {
+      "bytes": 281884,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_pitch_r_j1_link_0.stl",
+      "sha256": "24e3dc5be2c1d73d321f08f70b483f45562d8f5e38b15ac1f0a2dd088fada65d"
+    },
+    {
+      "bytes": 49684,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_pitch_r_j1_link_1.stl",
+      "sha256": "fe966d9b05064a3c4c8f8e4a862128b6896bd3b2629fa37da78188cc4a31f749"
+    },
+    {
+      "bytes": 41784,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_pitch_r_j1_link_2.stl",
+      "sha256": "813e11b505e5cc27724d0c52425985829ff5a45b7dced71f41b3b8c1c0e6b7f7"
+    },
+    {
+      "bytes": 154384,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_pitch_r_j1_link_3.stl",
+      "sha256": "7b4e196721d2ec131558dc2eaf50c8e80b0454fc9c2270348dc228e7ba093c47"
+    },
+    {
+      "bytes": 205284,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_roll_l_j2_link_0.stl",
+      "sha256": "2e74e6efb94b6b1c175a8a5054d4a863380e58daec5aecf62bf225323509ae18"
+    },
+    {
+      "bytes": 53884,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_roll_l_j2_link_1.stl",
+      "sha256": "26f5c1851663740dba5276cc014c3d6e8dc4c49092ab5c007a4d06f843626765"
+    },
+    {
+      "bytes": 168084,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_roll_l_j2_link_2.stl",
+      "sha256": "5ab54d4ca4c28730907aff952e1f0df4f742a517fdb409bef042da33f40c48cc"
+    },
+    {
+      "bytes": 28484,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_roll_l_j2_link_3.stl",
+      "sha256": "748da94d61e9072b8ee5240d931a40eac953aeedd20b4765d9502cf01bdb185b"
+    },
+    {
+      "bytes": 192284,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_roll_r_j2_link_0.stl",
+      "sha256": "bd03e1eeaf5ea9fa57a8c365c5d3da76c92c310007c7cc6ce7b15304e1727bee"
+    },
+    {
+      "bytes": 47684,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_roll_r_j2_link_1.stl",
+      "sha256": "034a505acbb7200a9955f69c38816cf6adbd5a424795d362802e706d9529bf6b"
+    },
+    {
+      "bytes": 172984,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_roll_r_j2_link_2.stl",
+      "sha256": "0f5472c47de39a3709a6978cb80fa62a59276b23f69e0817f51d3677c95fa022"
+    },
+    {
+      "bytes": 27784,
+      "path": "assets/dexhand/tianji/converted_collision/collision_shoulder_roll_r_j2_link_3.stl",
+      "sha256": "3b57df35ed299dadc8b62831193138b0dbd5a7c8ec9630adceb50d351e2373c9"
+    },
+    {
+      "bytes": 63284,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_pitch_l_j5_link_0.stl",
+      "sha256": "0a7e4f9487e0375899da2accf51d5abf59743fafca97decb24e2ec109f8c5ccd"
+    },
+    {
+      "bytes": 140484,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_pitch_l_j5_link_1.stl",
+      "sha256": "7f9e602bc7313790ad85a5d34258da70279cdfaa2bc4d70aa2a97bbd2c3289b6"
+    },
+    {
+      "bytes": 66084,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_pitch_l_j5_link_2.stl",
+      "sha256": "ca53e099182203b2e8ea5b5500ef19d96538d38f3d2894306d2c1466f5874f71"
+    },
+    {
+      "bytes": 102484,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_pitch_l_j5_link_3.stl",
+      "sha256": "9717ca7e8ef669aca015fd48a430d989be22e73206c993571f439e915337262a"
+    },
+    {
+      "bytes": 188184,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_pitch_r_j5_link_0.stl",
+      "sha256": "5362d2f2b5841001ff8c98d1a0073aeab7e7beea1531eb4449ee4b512943ab0d"
+    },
+    {
+      "bytes": 46084,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_pitch_r_j5_link_1.stl",
+      "sha256": "6057ab070835f1eda0e3ec30867731c732532547df9c3fb169842f94eb28029a"
+    },
+    {
+      "bytes": 149884,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_pitch_r_j5_link_2.stl",
+      "sha256": "b34a6143dc3666b4bacbcfd4564d0f1882aefbb25f3cc05ca0307df191d00816"
+    },
+    {
+      "bytes": 94384,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_roll_l_j7_link_0.stl",
+      "sha256": "433667ebab9ea5f84b3250d24babf6c6d3e6bc9203a78d3c48d745e856ae6634"
+    },
+    {
+      "bytes": 137584,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_roll_l_j7_link_1.stl",
+      "sha256": "5a0cfee8f28b5904baea21155c2129ffb98cab223c6a8265991cf2bd3c53bea3"
+    },
+    {
+      "bytes": 171384,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_roll_l_j7_link_2.stl",
+      "sha256": "6f90f8c4107c646b09bda07c098bdb6f89d28b9166cdc2179bf535ab49600f05"
+    },
+    {
+      "bytes": 75684,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_roll_l_j7_link_3.stl",
+      "sha256": "4f0b6ebfa85cf915b5df0b3cc218b76735104b552ef5eccf358c25095f2c7f7f"
+    },
+    {
+      "bytes": 83284,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_roll_r_j7_link_0.stl",
+      "sha256": "59b9a2326e48c5dc8d1e5aac38777506487c6f0cc69615cb15446d15de9c9f62"
+    },
+    {
+      "bytes": 137284,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_roll_r_j7_link_1.stl",
+      "sha256": "9cc60f87b26147f83aedf6912d1dfd250908ec4de462cf2d3d972eb787af1809"
+    },
+    {
+      "bytes": 164384,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_roll_r_j7_link_2.stl",
+      "sha256": "b45a9d670194709d931359a9ba25d4e98682db9c07525d8859f0e5b45c42d9f3"
+    },
+    {
+      "bytes": 64684,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_roll_r_j7_link_3.stl",
+      "sha256": "f99f3c29459b070084f9178393857784c9b32dc3323e25a07244dc140e852daa"
+    },
+    {
+      "bytes": 144584,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_yaw_l_j6_link_0.stl",
+      "sha256": "ffbfd6e30e9bba75cdb0d21734986296bb7d8dda71b7da21934b1da7113ff450"
+    },
+    {
+      "bytes": 200584,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_yaw_l_j6_link_1.stl",
+      "sha256": "f17fad11be6000df44cfadb4fa1090114da591e1b6bd6b82bfdfe45a57c11445"
+    },
+    {
+      "bytes": 69584,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_yaw_l_j6_link_2.stl",
+      "sha256": "830555aff5a3f684b1864310d6294c857013cea7e1f9b3009de47022775e225a"
+    },
+    {
+      "bytes": 28384,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_yaw_l_j6_link_3.stl",
+      "sha256": "d008cd48f2fa920a41a5cc1d77dd23f16832acb263ff8963af11fcaaf2a75ec3"
+    },
+    {
+      "bytes": 188984,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_yaw_r_j6_link_0.stl",
+      "sha256": "7521086298154f40f6ad14509ba9b63c98ae55bde9379bcdb86ea06c35b828e6"
+    },
+    {
+      "bytes": 59284,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_yaw_r_j6_link_1.stl",
+      "sha256": "aa4570f4bdba03f54e1f719f3f0127ad17903135a0230148f9f0917769696628"
+    },
+    {
+      "bytes": 38384,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_yaw_r_j6_link_2.stl",
+      "sha256": "f8a33591012b9d10a4517109fa44bd4f3eca55e5450118124f8e18fcac778e2b"
+    },
+    {
+      "bytes": 23584,
+      "path": "assets/dexhand/tianji/converted_collision/collision_wrist_yaw_r_j6_link_3.stl",
+      "sha256": "f58cbb2979d0168a544a6174edf8f31ed38bf34f50a1ecc56bddf2d527292f4a"
+    },
+    {
+      "bytes": 630684,
+      "path": "assets/dexhand/tianji/converted_visual/visual_base_link_0.stl",
+      "sha256": "452e30d231b4dc8cde59a6ed46fb45de8c0b27fea95a83d372b23782f8ad1bc5"
+    },
+    {
+      "bytes": 4460384,
+      "path": "assets/dexhand/tianji/converted_visual/visual_base_link_1.stl",
+      "sha256": "aff3d5f2ebdcb09ae97c8f0bb68027343df12a5aaa8d90a910ff7623112dd8eb"
+    },
+    {
+      "bytes": 5733984,
+      "path": "assets/dexhand/tianji/converted_visual/visual_base_link_2.stl",
+      "sha256": "22fae00672e305c6e1e1b45cd66d05087b49de3c281b2e2ce488bd4562a3f715"
+    },
+    {
+      "bytes": 1198684,
+      "path": "assets/dexhand/tianji/converted_visual/visual_base_link_3.stl",
+      "sha256": "8557276fcf7728c03989d7440a192e62ff8165adad898f6560a8c3c05e382904"
+    },
+    {
+      "bytes": 610284,
+      "path": "assets/dexhand/tianji/converted_visual/visual_base_link_4.stl",
+      "sha256": "719cb0a0d4d1ce0e8ff77b1460a0d9e812a98d4f24314364c8c40f37860e9ed2"
+    },
+    {
+      "bytes": 587284,
+      "path": "assets/dexhand/tianji/converted_visual/visual_elbow_pitch_l_j3_link_0.stl",
+      "sha256": "154ed36ada94d508c5be59a6ff51aa19871bc8ec7a97871b6ac0f554b33a6b2b"
+    },
+    {
+      "bytes": 587284,
+      "path": "assets/dexhand/tianji/converted_visual/visual_elbow_pitch_r_j3_link_0.stl",
+      "sha256": "154ed36ada94d508c5be59a6ff51aa19871bc8ec7a97871b6ac0f554b33a6b2b"
+    },
+    {
+      "bytes": 953984,
+      "path": "assets/dexhand/tianji/converted_visual/visual_elbow_yaw_l_j4_link_0.stl",
+      "sha256": "7bbb5b32c9e4f81990d50319b9f29ed6ad1991cc8a7f5b87160e4ac2fbe0492f"
+    },
+    {
+      "bytes": 953984,
+      "path": "assets/dexhand/tianji/converted_visual/visual_elbow_yaw_r_j4_link_0.stl",
+      "sha256": "7bbb5b32c9e4f81990d50319b9f29ed6ad1991cc8a7f5b87160e4ac2fbe0492f"
+    },
+    {
+      "bytes": 7400784,
+      "path": "assets/dexhand/tianji/converted_visual/visual_shoulder_pitch_l_j1_link_0.stl",
+      "sha256": "0c6938404b3d87205b2dba5e089c81859de4698a3fa11be7c599715b360b33aa"
+    },
+    {
+      "bytes": 887734,
+      "path": "assets/dexhand/tianji/converted_visual/visual_shoulder_pitch_l_j1_link_1.stl",
+      "sha256": "974cad4a227395c248162f8d6c5c76d395d7cf0bd4e791efeb9c8415377c1f82"
+    },
+    {
+      "bytes": 1861434,
+      "path": "assets/dexhand/tianji/converted_visual/visual_shoulder_pitch_l_j1_link_2.stl",
+      "sha256": "00c08ae35037aa4e16693d14e39adf092d007156272c55f7dece5deaf3d9afcf"
+    },
+    {
+      "bytes": 7400784,
+      "path": "assets/dexhand/tianji/converted_visual/visual_shoulder_pitch_r_j1_link_0.stl",
+      "sha256": "0c6938404b3d87205b2dba5e089c81859de4698a3fa11be7c599715b360b33aa"
+    },
+    {
+      "bytes": 887734,
+      "path": "assets/dexhand/tianji/converted_visual/visual_shoulder_pitch_r_j1_link_1.stl",
+      "sha256": "974cad4a227395c248162f8d6c5c76d395d7cf0bd4e791efeb9c8415377c1f82"
+    },
+    {
+      "bytes": 1861434,
+      "path": "assets/dexhand/tianji/converted_visual/visual_shoulder_pitch_r_j1_link_2.stl",
+      "sha256": "00c08ae35037aa4e16693d14e39adf092d007156272c55f7dece5deaf3d9afcf"
+    },
+    {
+      "bytes": 829284,
+      "path": "assets/dexhand/tianji/converted_visual/visual_shoulder_roll_l_j2_link_0.stl",
+      "sha256": "7448e6b35924fcd4d28ce6ec949b784b441496f2631a695874c1a44395deb96b"
+    },
+    {
+      "bytes": 829384,
+      "path": "assets/dexhand/tianji/converted_visual/visual_shoulder_roll_r_j2_link_0.stl",
+      "sha256": "bac31daecfadcaf754cb8d4964a71b403e3728933995608e7debe3c8754932e7"
+    },
+    {
+      "bytes": 536184,
+      "path": "assets/dexhand/tianji/converted_visual/visual_wrist_pitch_l_j5_link_0.stl",
+      "sha256": "e4d55bb32d4aaf0c5f8402fec83759ac45018bb62940e510d2c0f8ff063d1867"
+    },
+    {
+      "bytes": 580584,
+      "path": "assets/dexhand/tianji/converted_visual/visual_wrist_pitch_r_j5_link_0.stl",
+      "sha256": "9814c69f0670867d716cdaacbfe6ad97d06ce20dfeb36b8d2d496529fec0f18a"
+    },
+    {
+      "bytes": 6558734,
+      "path": "assets/dexhand/tianji/converted_visual/visual_wrist_roll_l_j7_link_0.stl",
+      "sha256": "eae0943bee866e288b766a53fd6526f23b89541ba0433b203c970f0274fc3e3e"
+    },
+    {
+      "bytes": 3071284,
+      "path": "assets/dexhand/tianji/converted_visual/visual_wrist_roll_l_j7_link_1.stl",
+      "sha256": "97b8bbeb695185f8fbf7e9b4d36476be217f8dcd821deec5e2284ae86e0f9aef"
+    },
+    {
+      "bytes": 6558734,
+      "path": "assets/dexhand/tianji/converted_visual/visual_wrist_roll_r_j7_link_0.stl",
+      "sha256": "eae0943bee866e288b766a53fd6526f23b89541ba0433b203c970f0274fc3e3e"
+    },
+    {
+      "bytes": 3071284,
+      "path": "assets/dexhand/tianji/converted_visual/visual_wrist_roll_r_j7_link_1.stl",
+      "sha256": "97b8bbeb695185f8fbf7e9b4d36476be217f8dcd821deec5e2284ae86e0f9aef"
+    },
+    {
+      "bytes": 645384,
+      "path": "assets/dexhand/tianji/converted_visual/visual_wrist_yaw_l_j6_link_0.stl",
+      "sha256": "2a65f9a9c5fb6be528e6468f2888337380b8dccbda539c81e33da3af17c9b378"
+    },
+    {
+      "bytes": 645984,
+      "path": "assets/dexhand/tianji/converted_visual/visual_wrist_yaw_r_j6_link_0.stl",
+      "sha256": "64d90f9ac969d907bf2ce64ee1eec0bba2a8bce8ae05092333fc34e5ebaa82e2"
+    },
+    {
+      "bytes": 190,
+      "path": "assets/dexhand/tianji/DEXFORCE_DATASET_CARD.json",
+      "sha256": "b9922a2b29c6b59bc0133101dcd5a5af9e32d140eb9dc6404ddf9a437636ea41"
+    },
+    {
+      "bytes": 183,
+      "path": "assets/dexhand/tianji/GENESIS_DATASET_CARD.json",
+      "sha256": "fc862bebd873896b4f4ca57b3a374d0d68eed8a3790488e562f05729ced2b09f"
+    },
+    {
+      "bytes": 11353,
+      "path": "assets/dexhand/tianji/LICENSE-DEXFORCE.txt",
+      "sha256": "0e03d9c309205f8f650b58157f30eef0e3f61ee08ea81d8e33157c5a33aff299"
+    },
+    {
+      "bytes": 1238,
+      "path": "assets/dexhand/tianji/LICENSE-GENESIS-MIT.txt",
+      "sha256": "0313f3f9316f80a4e1eba9042f7514bd42e824743b0a08cbf91fd3f52afee571"
+    },
+    {
+      "bytes": 17040,
+      "path": "assets/dexhand/tianji/manifest.json",
+      "sha256": "5c60ec898c4143f9cad523fd87ae1443b27a0aeb42ca281a64a41f884f5e1f3d"
+    },
+    {
+      "bytes": 2218,
+      "path": "assets/dexhand/tianji/NOTICE.md",
+      "sha256": "6f2df536a4a214c971b6aa90bd3577937a84341b6dad5ec4b67a79909f5adcc9"
+    },
+    {
+      "bytes": 8447,
+      "path": "assets/dexhand/tianji/PROVENANCE.json",
+      "sha256": "e5a6b8a85ef7ee7db19d37305b1d9146ad54f175a2d5420d12a99b9765710123"
+    },
+    {
+      "bytes": 183489,
+      "path": "assets/dexhand/worlds/dexhand-assemble-hamburger-i00-static-v8-0a3b65838edb.xml",
+      "sha256": "f04828c98438f1b66cb1b68550be4ce0c28faec5cbfd74d4609c857ffc21ecbe"
+    },
+    {
+      "bytes": 600,
+      "path": "assets/dexhand/worlds/dexhand-assemble-hamburger-i00.meta.json",
+      "sha256": "0d152d7dd4d5e56d8ade09b935ba34f42e4ba219b317014ac7be7c68ab0fec71"
+    },
+    {
+      "bytes": 720,
+      "path": "assets/dexhand/worlds/dexhand-assemble-hamburger-i00.qpos.npy",
+      "sha256": "a5707ef28cb0443f86082bc8180b758c2ae8d308aef4a605c5cc7aa385967ada"
+    },
+    {
+      "bytes": 672,
+      "path": "assets/dexhand/worlds/dexhand-assemble-hamburger-i00.qvel.npy",
+      "sha256": "1e831beb2b9fea594a3fe1fbe43da007d027c246688b3cfbf27fd46ff3df0d06"
+    },
+    {
+      "bytes": 183223,
+      "path": "assets/dexhand/worlds/dexhand-assemble-hamburger-i00.xml",
+      "sha256": "0a3b65838edb55a8b06b7bf9666bd88a7d9c259734098f5141e11f2c66677512"
+    },
+    {
+      "bytes": 399566,
+      "path": "assets/dexhand/worlds/dexhand-batter-whisk-i00-static-v8-20113f345fba.xml",
+      "sha256": "e68e0e94971b7ffe59c1ff1c831b0962d93d49c1d4bfc2f91af6dc38090acb73"
+    },
+    {
+      "bytes": 601,
+      "path": "assets/dexhand/worlds/dexhand-batter-whisk-i00.meta.json",
+      "sha256": "7b84251db7df27970c22aaa46c5d04f53423c364858ecb37d042c8ba9c3ad068"
+    },
+    {
+      "bytes": 704,
+      "path": "assets/dexhand/worlds/dexhand-batter-whisk-i00.qpos.npy",
+      "sha256": "0d6a32e78faa87e5a33f55f1125f26ece990d1c1d6133a74087befa6b2b43fbc"
+    },
+    {
+      "bytes": 688,
+      "path": "assets/dexhand/worlds/dexhand-batter-whisk-i00.qvel.npy",
+      "sha256": "e486318eb62794be982f7698cb94ae583bc1ad8b5f6563b320695278ada9da7a"
+    },
+    {
+      "bytes": 398062,
+      "path": "assets/dexhand/worlds/dexhand-batter-whisk-i00.xml",
+      "sha256": "20113f345fbad052991910821052d92ec923ad32f0b6761bcf6327a346b1ed82"
+    },
+    {
+      "bytes": 174729,
+      "path": "assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00-static-v8-01bcb37d51a6.xml",
+      "sha256": "249ccd1971a80652419180ab9ea62b6a2e84283a6d9dba30e7cdc48072e40bc9"
+    },
+    {
+      "bytes": 606,
+      "path": "assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.meta.json",
+      "sha256": "1e947595b3707e2e7d6d113ad4fec375ac653972acd0016a11eef2d71ee6a387"
+    },
+    {
+      "bytes": 672,
+      "path": "assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.qpos.npy",
+      "sha256": "fe272f7b76cb36fd58cfaf48737ba3afdc9481dd584d2533b0d7a8ae0addcb00"
+    },
+    {
+      "bytes": 664,
+      "path": "assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.qvel.npy",
+      "sha256": "bb8561686851b613427de7f6d6472797ece1e76e6dc49060aee7e714d1d4fe5a"
+    },
+    {
+      "bytes": 172755,
+      "path": "assets/dexhand/worlds/dexhand-bicycle-pump-stroke-i00.xml",
+      "sha256": "01bcb37d51a6fe25ec90447a00b4710e7233f7410c5cbf0a5c4770f0574dd4b3"
+    },
+    {
+      "bytes": 140579,
+      "path": "assets/dexhand/worlds/dexhand-binder-page-load-i00-static-v8-3086cc9dea4f.xml",
+      "sha256": "6256c50f903cef883b454a41916cf73abdb31b8abf53f8eb1d0238fdf9b6fbe9"
+    },
+    {
+      "bytes": 605,
+      "path": "assets/dexhand/worlds/dexhand-binder-page-load-i00.meta.json",
+      "sha256": "c1a3133546bb5419c575fe2396fdd8edf2c64562aa0672b59bac0da63f7e6287"
+    },
+    {
+      "bytes": 568,
+      "path": "assets/dexhand/worlds/dexhand-binder-page-load-i00.qpos.npy",
+      "sha256": "6a4ebe51fdfba2dabec4a5b937cc28158ebae3633cb21cd0871fb55fc333631d"
+    },
+    {
+      "bytes": 544,
+      "path": "assets/dexhand/worlds/dexhand-binder-page-load-i00.qvel.npy",
+      "sha256": "df37b8848d345841c23adbc3c2c8ca5c0231362ca79fb1232aad112e41a63bd9"
+    },
+    {
+      "bytes": 140425,
+      "path": "assets/dexhand/worlds/dexhand-binder-page-load-i00.xml",
+      "sha256": "3086cc9dea4ffcfc5abf656bc1bcb814de3b422f7ed104bdee3665de66763513"
+    },
+    {
+      "bytes": 141424,
+      "path": "assets/dexhand/worlds/dexhand-book-page-turn-i00-static-v8-09438fc6b5c6.xml",
+      "sha256": "870ff3eb7e30b22d680161c6c7b7b371f2239750a8b72d977ae566104ee2c5d2"
+    },
+    {
+      "bytes": 605,
+      "path": "assets/dexhand/worlds/dexhand-book-page-turn-i00.meta.json",
+      "sha256": "c8d20437d369626eb69b320678a261742f1a97f409bc177548713271c21abb7c"
+    },
+    {
+      "bytes": 808,
+      "path": "assets/dexhand/worlds/dexhand-book-page-turn-i00.qpos.npy",
+      "sha256": "8915baa2cebf3955bb2fdd5cea3ce3598d1a241e870b1e48fc7f9d5da3bfc4c5"
+    },
+    {
+      "bytes": 800,
+      "path": "assets/dexhand/worlds/dexhand-book-page-turn-i00.qvel.npy",
+      "sha256": "a41efde737252390f1ffb5c69a21f34bb969a541a38367fc9e33c6d03568c68c"
+    },
+    {
+      "bytes": 139331,
+      "path": "assets/dexhand/worlds/dexhand-book-page-turn-i00.xml",
+      "sha256": "09438fc6b5c617b01df187c9833079f770737e5480d9aca0c6e13a5691232c0c"
+    },
+    {
+      "bytes": 279314,
+      "path": "assets/dexhand/worlds/dexhand-boot-sole-brush-i00-static-v8-f152ab0180c5.xml",
+      "sha256": "3879218c125b2d84f2140742322dfeb0de67fdc145e7a4d0d07d74d6e3fa0c6b"
+    },
+    {
+      "bytes": 590,
+      "path": "assets/dexhand/worlds/dexhand-boot-sole-brush-i00.meta.json",
+      "sha256": "28463af7679b3eabdbf9f5c30febc8af31d0ab2e49e3c6acc97462e74db5c975"
+    },
+    {
+      "bytes": 1040,
+      "path": "assets/dexhand/worlds/dexhand-boot-sole-brush-i00.qpos.npy",
+      "sha256": "df294b3ee165c7d7f79c8e5ad4e11764b7f9a6169c174c843b58b97f05c3a3a9"
+    },
+    {
+      "bytes": 976,
+      "path": "assets/dexhand/worlds/dexhand-boot-sole-brush-i00.qvel.npy",
+      "sha256": "85bd9da47498729ec236e3d966ccff1f952c08657b378195e38cae5a17bf66d7"
+    },
+    {
+      "bytes": 273290,
+      "path": "assets/dexhand/worlds/dexhand-boot-sole-brush-i00.xml",
+      "sha256": "f152ab0180c570aee71bd05aa7c23cdf3fa17b959495e01d506fd315115b810a"
+    },
+    {
+      "bytes": 128952,
+      "path": "assets/dexhand/worlds/dexhand-coffee-stir-i00-static-v8-a6f46dec29e5.xml",
+      "sha256": "11e3d99d5b444f9d818092f0d8c1594b9de1d8113b239a5736a4e9bf0070f2eb"
+    },
+    {
+      "bytes": 593,
+      "path": "assets/dexhand/worlds/dexhand-coffee-stir-i00.meta.json",
+      "sha256": "c36685772ae2894b7f321a8df5602e75d0e7d5d7c1a58f89a41df07d8bab4c2c"
+    },
+    {
+      "bytes": 704,
+      "path": "assets/dexhand/worlds/dexhand-coffee-stir-i00.qpos.npy",
+      "sha256": "3c4791c719a3c175c294e71a34f6d2a27c9d95044941e692eca42674530c2d9c"
+    },
+    {
+      "bytes": 688,
+      "path": "assets/dexhand/worlds/dexhand-coffee-stir-i00.qvel.npy",
+      "sha256": "e486318eb62794be982f7698cb94ae583bc1ad8b5f6563b320695278ada9da7a"
+    },
+    {
+      "bytes": 126750,
+      "path": "assets/dexhand/worlds/dexhand-coffee-stir-i00.xml",
+      "sha256": "a6f46dec29e5cd19ba39d171b9fda9ebc9024e65d89089a16d71444833eb2bb7"
+    },
+    {
+      "bytes": 71662,
+      "path": "assets/dexhand/worlds/dexhand-drying-rack-unfold-i00-static-v8-fe057455669f.xml",
+      "sha256": "75776bbf0221f4b25982bb5a835334806d846177b45af8bd6163ab24e391b2cf"
+    },
+    {
+      "bytes": 631,
+      "path": "assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.meta.json",
+      "sha256": "7b30f48f6917f983e36c1f2d84e16c45b636d96a9fcbd9539ea31bc6df387b5e"
+    },
+    {
+      "bytes": 448,
+      "path": "assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.qpos.npy",
+      "sha256": "71dd316551eb650ad98ba291540ed273b7bad9b808d3f07727cb9ce688604c10"
+    },
+    {
+      "bytes": 440,
+      "path": "assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.qvel.npy",
+      "sha256": "546f49641f68ce6c994a8d78bac01bf41bbc65b7fbe529af21bfc190ba071eea"
+    },
+    {
+      "bytes": 71359,
+      "path": "assets/dexhand/worlds/dexhand-drying-rack-unfold-i00.xml",
+      "sha256": "fe057455669fd6d01684092805c031be52c21b1f83407dca62afe38f2760b528"
+    },
+    {
+      "bytes": 120894,
+      "path": "assets/dexhand/worlds/dexhand-envelope-letter-insert-i00-static-v8-750f2fa7c88c.xml",
+      "sha256": "a293bb540bb4905333d156c7c06b4641447c016cade3770a0482c5c33909ac11"
+    },
+    {
+      "bytes": 611,
+      "path": "assets/dexhand/worlds/dexhand-envelope-letter-insert-i00.meta.json",
+      "sha256": "e84b4f209114349c203832b3ea776c9220566ce46fa8775ea318a068ade509c8"
+    },
+    {
+      "bytes": 712,
+      "path": "assets/dexhand/worlds/dexhand-envelope-letter-insert-i00.qpos.npy",
+      "sha256": "c3e3a1369d192d016992e59104f25420a2b4741d35595c1ae4092d1757351eb2"
+    },
+    {
+      "bytes": 696,
+      "path": "assets/dexhand/worlds/dexhand-envelope-letter-insert-i00.qvel.npy",
+      "sha256": "9aa4e9b6aa53d33faec22e3f32bcd27b5a28d2fac0f3ff3c69e45d65f5c10c67"
+    },
+    {
+      "bytes": 118699,
+      "path": "assets/dexhand/worlds/dexhand-envelope-letter-insert-i00.xml",
+      "sha256": "750f2fa7c88cffd47ba7e7a490c66ea299939e4e595312cd103c5eceab0c9035"
+    },
+    {
+      "bytes": 46334,
+      "path": "assets/dexhand/worlds/dexhand-essential-cube-layer-i00-static-v8-c0d1119e0a03.xml",
+      "sha256": "a9f8f2c232c153de7838639cf6fbaa4ee534b928b1c1aa8634b06212a513b870"
+    },
+    {
+      "bytes": 603,
+      "path": "assets/dexhand/worlds/dexhand-essential-cube-layer-i00.meta.json",
+      "sha256": "8247968ef1f9c4d4caee96968af1d16f4e088dd3991b6d76db01a1ef94dce7ee"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dexhand/worlds/dexhand-essential-cube-layer-i00.qpos.npy",
+      "sha256": "f858c91b7ee49a2d94b1845f275eb551cbebdcc82df3b5014269c00baa951a59"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dexhand/worlds/dexhand-essential-cube-layer-i00.qvel.npy",
+      "sha256": "50924f4de2ea360a7d5a4fe3bfce13534aa34778aa3acade70a9f1d547085485"
+    },
+    {
+      "bytes": 45926,
+      "path": "assets/dexhand/worlds/dexhand-essential-cube-layer-i00.xml",
+      "sha256": "c0d1119e0a032b1f1f832e47063f1e4874ba5dccdc1e0ae2f5276663bbfe5a7d"
+    },
+    {
+      "bytes": 33794,
+      "path": "assets/dexhand/worlds/dexhand-essential-cube-reorient-i00-static-v8-ae7977aee889.xml",
+      "sha256": "b7b0a2d65163d02f82cad008cd64d2a470e6ac473d58e25413f7fbf429444fa4"
+    },
+    {
+      "bytes": 615,
+      "path": "assets/dexhand/worlds/dexhand-essential-cube-reorient-i00.meta.json",
+      "sha256": "8a56c8abb5e602450a8eba9f60cc84977c30684057f26c6797e773f60ad66f05"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dexhand/worlds/dexhand-essential-cube-reorient-i00.qpos.npy",
+      "sha256": "63989b20405adeb6e7d3821df2ed2dffb1ac5f74cbff981fbcddb774492374fe"
+    },
+    {
+      "bytes": 400,
+      "path": "assets/dexhand/worlds/dexhand-essential-cube-reorient-i00.qvel.npy",
+      "sha256": "729db9aab46f35a443f8cf9cbd0fcdf457abc6e2ed1743dc7be2d19080e98309"
+    },
+    {
+      "bytes": 33340,
+      "path": "assets/dexhand/worlds/dexhand-essential-cube-reorient-i00.xml",
+      "sha256": "ae7977aee88937eeb099d3c36ad9601cebe81d22496630e58feb754acdeaa78c"
+    },
+    {
+      "bytes": 43950,
+      "path": "assets/dexhand/worlds/dexhand-essential-held-joystick-i00-static-v8-ac7a0e9b1a84.xml",
+      "sha256": "d8972cf238240f76b50b6a85304e6216568de6c1de7ebb2525cbae18efce411f"
+    },
+    {
+      "bytes": 612,
+      "path": "assets/dexhand/worlds/dexhand-essential-held-joystick-i00.meta.json",
+      "sha256": "cdf4d79f30867b6e20a4e52b74127d73e78a49a9e10db0ecca8712340a7b9494"
+    },
+    {
+      "bytes": 424,
+      "path": "assets/dexhand/worlds/dexhand-essential-held-joystick-i00.qpos.npy",
+      "sha256": "8733c2e8513371720495ec76b88ece98859b15a56fabdd630b6a7e69d54f6ad7"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dexhand/worlds/dexhand-essential-held-joystick-i00.qvel.npy",
+      "sha256": "8986260c922e9482252f49d6cd43f1814cd51d24703beb7c717b4c6ceafcd481"
+    },
+    {
+      "bytes": 43115,
+      "path": "assets/dexhand/worlds/dexhand-essential-held-joystick-i00.xml",
+      "sha256": "ac7a0e9b1a84c2fe02d9f795e0cf7342842f729d4624e23586c8c95f96dbfcd2"
+    },
+    {
+      "bytes": 34898,
+      "path": "assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00-static-v8-a712b58c9159.xml",
+      "sha256": "7c96c02188ad667ea835656d031cfad8110da954fbeccee2d44c5cbbc4eda2de"
+    },
+    {
+      "bytes": 598,
+      "path": "assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.meta.json",
+      "sha256": "7c64eaf4fca19a0a9613b2327348631e22d672477d9fde60993f51f68eb3f1cf"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.qpos.npy",
+      "sha256": "7c16c1a035deb4fd6f4b47468e3aee3bb4724ffbbec297d537c8af1aa395bdf8"
+    },
+    {
+      "bytes": 400,
+      "path": "assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.qvel.npy",
+      "sha256": "79df3104b051ce90e7b0c48e3418f4f021be0f22ab9806da3afc30154eb9230d"
+    },
+    {
+      "bytes": 34404,
+      "path": "assets/dexhand/worlds/dexhand-essential-pen-regrasp-i00.xml",
+      "sha256": "a712b58c91593e7cb27ecbd9fcfb9483828c71c51e53bf8f5d4f933cc9d58717"
+    },
+    {
+      "bytes": 37075,
+      "path": "assets/dexhand/worlds/dexhand-essential-rotary-gait-i00-static-v8-3c908709c158.xml",
+      "sha256": "df10da7c7e3fa4d9b959f584b328fe77a9200651cb919feffd069599d5238a11"
+    },
+    {
+      "bytes": 620,
+      "path": "assets/dexhand/worlds/dexhand-essential-rotary-gait-i00.meta.json",
+      "sha256": "a12711641cf72f13eb35147d8927113e3b59fd7279644f307c89fd40e0bd6e10"
+    },
+    {
+      "bytes": 360,
+      "path": "assets/dexhand/worlds/dexhand-essential-rotary-gait-i00.qpos.npy",
+      "sha256": "8de3c5077f95b34ef7bba7c0a3b1524b88f46a962af9c70582d19211fe3db8be"
+    },
+    {
+      "bytes": 360,
+      "path": "assets/dexhand/worlds/dexhand-essential-rotary-gait-i00.qvel.npy",
+      "sha256": "9221ef91da1cb13f6193d1a7e0826bf40319baf8f7e8368bb949d3f48e3012ba"
+    },
+    {
+      "bytes": 36577,
+      "path": "assets/dexhand/worlds/dexhand-essential-rotary-gait-i00.xml",
+      "sha256": "3c908709c158119e357dfa97d4d0a18371536612f0783e4e63d62baceb0730cf"
+    },
+    {
+      "bytes": 37017,
+      "path": "assets/dexhand/worlds/dexhand-essential-two-object-i00-static-v8-9de053d2cd3e.xml",
+      "sha256": "1ee5590cd33610fb941cdcd25c98ea89ba1bb36445502fbd2f3a14e40ecaaa1a"
+    },
+    {
+      "bytes": 613,
+      "path": "assets/dexhand/worlds/dexhand-essential-two-object-i00.meta.json",
+      "sha256": "4d61e73c1d57cacc31a02c36824dbad1c81b4122271cc2b16377b613e1e910b8"
+    },
+    {
+      "bytes": 464,
+      "path": "assets/dexhand/worlds/dexhand-essential-two-object-i00.qpos.npy",
+      "sha256": "ae74b8fa3b1f01f4e00a1605f9cf94eb741857fa98b5a7577cc3f6f9337fbbb4"
+    },
+    {
+      "bytes": 448,
+      "path": "assets/dexhand/worlds/dexhand-essential-two-object-i00.qvel.npy",
+      "sha256": "be10fe119744a91810ea6247d7fd4f6e0ddc9104a981f90230447e8d9becef6b"
+    },
+    {
+      "bytes": 36522,
+      "path": "assets/dexhand/worlds/dexhand-essential-two-object-i00.xml",
+      "sha256": "9de053d2cd3ee2bde65c3fd026e82e8d4d342fbc7a12d129fdf435c636338450"
+    },
+    {
+      "bytes": 709806,
+      "path": "assets/dexhand/worlds/dexhand-fan-guard-install-i00-static-v8-4514cb5c24b5.xml",
+      "sha256": "1b62a3f5de7cb076cdde11a7642e5df6476afae19ac684b4be1d96873ba2e267"
+    },
+    {
+      "bytes": 589,
+      "path": "assets/dexhand/worlds/dexhand-fan-guard-install-i00.meta.json",
+      "sha256": "b2ffeef26191fa15b598b4b6f41031c1823be00fcd5f1d98265de9a3ee748406"
+    },
+    {
+      "bytes": 496,
+      "path": "assets/dexhand/worlds/dexhand-fan-guard-install-i00.qpos.npy",
+      "sha256": "22f15f68342ed0d39aa6a9562290f5cf5b494edc33a10f2de446a1ca24275804"
+    },
+    {
+      "bytes": 480,
+      "path": "assets/dexhand/worlds/dexhand-fan-guard-install-i00.qvel.npy",
+      "sha256": "08cb98415d287fe59becfa7f04743c371bf2f13543f63b86d12337c86f2027c5"
+    },
+    {
+      "bytes": 710960,
+      "path": "assets/dexhand/worlds/dexhand-fan-guard-install-i00.xml",
+      "sha256": "4514cb5c24b5acec04120bb290adc9dadcd3a9f962dfd14ca60f0541e296900c"
+    },
+    {
+      "bytes": 379776,
+      "path": "assets/dexhand/worlds/dexhand-grinder-crank-i00-static-v8-d90f139fc767.xml",
+      "sha256": "1b3957a43a61da78a8ddcce1392892a81f22d35ad8da0ab0784c488f52008030"
+    },
+    {
+      "bytes": 588,
+      "path": "assets/dexhand/worlds/dexhand-grinder-crank-i00.meta.json",
+      "sha256": "b6927b8e41d7ccd000894ceb7a19baff1902058d6c1a5f29ac83120d1859b299"
+    },
+    {
+      "bytes": 664,
+      "path": "assets/dexhand/worlds/dexhand-grinder-crank-i00.qpos.npy",
+      "sha256": "71868fe292cd5c343e8ffbd8968c3360cca877b10d89835444373d366a417839"
+    },
+    {
+      "bytes": 656,
+      "path": "assets/dexhand/worlds/dexhand-grinder-crank-i00.qvel.npy",
+      "sha256": "08787680484ec7c73e197858391bb17888b67fa2446634a02cc01edd5dbd2253"
+    },
+    {
+      "bytes": 377581,
+      "path": "assets/dexhand/worlds/dexhand-grinder-crank-i00.xml",
+      "sha256": "d90f139fc7670e35dd020ef2bffaa6f82ff73b2773dfad52df25202651593a3e"
+    },
+    {
+      "bytes": 155160,
+      "path": "assets/dexhand/worlds/dexhand-jar-lid-open-i00-static-v8-7ea7cc51b97a.xml",
+      "sha256": "315c91a6c4b1c0e8c963b7fada93358f9d1b32df7094e3bba846d17bc3eaf541"
+    },
+    {
+      "bytes": 601,
+      "path": "assets/dexhand/worlds/dexhand-jar-lid-open-i00.meta.json",
+      "sha256": "b69b099ef7d196ac8c44b1b165a9ad7bc400db7b4db1e6d6a70033bedb7c8997"
+    },
+    {
+      "bytes": 704,
+      "path": "assets/dexhand/worlds/dexhand-jar-lid-open-i00.qpos.npy",
+      "sha256": "71812a631e14cc963dffee064b2cb7cd10dedf9146c2a891f3eb3a7be62a59d4"
+    },
+    {
+      "bytes": 688,
+      "path": "assets/dexhand/worlds/dexhand-jar-lid-open-i00.qvel.npy",
+      "sha256": "e486318eb62794be982f7698cb94ae583bc1ad8b5f6563b320695278ada9da7a"
+    },
+    {
+      "bytes": 153005,
+      "path": "assets/dexhand/worlds/dexhand-jar-lid-open-i00.xml",
+      "sha256": "7ea7cc51b97a7a9a40cc32481a7d14cb081dbad112b8d0f68d03aaa5fc562b6c"
+    },
+    {
+      "bytes": 202314,
+      "path": "assets/dexhand/worlds/dexhand-pancake-serve-i00-static-v8-44f4373a9a45.xml",
+      "sha256": "c086bbe93a6210ae38b41b11b9338d6e9ae70f6d76407157fb18b46abf5824bf"
+    },
+    {
+      "bytes": 599,
+      "path": "assets/dexhand/worlds/dexhand-pancake-serve-i00.meta.json",
+      "sha256": "edf23e2e1386f0ea70659db56f6ff77075bfcaaeffd6b8a10e42581992945ca6"
+    },
+    {
+      "bytes": 840,
+      "path": "assets/dexhand/worlds/dexhand-pancake-serve-i00.qpos.npy",
+      "sha256": "bfc69c0d143b09934b0e0c35b7a1caf758255ab46cbf910e4d7f4822d2f0d206"
+    },
+    {
+      "bytes": 808,
+      "path": "assets/dexhand/worlds/dexhand-pancake-serve-i00.qvel.npy",
+      "sha256": "fcde3e87e41364f9d2db9d265dcf87f2ac46d29ff04307543568d5ee174f1136"
+    },
+    {
+      "bytes": 197614,
+      "path": "assets/dexhand/worlds/dexhand-pancake-serve-i00.xml",
+      "sha256": "44f4373a9a45d8a206a3367f7a86523f417f22ba4dfe0960e3708da369379153"
+    },
+    {
+      "bytes": 33987,
+      "path": "assets/dexhand/worlds/dexhand-paper-half-fold-i00-static-v8-783326338e12.xml",
+      "sha256": "271426bdda21d03040a18da205b8e8b2f16ed5362af69c994a22567a1b9d3d6c"
+    },
+    {
+      "bytes": 729,
+      "path": "assets/dexhand/worlds/dexhand-paper-half-fold-i00.meta.json",
+      "sha256": "e2669974b0a6f5269725e20ec73b8ee494547450322358d0aa645fa0fd028552"
+    },
+    {
+      "bytes": 832,
+      "path": "assets/dexhand/worlds/dexhand-paper-half-fold-i00.qpos.npy",
+      "sha256": "118593b60f40333b5a910d2c07b44f1d8b1ad5f43e2a294e7e0865b4def2a5db"
+    },
+    {
+      "bytes": 832,
+      "path": "assets/dexhand/worlds/dexhand-paper-half-fold-i00.qvel.npy",
+      "sha256": "cb4fb5aaccc0d2d0f95a7552ebe4055729e0f49e93181ca81eed4224a6e24688"
+    },
+    {
+      "bytes": 33530,
+      "path": "assets/dexhand/worlds/dexhand-paper-half-fold-i00.xml",
+      "sha256": "783326338e1246e83266bc419e6ce11c8c338268b0e217955fd3ef54159f0a17"
+    },
+    {
+      "bytes": 133481,
+      "path": "assets/dexhand/worlds/dexhand-paper-staple-i00-static-v8-67e2130c503f.xml",
+      "sha256": "3e091d447b548cf81cb7dd7952da67df109f5d6599b8811b99a2217256e77946"
+    },
+    {
+      "bytes": 588,
+      "path": "assets/dexhand/worlds/dexhand-paper-staple-i00.meta.json",
+      "sha256": "a4ba66f6f24027abeb25e25de9aed7486fec814335546acaf1d289e6ed942f2e"
+    },
+    {
+      "bytes": 824,
+      "path": "assets/dexhand/worlds/dexhand-paper-staple-i00.qpos.npy",
+      "sha256": "47f24483fc13e50044a25927e82507b4a88a3246a2ab366bb0a2ff05e27e342b"
+    },
+    {
+      "bytes": 792,
+      "path": "assets/dexhand/worlds/dexhand-paper-staple-i00.qvel.npy",
+      "sha256": "7d1c154d2ccdd8dc58e64ad88d4d0ddff8ca64c7edc4d6135742dfe9e80902f3"
+    },
+    {
+      "bytes": 131303,
+      "path": "assets/dexhand/worlds/dexhand-paper-staple-i00.xml",
+      "sha256": "67e2130c503f5e74c94c3bcdc5b9aa1eb97492e6a5460aa45d236a0d97d67c9d"
+    },
+    {
+      "bytes": 140355,
+      "path": "assets/dexhand/worlds/dexhand-picture-hang-i00-static-v8-944498d8ba8f.xml",
+      "sha256": "9bd4c8318479bb84f4487af653350ed887f84655900c628feb88056e9b4a565f"
+    },
+    {
+      "bytes": 600,
+      "path": "assets/dexhand/worlds/dexhand-picture-hang-i00.meta.json",
+      "sha256": "79dda5e44aa5c20262586d09a014ee730eb601f55840a76ab62206b588998927"
+    },
+    {
+      "bytes": 664,
+      "path": "assets/dexhand/worlds/dexhand-picture-hang-i00.qpos.npy",
+      "sha256": "8d79dd052dbdf828d9573583ece34cd17da669fb2b1f7faa105294d7954ecdde"
+    },
+    {
+      "bytes": 656,
+      "path": "assets/dexhand/worlds/dexhand-picture-hang-i00.qvel.npy",
+      "sha256": "08787680484ec7c73e197858391bb17888b67fa2446634a02cc01edd5dbd2253"
+    },
+    {
+      "bytes": 138206,
+      "path": "assets/dexhand/worlds/dexhand-picture-hang-i00.xml",
+      "sha256": "944498d8ba8f124a7129a85e8f77970edcf91e6bac73d7844299dcff4d540ff9"
+    },
+    {
+      "bytes": 158173,
+      "path": "assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00-static-v8-c649acfd33ed.xml",
+      "sha256": "8f3bed36b45532449ec76311a23debb6e96ee68fffb157674cc1c88813a8fd21"
+    },
+    {
+      "bytes": 603,
+      "path": "assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00.meta.json",
+      "sha256": "e31d43aa59294cf47b75db5af9679c1a276118e01c023d40445f03ac3897d8a9"
+    },
+    {
+      "bytes": 648,
+      "path": "assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00.qpos.npy",
+      "sha256": "7ebca977c3a07770d83096b6aa198ad046e32a6b1aca064e1288afecd778c6b3"
+    },
+    {
+      "bytes": 640,
+      "path": "assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00.qvel.npy",
+      "sha256": "738b755d9ac488e6dfb0a014b95d9cf73f21ebff2e0d297395152f0bac086c14"
+    },
+    {
+      "bytes": 155993,
+      "path": "assets/dexhand/worlds/dexhand-pot-shelf-transfer-i00.xml",
+      "sha256": "c649acfd33ed868d4c0cdfbecb1901e273b1728a3604543c87f63527193a6464"
+    },
+    {
+      "bytes": 227262,
+      "path": "assets/dexhand/worlds/dexhand-ram-module-install-i00-static-v8-44fc84ef54eb.xml",
+      "sha256": "b503181b3a501e04d46e9c44d985ed481a617f45a618b66d8b2e0bccc688f1b3"
+    },
+    {
+      "bytes": 593,
+      "path": "assets/dexhand/worlds/dexhand-ram-module-install-i00.meta.json",
+      "sha256": "f353d6c94800f36279a0a4c824aeb730bee23185e4971c6d4832ab219deaa50f"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dexhand/worlds/dexhand-ram-module-install-i00.qpos.npy",
+      "sha256": "2f1034078028a6c3ac54b48ee9ad55700777c96792836b0b2d5b5cef4b82d392"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dexhand/worlds/dexhand-ram-module-install-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 227412,
+      "path": "assets/dexhand/worlds/dexhand-ram-module-install-i00.xml",
+      "sha256": "44fc84ef54ebea3a47d3f90a2a687dd1416ee805517c05a90d558211f58e9c79"
+    },
+    {
+      "bytes": 130579,
+      "path": "assets/dexhand/worlds/dexhand-remote-battery-swap-i00-static-v8-f006a9f82ab7.xml",
+      "sha256": "d29156fe53df6b35b5241f2b2ac3c194c3d11a5d2b671f1df62b8da32064a587"
+    },
+    {
+      "bytes": 609,
+      "path": "assets/dexhand/worlds/dexhand-remote-battery-swap-i00.meta.json",
+      "sha256": "ec110fb74b267a7540bd91905e3dc8ebec2a4ba65fa95372db851c8a66ccf562"
+    },
+    {
+      "bytes": 832,
+      "path": "assets/dexhand/worlds/dexhand-remote-battery-swap-i00.qpos.npy",
+      "sha256": "2e2bbf40937de8c26406bb3e41d501cf7a38f2a8644b03098a65ba10683b28a7"
+    },
+    {
+      "bytes": 800,
+      "path": "assets/dexhand/worlds/dexhand-remote-battery-swap-i00.qvel.npy",
+      "sha256": "e2149290a4b0b9bead72c0cb13d41447355ee009c2c85467af3832c7b0992783"
+    },
+    {
+      "bytes": 128443,
+      "path": "assets/dexhand/worlds/dexhand-remote-battery-swap-i00.xml",
+      "sha256": "f006a9f82ab7ffecab30932284c5c78ebe77bbbd16f8b8f49829e2c1a1d42771"
+    },
+    {
+      "bytes": 242965,
+      "path": "assets/dexhand/worlds/dexhand-stool-brace-insert-i00-static-v8-3157054fc8ba.xml",
+      "sha256": "64789626d6cd0e16bf10b5cb69fb0dbdef119cd5db26b58a94ef765748b82fe9"
+    },
+    {
+      "bytes": 606,
+      "path": "assets/dexhand/worlds/dexhand-stool-brace-insert-i00.meta.json",
+      "sha256": "1e879022a49e2fa15c7d6f9692171f8e63cfac7e085eecf61aa621219d2b5aec"
+    },
+    {
+      "bytes": 688,
+      "path": "assets/dexhand/worlds/dexhand-stool-brace-insert-i00.qpos.npy",
+      "sha256": "6ab9e4d1dd2a1dfa44e731b29dc3f9bcc55eb7a7667e77584aa4ba2465f0b87f"
+    },
+    {
+      "bytes": 640,
+      "path": "assets/dexhand/worlds/dexhand-stool-brace-insert-i00.qvel.npy",
+      "sha256": "738b755d9ac488e6dfb0a014b95d9cf73f21ebff2e0d297395152f0bac086c14"
+    },
+    {
+      "bytes": 243007,
+      "path": "assets/dexhand/worlds/dexhand-stool-brace-insert-i00.xml",
+      "sha256": "3157054fc8ba9be826f9464eb0a32bf0af2afe5bfeaae7b1e4f6bab36583a499"
+    },
+    {
+      "bytes": 164670,
+      "path": "assets/dexhand/worlds/dexhand-sweep-dustpan-i00-static-v8-00e3a10ba579.xml",
+      "sha256": "fca3d20e61e9972ac85ea7b9b6e1b776444a36355ea5eb8c6c34bcf540320738"
+    },
+    {
+      "bytes": 584,
+      "path": "assets/dexhand/worlds/dexhand-sweep-dustpan-i00.meta.json",
+      "sha256": "bb2bf65eca8b01d6a5e4d8e869c4ffed56d6ab1f870c70dfee3b8f0180c0c7af"
+    },
+    {
+      "bytes": 1472,
+      "path": "assets/dexhand/worlds/dexhand-sweep-dustpan-i00.qpos.npy",
+      "sha256": "4a70e24dfefd3d784fae4a850489e70faac0b6087ab03bdcd9404bf064c4556f"
+    },
+    {
+      "bytes": 1408,
+      "path": "assets/dexhand/worlds/dexhand-sweep-dustpan-i00.qvel.npy",
+      "sha256": "d348a2719e64d1a2cbb42206a7f9ff1ce1beaf72635cef3ba32dd6d2548a493a"
+    },
+    {
+      "bytes": 162713,
+      "path": "assets/dexhand/worlds/dexhand-sweep-dustpan-i00.xml",
+      "sha256": "00e3a10ba579b71ab6f634fba0bbee53dacb7c6f1500d24bc58a8b219dbcbf66"
+    },
+    {
+      "bytes": 498813,
+      "path": "assets/dexhand/worlds/dexhand-tray-glass-carry-i00-static-v8-a25052ab5f6a.xml",
+      "sha256": "d6b111dd7592ed71f929cab33d116d554de168baa4078f14822e23272c81ae51"
+    },
+    {
+      "bytes": 640,
+      "path": "assets/dexhand/worlds/dexhand-tray-glass-carry-i00.meta.json",
+      "sha256": "209545e146d46785f2e5f31d3c6f2e2765277d430b5772c22d17b9efab64ec63"
+    },
+    {
+      "bytes": 744,
+      "path": "assets/dexhand/worlds/dexhand-tray-glass-carry-i00.qpos.npy",
+      "sha256": "bf62e72203ccb0065eaa20f77c13742543d2733fc7a31a0a40c2b3642477dfea"
+    },
+    {
+      "bytes": 720,
+      "path": "assets/dexhand/worlds/dexhand-tray-glass-carry-i00.qvel.npy",
+      "sha256": "32e1dac364d5729114a074af6dcf93489f392c33812869ec243f529f8d2614f3"
+    },
+    {
+      "bytes": 498772,
+      "path": "assets/dexhand/worlds/dexhand-tray-glass-carry-i00.xml",
+      "sha256": "a25052ab5f6a832717a6e841b78a87471e133f5ea3b5ff85acf706646d60674d"
+    },
+    {
+      "bytes": 157345,
+      "path": "assets/dexhand/worlds/dexhand-usb-plug-insert-i00-static-v8-71311231932a.xml",
+      "sha256": "911a0d739be613fe621464aa9c1908f0ecc8bd40f3dd2ed4caf8d3636970c7c9"
+    },
+    {
+      "bytes": 600,
+      "path": "assets/dexhand/worlds/dexhand-usb-plug-insert-i00.meta.json",
+      "sha256": "b1bbdab6c9e33b29f53403dbee8bda160c9b0f8fda332ef87d49793589b23f78"
+    },
+    {
+      "bytes": 1344,
+      "path": "assets/dexhand/worlds/dexhand-usb-plug-insert-i00.qpos.npy",
+      "sha256": "c68ef3d154d56d93e1e219215b8f70df2081bdfb0400bcabde35e54ce9c008a7"
+    },
+    {
+      "bytes": 1168,
+      "path": "assets/dexhand/worlds/dexhand-usb-plug-insert-i00.qvel.npy",
+      "sha256": "b073642cd596727ab34cf7534d59dece9215d79f4c2019ff732b5cc8e4462603"
+    },
+    {
+      "bytes": 155322,
+      "path": "assets/dexhand/worlds/dexhand-usb-plug-insert-i00.xml",
+      "sha256": "71311231932a35fbc72c30427d49a88957a082534b52aef0776456b9fa5a4e5c"
+    },
+    {
+      "bytes": 150664,
+      "path": "assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00-static-v8-ee7c33ad8fa7.xml",
+      "sha256": "b74dac60c9ff69a988e2bf4efc5acc0e7293c94490fe8e6bdc9e541f9afb7e55"
+    },
+    {
+      "bytes": 610,
+      "path": "assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.meta.json",
+      "sha256": "985c534255c04175ff8e4cf091bd7617c119ef701da4d458b6726d0b83055032"
+    },
+    {
+      "bytes": 696,
+      "path": "assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.qpos.npy",
+      "sha256": "9c4b0c91acf5879fa1cdffd8ba1c55bf41d980c29410a2e491503d4c1ba8be3d"
+    },
+    {
+      "bytes": 680,
+      "path": "assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.qvel.npy",
+      "sha256": "3f202c58a316f6ca459462d900d616d05b12a14dc1d2d7c39eb48d57f1ead1e4"
+    },
+    {
+      "bytes": 149828,
+      "path": "assets/dexhand/worlds/dexhand-vacuum-bin-reseat-i00.xml",
+      "sha256": "ee7c33ad8fa71570c403ab5590cc6dbbf662eb6a332ecfbe9e6cd580ed36a8e2"
+    },
+    {
+      "bytes": 21030,
+      "path": "assets/dexhand/wuji_v2_2/CHANGELOG.md",
+      "sha256": "ee8661dd8049a00b2152e75c8412decd3347cf835e0dcd02970e7a69896a2476"
+    },
+    {
+      "bytes": 1072,
+      "path": "assets/dexhand/wuji_v2_2/LICENSE",
+      "sha256": "38b27e3155e0c1c8d6f3e909e7a00359a302085dfd9ae963b52a91cbbe25afa3"
+    },
+    {
+      "bytes": 9651,
+      "path": "assets/dexhand/wuji_v2_2/manifest.json",
+      "sha256": "9a7cefbb7c4ddd2779d12a49974f62d5c58e78d11fb0836cdcf330652e9a104e"
+    },
+    {
+      "bytes": 265884,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_index_finger_distal.STL",
+      "sha256": "47630a76817e938ec60141a1f100cf022394d9d2db7d96bb3ca6c258356e6574"
+    },
+    {
+      "bytes": 99784,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_index_finger_middle.STL",
+      "sha256": "5af2f99b93fb63669ce398a0bb8bded708e167dfbe95c4e1e9e484fc560f2560"
+    },
+    {
+      "bytes": 57484,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_index_finger_proximal.STL",
+      "sha256": "89e49d06793eedd081e59fadded28badd027a6f99b7bfe6554ebc2e7ed01e142"
+    },
+    {
+      "bytes": 51384,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_index_finger_proximal_abd.STL",
+      "sha256": "78f4806eec50b94779e2e987de7e6bab5ad7ea3d6e8a964a883993f7728a37ea"
+    },
+    {
+      "bytes": 184084,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_index_finger_tip_sensor_frame.STL",
+      "sha256": "4961c77d85083321feae6fdd4134084c7ac40b438cb416f74b29a77b20f14a71"
+    },
+    {
+      "bytes": 265884,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_middle_finger_distal.STL",
+      "sha256": "47630a76817e938ec60141a1f100cf022394d9d2db7d96bb3ca6c258356e6574"
+    },
+    {
+      "bytes": 99784,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_middle_finger_middle.STL",
+      "sha256": "b3bb4726751b29238baa84d5dfd4120c0567a3589674b4bf873ddb47bc520a4b"
+    },
+    {
+      "bytes": 57484,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_middle_finger_proximal.STL",
+      "sha256": "8eea0513ad131808b5d214199aa92aca987eb63285abcb819864f71697072f88"
+    },
+    {
+      "bytes": 51384,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_middle_finger_proximal_abd.STL",
+      "sha256": "78f372e549967c39eb564b34ed6d04cd54217d16d9ca05b1563ee8cb6ef6e240"
+    },
+    {
+      "bytes": 184084,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_middle_finger_tip_sensor_frame.STL",
+      "sha256": "4961c77d85083321feae6fdd4134084c7ac40b438cb416f74b29a77b20f14a71"
+    },
+    {
+      "bytes": 665784,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_mount.STL",
+      "sha256": "db56d3547765b5a679698bbe2c0444ced492449e6ed9f5720fe78da33e94465a"
+    },
+    {
+      "bytes": 265884,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_pinky_distal.STL",
+      "sha256": "19f4f22a89dcd60f7655ac9cd7c43d4f0ec696065ca9bcf36573de0106ab9675"
+    },
+    {
+      "bytes": 105284,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_pinky_middle.STL",
+      "sha256": "63061786518fd016e4a1430866811423ca1bf1bd7f1c25c0b1afdbbd127a1882"
+    },
+    {
+      "bytes": 54984,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_pinky_proximal.STL",
+      "sha256": "41939a3da70824bc50821eb2f20734a2f32228ddd85c646f6676a1bc66ad1813"
+    },
+    {
+      "bytes": 53784,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_pinky_proximal_abd.STL",
+      "sha256": "25fc27d8ec8dfd75b3bbc43d154de3cd16c16d3f232684099a11e604232a5224"
+    },
+    {
+      "bytes": 184084,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_pinky_tip_sensor_frame.STL",
+      "sha256": "b85eff25ea1c9df6cf8f10e2eaecea7bda2836435fe99df37d1f96823e4a3da7"
+    },
+    {
+      "bytes": 265884,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_ring_finger_distal.STL",
+      "sha256": "b149433ff04d032efb86b9ab600ba55a45717b7629aa392a70ec346841e52d7d"
+    },
+    {
+      "bytes": 99784,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_ring_finger_middle.STL",
+      "sha256": "65969a58aba7af89f847e2c431de67066a4d7728e53ac71ef74c97c04ebd228d"
+    },
+    {
+      "bytes": 57484,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_ring_finger_proximal.STL",
+      "sha256": "b8962bc4ac95acb90b75ce883274a19c8884ee74b924d09fd961d0ce8847cae9"
+    },
+    {
+      "bytes": 51384,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_ring_finger_proximal_abd.STL",
+      "sha256": "9b7aab081a9d1cc29f24891417d6ab03ee36f4a716a632528ec777963553fff9"
+    },
+    {
+      "bytes": 184084,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_ring_finger_tip_sensor_frame.STL",
+      "sha256": "cf69841d299dc170d3303aec327929a859f7bc2a91514165f13a2eb5fe43ca85"
+    },
+    {
+      "bytes": 386984,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_thumb_distal.STL",
+      "sha256": "0d89c323bf1608b2ee42b003286e4707cdfe267b7ff65db437b336ade758749c"
+    },
+    {
+      "bytes": 31284,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_thumb_middle.STL",
+      "sha256": "3a84286a4de13ad95771fcc43a277ece2a0c5bcf2476ea04f2292f8a022c70d0"
+    },
+    {
+      "bytes": 93484,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_thumb_proximal.STL",
+      "sha256": "5144d8ab958dcacbd70b12d413624ab5c74faab5fb3406502c1aa45f931802d0"
+    },
+    {
+      "bytes": 48984,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_thumb_proximal_abd.STL",
+      "sha256": "539f4df7100751ecf3463138023fb78535fc1114e73dccba2c1f3262e7ce13e7"
+    },
+    {
+      "bytes": 200084,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_thumb_tip_sensor_frame.STL",
+      "sha256": "e0b34bb387e3217b3f2dedf37c0980fb92693e0de617be613fb3e9dcb692a1db"
+    },
+    {
+      "bytes": 396984,
+      "path": "assets/dexhand/wuji_v2_2/meshes/left/l_wrist.STL",
+      "sha256": "cc3944120241f19effa9a95a7edb9b2cfd00f2796305d78c05b563962d6f5361"
+    },
+    {
+      "bytes": 266684,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_index_finger_distal.STL",
+      "sha256": "7b11dd372a4a155e2bf1305c7d3cf0bacfbfd526f6659c467ccf35efd7553b7d"
+    },
+    {
+      "bytes": 100384,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_index_finger_middle.STL",
+      "sha256": "9ba4bd6449d5c60255c1bbe1cdf3ec1bd7f9f0413f45f9ee20ca1e97165b5a93"
+    },
+    {
+      "bytes": 57584,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_index_finger_proximal.STL",
+      "sha256": "d07ffb4a0f107d53837b068ee3aafd30b58a2775271beabc26911ac8d4288ef3"
+    },
+    {
+      "bytes": 51284,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_index_finger_proximal_abd.STL",
+      "sha256": "373722f52678f818a311d7c5a4ec6ac711038cfbf36536c082325f9315853cb5"
+    },
+    {
+      "bytes": 184584,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_index_finger_tip_sensor_frame.STL",
+      "sha256": "d5a13c52478576aa461d9739957bcf4612b359be58e449bb199a9ad01cb75cb6"
+    },
+    {
+      "bytes": 266684,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_middle_finger_distal.STL",
+      "sha256": "7b11dd372a4a155e2bf1305c7d3cf0bacfbfd526f6659c467ccf35efd7553b7d"
+    },
+    {
+      "bytes": 100384,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_middle_finger_middle.STL",
+      "sha256": "5f88e7c641888fdc7fbae7c3b613b691b8ae4fc35af473b2daf40bead9198178"
+    },
+    {
+      "bytes": 57584,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_middle_finger_proximal.STL",
+      "sha256": "039bee058e2e24fa083c77c7512d30782aecced1654897c6b9fd7b3b68866f6c"
+    },
+    {
+      "bytes": 51284,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_middle_finger_proximal_abd.STL",
+      "sha256": "91e3f149f9cabc198b903881661db428fa17860af7f79b5f0a4e8ff555616d6e"
+    },
+    {
+      "bytes": 184584,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_middle_finger_tip_sensor_frame.STL",
+      "sha256": "d5a13c52478576aa461d9739957bcf4612b359be58e449bb199a9ad01cb75cb6"
+    },
+    {
+      "bytes": 664984,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_mount.STL",
+      "sha256": "302c1a168417f2c84abc30a148ff6ce364ce6621340f15190c8f53cfe50d6268"
+    },
+    {
+      "bytes": 266684,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_pinky_distal.STL",
+      "sha256": "6832e7482d550cec79298ac1c1a304fcfc64ce0e3c925948d04e62a6242b9dae"
+    },
+    {
+      "bytes": 105684,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_pinky_middle.STL",
+      "sha256": "609cc6cef5df1bd4a92ec8a889c670643a45f8fc559d124622b96ebc77f76122"
+    },
+    {
+      "bytes": 55184,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_pinky_proximal.STL",
+      "sha256": "c88defaf8c670dc4a12a489e653ee4732a79a32780046dbe3fe6d98d1a686680"
+    },
+    {
+      "bytes": 53484,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_pinky_proximal_abd.STL",
+      "sha256": "0d9493bc1a62162c89a1be7673d8d91ebc9f20383847d66e46ac35a3645f9701"
+    },
+    {
+      "bytes": 184584,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_pinky_tip_sensor_frame.STL",
+      "sha256": "22f19f242d73f10231f420ce91ef5ba4dd6d53d2b9c7a15e68b5da0ba1f7a359"
+    },
+    {
+      "bytes": 266684,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_ring_finger_distal.STL",
+      "sha256": "7b11dd372a4a155e2bf1305c7d3cf0bacfbfd526f6659c467ccf35efd7553b7d"
+    },
+    {
+      "bytes": 100384,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_ring_finger_middle.STL",
+      "sha256": "6fbcf92b159a2d9e3b097f459ac5df73577cda5ca2b62020284de287f49323e4"
+    },
+    {
+      "bytes": 57584,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_ring_finger_proximal.STL",
+      "sha256": "da1870bfe85621550c6081c944b91e4dafc7721a73f46be6a77f0c15dd0b214a"
+    },
+    {
+      "bytes": 51284,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_ring_finger_proximal_abd.STL",
+      "sha256": "df3787ff168f4c0fa21c77296fe34418240e8c8d357c1ede99c96cf2f89d32f0"
+    },
+    {
+      "bytes": 184584,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_ring_finger_tip_sensor_frame.STL",
+      "sha256": "d5a13c52478576aa461d9739957bcf4612b359be58e449bb199a9ad01cb75cb6"
+    },
+    {
+      "bytes": 388384,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_thumb_distal.STL",
+      "sha256": "273878b0f78e35ffd5e3ad416cb4c79368c6fc43a886ec047760c5f21a55b04d"
+    },
+    {
+      "bytes": 31284,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_thumb_middle.STL",
+      "sha256": "a04ebd10f24534121672721011c95d26a0c8f734ee65481c49b962fd0b573ea7"
+    },
+    {
+      "bytes": 93284,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_thumb_proximal.STL",
+      "sha256": "e3e9e7c1266c6d3e38287b074e38162bf508626de14d54e995e40e1d56d7247e"
+    },
+    {
+      "bytes": 48684,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_thumb_proximal_abd.STL",
+      "sha256": "2aaafd9ba420bf2b40d2e262f8328ba4937e647021a0ea188aa3620bde0d135a"
+    },
+    {
+      "bytes": 197884,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_thumb_tip_sensor_frame.STL",
+      "sha256": "4bb06fa7ee605b72a21f62debe43fe711e57da3fcc45c89ab2644ee476b0a4af"
+    },
+    {
+      "bytes": 399684,
+      "path": "assets/dexhand/wuji_v2_2/meshes/right/r_wrist.STL",
+      "sha256": "ece3f36af8ed61079d0061dd9d9b11e5eae76ce9640287d0975c1522f8731fc6"
+    },
+    {
+      "bytes": 26024,
+      "path": "assets/dexhand/wuji_v2_2/mjcf/left.xml",
+      "sha256": "9276aa40127671318ffd8b381cfb21f98d0758c960734bfd3067ac8f486cb4d8"
+    },
+    {
+      "bytes": 26095,
+      "path": "assets/dexhand/wuji_v2_2/mjcf/right.xml",
+      "sha256": "c11ab34b0fd0c1d520d108ffdefe45bfc05711bb2e97946a6bda96888cf02847"
+    }
+  ],
+  "packed_files": 363,
+  "schema": 1,
+  "tar": "efe_dexhand.tar.gz",
+  "tar_bytes": 42099409,
+  "tar_sha256": "7613eb30e70420218f001e11200dcee62ae933e8f602f4952aaa75c0ab42c84e",
+  "total_bytes": 91910816,
+  "unit": "dexhand"
+}

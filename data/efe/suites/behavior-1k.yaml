@@ -19,6 +19,6 @@ efe:
   core: 71
 project:
   tier: T3
-  status: planned
+  status: excluded
   target: 待定（需先落地 T3 资产管线）
-  note: 1000 日常活动采 100；32GB 数据集+许可门，core 占比最高(71) 之一，长期价值大
+  note: 1000 日常活动采 100；32GB 数据集+许可门，core 占比最高(71) 之一，长期价值大。永久排除（2026-12-03 用户决策：不拉取 OmniGibson/BEHAVIOR-1K 32GB 数据集）

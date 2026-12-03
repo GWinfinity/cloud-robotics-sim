@@ -1,3 +1,5 @@
+# 编译知识库（生成物）：--resolve 从判据表+上游模型生成；人工修正会被下次 --resolve 覆盖，
+# 持久标注请改 .predicates.yaml。
 suite: embodiedswe
 robot: franka_panda
 scene: efe_world
@@ -23,25 +25,39 @@ pending_tasks:
 pending_reasons:
   embodiedswe-assembly-ikea-table-bimanual-franka-osc-i00: 双臂 Franka 台架未落地（P1 后续 track）
   embodiedswe-assembly-so101-bimanual-franka-osc-i00: 双臂 Franka 台架未落地（P1 后续 track）
-  embodiedswe-locomanip-box-to-bin-g1-loco-pink-ik-i00: G1 行走策略未移植（loco_policy RL track，风险最高）
-  embodiedswe-locomanip-fruit-delivery-g1-loco-pink-ik-i00: G1 行走策略未移植（loco_policy RL track，风险最高）
-  embodiedswe-locomanip-wheel-carry-g1-loco-pink-ik-i00: G1 行走策略未移植（loco_policy RL track，风险最高）
-  embodiedswe-packing-clear-organic-objects-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink QP track）
-  embodiedswe-packing-egg-carton-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink QP track）
-  embodiedswe-puzzle-classify-objects-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink QP track）
-  embodiedswe-puzzle-push-shapes-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink QP track）
-  embodiedswe-puzzle-stack-blocks-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink QP track）
+  embodiedswe-locomanip-box-to-bin-g1-loco-pink-ik-i00: G1 行走策略未移植（loco_policy RL
+    track，风险最高）
+  embodiedswe-locomanip-fruit-delivery-g1-loco-pink-ik-i00: G1 行走策略未移植（loco_policy
+    RL track，风险最高）
+  embodiedswe-locomanip-wheel-carry-g1-loco-pink-ik-i00: G1 行走策略未移植（loco_policy RL
+    track，风险最高）
+  embodiedswe-packing-clear-organic-objects-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink
+    QP track）
+  embodiedswe-packing-egg-carton-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink
+    QP track）
+  embodiedswe-puzzle-classify-objects-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink
+    QP track）
+  embodiedswe-puzzle-push-shapes-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink
+    QP track）
+  embodiedswe-puzzle-stack-blocks-g1-pink-ik-i00: G1 pink-ik 控制器未移植（pinocchio/pink
+    QP track）
   embodiedswe-puzzle-syringe-bimanual-franka-osc-i00: 双臂 Franka 台架未落地（P1 后续 track）
 tasks:
   embodiedswe-assembly-allen-bolt-franka-osc-i00:
     family: assembly.allen_bolt.franka.osc
-    goal: 'Success: the bolt is screwed all the way down and seated in its hole, standing upright in it.'
+    goal: 'Success: the bolt is screwed all the way down and seated in its hole, standing
+      upright in it.'
     text: Use the allen key to screw the bolt in the steel platform all the way down.
     title: Drive an allen bolt home with an L-key (Franka, operational-space control)
-    robot: franka_panda
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.004166666666666667
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -182,16 +198,31 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - 0.0
+      - 0.0
+      - 0.0
+      base_orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
   embodiedswe-assembly-bulb-franka-osc-i00:
     family: assembly.bulb.franka.osc
-    goal: 'Success: the bulb is screwed all the way into the socket and seated (it then glows fully bright), standing upright
-      in it.'
+    goal: 'Success: the bulb is screwed all the way into the socket and seated (it
+      then glows fully bright), standing upright in it.'
     text: Pick up the light bulb and screw it into the lamp socket.
     title: Screw a light bulb into its socket (Franka, operational-space control)
-    robot: franka_panda
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.004166666666666667
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -319,15 +350,31 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - 0.0
+      - 0.0
+      - 0.0
+      base_orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
   embodiedswe-assembly-nut-thread-franka-osc-i00:
     family: assembly.nut_thread.franka.osc
-    goal: 'Success: the nut is screwed down the bolt and seated near its base, level, with the same face up as at the start.'
+    goal: 'Success: the nut is screwed down the bolt and seated near its base, level,
+      with the same face up as at the start.'
     text: Pick up the nut and screw it all the way down onto the bolt.
     title: Thread a nut onto a bolt (Franka, operational-space control)
-    robot: franka_panda
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.0020833333333333333
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -455,16 +502,32 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - 0.0
+      - 0.0
+      - 0.0
+      base_orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
   embodiedswe-assembly-pc-gpu-franka-osc-i00:
     family: assembly.pc_gpu.franka.osc
-    goal: 'Success: the card is pressed fully into the x16 slot, straight and square in it, facing the way it stands in its
-      holder.'
-    text: 'Install the graphics card in the PC: press it fully into the motherboard''s PCIe x16 slot.'
+    goal: 'Success: the card is pressed fully into the x16 slot, straight and square
+      in it, facing the way it stands in its holder.'
+    text: 'Install the graphics card in the PC: press it fully into the motherboard''s
+      PCIe x16 slot.'
     title: Install a graphics card in a PC case (Franka, operational-space control)
-    robot: franka_panda
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.004166666666666667
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -586,19 +649,36 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - 0.6399999856948853
+      - -0.3400000035762787
+      - 0.0
+      base_orientation:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
   embodiedswe-assembly-pc-gpu-ram-franka-osc-i00:
     family: assembly.pc_gpu_ram.franka.osc
-    goal: 'Success: the card and both sticks are pressed fully into their slots, each straight and square: the card in the
-      x16 slot, a quarter turn clockwise (seen from above) from the way it stands in its holder; the stick from the farther
-      holder in the outermost memory slot and the other in the second slot from the CPU socket, each facing the way it stands
-      in its holder (not reversed).'
-    text: Install the graphics card and the two RAM sticks in the PC. The card goes in the PCIe x16 slot, the stick from the
-      holder farther from the robot in the outermost memory slot, and the other stick in the second slot from the CPU socket.
+    goal: 'Success: the card and both sticks are pressed fully into their slots, each
+      straight and square: the card in the x16 slot, a quarter turn clockwise (seen
+      from above) from the way it stands in its holder; the stick from the farther
+      holder in the outermost memory slot and the other in the second slot from the
+      CPU socket, each facing the way it stands in its holder (not reversed).'
+    text: Install the graphics card and the two RAM sticks in the PC. The card goes
+      in the PCIe x16 slot, the stick from the holder farther from the robot in the
+      outermost memory slot, and the other stick in the second slot from the CPU socket.
     title: Install a graphics card and two RAM sticks (Franka, operational-space control)
-    robot: franka_panda
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.004166666666666667
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -758,15 +838,33 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - 0.7200000286102295
+      - -0.30000001192092896
+      - 0.0
+      base_orientation:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
   embodiedswe-assembly-pc-motherboard-franka-osc-i00:
     family: assembly.pc_motherboard.franka.osc
-    goal: 'Success: all seven bolts in the motherboard''s holes are screwed down and seated, standing upright.'
-    text: Use the allen key to screw the seven bolts already started in the motherboard's holes all the way down.
-    title: Drive the seven motherboard bolts with an allen key (Franka, operational-space control)
-    robot: franka_panda
+    goal: 'Success: all seven bolts in the motherboard''s holes are screwed down and
+      seated, standing upright.'
+    text: Use the allen key to screw the seven bolts already started in the motherboard's
+      holes all the way down.
+    title: Drive the seven motherboard bolts with an allen key (Franka, operational-space
+      control)
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.004166666666666667
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -1021,18 +1119,35 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - 0.07000000029802322
+      - 0.0
+      - 0.0
+      base_orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
   embodiedswe-assembly-pc-ram-franka-osc-i00:
     family: assembly.pc_ram.franka.osc
-    goal: 'Success: both sticks are pressed fully into their slots, straight and square: the stick from the farther holder
-      in the outermost slot (farthest from the CPU socket), the other in the second slot from the socket, each facing the
-      way it stands in its holder (not reversed).'
-    text: 'Install the two RAM sticks in the PC: the stick from the holder farther from the robot in the outermost memory
-      slot, the other in the second slot from the CPU socket.'
+    goal: 'Success: both sticks are pressed fully into their slots, straight and square:
+      the stick from the farther holder in the outermost slot (farthest from the CPU
+      socket), the other in the second slot from the socket, each facing the way it
+      stands in its holder (not reversed).'
+    text: 'Install the two RAM sticks in the PC: the stick from the holder farther
+      from the robot in the outermost memory slot, the other in the second slot from
+      the CPU socket.'
     title: Install two RAM sticks (Franka, operational-space control)
-    robot: franka_panda
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.004166666666666667
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -1173,15 +1288,32 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - 0.7200000286102295
+      - -0.3400000035762787
+      - 0.0
+      base_orientation:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
   embodiedswe-cutting-dice-franka-osc-i00:
     family: cutting.dice.franka.osc
-    goal: 'Success: the tomato is cut into all nine pieces and every piece lies on the chopping board.'
-    text: Pick up the knife and dice the tomato along its scored lines, keeping every piece on the chopping board.
+    goal: 'Success: the tomato is cut into all nine pieces and every piece lies on
+      the chopping board.'
+    text: Pick up the knife and dice the tomato along its scored lines, keeping every
+      piece on the chopping board.
     title: Dice the food with a chef knife (Franka, operational-space control)
-    robot: franka_panda
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.004166666666666667
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -1474,15 +1606,32 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - 0.0
+      - -0.5799999833106995
+      - 0.8579999804496765
+      base_orientation:
+      - 0.7071067690849304
+      - 0.0
+      - 0.0
+      - 0.7071067690849304
   embodiedswe-cutting-slice-franka-osc-i00:
     family: cutting.slice.franka.osc
-    goal: 'Success: the carrot is cut into all eight pieces and every piece lies on the chopping board.'
-    text: Pick up the knife and cut the carrot into slices along its scored lines, keeping every piece on the chopping board.
+    goal: 'Success: the carrot is cut into all eight pieces and every piece lies on
+      the chopping board.'
+    text: Pick up the knife and cut the carrot into slices along its scored lines,
+      keeping every piece on the chopping board.
     title: Slice the food with a chef knife (Franka, operational-space control)
-    robot: franka_panda
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.004166666666666667
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -1756,16 +1905,32 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - 0.0
+      - -0.5799999833106995
+      - 0.8579999804496765
+      base_orientation:
+      - 0.7071067690849304
+      - 0.0
+      - 0.0
+      - 0.7071067690849304
   embodiedswe-packing-pen-holder-franka-osc-i00:
     family: packing.pen_holder.franka.osc
-    goal: 'Success: every pencil stands in the holder tip up, its button end well down in the cup, and the holder stands upright
-      on the table, everything at rest.'
-    text: Put every pencil in the pen holder, writing tip up, and leave the holder standing upright on the table.
+    goal: 'Success: every pencil stands in the holder tip up, its button end well
+      down in the cup, and the holder stands upright on the table, everything at rest.'
+    text: Put every pencil in the pen holder, writing tip up, and leave the holder
+      standing upright on the table.
     title: Fill the pen holder with pencils, tips up (Franka, operational-space control)
-    robot: franka_panda
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.008333333333333333
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -1944,17 +2109,33 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - 0.0
+      - -0.30000001192092896
+      - 0.550000011920929
+      base_orientation:
+      - 0.7071068286895752
+      - 0.0
+      - 0.0
+      - 0.7071068286895752
   embodiedswe-packing-tool-packing-franka-osc-i00:
     family: packing.tool_packing.franka.osc
-    goal: 'Success: the stapler is in the top drawer, the scissors in the second and the utility knife in the third, and all
-      four drawers are shut, everything at rest.'
-    text: Put the stapler in the top drawer of the chest, the scissors in the second drawer and the utility knife in the third,
-      then close all four drawers.
+    goal: 'Success: the stapler is in the top drawer, the scissors in the second and
+      the utility knife in the third, and all four drawers are shut, everything at
+      rest.'
+    text: Put the stapler in the top drawer of the chest, the scissors in the second
+      drawer and the utility knife in the third, then close all four drawers.
     title: Pack three tools into their drawers (Franka, operational-space control)
-    robot: franka_panda
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.008333333333333333
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -2128,17 +2309,33 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - -0.4300000071525574
+      - 0.0
+      - 0.550000011920929
+      base_orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
   embodiedswe-puzzle-coffee-franka-osc-i00:
     family: puzzle.coffee.franka.osc
-    goal: 'Success: a brew ran to completion (the pod-bay cover closed, capsule in the bay, mug under the spout, left undisturbed
-      until it finished), and the filled mug now stands upright on the serving tray, at rest.'
-    text: Make a cup of coffee with the machine, using the capsule and the green mug, then stand the filled mug upright on
-      the serving tray.
+    goal: 'Success: a brew ran to completion (the pod-bay cover closed, capsule in
+      the bay, mug under the spout, left undisturbed until it finished), and the filled
+      mug now stands upright on the serving tray, at rest.'
+    text: Make a cup of coffee with the machine, using the capsule and the green mug,
+      then stand the filled mug upright on the serving tray.
     title: Make and serve a capsule coffee (Franka, operational-space control)
-    robot: franka_panda
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.008333333333333333
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -2583,16 +2780,34 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - 0.0
+      - -0.550000011920929
+      - 0.550000011920929
+      base_orientation:
+      - 0.7071068286895752
+      - 0.0
+      - 0.0
+      - 0.7071068286895752
   embodiedswe-puzzle-spatula-franka-osc-i00:
     family: puzzle.spatula.franka.osc
-    goal: 'Success: the bread was flipped in the pan at some point (browned side up), then carried onto the plate on the spatula
-      and set down from it, and it now lies flat on the plate (either side up), at rest.'
-    text: Flip the bread in the pan with the spatula, then lift it out on the spatula and set it down flat on the plate.
-    title: Flip a slice of bread in the pan with a spatula, then serve it onto the plate (Franka, operational-space control)
-    robot: franka_panda
+    goal: 'Success: the bread was flipped in the pan at some point (browned side up),
+      then carried onto the plate on the spatula and set down from it, and it now
+      lies flat on the plate (either side up), at rest.'
+    text: Flip the bread in the pan with the spatula, then lift it out on the spatula
+      and set it down flat on the plate.
+    title: Flip a slice of bread in the pan with a spatula, then serve it onto the
+      plate (Franka, operational-space control)
+    robot: franka_panda_osc
     scene: efe_world
     task_type: efe_embodiedswe
     max_episode_steps: 20000
+    simulation_overrides:
+      dt: 0.008333333333333333
+      substeps: 1
+    success:
+      type: embodiedswe_verdict
     embodiedswe:
       control:
         mode: franka.osc
@@ -2790,3 +3005,13 @@ tasks:
     efe:
       fidelity: frozen_state
       notes: start_state 冻结实例逐字；世界 USD→MJCF 恢复（P1）
+    robot_kwargs:
+      base_position:
+      - -0.6000000238418579
+      - 0.05000000074505806
+      - 0.0
+      base_orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0

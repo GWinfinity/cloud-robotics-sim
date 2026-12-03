@@ -19,6 +19,6 @@ efe:
   core: 2
 project:
   tier: T3
-  status: planned
-  target: 待定（需先落地 T3 资产管线）
-  note: YAM 双臂；与 ABC Sim/安全考试共用 i2rt-yam 资产
+  status: partial
+  target: src/cloud_robotics_sim/runtime registry 新 task 族（efe_yamlab）
+  note: YAM 双臂；与 ABC Sim/安全考试共用 i2rt-yam 资产。Phase 2（2026-11-25）判据桥接落地+两处世界缺陷修复：判据=runtime/yamlab_judge/ 按上游 manager update_stage_success（ARISE-Initiative/yamlab @ ec0455d）标量转写两族分阶段状态机（put_pot_on_cooktop=pick（双手抓+抬 5cm×8 步）→place（XY/Z/直立/释放×30 步）；hang_mug_on_tree=pick（左抓+抬×8）→handover（右抓左放×30）→hang（树位/高度/释放/Z 稳定锚×30），后段仅在前段锁存后计数）；grasp=上游 Gripper.is_grasping 语义（该臂双指各自净接触力范数≥0.1N，力读后缀 get_self_contacts）；resolver 嵌 yamlab.judge 块；EfeYamlabTask reset 建判官、step 发布 yamlab_verdict_pass。修复（引擎实测暴露）：①工作台 USD 无桌面网格——导出器补静态桌盒（顶面 0.7517）；②tools/yamlab_arm.py 网格局部化公式把 USD 行约定矩阵当列约定转置——改 p@M_mesh@inv(M_owner)（与 USD 原生 Transform 逐点一致），11 离线单测+引擎桥接（垫键点传送杯子→左抓注册、抬离→释放）。10/10 已编译并过 nop 门+引擎冒烟。已知缺口：世界暂无执行器（策略动作通路），为下一阶段事项

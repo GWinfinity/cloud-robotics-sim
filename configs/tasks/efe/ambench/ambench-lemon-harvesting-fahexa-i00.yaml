@@ -1,0 +1,90 @@
+# EFE 迁移编译物（ambench）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: lemon_harvesting | goal: LemonHarvesting
+# fidelity: spec | notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：墙固定；果位 y ±0.5、z 1.1–1.5、间距 ≥0.15）；机器人=FA-Hexa URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+version: 1
+
+task:
+  name: ambench-lemon-harvesting-fahexa-i00
+  type: efe_ambench
+  robot: fahexa
+  scene: efe_world
+  max_episode_steps: 3599
+  world:
+    mjcf_path: assets/ambench/worlds/ambench-lemon-harvesting-fahexa-i00.xml
+    qpos_path: assets/ambench/worlds/ambench-lemon-harvesting-fahexa-i00.qpos.npy
+    meta_path: assets/ambench/worlds/ambench-lemon-harvesting-fahexa-i00.meta.json
+  ambench:
+    task: lemon_harvesting
+    control_hz: 120
+    action_dim: 8
+    qpos_names: []
+    joints: {}
+    objects:
+      lemon:
+        pos:
+        - 1.91
+        - 0.4709973931312561
+        - 1.1398624181747437
+      tote:
+        pos:
+        - 1.5199999809265137
+        - 0.5
+        - 0.66
+        box_min:
+        - 1.3199999809265137
+        - 0.35
+        - 0.66
+        box_max:
+        - 1.7199999809265136
+        - 0.65
+        - 0.8300000000000001
+    arm_init: {}
+    judge:
+      type: and
+      conditions:
+      - type: body_in_box
+        body: lemon
+        box: tote
+      - type: gripper_width_gt
+        value: 0.0898
+    unknowns:
+    - "6 \u4E2A\u9752\u67E0\u4F4D\u7F6E\u4E0D\u53EF\u89C2\u6D4B\uFF08\u4E0E\u5224\u636E\
+      \u65E0\u5173\uFF0C\u6309\u5E26\u5BBD/\u95F4\u8DDD\u7EA6\u675F\u5360\u4F4D\uFF09"
+    - "\u67E0\u6AAC\u5899\u9762\u56FA\u6301\u529B 10 N/10 N m\uFF08\u53D6\u4E0A\u6E38\u503C\
+      \uFF09"
+    - "tote \u4F4D\u7F6E\u7531\u91CA\u653E\u70B9\u6295\u5F71\uFF08\u5047\u8BBE\u91CA\u653E\
+      \u60AC\u505C\u4E8E tote \u4E0A\u65B9\uFF09"
+
+robot:
+  urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+  base_position:
+  - 0.0
+  - 0.0
+  - 1.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/ambench/worlds/ambench-lemon-harvesting-fahexa-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: ambench_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

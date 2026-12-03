@@ -5,10 +5,8 @@ robot: franka_panda_omron
 scene: efe_world
 source:
   suite: robocasa365
-pending_tasks:
-- robocasa365-turn-on-toaster-oven-i00
-pending_reasons:
-  robocasa365-turn-on-toaster-oven-i00: TurnOnToasterOven：time 状态机（realtime 动态任务），本批挂起
+pending_tasks: []
+pending_reasons: {}
 tasks:
   robocasa365-add-lemon-to-fish-i00:
     family: robocasa365/AddLemonToFish
@@ -4418,6 +4416,49 @@ tasks:
     - name: world
       shape_type: mjcf
       mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-turn-on-stove-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+  robocasa365-turn-on-toaster-oven-i00:
+    family: robocasa365/TurnOnToasterOven
+    goal: Turn on the toaster oven by setting the timer.
+    robot: franka_panda_omron
+    scene: efe_world
+    task_type: efe_robocasa
+    world:
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-turn-on-toaster-oven-i00.xml
+      qpos_path: assets/robocasa/robocasa365/worlds/robocasa365-turn-on-toaster-oven-i00.qpos.npy
+      qvel_path: assets/robocasa/robocasa365/worlds/robocasa365-turn-on-toaster-oven-i00.qvel.npy
+      meta_path: assets/robocasa/robocasa365/worlds/robocasa365-turn-on-toaster-oven-i00.meta.json
+      extra_sites: {}
+      qpos_overrides: {}
+    appliances: []
+    timers: []
+    success:
+      type: rc_joint_state
+      params:
+        joint: toaster_oven_left_group_1_knob_time_joint
+        mode: normalized
+        range:
+        - 0.0
+        - 4.01426
+        sign: 1.0
+        min: 0.1
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 判据逐字转写上游 TurnOnToasterOven._check_success；instance_sha=56c419dada23
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robocasa/robocasa365/worlds/robocasa365-turn-on-toaster-oven-i00.xml
       position:
       - 0.0
       - 0.0

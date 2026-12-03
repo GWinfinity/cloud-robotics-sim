@@ -1,0 +1,72 @@
+# EFE 迁移编译物（ambench）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: push_slider | goal: PushSlider
+# fidelity: spec | notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：墙 x/y ±0.2（无倾斜）；滑轨 y/z ±0.3）；机器人=FA-Hexa URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+version: 1
+
+task:
+  name: ambench-push-slider-fahexa-i00
+  type: efe_ambench
+  robot: fahexa
+  scene: efe_world
+  max_episode_steps: 3119
+  world:
+    mjcf_path: assets/ambench/worlds/ambench-push-slider-fahexa-i00.xml
+    qpos_path: assets/ambench/worlds/ambench-push-slider-fahexa-i00.qpos.npy
+    meta_path: assets/ambench/worlds/ambench-push-slider-fahexa-i00.meta.json
+  ambench:
+    task: push_slider
+    control_hz: 120
+    action_dim: 8
+    qpos_names:
+    - SliderJoint
+    joints:
+      SliderJoint: 0
+    objects:
+      slider:
+        pos:
+        - 1.869618835449219
+        - 0.19335718154907228
+        - 1.172420620918274
+    arm_init: {}
+    judge:
+      type: joint_threshold
+      joint: SliderJoint
+      op: '>='
+      value: 0.45
+    unknowns:
+    - "rail \u5728\u5899\u9762\u4E0A\u7684\u7CBE\u786E\u5B89\u88C5\u4F4D\uFF08\u7531\u672B\
+      \u6001\u53CD\u63A8\uFF09"
+
+robot:
+  urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+  base_position:
+  - 0.0
+  - 0.0
+  - 1.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/ambench/worlds/ambench-push-slider-fahexa-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: ambench_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

@@ -14,7 +14,8 @@ source:
 pending_tasks:
 - dexhand-paper-half-fold-i00
 pending_reasons:
-  dexhand-paper-half-fold-i00: Genesis MJCF 解析器不支持 flex equality（paper 壳边约束），世界包已导出但引擎无法构建；待引擎支持或壳体重建模
+  dexhand-paper-half-fold-i00: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：Genesis MJCF
+    解析器不支持 flex equality（paper 壳边约束），世界包已导出但引擎无法构建
 tasks:
   dexhand-assemble-hamburger-i00:
     family: assemble_hamburger

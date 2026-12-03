@@ -23,30 +23,30 @@ pending_tasks:
 - robowits-stack-bowls-i00
 - robowits-stand-bulb-i00
 pending_reasons:
-  robowits-align-blocks-i00: 该家族需要非再分发 BlenderKit 模型（images/robowits/NOTICE，需个人 key
-    或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
-  robowits-ball-into-bottle-i00: 该家族需要非再分发 BlenderKit 模型（images/robowits/NOTICE，需个人
-    key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
-  robowits-ball-onto-tower-i00: 该家族需要非再分发 BlenderKit 模型（images/robowits/NOTICE，需个人
-    key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
-  robowits-collect-screws-i00: 该家族需要非再分发 BlenderKit 模型（images/robowits/NOTICE，需个人
-    key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
-  robowits-cover-with-lid-i00: 该家族需要非再分发 BlenderKit 模型（images/robowits/NOTICE，需个人
-    key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
-  robowits-gap-retrieve-i00: 该家族需要非再分发 BlenderKit 模型（images/robowits/NOTICE，需个人 key
-    或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
-  robowits-hold-cup-i00: 该家族需要非再分发 BlenderKit 模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无
-    BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
-  robowits-move-cube-i00: 该家族需要非再分发 BlenderKit 模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无
-    BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
-  robowits-raise-platform-i00: 该家族需要非再分发 BlenderKit 模型（images/robowits/NOTICE，需个人
-    key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
-  robowits-retrieve-cube-i00: 该家族需要非再分发 BlenderKit 模型（images/robowits/NOTICE，需个人 key
-    或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
-  robowits-stack-bowls-i00: 该家族需要非再分发 BlenderKit 模型（images/robowits/NOTICE，需个人 key
-    或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
-  robowits-stand-bulb-i00: 该家族需要非再分发 BlenderKit 模型（images/robowits/NOTICE，需个人 key
-    或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
+  robowits-align-blocks-i00: 永久排除（2026-12-03 用户决策：不购买 BlenderKit）：该家族需要非再分发 BlenderKit
+    模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
+  robowits-ball-into-bottle-i00: 永久排除（2026-12-03 用户决策：不购买 BlenderKit）：该家族需要非再分发 BlenderKit
+    模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
+  robowits-ball-onto-tower-i00: 永久排除（2026-12-03 用户决策：不购买 BlenderKit）：该家族需要非再分发 BlenderKit
+    模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
+  robowits-collect-screws-i00: 永久排除（2026-12-03 用户决策：不购买 BlenderKit）：该家族需要非再分发 BlenderKit
+    模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
+  robowits-cover-with-lid-i00: 永久排除（2026-12-03 用户决策：不购买 BlenderKit）：该家族需要非再分发 BlenderKit
+    模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
+  robowits-gap-retrieve-i00: 永久排除（2026-12-03 用户决策：不购买 BlenderKit）：该家族需要非再分发 BlenderKit
+    模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
+  robowits-hold-cup-i00: 永久排除（2026-12-03 用户决策：不购买 BlenderKit）：该家族需要非再分发 BlenderKit
+    模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
+  robowits-move-cube-i00: 永久排除（2026-12-03 用户决策：不购买 BlenderKit）：该家族需要非再分发 BlenderKit
+    模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
+  robowits-raise-platform-i00: 永久排除（2026-12-03 用户决策：不购买 BlenderKit）：该家族需要非再分发 BlenderKit
+    模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
+  robowits-retrieve-cube-i00: 永久排除（2026-12-03 用户决策：不购买 BlenderKit）：该家族需要非再分发 BlenderKit
+    模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
+  robowits-stack-bowls-i00: 永久排除（2026-12-03 用户决策：不购买 BlenderKit）：该家族需要非再分发 BlenderKit
+    模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
+  robowits-stand-bulb-i00: 永久排除（2026-12-03 用户决策：不购买 BlenderKit）：该家族需要非再分发 BlenderKit
+    模型（images/robowits/NOTICE，需个人 key 或加密研究包）；本镜像只含无 BlenderKit 的三个家族（dominos/stand_pages/stack_cubes）
 tasks:
   robowits-dominos-i00:
     family: dominos

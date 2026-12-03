@@ -1,0 +1,40 @@
+# Seed task — geometry reasoning family "retrieve_cube".
+# The container opening is too narrow for the gripper, so the naïve
+# "reach in and grasp" solution fails; pouring the cube out works.
+version: 2
+id: retrieve_cube
+instruction: Retrieve the cube from the narrow-opening container and place it on the green area.
+category: geometry
+difficulty: 2
+objects:
+  - name: cube
+    role: target
+    shape_type: box
+    size: [0.04, 0.04, 0.04]
+    position: [0.5, 0.0, 0.2]
+    material: rigid
+  - name: container
+    role: container
+    shape_type: box
+    size: [0.12, 0.12, 0.18]
+    position: [0.5, 0.0, 0.09]
+    material: rigid
+    attributes:
+      opening_size: [0.05, 0.05]
+  - name: goal_area
+    role: goal_region
+    shape_type: box
+    size: [0.15, 0.15, 0.01]
+    position: [0.7, 0.2, 0.005]
+    material: rigid
+success:
+  type: distance_threshold
+  params:
+    object: cube
+    target_position: [0.7, 0.2, 0.05]
+    threshold: 0.05
+solutions:
+  - lift the container and pour the cube out onto the green area
+evaluation:
+  seeds: [0, 1, 2]
+  episodes_per_seed: 1

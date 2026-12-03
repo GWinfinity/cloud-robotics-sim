@@ -19,6 +19,6 @@ efe:
   core: 2
 project:
   tier: T3
-  status: planned
-  target: 待定（需先落地 T3 资产管线）
-  note: 空中操作基准，EFE 镜像需接受 Isaac Sim 条款构建
+  status: partial
+  target: src/cloud_robotics_sim/runtime registry 新 task 族（efe_ambbench）
+  note: 空中操作基准（EFE 镜像 ambench-files-0.6.0 已本地化，Isaac 条款已过）。Phase 0/1/2（2026-11-26）：9/9 编译并过 nop 门+引擎冒烟（compose+判据桥+ndt 伺服 8/8）。世界=冻结实例由 oracle 行反推（tools/ambench_layout.py；instance.json 仅 env_id+seed+initial_sha，不可观测维度记 unknowns）+ 规格尺寸原语机制（柱塞弹簧/滑轨/阀/杠杆/门/柜/插座/果篮/标记）；机器人=hexa_scorpion URDF 直导（base_link 惯性三角不等式镜像期修正），底座运动学钉住+倾斜、臂 4 关节+腕滚由 reset 时引擎实测 6x7 雅可比 DLS 伺服（绕开 URDF 参考 FK 与 Genesis legacy 解析器约定差；旋翼整机控制器不建模，保真度缺口）；判据=runtime/ambench_judge 逐步评估（instruction.md 逐字转写；float32 阈值余量 1e-6；阀解绕角锚 reset）。oracle 参考解回放 3/9 通过（open_door/press_button/ndt）；slider/valve/lever/peg/cabinet/lemon 6 家族为接触富交互的跨控制器保真度缺口（DLS 单步最小二乘的位形选择偏离上游整机控制器+工具垫标定不确定），布局/判据/资产就位。NVIDIA 仓库（ndt 场景）不重建

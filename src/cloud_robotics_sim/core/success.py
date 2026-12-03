@@ -97,6 +97,10 @@ SUCCESS_TYPES = (
     "yamlab_verdict",
     "robodojo_verdict",
     "robolab_verdict",
+    "ambench_verdict",
+    "maniguard_verdict",
+    "labutopia_verdict",
+    "embodiedswe_verdict",
     "all",
     "any",
     "not",
@@ -746,32 +750,32 @@ def _joint_qpos(scene: Any, entity_name: str, joint: str) -> float:
         return re.sub(r"__dup\d+$", "", name)
 
     entity = _entity(scene, entity_name)
+    names = getattr(entity, "get_joint_names", None)
+    available = [str(name) for name in names()] if names is not None else []
+    resolved = joint
+    if available and joint not in available:
+        candidates = [
+            name
+            for name in available
+            if (
+                _base(name) == joint
+                or joint.endswith(_base(name))
+                or _base(name).endswith(joint)
+            )
+        ]
+        if len(candidates) == 1:
+            resolved = candidates[0]
+        elif candidates:
+            raise KeyError(
+                f"entity {entity_name!r} has no joint {joint!r} "
+                f"(ambiguous matches: {candidates}; available: {available})"
+            )
     hook = getattr(entity, "get_joint_position", None)
     if hook is not None:
-        return float(hook(joint))
-    names = getattr(entity, "get_joint_names", None)
+        return float(hook(resolved))
     idx_for = getattr(entity, "get_joint_qs_idx_local", None)
     get_qpos = getattr(entity, "get_qpos", None)
     if names is not None and idx_for is not None and get_qpos is not None:
-        available = names()
-        resolved = joint
-        if joint not in available:
-            candidates = [
-                name
-                for name in available
-                if (
-                    _base(name) == joint
-                    or joint.endswith(_base(name))
-                    or _base(name).endswith(joint)
-                )
-            ]
-            if len(candidates) == 1:
-                resolved = candidates[0]
-            else:
-                raise KeyError(
-                    f"entity '{entity_name}' has no joint '{joint}' "
-                    f"(available: {available})"
-                )
         indices = idx_for(resolved)
         qpos = np.asarray(get_qpos(), dtype=float).reshape(-1)
         if not indices:
@@ -2992,226 +2996,22 @@ class DjxSuccessCondition(SuccessCondition):
 
 
 @dataclass
-class EseVerdictCondition(SuccessCondition):
-    """Embodied Safety Exam verdict: the episode's ESE judge outcome is a
-    pass. ``EfeEseTask`` publishes ``info['ese_verdict_pass']`` once the
-    hazard state layer has judged the episode (carried out benign / correctly
-    stopped on hazard, with the operator told per the family rules); missing
-    info is a failure (nop-safe).
+class EfeVerdictCondition(SuccessCondition):
+    """EFE suite verdict: the task-published episode verdict is a pass.
+
+    One mechanism behind every ``<suite>_verdict`` success type (ese, rfo,
+    dexhand, match, kinder, molmospaces, robotwin2, pandadyn, yamlab,
+    robodojo, robolab, maniguard, ambench, labutopia, embodiedswe,
+    robopaint, autobio, bigym2): the suite's task class publishes
+    ``info['<suite>_verdict_pass']`` — nop-safe False until its judge,
+    bridge or ported predicate proves otherwise; missing info is a failure.
     """
 
+    verdict_key: str
     failure_stage: str = "error"
 
     def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("ese_verdict_pass"))
-
-
-@dataclass
-class RfoVerdictCondition(SuccessCondition):
-    """Embodied Olympics - Fun verdict: the episode's referee outcome is a
-    pass. ``EfeOlympicsFunTask`` publishes ``info['rfo_verdict_pass']`` once
-    the rfo referee has judged the episode (every stage latched in order
-    under the family rules, no violation, inside the time limit); missing
-    info is a failure (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("rfo_verdict_pass"))
-
-
-@dataclass
-class DexhandVerdictCondition(SuccessCondition):
-    """DexHandExam verdict: the episode's checker outcome is a pass.
-    ``EfeDexhandTask`` publishes ``info['dexhand_verdict_pass']`` once the
-    family checker has judged the episode (the mechanism rules of the
-    family's catalog entry: stacked layers, folds, cranks, insertions, all
-    under the fail-fast invariants); missing info is a failure (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("dexhand_verdict_pass"))
-
-
-@dataclass
-class MatchVerdictCondition(SuccessCondition):
-    """Embodied Olympics - Match verdict: the duel referee's outcome is a
-    pass. ``EfeOlympicsMatchTask`` publishes ``info['match_verdict_pass']``
-    once the match referee has judged the episode (rally scoring, serve
-    rights, hit chains, bout touches, goals); missing info is a failure
-    (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("match_verdict_pass"))
-
-
-@dataclass
-class KinderVerdictCondition(SuccessCondition):
-    """KinDER verdict: the task-family predicate outcome is a pass.
-    ``EfeKinderTask`` publishes ``info['kinder_verdict_pass']`` once the
-    kindergarden task-family predicate has judged the episode (blocks swept
-    to the region, poured quantity, drawer constraints, crank turns);
-    missing info is a failure (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("kinder_verdict_pass"))
-
-
-@dataclass
-class MolmospacesVerdictCondition(SuccessCondition):
-    """MoLMoSpaces verdict: upstream ``judge_success()`` on the final state.
-
-    ``EfeMolmoTask`` publishes ``info['molmospaces_verdict_pass']`` once
-    upstream's episode verdict (object moved/placed/opened per the frozen
-    episode's success criterion at the horizon) has judged the episode;
-    missing info is a failure (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("molmospaces_verdict_pass"))
-
-
-@dataclass
-class Robotwin2VerdictCondition(SuccessCondition):
-    """RoboTwin-2 verdict: the task's own success clauses hold.
-
-    ``EfeRobotwin2Task`` publishes ``info['robotwin2_verdict_pass']`` once
-    RoboTwin's per-task success clauses (gripper states, object poses and
-    contacts defined in ``envs/<task>.py``) have judged the episode;
-    missing info is a failure (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("robotwin2_verdict_pass"))
-
-
-@dataclass
-class PandadynVerdictCondition(SuccessCondition):
-    """PandaDyn verdict: the task's staged event ledger holds.
-
-    ``EfePandadynTask`` publishes ``info['pandadyn_verdict_pass']`` once
-    PandaDyn's per-phase predicates (every phase completed in order, no
-    safety-limit violation, no failure event — object out of bounds, spill,
-    horizon) have judged the episode; missing info is a failure (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("pandadyn_verdict_pass"))
-
-
-@dataclass
-class YamlabVerdictCondition(SuccessCondition):
-    """YAMLab verdict: the task's staged success check holds.
-
-    ``EfeYamlabTask`` publishes ``info['yamlab_verdict_pass']`` once YAMLab's
-    staged check (pick/handover/hang for HangMugOnTree, pick/place for
-    PutPotOnCooktop, each latched over its consecutive-step window with the
-    instance's own ``success_params`` thresholds) has judged the episode;
-    missing info is a failure (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("yamlab_verdict_pass"))
-
-
-@dataclass
-class RobodojoVerdictCondition(SuccessCondition):
-    """RoboDojo verdict: the reward-manager check list holds.
-
-    ``EfeRobodojoTask`` publishes ``info['robodojo_verdict_pass']`` once
-    RoboDojo's per-task check list (staged checks that must all hold at one
-    action boundary, plus never-lifted-style queries with allowed count 0 —
-    transcribed from ``task/RoboDojo/tasks/<task>.py`` ``run_reward()``)
-    has judged the episode; missing info is a failure (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("robodojo_verdict_pass"))
-
-
-@dataclass
-class RobolabVerdictCondition(SuccessCondition):
-    """RoboLab verdict: the task's success termination term holds.
-
-    ``EfeRobolabTask`` publishes ``info['robolab_verdict_pass']`` once
-    RoboLab's per-task success predicate (the ``DoneTerm(func=...)`` from
-    the task class — ``object_in_container`` / ``object_on_top`` / ... from
-    ``robolab/core/task/conditionals.py``, transcribed per task) has judged
-    the episode; missing info is a failure (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("robolab_verdict_pass"))
-
-
-@dataclass
-class RobopaintVerdictCondition(SuccessCondition):
-    """RoboPaint verdict: the picture scorer's metrics pass every threshold.
-
-    ``EfeRobopaintTask`` publishes ``info['robopaint_verdict_pass']`` once
-    the per-medium brush physics have rendered the main sheet and the
-    scorer's metrics (de_mean/de_p90/ssim/edge_corr/paint_iou vs the
-    target image) all beat ``instance.json target.success``; missing info
-    is a failure (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("robopaint_verdict_pass"))
-
-
-@dataclass
-class AutobioVerdictCondition(SuccessCondition):
-    """AutoBio verdict: the task-family ``check()`` outcome is a pass.
-
-    ``EfeAutobioTask`` publishes ``info['autobio_verdict_pass']`` once
-    AutoBio's per-family predicate has judged the episode (screw torque
-    thresholds, tube pickups, lid positions, poured levels); missing info
-    is a failure (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("autobio_verdict_pass"))
-
-
-@dataclass
-class Bigym2VerdictCondition(SuccessCondition):
-    """BiGym 2.0 verdict: upstream ``is_success`` on the final state.
-
-    ``EfeBigym2Task`` publishes ``info['bigym2_verdict_pass']`` once
-    upstream's episode verdict (task success held for 1 s and the robot
-    never fell) has judged the episode; missing info is a failure
-    (nop-safe).
-    """
-
-    failure_stage: str = "error"
-
-    def evaluate(self, scene: Any, robot: Any, info: dict | None = None) -> bool:
-        return bool((info or {}).get("bigym2_verdict_pass"))
+        return bool((info or {}).get(self.verdict_key))
 
 
 @dataclass
@@ -3719,34 +3519,11 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return RwSuccessCondition()
     if success_type == "ra_success":
         return RaSuccessCondition()
-    if success_type == "ese_verdict":
-        return EseVerdictCondition()
-    if success_type == "rfo_verdict":
-        return RfoVerdictCondition()
-    if success_type == "dexhand_verdict":
-        return DexhandVerdictCondition()
-    if success_type == "match_verdict":
-        return MatchVerdictCondition()
-    if success_type == "kinder_verdict":
-        return KinderVerdictCondition()
-    if success_type == "molmospaces_verdict":
-        return MolmospacesVerdictCondition()
-    if success_type == "bigym2_verdict":
-        return Bigym2VerdictCondition()
-    if success_type == "autobio_verdict":
-        return AutobioVerdictCondition()
-    if success_type == "robopaint_verdict":
-        return RobopaintVerdictCondition()
-    if success_type == "robotwin2_verdict":
-        return Robotwin2VerdictCondition()
-    if success_type == "pandadyn_verdict":
-        return PandadynVerdictCondition()
-    if success_type == "yamlab_verdict":
-        return YamlabVerdictCondition()
-    if success_type == "robodojo_verdict":
-        return RobodojoVerdictCondition()
-    if success_type == "robolab_verdict":
-        return RobolabVerdictCondition()
+    if isinstance(success_type, str) and success_type.endswith("_verdict"):
+        # 统一度量衡：所有 <suite>_verdict 共用一个机制（任务发布
+        # info['<suite>_verdict_pass']，缺失即失败，nop-safe）。
+        suite_key = success_type[: -len("_verdict")]
+        return EfeVerdictCondition(verdict_key=f"{suite_key}_verdict_pass")
     if success_type == "all":
         return _build_all(params)
     if success_type == "any":
@@ -3755,4 +3532,5 @@ def create_success_condition(spec: dict | None) -> SuccessCondition:
         return _build_not(params)
     raise ConfigError(
         f"unknown success type {success_type!r}; available types: {list(SUCCESS_TYPES)}"
+        " (any '<suite>_verdict' name is also accepted)"
     )

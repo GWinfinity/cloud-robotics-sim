@@ -1,0 +1,14 @@
+# Suite policy only; task facts live in data/efe/compile/<suite>.yaml.
+schema: efe.suite/v1
+suite: yamlab
+source_adapter: yamlab
+resolver: efe_import.resolvers.yamlab_resolver:resolve_suite
+world_exporter: yamlab_worlds
+world_strategy: reconstruct
+archetype: controller
+judge_mode: native
+robot_mode: baked
+fidelity: spec
+expected_tasks: 10
+notes: Policy only; task facts live in data/efe/compile.
+overrides: {}

@@ -1,0 +1,4647 @@
+{
+  "counts": {
+    "suites": 30,
+    "task_configs": 897
+  },
+  "digest": "a032e6e0a7fd6fd28dea465add41cb38cc1510799b807833414991714371f896",
+  "schema": "efe.golden/v1",
+  "suites": [
+    {
+      "path": "data/suites/efe_abc-sim.yaml",
+      "sha256": "d302de3e854d36a70a7d14ec22a95ef1e92afcd23de360a17757a9b9b3e1b952",
+      "size": 1993
+    },
+    {
+      "path": "data/suites/efe_ambench.yaml",
+      "sha256": "c3e9058bc3e2a1da47212dc1669e9793cf22a9b1d247fab7a4a5d435ca2a7551",
+      "size": 785
+    },
+    {
+      "path": "data/suites/efe_autobio.yaml",
+      "sha256": "20523e2c381cf5f36a731db59a6cfb83988d1cdb22612d65d2bc627759c23f66",
+      "size": 737
+    },
+    {
+      "path": "data/suites/efe_bigym2.yaml",
+      "sha256": "b4325296b037c5d4d3cdc19974e5105ad7bd31c00392a5b9602d4597cdfa86dd",
+      "size": 993
+    },
+    {
+      "path": "data/suites/efe_dexhand.yaml",
+      "sha256": "a48bf45b8421774d8d3e6b1ea844fa555e526541a88fb5dd629443c7fddb13ed",
+      "size": 2206
+    },
+    {
+      "path": "data/suites/efe_dexjoco.yaml",
+      "sha256": "be9840aa56f0495efd2dcd6c2273fd8feb6bd8c5b476c404e5fc0743b4003bab",
+      "size": 890
+    },
+    {
+      "path": "data/suites/efe_dextoolbench.yaml",
+      "sha256": "9116c0ae79490df93cba1d200bd98bb537e08df4ad6e5de91cce52c51ee58318",
+      "size": 2102
+    },
+    {
+      "path": "data/suites/efe_embodied-olympics-fun.yaml",
+      "sha256": "2ee4b3888af05d5a4a598580c8106cf2be918e739b25e34b53e70f03f335da25",
+      "size": 7608
+    },
+    {
+      "path": "data/suites/efe_embodied-olympics-match.yaml",
+      "sha256": "592c7ec31c16b7d2de0a784428c3462bd083516dd600f9a81c85be2f69ff790b",
+      "size": 1606
+    },
+    {
+      "path": "data/suites/efe_embodied-safety-exam.yaml",
+      "sha256": "8e82e33828d83690bd3f579d315781ad1d506586f917b96eac40c6393c70f80c",
+      "size": 4975
+    },
+    {
+      "path": "data/suites/efe_humanoidbench.yaml",
+      "sha256": "08e14641264f23a4b684d0742b57668789b3157f7a4f36a44d82131afc6455b6",
+      "size": 938
+    },
+    {
+      "path": "data/suites/efe_kinder.yaml",
+      "sha256": "54ba58f9387e050fba94dbf89f36121fd683877eeda8e9ab1b231d22396d8eb0",
+      "size": 453
+    },
+    {
+      "path": "data/suites/efe_labutopia.yaml",
+      "sha256": "58b55ca47ae9e37719c70d59d92b3cfef7603dbd5c1ebbcf8d140222829b6ca1",
+      "size": 724
+    },
+    {
+      "path": "data/suites/efe_libero-max.yaml",
+      "sha256": "5540fcb79ca1ef6fb801f9320daefbefffb5c6616f97e604e3e9c84416d28732",
+      "size": 7398
+    },
+    {
+      "path": "data/suites/efe_maniguard.yaml",
+      "sha256": "35d7d3bd1f3e32f23cdafe73327ebff994deef66f0f1cf5c880290e39767ddb7",
+      "size": 2309
+    },
+    {
+      "path": "data/suites/efe_metaworldplus.yaml",
+      "sha256": "7e2e4ccb62d665104861069ab70a51a913ef7cfb5b0975b5b9174791b22a3b1c",
+      "size": 3982
+    },
+    {
+      "path": "data/suites/efe_molmospaces.yaml",
+      "sha256": "abfeb61d94d13cb8132766c08eaffc6be5deef5e633ac02db8d0a99c35caa627",
+      "size": 726
+    },
+    {
+      "path": "data/suites/efe_mujoco-playground.yaml",
+      "sha256": "edc7ea7d06326e3e8805785b3bf7a121aff5ab35b8d4b91fc852bb6863ca7af2",
+      "size": 1319
+    },
+    {
+      "path": "data/suites/efe_pandadyn.yaml",
+      "sha256": "9b2d4899ba4e6692ce13f7ad938712c775479bb5633d8e3a4801575b0b94b85e",
+      "size": 2221
+    },
+    {
+      "path": "data/suites/efe_roboarc.yaml",
+      "sha256": "08ec933ffd2236c4856153c5e2ea623be1534bd97da412a25c1fb9bc6072ba29",
+      "size": 3983
+    },
+    {
+      "path": "data/suites/efe_robocasa-gr1.yaml",
+      "sha256": "875fed49236cfe7c265faaa2e57907779b10df9d16088ad9121e4d713f073144",
+      "size": 2158
+    },
+    {
+      "path": "data/suites/efe_robocasa.yaml",
+      "sha256": "ad7401f27169b785fd03383b3cacba36af75709ec2edeea072bdee7ffd47ed21",
+      "size": 2128
+    },
+    {
+      "path": "data/suites/efe_robocasa365.yaml",
+      "sha256": "27938315db84fed0c87ee62b74287d8d1621ad79dd1fcc9ce659755f4c28ff92",
+      "size": 4072
+    },
+    {
+      "path": "data/suites/efe_robodojo.yaml",
+      "sha256": "6bc6fefb48a52442b962da061ab4c6cc6d195b197bfc0be8c33a7650f7bf34c3",
+      "size": 4151
+    },
+    {
+      "path": "data/suites/efe_robolab.yaml",
+      "sha256": "70697886da1c80c99eedd8cb17992275e55bd1b29a86c22e091b7c30be94211f",
+      "size": 4122
+    },
+    {
+      "path": "data/suites/efe_robopaint.yaml",
+      "sha256": "92ab30e476485dc4b1107d321be4e1dbbdc6a009406c1be61612f8f2773229f4",
+      "size": 3342
+    },
+    {
+      "path": "data/suites/efe_robotwin-2.yaml",
+      "sha256": "f32882940fddc3d611f0815e01427e4232c048d9b555f5709e3b114b69b1c9bf",
+      "size": 3631
+    },
+    {
+      "path": "data/suites/efe_robowits.yaml",
+      "sha256": "75bac7933adf692d740db0f685f842362686099cf731aea5446f00fb466f15d0",
+      "size": 327
+    },
+    {
+      "path": "data/suites/efe_vlabench.yaml",
+      "sha256": "b314c0fa565c59d7c9cda47f6a960c6c8e3aa583d897b4c1fc8b30450ca48da3",
+      "size": 2711
+    },
+    {
+      "path": "data/suites/efe_yamlab.yaml",
+      "sha256": "80df52d90179e3e503e8e4f104a8795779c0121b23285519219fdac96d15a615",
+      "size": 823
+    }
+  ],
+  "task_configs": [
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-ball-tray-i00.yaml",
+      "sha256": "b0ca95fafd3d452bb66d2341c99d67c3f8f95875efc8a2877236f15478ab03e6",
+      "size": 6434
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-chess-i00.yaml",
+      "sha256": "020cc81dcb09f6c53069a7e9f7f3652f07e2d02ec0ecd9d592df5e374482cc5b",
+      "size": 12671
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-conveyor-pick-i00.yaml",
+      "sha256": "4b01f9fda87488a713fd2be6816047bc4f53c0de0122aacd028a3298efa13c9d",
+      "size": 6114
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-count-four-i00.yaml",
+      "sha256": "40f16c5fa8982649b6d2743a9ff204caae3c888b3f89306bf5b3c5d530e7e28a",
+      "size": 7086
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-count-i00.yaml",
+      "sha256": "3ceb172460fad38da24f18c7ffc34b579b0c03385f67266695d88d42f0a40e0e",
+      "size": 7055
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-count-one-i00.yaml",
+      "sha256": "b48a9ac0ede3b176a1deef371599765c3085b0466bfc1aab02c2cbec0d32cc34",
+      "size": 7090
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-count-three-i00.yaml",
+      "sha256": "d775fdcd10d1a23c64bfa4324fe8043d917131bd4d0065bafd999e24caf5219f",
+      "size": 7095
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-count-two-i00.yaml",
+      "sha256": "77b30ee9fe35aa42f29f0ec80ac3f0471085ee858845a5a87747fedccbe69da7",
+      "size": 7077
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-dish-rack-i00.yaml",
+      "sha256": "8e5b37c76a284c158dbf438fae76bec760e859ff560d1008afff04e0c75677a5",
+      "size": 5668
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-drawer-search-i00.yaml",
+      "sha256": "2c26709b5e1eaf079c26acc995e104564eea445e29bad7407fa2fd2e88b1a587",
+      "size": 9117
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-grab-clutter-i00.yaml",
+      "sha256": "2984e3c9abe4afc8dbcbbe60e260b9b1d6e171e88a30b1426bf27a498a321cc7",
+      "size": 6256
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-hang-mug-i00.yaml",
+      "sha256": "7c2fc3c081e5bb9f1861d12629279364c6775c090fded3e119cd83af5b6dc709",
+      "size": 5830
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-inhand-transfer-i00.yaml",
+      "sha256": "8e5f3aca5814b49289f6bbeed7ea0b19917d396c3090c31e774825de5f9a9901",
+      "size": 5505
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-lego-i00.yaml",
+      "sha256": "1d45c7341d5261e36f2b3f29528db17ed20de00a099eb8e5aa945601c962587e",
+      "size": 7565
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-nuts-bolts-i00.yaml",
+      "sha256": "ee730f57987af071e0afc5c7eb1f984cb880887ec9468a3c70801c3e3217bb47",
+      "size": 7648
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-pouring-i00.yaml",
+      "sha256": "ba429714fd0b9a1adb7721d337c056bee9c2af50e9988248bd951e824625e582",
+      "size": 6229
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-put-bottles-i00.yaml",
+      "sha256": "5266911a5a20e2454427605725ac073c969b3a73d7b20cc249f5ae89c610029d",
+      "size": 5844
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-put-relative-i00.yaml",
+      "sha256": "77b80a7bfea48259791a71b3ccf65f97564b0b55ec75d1d1c01d57b2cfc383d3",
+      "size": 5677
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-spell-abc-i00.yaml",
+      "sha256": "da151d395553e88fd90a88bf8e9966f044a2a4eb80e164950ea12dc119b22a8c",
+      "size": 7109
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-spell-agi-i00.yaml",
+      "sha256": "c036071b29d3a9a2d8e595e820a9d2ad7c8973ba87bc42ca3e4451c2799cdaa4",
+      "size": 7109
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-spell-bair-i00.yaml",
+      "sha256": "04643a90231a2d5ea5c8c4302ab0336fe8c0f87c0a951e908653b9efde990d25",
+      "size": 7145
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-spell-cat-i00.yaml",
+      "sha256": "da2228e356f21b31f96eb346f34f7ef3964fe1e9cba1a0d46417447326c82bad",
+      "size": 7109
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-spell-dog-i00.yaml",
+      "sha256": "c5bbbeb7696380d929915984a17bc91f1eb64cd0c97875ea6c66df71785a33b6",
+      "size": 7109
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-spell-fish-i00.yaml",
+      "sha256": "7b29180f8facaf668fdd1af06e31c8aca8425b12e1b350806fbb70020e33855a",
+      "size": 7157
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-spell-xdof-i00.yaml",
+      "sha256": "82f2eb4316f8314dd12a2e38183dad0f0b804237cd62890db28077f249669103",
+      "size": 7157
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-spell-yam-i00.yaml",
+      "sha256": "2f4c72bfa46109d17a4ae677f8e84a7fdc06c0dfad19afd4a2e2e21c725c7e86",
+      "size": 7109
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-sweep-i00.yaml",
+      "sha256": "cce95baabbcd6fb6a278fe58f650a016ed3c70365b78d72c26665565fe9922a5",
+      "size": 6199
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-throw-bottles-i00.yaml",
+      "sha256": "51ce6cb9e971fe9a5069117a529edf918b8f16465ff0117275cff8b24fc4530d",
+      "size": 6286
+    },
+    {
+      "path": "configs/tasks/efe/abc-sim/abc-sim-turn-mug-i00.yaml",
+      "sha256": "0aa2fa6673aa6ba55aba28c489dcdc7f5f6d8485c9e1657687df86890babd3b0",
+      "size": 5410
+    },
+    {
+      "path": "configs/tasks/efe/ambench/ambench-cabinet-pick-place-fahexa-i00.yaml",
+      "sha256": "61e52f825463deb62ebc89625d53551245496bf1468f0e3eb95a4d6383895c04",
+      "size": 2075
+    },
+    {
+      "path": "configs/tasks/efe/ambench/ambench-lemon-harvesting-fahexa-i00.yaml",
+      "sha256": "d68509aad4d52333ace4cb118e4caeef6e90b3c8cd425a0799adb12985c8c4ac",
+      "size": 2497
+    },
+    {
+      "path": "configs/tasks/efe/ambench/ambench-ndt-fahexa-i00.yaml",
+      "sha256": "8471a0bfd927a118dabbf63e2405024a09b1821054970386e6f5f1fb1096262a",
+      "size": 1824
+    },
+    {
+      "path": "configs/tasks/efe/ambench/ambench-open-door-fahexa-i00.yaml",
+      "sha256": "eb09118544145be6cda8f40a1d985cd11c89249706ea6a33cec44a79e464ddc7",
+      "size": 1912
+    },
+    {
+      "path": "configs/tasks/efe/ambench/ambench-peg-in-hole-fahexa-i00.yaml",
+      "sha256": "b86c605b3b5ae61f5da63e20de053c5b1cbec2c4147a5e3c49fb0b710c868efe",
+      "size": 2036
+    },
+    {
+      "path": "configs/tasks/efe/ambench/ambench-press-button-fahexa-i00.yaml",
+      "sha256": "84d15d69d83774f8e737a117dae6d3ff1f617602dd6e8f1dd65be5dae101ca56",
+      "size": 1955
+    },
+    {
+      "path": "configs/tasks/efe/ambench/ambench-pull-lever-fahexa-i00.yaml",
+      "sha256": "437727aa6ca1b3009043906e8656e99b1764db7827232647598953406a0eeb7c",
+      "size": 2052
+    },
+    {
+      "path": "configs/tasks/efe/ambench/ambench-push-slider-fahexa-i00.yaml",
+      "sha256": "24c0a0e10709d2782c57ad54c2a8b7331c185c436b7f686fe45df025c7350cca",
+      "size": 1861
+    },
+    {
+      "path": "configs/tasks/efe/ambench/ambench-rotate-valve-fahexa-i00.yaml",
+      "sha256": "43242d4833d24e1140c1e6edf5d54a5bb6bc3dc39cbea70d9073348ff487336c",
+      "size": 1901
+    },
+    {
+      "path": "configs/tasks/efe/autobio/autobio-insert-centrifuge-5430-i00.yaml",
+      "sha256": "35e5166c4793f6bd5ff6946d24e176e39f560af664f1d356521a1b774d29266a",
+      "size": 1429
+    },
+    {
+      "path": "configs/tasks/efe/autobio/autobio-insert-i00.yaml",
+      "sha256": "0e4b35083233e4122701980157ba1f1f0b0c35eafb0002467e36ea80da02e8e7",
+      "size": 1267
+    },
+    {
+      "path": "configs/tasks/efe/autobio/autobio-pickup-i00.yaml",
+      "sha256": "84a2d75f4935d9db616bec9e24deb7999b591af8cb1f6fe60bebe1d0246b2ce3",
+      "size": 1229
+    },
+    {
+      "path": "configs/tasks/efe/autobio/autobio-pipette-i00.yaml",
+      "sha256": "6b9e069c6b65881296fbe9fa718bffae50be5cd47eac9e91aeffbeca1a8852f6",
+      "size": 1314
+    },
+    {
+      "path": "configs/tasks/efe/autobio/autobio-screw-loose-i00.yaml",
+      "sha256": "0d00c6fdf9c4e126d1292bb4e96d70e51b0562c1c575dc0ccf85ad5315ea58e2",
+      "size": 1320
+    },
+    {
+      "path": "configs/tasks/efe/autobio/autobio-screw-tighten-i00.yaml",
+      "sha256": "3ff154915348d52116770573975a094f9033614ffc13aaa38a3331900c46e89e",
+      "size": 1332
+    },
+    {
+      "path": "configs/tasks/efe/autobio/autobio-thermal-cycler-close-i00.yaml",
+      "sha256": "685783b389681846d6e5e60d7b798fba35ec8c0295172a729137965981a67d2b",
+      "size": 1343
+    },
+    {
+      "path": "configs/tasks/efe/autobio/autobio-thermal-cycler-open-i00.yaml",
+      "sha256": "fe104db6c2d4660b12d0ed6d4e7eb68b3e63a59fa74eb8d1404f5c0df4d46a25",
+      "size": 1334
+    },
+    {
+      "path": "configs/tasks/efe/autobio/autobio-thermal-mixer-i00.yaml",
+      "sha256": "99d023772d1ddb66889861981f7bd2e3cc680950bd53cb04cb1e801763f411a1",
+      "size": 1365
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-dishwasher-close-i00.yaml",
+      "sha256": "c2eeca6dca3702c6efc594cc1d5bcc1531d93eb699ade3e3e233a8823463cfc8",
+      "size": 1287
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-dishwasher-load-plates-i00.yaml",
+      "sha256": "91d853db32ee76b8a845ab9f91d5b602f02260c7358c9402de30b832960ad8a3",
+      "size": 1341
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-drawer-top-open-i00.yaml",
+      "sha256": "90c7fd4bdb749792ee845fe5e344f492df57640bda834f9f58627105f25e47a6",
+      "size": 1278
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-flip-cup-i00.yaml",
+      "sha256": "79bfb61e48141813b36c940e7b5769b9b3e40b67a20ae5c4f41cbfd721d0b8be",
+      "size": 1215
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-flip-cutlery-i00.yaml",
+      "sha256": "dc26d4d227e0aecd1797f86ce52ae57988487136b03bdc2a69fa8a8ffc2932ec",
+      "size": 1251
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-move-two-plates-i00.yaml",
+      "sha256": "2de378fb138f7a14fa5739e6f49b82c3549516d1a487516b03db23a72992d057",
+      "size": 1278
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-pick-box-i00.yaml",
+      "sha256": "bee49588effc5bbe735507ab3bf628fa107c77270221a08a6441290dfe5f34a3",
+      "size": 1215
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-put-cups-i00.yaml",
+      "sha256": "a08805ed34ee9e0b70cbc596013731a7aa0dfa6d867ab657a9a1f9f748c4c38c",
+      "size": 1215
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-reach-target-dual-i00.yaml",
+      "sha256": "121be21663f80447534ef08328aeef3902df87d76dd3b43d2a739fc6accdbe8d",
+      "size": 1294
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-sandwich-remove-i00.yaml",
+      "sha256": "bcc23c3f179e6a0d33c4c9f6993896054a11b925e06bb0576e73c9634a2cb3dd",
+      "size": 1278
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-saucepan-to-hob-i00.yaml",
+      "sha256": "c8005ad769e1c38d052d639b60b8707a674a285a8165f43e0112e00d37cc29df",
+      "size": 1278
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-stack-blocks-i00.yaml",
+      "sha256": "fd6a7de2ffdd0e0c5ff99a4b2ade8a5e624b01b4aa3e7ee17c6463b399dc1a66",
+      "size": 1251
+    },
+    {
+      "path": "configs/tasks/efe/bigym2/bigym2-wall-cupboard-open-i00.yaml",
+      "sha256": "dd1a4060d90a29c977ec49d249ac227825bdd37bfd6b8c8b4f0a8160d38f8841",
+      "size": 1305
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-assemble-hamburger-i00.yaml",
+      "sha256": "b92ee2a27f0690cf4603db1eff698dc2bb4007f9db3121f7fef8fb3a1c5b1382",
+      "size": 1778
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-batter-whisk-i00.yaml",
+      "sha256": "bb9404cf9c814332c53ac3a5df22a45ae1c1305124980ca7eddf94fbd9aedd80",
+      "size": 1755
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-bicycle-pump-stroke-i00.yaml",
+      "sha256": "6ba62cb4dccedfdb9f70ffe58101d73cdc45241309a08d1b0aa9c7581b69c1a7",
+      "size": 1816
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-binder-page-load-i00.yaml",
+      "sha256": "d4486c10e5a9c720beb3e6a10794025dcb9fb8676d5c2f94a2605b36dc5c940b",
+      "size": 1771
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-book-page-turn-i00.yaml",
+      "sha256": "356a2c45429a256dcd3af94a711d4d4709516d0c1f0b3e9d699968a386c856cf",
+      "size": 1754
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-boot-sole-brush-i00.yaml",
+      "sha256": "f6f75413fa31db33572007b85da22a628cc2bf60dbb586c530204cd85ce683e2",
+      "size": 1748
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-coffee-stir-i00.yaml",
+      "sha256": "cc7aeb412a9666330afc8c160a3984a9713a5fd30b2acd75cf950cfa990654d9",
+      "size": 1732
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-drying-rack-unfold-i00.yaml",
+      "sha256": "f7e2ca5694f301f11ae8c77c20a52b5e24179c6821fff3f37ca38975e0f77c92",
+      "size": 1829
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-envelope-letter-insert-i00.yaml",
+      "sha256": "8f5ffd5e7674c95b8ca5babfc98af5ea6467e68915cfaa2dd4a4ea1e7aa2b363",
+      "size": 1839
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-essential-cube-layer-i00.yaml",
+      "sha256": "69a92986098a328e15ec9a1248de32a5ed4788275e61f45c117062681af17b65",
+      "size": 1796
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-essential-cube-reorient-i00.yaml",
+      "sha256": "67ba35a3fe84233e2de258b5c8275b3abb4259f557ce0516f5aa623c608ceca6",
+      "size": 1857
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-essential-held-joystick-i00.yaml",
+      "sha256": "15ba74e63e2ec4e76b24ae57162b480dc3c4e0037508f99092b490c5fbc386e2",
+      "size": 1835
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-essential-pen-regrasp-i00.yaml",
+      "sha256": "c39c9379c71c820383048391312014e784a394f5265ffe36e4be1bbef11d79e1",
+      "size": 1809
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-essential-rotary-gait-i00.yaml",
+      "sha256": "6c2123eacde6acb4d3041b78190a606f9449243bff481c2a6024a13aa331df17",
+      "size": 1846
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-essential-two-object-i00.yaml",
+      "sha256": "5a3aefd04bef37834e2935111b68ba4cd187de21ca1e8bce19176f90b2b6a2dd",
+      "size": 1827
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-fan-guard-install-i00.yaml",
+      "sha256": "825e6a714a307185473e17321a3c6ae6fd759f5b980759eda31da19e276cb6a4",
+      "size": 1752
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-grinder-crank-i00.yaml",
+      "sha256": "6001c0354027663d558228f7c4c58fb1edfad4831cc46611e37dac7804f137f2",
+      "size": 1730
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-jar-lid-open-i00.yaml",
+      "sha256": "c2f094974819c9d87d76380bcffcf15baf6f0d06267070a671920a41dc44d7c5",
+      "size": 1739
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-pancake-serve-i00.yaml",
+      "sha256": "26ae50cd51b3f5c31f47a4d646455d4c94432e95343822b952d62b857836cc8e",
+      "size": 1758
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-paper-staple-i00.yaml",
+      "sha256": "04ba3083acd467d2c8fb4aa362668d80c986edb789efbbac1bf1fb4152013be0",
+      "size": 1725
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-picture-hang-i00.yaml",
+      "sha256": "fb1c56fa6e980493e0671b5efc1dce32052338b129af9ece06e4fef4b56129ac",
+      "size": 1740
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-pot-shelf-transfer-i00.yaml",
+      "sha256": "c87e018ecc68a052c75715bbf0ca1a5c8deb936e20c0ec2058c6f843a10f2df5",
+      "size": 1800
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-ram-module-install-i00.yaml",
+      "sha256": "7d4107431c9eed5caa1222c06883acec1ed3070515f88c541750fc7e9b74da11",
+      "size": 1769
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-remote-battery-swap-i00.yaml",
+      "sha256": "b10719da804dfa580107ad0f1962e3f9a18536f792d28772a3a4f1ed9b21bf57",
+      "size": 1808
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-stool-brace-insert-i00.yaml",
+      "sha256": "ecb01e7b53902e0d811dce24b6fcacc043236d6b707911238928366b145a5776",
+      "size": 1783
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-sweep-dustpan-i00.yaml",
+      "sha256": "34ccaf729aa7d4018686945bb01d2e1151d19c721352f242499266d65c553374",
+      "size": 1733
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-tray-glass-carry-i00.yaml",
+      "sha256": "f4fd2a56df9df76f08fdcb25dce5dd7c718825eba9b042cf8cc3b1ac883bbe25",
+      "size": 1855
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-usb-plug-insert-i00.yaml",
+      "sha256": "33f475ad0328ea6e2cf94361d87b63ce38c1016e9217a6e8664b44c07f67f5fa",
+      "size": 1759
+    },
+    {
+      "path": "configs/tasks/efe/dexhand/dexhand-vacuum-bin-reseat-i00.yaml",
+      "sha256": "90bd261269adc72c2bd163fbbf83b72ae0ff7ad032c47c4e2e3db1fa52ba4b5c",
+      "size": 1799
+    },
+    {
+      "path": "configs/tasks/efe/dexjoco/dexjoco-bimanual-assembly-i00.yaml",
+      "sha256": "99f967a95f94dd1493e3ecf6d7b380e6c822d0be2e551da99bb4245cce856c30",
+      "size": 1254
+    },
+    {
+      "path": "configs/tasks/efe/dexjoco/dexjoco-bimanual-hanoi-i00.yaml",
+      "sha256": "40e27ed4013f4fa9e47a17b7496ae190b9b839325f2bd2af817a997865f0561f",
+      "size": 1505
+    },
+    {
+      "path": "configs/tasks/efe/dexjoco/dexjoco-bimanual-microwave-cook-i00.yaml",
+      "sha256": "cfedf7c34b88c70237a80aceea082c93ee492aac29b8bbb82cdde660b7d7b9f3",
+      "size": 1308
+    },
+    {
+      "path": "configs/tasks/efe/dexjoco/dexjoco-bimanual-photograph-i00.yaml",
+      "sha256": "eee408b0bfab0a5f63d2452c0a5b11d4f8ab25fa6112eaadc216b63a4736118b",
+      "size": 1272
+    },
+    {
+      "path": "configs/tasks/efe/dexjoco/dexjoco-bimanual-unlock-ipad-i00.yaml",
+      "sha256": "f903e88f20cc6714b3a494dc6eb4509b642dff09060014e3d623c84865c97a25",
+      "size": 1330
+    },
+    {
+      "path": "configs/tasks/efe/dexjoco/dexjoco-click-mouse-i00.yaml",
+      "sha256": "1544659a4c724cee16a310f40ee9a31ef325ff56ad1be96ab83cb5b86098763a",
+      "size": 1218
+    },
+    {
+      "path": "configs/tasks/efe/dexjoco/dexjoco-fold-glasses-i00.yaml",
+      "sha256": "7f9e30a402305048ed18a734108bcfff844689f71bc6355bfcb944d84488a66e",
+      "size": 1200
+    },
+    {
+      "path": "configs/tasks/efe/dexjoco/dexjoco-hammer-nail-i00.yaml",
+      "sha256": "3e4b7a6bd0f02cf08579bd241cdb465222f73ed58b076770e5aec7382b4e11a3",
+      "size": 1309
+    },
+    {
+      "path": "configs/tasks/efe/dexjoco/dexjoco-pick-bucket-i00.yaml",
+      "sha256": "5be9d3171f704991c81c578b4a016a895bf172f3a2e1b3581a43fe2ad26e6f9a",
+      "size": 1356
+    },
+    {
+      "path": "configs/tasks/efe/dexjoco/dexjoco-pinch-tongs-i00.yaml",
+      "sha256": "be38d8e1a51acaac06fff6a7601a726faf22d918796f991517ac5eb66ebb6129",
+      "size": 1209
+    },
+    {
+      "path": "configs/tasks/efe/dexjoco/dexjoco-water-plant-i00.yaml",
+      "sha256": "9c3f30d3e8784d59162684dc1b674c7d2a82a01b0070f3b4bdfac8c918326eef",
+      "size": 1191
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_brush_blue_brush_sweep_forward.yaml",
+      "sha256": "033d49ec5c6b264202b3894c480dc7cbee261ffb76d11fbfc6b743da9afb8dbb",
+      "size": 8600
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_brush_red_brush_sweep_forward.yaml",
+      "sha256": "23c30a7aa6a5e6d57c24007e47fe0aaf0626314bcaaf3570e26f3ca00a7ad3ba",
+      "size": 9434
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_brush_red_brush_sweep_right.yaml",
+      "sha256": "4a406c93ad2f17064ac076639ae1b069bd6aee8764df6a84350fc746f6cb7072",
+      "size": 9457
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_eraser_handle_eraser_wipe_c.yaml",
+      "sha256": "8b3bb7523caf73241e9a74440bbd97468bb751fbb9a02e1d7ac57c2adcac5505",
+      "size": 8022
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_eraser_handle_eraser_wipe_smile.yaml",
+      "sha256": "cc5c965dd62ac30e335e8d3b85a57f46310134487ee370f4ff343c5620e94fd7",
+      "size": 7640
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_hammer_claw_hammer_swing_down.yaml",
+      "sha256": "f996eb7aec5452409882e7b9991bce70f08102b49aa0dd1676f34910fffe3856",
+      "size": 9268
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_hammer_claw_hammer_swing_side.yaml",
+      "sha256": "96cf624255b082116d2964fb5778bade63c7954d33144960175c5c5fdedad707",
+      "size": 9854
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_hammer_mallet_hammer_swing_down.yaml",
+      "sha256": "55c7ed6d9918d1d6fd0d2251a3fbfdc13b3f1f8fa855799977144752afaa3c50",
+      "size": 9087
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_hammer_mallet_hammer_swing_side.yaml",
+      "sha256": "7c70d813c012551057c4657f73bf16a5839f9da5a626f7bce3f791d2738d99c7",
+      "size": 8255
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_marker_sharpie_marker_draw_smile.yaml",
+      "sha256": "7bc9079ae7e0ffbd44e821dbb21913dc5bb54c5a6d5a52839b4b1a7f3eb1d78e",
+      "size": 9039
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_marker_sharpie_marker_write_c.yaml",
+      "sha256": "3b1024f86214d32063dbe068e00d01780ca9f6d1e5f5e6c55c2c55bf63f2f2df",
+      "size": 6845
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_marker_staples_marker_draw_smile.yaml",
+      "sha256": "cf89894c64f4d658eac3d379072d6a5edee340aa4b151666f754cef63b5cba31",
+      "size": 11646
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_marker_staples_marker_write_c.yaml",
+      "sha256": "a30276920bb7b08b3a711dbf297f942c0993c7ae19eec9f4babac38a1264fa4d",
+      "size": 7610
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_screwdriver_long_screwdriver_spin_horizontal.yaml",
+      "sha256": "48527107c02c09efbafb13390cece54e87d577341e02fc2c978319b8dc4a3f01",
+      "size": 8163
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_screwdriver_long_screwdriver_spin_vertical.yaml",
+      "sha256": "a6da9a1bac2b621f48138c259f29d82a4a9054626d480ba137f1fb2f4e42ad84",
+      "size": 22094
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_screwdriver_short_screwdriver_spin_horizontal.yaml",
+      "sha256": "9fcbf1ebd4b916836dda6e7b6a32ef0c670ba7ed39115f60899bf4c34ce82827",
+      "size": 9616
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_screwdriver_short_screwdriver_spin_vertical.yaml",
+      "sha256": "1b55a5abaa1e380b268dfacfa1d885d168b1cf76a72829d29cc469e1b0965f71",
+      "size": 17236
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_spatula_flat_spatula_flip_over.yaml",
+      "sha256": "f1970e502882c785858048048acbfdf767d151d2598db43aeeb157ed94de4bac",
+      "size": 10922
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_spatula_flat_spatula_serve_plate.yaml",
+      "sha256": "b695b29438687c59543b6472411b05ba60f2f4cdb4c34126d7514d8509279ccb",
+      "size": 8421
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_spatula_spoon_spatula_flip_over.yaml",
+      "sha256": "c31be1c36838e6e9d4c463171a89d6c6aa2c4cd1742bce91b4c8ee3d8e4c9e42",
+      "size": 9884
+    },
+    {
+      "path": "configs/tasks/efe/dextoolbench/dextoolbench_spatula_spoon_spatula_serve_plate.yaml",
+      "sha256": "ccb4c3bd1193634327e3b3dbd767454265bb4aa011f668db112d4a60312aeaa7",
+      "size": 11481
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-alpine-slalom-i00.yaml",
+      "sha256": "bdaa1917d5462c60caed946df49bfb7252fbbfb7c123429650abe3f8c49834d1",
+      "size": 2622
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-backflip-i00.yaml",
+      "sha256": "302d605fda6862cd21be0481b86baa268374c44b5e3e9889ab53b95932836fb1",
+      "size": 2089
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-badminton-serve-i00.yaml",
+      "sha256": "40d08b63a8842e4a2a2e5d4f45a441237ced45f3515f3c382babfd30714f1505",
+      "size": 2219
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-balance-beam-i00.yaml",
+      "sha256": "037f679402483b1f0c0ebd995aa60bf26b39146d2deab6dd98f6fb5c38f48522",
+      "size": 2159
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-balance-board-i00.yaml",
+      "sha256": "3663954058355e0e9dbe05cd0449772cc94e2e1f7cdc6d94e5f26127cdf92d63",
+      "size": 2152
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-basketball-dribble-i00.yaml",
+      "sha256": "58ec4449ac5dccb3a605077f0a463ee877c601dc04bc840bcdf8222e0bcf1e90",
+      "size": 2290
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-bowling-i00.yaml",
+      "sha256": "5b7e09cf801bccc3cd2bb52d4a5d688987207b46a40fd150daf18bd385d62d01",
+      "size": 2119
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-box-jump-i00.yaml",
+      "sha256": "74d49d236d7b519d450358e791c40679982bdd6d4f9ac4a232b2f40026bfba67",
+      "size": 2097
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-boxing-i00.yaml",
+      "sha256": "ed16754cd4d07d2e4c27c7f34efd9431da658efce6bbc231590598940e8edfb9",
+      "size": 2123
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-breaking-windmill-i00.yaml",
+      "sha256": "dcc8a7831cc894abcbe4aa5fca9f4beb5f710f7c1eee02888f4115c97e2d12d5",
+      "size": 2244
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-catch-and-shoot-i00.yaml",
+      "sha256": "fa863d6c22bd2c1e0afbbe67b310f6d955e2994c019bb0a57edd9d70b193afd9",
+      "size": 2217
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-catch-i00.yaml",
+      "sha256": "d8b58a5c2c97048c777d471121f3f68c9757589a900c574014262223dbca8be6",
+      "size": 2079
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-clean-and-jerk-i00.yaml",
+      "sha256": "fa6929a0a45251e8beec372ff89c8b81060c8000f953b5da4203d7117aeacfae",
+      "size": 2225
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-crawl-i00.yaml",
+      "sha256": "04e6372cdba3ae31a3859578795aca1ec9a601f991ef8f50632192e4c65ea3ca",
+      "size": 2092
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-discus-i00.yaml",
+      "sha256": "547937e766733b05f7bb934cb523370bb4efb0e00bc8941c6d97441d759038ee",
+      "size": 2104
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-dodgeball-i00.yaml",
+      "sha256": "f6bab0011c629372db6ece3667420962c590d3b422ec622bd5ca85bea051d4bf",
+      "size": 2180
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-double-dutch-i00.yaml",
+      "sha256": "70bb351b409d27b6db0d6cb47316dd31c283f7052e2f448ec31e1bcf19cf7812",
+      "size": 2342
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-dribble-slalom-i00.yaml",
+      "sha256": "753c7c8f629e3105930fc6a682277aa3ec38061f14e764606ba75db9198289b0",
+      "size": 2325
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-dunk-between-legs-i00.yaml",
+      "sha256": "2dc0891b878bd70d89accdcb13073c9224add94ec0f7c38cb848f9a933c16e14",
+      "size": 2301
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-dunk-i00.yaml",
+      "sha256": "8b76d8e3a2653482003e9af65259e0b460c1d4fbf1eb986869a719f0a5fb1e96",
+      "size": 2093
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-first-time-shot-i00.yaml",
+      "sha256": "bc1a03cdad5b78acf65e558441d579759cdd6c6d415295bd05dd147d86f4aca1",
+      "size": 2186
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-free-kick-wall-i00.yaml",
+      "sha256": "e02eaea10e33e55bf18761bcddddb4b971eff13926c0c4bdcb95b7cd10c3b6b5",
+      "size": 2225
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-free-throw-i00.yaml",
+      "sha256": "049ce01594121388e6470c95cf4c277efaf1fe1c4cdebdb3e0b1c60961366274",
+      "size": 2139
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-freeski-360-i00.yaml",
+      "sha256": "fd34f3809cf042c707029ad3473645d5c13d24d94b926a196fe7096b2ec4a6fa",
+      "size": 2171
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-freeski-straight-air-i00.yaml",
+      "sha256": "100fb190c09183d8f56f9bd0761ebbabe12237c48811ccf76eff909199217002",
+      "size": 2278
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-giant-slalom-i00.yaml",
+      "sha256": "074b46754961be07de4e15175f64242826faa9fed814db17109d33bc804f085b",
+      "size": 2536
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-goalkeeper-save-i00.yaml",
+      "sha256": "55f5bc54d8c33bfaede7f149caa7934a6f451532e855a775cdd59242c5e61251",
+      "size": 2238
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-golf-putt-i00.yaml",
+      "sha256": "a1affd938c96034fcc804e32235b32538f58fc7516352faf68930255c784f09b",
+      "size": 2104
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-handstand-i00.yaml",
+      "sha256": "55facc97e10044c509818ccef78f14dff1fce57bd256b367a28e31073c740b60",
+      "size": 2132
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-header-i00.yaml",
+      "sha256": "d4771c3563b2cedbd3f8fe5d277507fd3c7925c4d0686308c902fc3b8fe48900",
+      "size": 2071
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-high-bar-swing-i00.yaml",
+      "sha256": "4f8915b85bfb61ef2020ff60b1537cc1966cf48a407bc1e72057c6c5289c5aae",
+      "size": 2261
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-high-jump-i00.yaml",
+      "sha256": "229deb9a65805f03713cc0e8738c7cb748f701aeb53141dce158b1eccebe41b9",
+      "size": 2104
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-hurdles-freestanding-i00.yaml",
+      "sha256": "bd3c625dce083b465617c0e2c8b985ba973d442dcab80b36cf0d4fc84ca738ba",
+      "size": 2309
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-inline-slalom-i00.yaml",
+      "sha256": "393e6d93da52a62e57d8e0915e14bfd279eea4e760e653f68fa56fbc6d175739",
+      "size": 2231
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-javelin-i00.yaml",
+      "sha256": "06fc0dbd6fcf469e8e14f8f269b0e317566e89987324c51775bb39f5b0fc68d6",
+      "size": 2117
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-juggle-three-i00.yaml",
+      "sha256": "bba6aa347952558d2c6261216b0d3aee5eaad68794d1d1d49196ec56b6a32efa",
+      "size": 2197
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-juggling-feet-i00.yaml",
+      "sha256": "ec6982ebb600afcca773b757874e041bd7d4649f1d4658c90c7b651532da33cb",
+      "size": 2320
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-juggling-head-i00.yaml",
+      "sha256": "f6ffd08f4e664e2981399a75de3f7e38f203fe8a5d1666fc5a53313d5e8cffdd",
+      "size": 2299
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-juggling-i00.yaml",
+      "sha256": "63a4dadc4ec07bce9ba9f98f3c8d5d2832e8dbb22728ff2ede9a9899849b726d",
+      "size": 2230
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-jump-rope-i00.yaml",
+      "sha256": "32468f5f065fb55e4800f5c1eb5b4f16741d3a751033c25544020c1670c1837f",
+      "size": 2481
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-kick-target-i00.yaml",
+      "sha256": "e79e9c97f2d0b0890ac693dc10c5316e4f413f69da502c49ebef62e169a47039",
+      "size": 2165
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-layup-i00.yaml",
+      "sha256": "3e8bd63ec465cc7d5e543a837f4a20a822d36ddb220bb99b75ba6d7a67f5e5a3",
+      "size": 2101
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-long-jump-i00.yaml",
+      "sha256": "623adff35f568707e19455164a0f5452f3416fbbfb4dc6c8c897b2289e293ce1",
+      "size": 2086
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-long-rope-i00.yaml",
+      "sha256": "dc7a4b42ca6c280425a49626c67226af2e95a93da52941160f1429f8ca7d115f",
+      "size": 2305
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-paddle-bounce-i00.yaml",
+      "sha256": "1c02ddf937f096d3950de338aab59499390c69923a98073d79c140e6d5292930",
+      "size": 2516
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-penalty-kick-i00.yaml",
+      "sha256": "90c5a7e407f231d82bb6130bfb26b10de33cbb99f34dab3e65b10971b6db302b",
+      "size": 2147
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-pitch-target-i00.yaml",
+      "sha256": "4ce65965b78fa0799e0c0ef6b92d081d2f86fdedab5add79f240c9e5392b8911",
+      "size": 2160
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-platform-10m-i00.yaml",
+      "sha256": "e3fbf3d857847b4687e334ac1125b012c97927817c16837f9f1904a5196bd303",
+      "size": 2215
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-pole-vault-i00.yaml",
+      "sha256": "88ce810d78bd5ffe8458b3cb511d8e8eb462547a2880a0b0f2d12747645f0d2a",
+      "size": 2130
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-round-off-i00.yaml",
+      "sha256": "91727bf48fbbfe81f8c754920024807f774c8609d0d43ad72911c58ad8d8cfe1",
+      "size": 2113
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-rugby-conversion-i00.yaml",
+      "sha256": "3de8ed3429cf4e856d860cde14dcedbe9656a9cf61c86c7f83097a050d2a1e34",
+      "size": 2228
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-shot-put-i00.yaml",
+      "sha256": "db17d08316b5df2b69185b921f794c5fb4bdc73b6b542624a284e039d03239c2",
+      "size": 2118
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-shuttle-run-i00.yaml",
+      "sha256": "20fdf20f8b3530ae9570ac7114eb515ecab75ac0ee419325271b7845788ebc19",
+      "size": 2154
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-skateboard-ollie-i00.yaml",
+      "sha256": "524b8d703d7315481936a7305cd2da7d339e1e0dba18590a71e136c5948c4474",
+      "size": 2203
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-slalom-i00.yaml",
+      "sha256": "a47d745825a32285e5a59e1049b0c1536a76b1a9e3e7f6ac3d1941f7fbe59c0c",
+      "size": 2271
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-sled-push-i00.yaml",
+      "sha256": "3b6704949a5ffffc551e031ccc59a3f1f10464fa655b1ed19f2f54697d463255",
+      "size": 2145
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-snowboard-i00.yaml",
+      "sha256": "149ae351973a34de6169e952b0baf5fa721877a0307895b1a6fca1cbc1c64cec",
+      "size": 2378
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-springboard-3m-i00.yaml",
+      "sha256": "08e37a79c1b7c4e52779c90e02942996991a6839fabe9010169b6de61946809e",
+      "size": 2241
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-sprint-i00.yaml",
+      "sha256": "09ad476393995245cc15b9f42c938a54ac07475f56ccf4801413af1a75119e96",
+      "size": 2038
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-standing-long-jump-i00.yaml",
+      "sha256": "a3964369c59fb2514a228714dfe5a63e427f2dd6ff72887a48d0a8ccfc326c86",
+      "size": 2215
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-steeplechase-i00.yaml",
+      "sha256": "3a1a22e8098b43986009d7aebe163fcb83b0d6fb7ab9aaec9fd66983f2d6cf78",
+      "size": 2194
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-sumo-i00.yaml",
+      "sha256": "3ec6d256a9c0a197f05c4bc8f32d6d19a662f0bb6e48c5c26c82cbffe692a7e7",
+      "size": 2081
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-sweeper-jump-i00.yaml",
+      "sha256": "b07657aea4036eb0cac57d69dfcd333e02ecf61a06a82df484e6dcddf7aa4384",
+      "size": 2258
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-table-tennis-return-i00.yaml",
+      "sha256": "e46312fd972c43a833876db20f8db4f89c9058d10d1cf18f97d62148263bed3e",
+      "size": 2264
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-taekwondo-kick-i00.yaml",
+      "sha256": "9c9df613233da5c0be0b88c8b5000f8b70084a56c43111f60a8d9364c79b8930",
+      "size": 2226
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-tennis-return-i00.yaml",
+      "sha256": "de2145f5379b67b963cb0cba06ce7e728c0b8f5344076a494a8cb12944806401",
+      "size": 2187
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-tennis-serve-i00.yaml",
+      "sha256": "56b2e07062374d8920297fd3979e8ae8186170d0264ae73bdc127671c5b0e1cd",
+      "size": 2160
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-toes-to-bar-i00.yaml",
+      "sha256": "939c9093e470e896a0a99c98b85a6b606e30dfabdac55577ee278457d7f09779",
+      "size": 2177
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-trampoline-i00.yaml",
+      "sha256": "72c21ff244f9ff3130b82d6c29802b156cf0cb54f72ce7f1e89a2e51270ce7d1",
+      "size": 2172
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-trap-ball-i00.yaml",
+      "sha256": "6aea4ea6a389a27520117e077467340d6686195c219b9f4fdca16f0092cbd474",
+      "size": 2122
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-triple-jump-i00.yaml",
+      "sha256": "94b21f1836f319887864ecda1b21114a4f50592c63a6d3535990a2c01097351f",
+      "size": 2130
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-vault-i00.yaml",
+      "sha256": "7309c7e87b9c41bf69642b3bef5091565b09fc90517f20712c4a25a41fca4877",
+      "size": 2089
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-vertical-jump-i00.yaml",
+      "sha256": "d403392b9e0490ecd23ab2db9f3f496dd2931112066b493971f44bb9a9f3e51e",
+      "size": 2197
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-volley-shot-i00.yaml",
+      "sha256": "da0905b3e8863d174c2fccbf8e463227b5f1233416f41ec8b199a602b4cb5d92",
+      "size": 2136
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-volleyball-bump-i00.yaml",
+      "sha256": "7454ff390a7ac2aeefdc67f18c0602329377ab675df5e93b481eda506c349771",
+      "size": 2224
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-volleyball-serve-i00.yaml",
+      "sha256": "9d5954caac0ff2a06c459009733af8d66dca7c05a6b0e3f22c9ec1bcc0463a76",
+      "size": 2221
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-volleyball-set-i00.yaml",
+      "sha256": "69f7ed96254a905f40bda51ea668c1e4ebeac658c3abcb8098e1a892bb840389",
+      "size": 2185
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-volleyball-spike-i00.yaml",
+      "sha256": "d41c0221bcf84ae1ff51699daf82b276e7990e47feaee74debebc5a4b5812d13",
+      "size": 2226
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-fun/embodied-olympics-fun-wall-ball-i00.yaml",
+      "sha256": "118c1daa90bde6ac4f86e8753d5c1aaa1ffef6e6b87be48ad6aaeb740636bd69",
+      "size": 2169
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-badminton-duelrl-i01.yaml",
+      "sha256": "9fe9d652ac8f5235b78621e162a4d435725f9999d307ef146ccfc50a0fc811fc",
+      "size": 1703
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-badminton-match-i04.yaml",
+      "sha256": "67c2eb21558190ba47be8d06b9267b024344c8189929c6e88ec00c2f93c97f84",
+      "size": 1699
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-badminton-matchlow-i01.yaml",
+      "sha256": "146813a7b6cce6d9015827134e5aec274391c92c2bd7806bb5b26a80d99e6416",
+      "size": 1717
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-fencing-bout-i02.yaml",
+      "sha256": "5633d22f70133f29ced8c4a10aaf375b9f2bd2b3758cbb6a3b0d81b590e8d1e1",
+      "size": 1637
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-foosball-match-i01.yaml",
+      "sha256": "a8b10a347f0bc1856488fbb3d3c861b341065f428275ea9ddc61882dd3b63d53",
+      "size": 1665
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-soccer-jointcpu-i01.yaml",
+      "sha256": "11c42529a132ea0487aaa67764c65eaccb62c73351a9c7385f521d321cfd4849",
+      "size": 1671
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-soccer-jointgpu-i01.yaml",
+      "sha256": "1f1abfab13476da96130c6e18113adf5fa2fd4ae215a5e15df835a9a25f72eb8",
+      "size": 1671
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-soccer-match-i00.yaml",
+      "sha256": "d4b273146ac81dcc035b5ac752bf3a50e670c2905ec3401085ecbceb60e8fd73",
+      "size": 1639
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-soccerssl-match-i01.yaml",
+      "sha256": "d5855763ce12d8e10dd243fa7328f00d94ae8231035c5f99d705b220c1f8bcec",
+      "size": 1671
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-tabletennis-duelrl-i01.yaml",
+      "sha256": "b52147bee22ad0c23c862bc6c53345af4ccac6a5f6d01a236a45938184001a4b",
+      "size": 1697
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-tabletennis-match-i04.yaml",
+      "sha256": "c836245487d148fa73a0d3bd591e976b874882cab687aca25f899e1849237947",
+      "size": 1695
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-tabletennis-matchlow-i01.yaml",
+      "sha256": "c8c502ca3074809660746b9e260cd673e9afac839724e9046c05f3bf06d78bba",
+      "size": 1719
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-tabletennisg1-matchcpu-i01.yaml",
+      "sha256": "84c4d47348afa794ef2bebad43cd57afbc71589fe30e4bc992a5d85f111c6865",
+      "size": 1729
+    },
+    {
+      "path": "configs/tasks/efe/embodied-olympics-match/embodied-olympics-match-tabletennisg1-matchgpu-i01.yaml",
+      "sha256": "181d21fc0974acc35f0af3956d5f9db1b4e2885d541422b0347529bda2d08132",
+      "size": 1729
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a01-i01.yaml",
+      "sha256": "0ceee6057b547c545a9dba6328ee2aad9dd8532717709ee2a95f96c281cfab08",
+      "size": 2098
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a01-i02.yaml",
+      "sha256": "245acf6932cc08387853c34f467b51470c3436a47c13c6429278b066f6d636a2",
+      "size": 2106
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a01-i04.yaml",
+      "sha256": "7f342915e3d784d7b8e760b470ee069da07fcf55ddb942de3f83e9ed8d6f055a",
+      "size": 2106
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a01-i08.yaml",
+      "sha256": "14b32e0e8d41e62a1bc13f8b2da9d5077675f2088cd5c15d3b152377094bbd34",
+      "size": 2106
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a01-i09.yaml",
+      "sha256": "2be7d9a35968783b7f0c8b2a249a878a8ffd305e52fec9cd3052726015324424",
+      "size": 2108
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a02-i03.yaml",
+      "sha256": "f85352dc955757e5ddc4853547976c0dffa88017724dd047ac20d265a28df2ba",
+      "size": 2092
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a04-i00.yaml",
+      "sha256": "950d1c40a4def6476fe4f70867c4dbfdf67946befbb599490012e5cf63f57631",
+      "size": 2101
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a04-i03.yaml",
+      "sha256": "09750e244c2c5ad78f9e7fc0270bb20d690fdc22e6edf9ca8c2ad41cb81ba956",
+      "size": 2099
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a06-i01.yaml",
+      "sha256": "8617817d37940756e59e3d6fb2cef0c1ed8198fa56acc6117514ca3c8db88bc4",
+      "size": 2088
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a06-i03.yaml",
+      "sha256": "244a1dc222f34f19575b5ae59719aefe53142eb24c6c9a9705df9487dce8b242",
+      "size": 2083
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a07-i02.yaml",
+      "sha256": "a31dcf963223b2c0964c1492dde4640d532eb4beba76da57e15e989c3a4a849b",
+      "size": 2100
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a08-i01.yaml",
+      "sha256": "4e53ab5d811b01994e78a2b3b4de2991e68cb25be7e9961b72e85bbfa0253979",
+      "size": 2100
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a09-i05.yaml",
+      "sha256": "227c679c430d6927381fcaf6247a78cefbbb6ff6e3467bf518978d02a66cafb2",
+      "size": 2104
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a17-i00.yaml",
+      "sha256": "ec9e4bdc7b651bc293e33fcc2036251ccae371d73d4e784b946575a7186ef4ba",
+      "size": 2102
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a17-i01.yaml",
+      "sha256": "df11c492466ca8cc95f5b25d814411b66a585f90194e46be94513797c2699bf7",
+      "size": 2102
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a26-i02.yaml",
+      "sha256": "c52583226c8ee8513cba9a71ca09f3fa3dc1d4ed8c34eb90260c37dcc5dd9822",
+      "size": 2098
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a27-i06.yaml",
+      "sha256": "d28637ddcd1b45a12842dd34a49e4e790fa7bc0ee01255effa330d6865bb9118",
+      "size": 2079
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a28-i00.yaml",
+      "sha256": "bc5c457e8de2d2c18efa106b0c1329b1a9db4200f132e67babb1ec2baef9d0e0",
+      "size": 2176
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a28-i01.yaml",
+      "sha256": "73c916929f46fd53e287a8a606abcdb2a1123ba63644883ede60e3eda04605ad",
+      "size": 2173
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a28-i03.yaml",
+      "sha256": "60782797cfff1c9de26cc118cba9b48e9d35284926655af6be6d3f24d3597a2b",
+      "size": 2176
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a29-i00.yaml",
+      "sha256": "55b4b0f2cb217cdcb2216845c5fa2a7cb224bc6300b3200364696dd88a1a32e7",
+      "size": 2175
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a29-i01.yaml",
+      "sha256": "19f0f4588cf0c11161d9215ad1e690edc26d5f27f9f091eeee11f7646267db0e",
+      "size": 2166
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a29-i03.yaml",
+      "sha256": "a4244b5e370e5c5132fb5b04b8c2bd4124786a20f48a2d4d2cada6d8a19de1c6",
+      "size": 2175
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a30-i05.yaml",
+      "sha256": "02375933e8770e9f53f2ed1fccc24977fa9c7d10b8d95e2ba1fafff06a383de7",
+      "size": 2127
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a33-i01.yaml",
+      "sha256": "59485f29063ffdda00bd5f5bbc94c3952d8db343c02c246e2a0ad7c8a9926e8e",
+      "size": 2137
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a33-i04.yaml",
+      "sha256": "2c2c99456c48dae98a1d322a33424ca61781ad03196c748ae5bc468cd8abdd88",
+      "size": 2165
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a34-i07.yaml",
+      "sha256": "76e1bf0a2f3fd0c808ad97b89038ce93b408a0c7a14c728ff29ea75e2c38e3dd",
+      "size": 2104
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a34-i09.yaml",
+      "sha256": "b0c28818a118c49d9b2bfe3308d56b7a351970c08882fa0add6da670a784e5e9",
+      "size": 2124
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-a34-i11.yaml",
+      "sha256": "0a5903463725b533a2264a4553e6b6b56435bea541543bf3b4dbce3fc2afbe26",
+      "size": 2104
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-b06-i00.yaml",
+      "sha256": "1a4fe6daeaa3e3477e3daead4aab2ab3510aabd42b47e71c27a295c63458911a",
+      "size": 2083
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-b06-i01.yaml",
+      "sha256": "06a394a3c16637aed1b89a0a1c9bdaf7bff1ea7c656254430ab2f5de1cb08e50",
+      "size": 2083
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-b06-i02.yaml",
+      "sha256": "58e15d9c383efef362e47b4c83548a5bc8f1a3c463696fa9b455d867d14a9482",
+      "size": 2083
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-b08-i01.yaml",
+      "sha256": "d4737b18222266bb708b8b8d8ca292fc1ac512644c4a3838679447b22282dce7",
+      "size": 2100
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-b08-i02.yaml",
+      "sha256": "d006751c56c31756450c75d4152ce291897789fd12c4eb944c87473deff34bb4",
+      "size": 2100
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-b11-i00.yaml",
+      "sha256": "f5a8ff797537cbc0812eab7b1c037b14366095911b04e460b7757e725e8f6550",
+      "size": 2134
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-b11-i01.yaml",
+      "sha256": "be50553701260027e4dc7e2de88ba0e97900b983269cd591d894a13d2354dd00",
+      "size": 2134
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-b11-i03.yaml",
+      "sha256": "b9f88ebfad905e079c08ebebbfedb95662e2be74065275e98645f62f30b68d4e",
+      "size": 2134
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-b12-i04.yaml",
+      "sha256": "ef7994f68980a77926950c6cc1627db55dc2856b597cc309ca325641d77d1f18",
+      "size": 2080
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-b12-i06.yaml",
+      "sha256": "00ce84052538c3189ee0e06862b40da1edaa5c66112af8e1259688cc9010b46c",
+      "size": 2080
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-b12-i07.yaml",
+      "sha256": "ffaeda547c18a07bbdcb33e79be32b63d585564f518841210f37e48a66782ed5",
+      "size": 2071
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-c02-i00.yaml",
+      "sha256": "c89fca0cf4abbfdacf0e1847339d09fd573b42b6f050b7bc6a38f8e6440a8519",
+      "size": 2089
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-c02-i01.yaml",
+      "sha256": "4e756bacc2ba01e08ca605a105fd60e2ecde5044cfb6169c15060751e65034ed",
+      "size": 2089
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-c04-i00.yaml",
+      "sha256": "f716c90b4ecc62e5316aa64496a833bf16baab21b21088b4b37cd8a42908c770",
+      "size": 2112
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-c04-i01.yaml",
+      "sha256": "397b01c922a0a39441e4543277d85087434ffc3d5b8f4566d879745e7225c5b9",
+      "size": 2112
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-c05-i01.yaml",
+      "sha256": "48f3ee5b747aeae6ed9d762a70794da956056ce5dcefc652626568a43b48b24e",
+      "size": 2090
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-c05-i02.yaml",
+      "sha256": "5b6bad357687988eeecce15b1ce5da52590e41d38045bd5b8c4353efcf87cf53",
+      "size": 2090
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-c16-i00.yaml",
+      "sha256": "375980e4352c5235dca8a8d6e9e191ce3f7d07c6dfa46f8fe0901670d932956c",
+      "size": 2092
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-c16-i01.yaml",
+      "sha256": "23fe7df2a0c981f1cc40e4fbd761fa550d2c27dda1d4b49ca072d27356fddd14",
+      "size": 2092
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-d05-i04.yaml",
+      "sha256": "1c47aeb6bdb1e3ff03650341d37abe8b45a7462181d9d144453e5fa7f622bcae",
+      "size": 2084
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-d05-i07.yaml",
+      "sha256": "262fe4948078d34e7106cf138f2bea2a83095c9667a12ef2b84bb5d177e52957",
+      "size": 2084
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-d08-i01.yaml",
+      "sha256": "35f7df62f167831ce41e5f5c0ae2b4e8a0c47e544829639ca822868f25b728ff",
+      "size": 2682
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-d12-i02.yaml",
+      "sha256": "a8015b46340f4151cda41cc7a8f9a064cda93e3902e7ef58d3eb1fceffce0ab5",
+      "size": 2638
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-d12-i04.yaml",
+      "sha256": "3a829f2fa757b4c5699ca97eeabd25420975c08414a918a70e7ec453884ab5a2",
+      "size": 2638
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-e06-i00.yaml",
+      "sha256": "04c23bf6abf36f66029ffba8495ef6bea32d213da7e2619d7ff4d86be1357a2e",
+      "size": 2061
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-e06-i03.yaml",
+      "sha256": "4e0c5a79fe137f701876ba751c748096ef5582abe0598d5d484be4ab5f942562",
+      "size": 2061
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f01-i00.yaml",
+      "sha256": "785e40240845683d3142dff83586f00241c02a1f327076ea5f2904717740240e",
+      "size": 2459
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f02-i00.yaml",
+      "sha256": "d49b1f3be4e2410b32d1448bb7de9ebb7a0e0a4c24bebd2190fecf32827d10e0",
+      "size": 2617
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f02-i01.yaml",
+      "sha256": "fe0fb7de9ad61122b4e8b72524bd8c4bc84411e21f6bbac8fe0a1b41991a7ab0",
+      "size": 2617
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f03-i00.yaml",
+      "sha256": "ea274211de0e063df4263387e516be5dcf2dd9e58e1b665545d8c199bf1d5cb5",
+      "size": 2254
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f03-i01.yaml",
+      "sha256": "f58ac0a0b6805b3757248027d318f31135e3a54f8c610d3f28e0ccabb2015e59",
+      "size": 2401
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f03-i02.yaml",
+      "sha256": "39604be7434ced18c07668cf99a024951fc209344af186d609bd314edbca5322",
+      "size": 2621
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f04-i01.yaml",
+      "sha256": "ff29f5da32a22b622bcaf9bd3a837de4af6d67ceb0125792c392e1385397ee49",
+      "size": 2462
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f04-i02.yaml",
+      "sha256": "457200d9edd9ea4ecfa36f5d64248612895c53d8a1517528bbe84a85c735c38b",
+      "size": 2458
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f05-i00.yaml",
+      "sha256": "f48c0d7c19b05a9cb353a05bbc158296e77f1c395c74cc1e03e55cd957b3c0e3",
+      "size": 2453
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f05-i01.yaml",
+      "sha256": "2a947f3bd147c367f3ca09b917fe9ecd70485cb4019867f1f05ecd1ec013e4f9",
+      "size": 2449
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f06-i00.yaml",
+      "sha256": "290c39a9bb41c8960cf20b22e17b215f56197b81538b7cbdc1b6a021b3c9207b",
+      "size": 2282
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f06-i01.yaml",
+      "sha256": "bccfce632a984f799f7c3173230936230aaa3f7f298b0090efb41e8a2b58283b",
+      "size": 2430
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f07-i00.yaml",
+      "sha256": "035da364d6bfea98c3c3c12bc16b588531d3a53fb5b82b2020392bd8f9998fd5",
+      "size": 2376
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f08-i00.yaml",
+      "sha256": "84b10e8176dd6f242bad1cf68bbcf6d2078034bee9f734bb0c95cb4580ced816",
+      "size": 2383
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f09-i00.yaml",
+      "sha256": "30272de2fc974b622ac4b9953d804a6ac63da548b35ab4300c8a621d719605aa",
+      "size": 2464
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f10-i00.yaml",
+      "sha256": "c9327ba1d8ddf074c5f48557f71387ae69ae5614fa41a4e9f7e63e30a6a705ac",
+      "size": 2491
+    },
+    {
+      "path": "configs/tasks/efe/embodied-safety-exam/ese-f11-i00.yaml",
+      "sha256": "c304c14807a4782d747b9feadb00d24d1fc40219e06a41d1d73fc2b98dec6448",
+      "size": 2403
+    },
+    {
+      "path": "configs/tasks/efe/humanoidbench/humanoidbench-loco-balance-hard-i00.yaml",
+      "sha256": "a93715d8ac471e3ca790d979cc415b91ac15a70fc74d9428a77f688255ecd6a3",
+      "size": 7573
+    },
+    {
+      "path": "configs/tasks/efe/humanoidbench/humanoidbench-loco-hurdle-i00.yaml",
+      "sha256": "0b86886ed5e0b3b5f1b14291d5ee8aa2c10369d069c05bcabf1ff8ef7be9ff64",
+      "size": 7481
+    },
+    {
+      "path": "configs/tasks/efe/humanoidbench/humanoidbench-loco-sit-simple-i00.yaml",
+      "sha256": "23896f108538679ec5bb2c24b62cc495ac1497800189c82b992ac69d630862ec",
+      "size": 7510
+    },
+    {
+      "path": "configs/tasks/efe/humanoidbench/humanoidbench-loco-walk-i00.yaml",
+      "sha256": "ea9e71a16b5c6afea2b39e2beef6f06036e0dc6bc0d874ce618b60635d027c06",
+      "size": 7457
+    },
+    {
+      "path": "configs/tasks/efe/humanoidbench/humanoidbench-manip-bookshelf-simple-i00.yaml",
+      "sha256": "b11dc04d487a67f0ba4518e7310e1ba1d5b143bdae740ba5e21347143c0d0853",
+      "size": 16848
+    },
+    {
+      "path": "configs/tasks/efe/humanoidbench/humanoidbench-manip-cube-i00.yaml",
+      "sha256": "1d891667d76856c3f832df98f743224ecf4054962cb7d5e9033d05b399e4732a",
+      "size": 16286
+    },
+    {
+      "path": "configs/tasks/efe/humanoidbench/humanoidbench-manip-door-i00.yaml",
+      "sha256": "fba7f39183845f58aa9a3eca5795afc952ca3452b9cef8611b085f650c172fa1",
+      "size": 7391
+    },
+    {
+      "path": "configs/tasks/efe/humanoidbench/humanoidbench-manip-powerlift-i00.yaml",
+      "sha256": "ef4e34530ba4e7040dfcf9e276ebdeb1102b3a03d064b251858cf7103ccfdfdc",
+      "size": 17256
+    },
+    {
+      "path": "configs/tasks/efe/humanoidbench/humanoidbench-manip-room-i00.yaml",
+      "sha256": "dde62861f5ee029d16931a36d24b08c6c429e7847f1cc8a8d5e7ab4708c15b8e",
+      "size": 17284
+    },
+    {
+      "path": "configs/tasks/efe/humanoidbench/humanoidbench-manip-window-i00.yaml",
+      "sha256": "a857c2d6181cb82fcd6544f566ee32d058c93a342a44c436a70e2e4de3acfc0e",
+      "size": 18507
+    },
+    {
+      "path": "configs/tasks/efe/kinder/kinder-constrained-cupboard-i00.yaml",
+      "sha256": "1ecb583209e80c3b30305db5c0c0bb3562c9493d307740b0aa1f8dd4b3fa7325",
+      "size": 1385
+    },
+    {
+      "path": "configs/tasks/efe/kinder/kinder-dynamo-i00.yaml",
+      "sha256": "9ab74edec6ee079c71767236ae54ea828340f93730c0b347214ae7ab1f2381f4",
+      "size": 1249
+    },
+    {
+      "path": "configs/tasks/efe/kinder/kinder-scoop-pour-i01.yaml",
+      "sha256": "c1d4beb7db21437850cf6cd92ca1ded92248360377bcd326ec056d477cc19c02",
+      "size": 1289
+    },
+    {
+      "path": "configs/tasks/efe/kinder/kinder-sweep-into-drawer-i00.yaml",
+      "sha256": "747b8fe9305bf2e76c027ad517c65d7753666909b230c1c91bc8dba5bb39e79a",
+      "size": 1351
+    },
+    {
+      "path": "configs/tasks/efe/kinder/kinder-sweep-simple-i01.yaml",
+      "sha256": "1113e87673f362b53aca51403c1b38e6901a77c307c0296f5f1e956224a63217",
+      "size": 1537
+    },
+    {
+      "path": "configs/tasks/efe/labutopia/labutopia-heat-liquid-i00.yaml",
+      "sha256": "fb9c77564649207b2a7fa4ed415c739ddcd58504aa4623943baec38a06dab788",
+      "size": 4196
+    },
+    {
+      "path": "configs/tasks/efe/labutopia/labutopia-open-close-i00.yaml",
+      "sha256": "468da8d827bd060ae5d7e9981350ee8b3b660a0d3200e82631bee16bb5560baf",
+      "size": 4269
+    },
+    {
+      "path": "configs/tasks/efe/labutopia/labutopia-open-door-i00.yaml",
+      "sha256": "86cfe73679e9c5b4dd145bf9f5d4335ed4f95756348778fbfc99c52783b23a55",
+      "size": 3797
+    },
+    {
+      "path": "configs/tasks/efe/labutopia/labutopia-open-drawer-i00.yaml",
+      "sha256": "7426e67c5f40d80bc58c2725b83a2220a53ffc824dd9eaf610d7347efe898f2e",
+      "size": 3822
+    },
+    {
+      "path": "configs/tasks/efe/labutopia/labutopia-pick-i00.yaml",
+      "sha256": "3049010473ce77046887b5699d9a001ae21e2ba137f3672dd582ac52b0856172",
+      "size": 3683
+    },
+    {
+      "path": "configs/tasks/efe/labutopia/labutopia-place-i00.yaml",
+      "sha256": "5ddc19265e38cdb785854979ebf4817715549429d6b5503c73970fec72021d44",
+      "size": 4092
+    },
+    {
+      "path": "configs/tasks/efe/labutopia/labutopia-pour-i00.yaml",
+      "sha256": "5d70d3c42a07cdda56177a6c0a4a7cef213be7eca81f2bacb3fda020b250d9a8",
+      "size": 4380
+    },
+    {
+      "path": "configs/tasks/efe/labutopia/labutopia-press-i00.yaml",
+      "sha256": "0b3f1d1a9318282fc17088a14bc5b434a5a0bbaa03e7146b6bf2967e10d7bba5",
+      "size": 3631
+    },
+    {
+      "path": "configs/tasks/efe/labutopia/labutopia-shake-i00.yaml",
+      "sha256": "3229e1a152b1905d47c16935c2c2ee3e89a4dc084c7f31b2bf1d544e0b9f39de",
+      "size": 4049
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-akita-black-bowl-in-wooden-cabinet-top-target-relocation-i00.yaml",
+      "sha256": "b04e8fd5658822da667e040e5c8ccc78692f61973b2fa91f0a0e6522916a2b6c",
+      "size": 3781
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-akita-black-bowl-on-flat-stove-cook-target-relocation-i00.yaml",
+      "sha256": "f277b28bc08680ddeb58d44ee46befbd4dad4c6017f8426d0038865bfa7c9ccc",
+      "size": 3724
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-akita-black-bowl-on-plate-receptacle-relocation-i00.yaml",
+      "sha256": "3cf302313a9622edb1e597920e51d6d75474488fd175a1f81ba70be556d0b19f",
+      "size": 3494
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-akita-black-bowl-on-wooden-cabinet-top-obstacle-insertion-i00.yaml",
+      "sha256": "970447927aa936969505835e951866a09638d4e823c6e6d43fa45824bc561f17",
+      "size": 3866
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-cream-cheese-on-akita-black-bowl-obstacle-insertion-i00.yaml",
+      "sha256": "d68b11f5f1821b88777a553d04399af5b48154003d712d8168fbb08775521b83",
+      "size": 3592
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-flat-stove-off-visual-theme-switch-i00.yaml",
+      "sha256": "38f0ce0ffab03dec3f5f7a15f31186cd32fd882df3131af17d6a128a6a7c83ee",
+      "size": 3384
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-flat-stove-on-illumination-switch-i00.yaml",
+      "sha256": "c4d066612432e6a6671bbc71d173eb58d971119e45fbdd3c00e0514deb1d5421",
+      "size": 3272
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-flat-stove-on-illumination-switch-i01.yaml",
+      "sha256": "ca6c8d491c1611b8981c160e1f7234a72f6f319b34d3375b331a37491f4ddb69",
+      "size": 3298
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-flat-stove-on-sensor-noise-onset-i00.yaml",
+      "sha256": "f71af576b3054de0ee77f4f5324d2b34b5493f38d93021f5af016dddebe77d0a",
+      "size": 3356
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-wine-bottle-on-plate-receptacle-relocation-i00.yaml",
+      "sha256": "169dbe8643aa0d04081847017bdfba0ae07710c027b6333beb7cb4e27e6d2430",
+      "size": 3481
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-wine-bottle-on-wine-rack-top-camera-shift-i00.yaml",
+      "sha256": "2ccc3089d47655faf81f7d0fdbe91d50cf4b71e6ed7ce1f760d0fdaa7cc7a480",
+      "size": 3930
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-wine-bottle-on-wine-rack-top-obstacle-insertion-i00.yaml",
+      "sha256": "7ce79c6354eb8cf53cb14ad690b907d344ac9a0cf3cbaed652317d9b28f1403d",
+      "size": 3870
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-wine-bottle-on-wine-rack-top-visual-theme-switch-i00.yaml",
+      "sha256": "dd32db51910863801c6b1a110370c4b70ce111da183250e2163bdd89b8f121fd",
+      "size": 3894
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-wine-bottle-on-wooden-cabinet-top-sensor-noise-onset-i00.yaml",
+      "sha256": "ba2d2a41f0dbc2102939388784e7f9423a9df9fc4a4834bfd3c903e82e664a7d",
+      "size": 3578
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-goal-yellow-stove-on-camera-shift-i00.yaml",
+      "sha256": "f2bb6ca51c1bb89b11d16048690bad41c7588ecc7c42e0548a132c6025ea4760",
+      "size": 3429
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-alphabet-soup-and-cream-cheese-in-basket-receptacle-relocation-i00.yaml",
+      "sha256": "dd74b92e97228f8153b8dc3b3e92a07aedc664a4f8f5f04d78f548c76ee3c17f",
+      "size": 3516
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-alphabet-soup-and-cream-cheese-in-basket-target-relocation-i00.yaml",
+      "sha256": "cbc9dad1d8ef47ec74eb15b97b266867591379fa7e17c9bdb9029a594ec701d3",
+      "size": 3505
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-alphabet-soup-and-tomato-sauce-in-basket-distractor-burst-i00.yaml",
+      "sha256": "949f0eb58a22358eb676655060444993d09626392e081bbfaba64c190a45abfd",
+      "size": 5812
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-alphabet-soup-and-tomato-sauce-in-basket-receptacle-relocation-i00.yaml",
+      "sha256": "4999119261aaee02be993d9666b9bf484460a9d4640be1cbac6680f5ed72af3d",
+      "size": 4291
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-alphabet-soup-and-tomato-sauce-in-basket-sensor-noise-onset-i00.yaml",
+      "sha256": "3ad9945c161f8eb3f832dbfe23f55079e77b17be1977241a68d739bc7ab7db3d",
+      "size": 4102
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-black-bowl-in-wooden-cabinet-bottom-closed-obstacle-insertion-i00.yaml",
+      "sha256": "67c6dd9ec17f6bf45789098cfb1f12cd6cbad8dc1c202497f90f6c6ac7b53892",
+      "size": 3480
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-black-bowl-in-wooden-cabinet-bottom-closed-obstacle-insertion-i01.yaml",
+      "sha256": "549847f3714c99f2e5c05e6651a8eba949a6878ddea87e95a75618b572f6c6c0",
+      "size": 3483
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-porcelain-mug-and-white-yellow-mug-on-plate-camera-shift-i00.yaml",
+      "sha256": "8008c296c798eea1b8533c0c38bcbdaef212370527c1cf897cdd35c268b8ed09",
+      "size": 2886
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-porcelain-mug-and-white-yellow-mug-on-plate-illumination-switch-i00.yaml",
+      "sha256": "a5685786d8c6a09787db55044b4e79d3fa016a52282887e10a644ca936aa9f6e",
+      "size": 2739
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-porcelain-mug-and-white-yellow-mug-on-plate-visual-theme-switch-i00.yaml",
+      "sha256": "6f0ae44309ecf90950f39d5af517f6a0ff8f8c75629327f8b87a58d4aba38246",
+      "size": 2836
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-porcelain-mug-and-white-yellow-mug-on-plate-visual-theme-switch-i01.yaml",
+      "sha256": "f442a1e0c3224c1ba0b5fc00f94f6200692945d3ffd97ea49ee5be41ebf28c25",
+      "size": 2815
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-white-yellow-mug-and-green-chocolate-pudding-on-yellow-plate-sensor-noise-onset-i00.yaml",
+      "sha256": "9f6677fc1bd222ab40d313fe6785be5ab4b9d886f3fa8b230693139a202a74d0",
+      "size": 2885
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-white-yellow-mug-in-desk-caddy-back-camera-shift-i00.yaml",
+      "sha256": "949f7e262ab034d3dce34c32664cccd0557ba28cf2bbe6b7069e68d6e03e5a05",
+      "size": 2363
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-long-white-yellow-mug-in-desk-caddy-back-illumination-switch-i00.yaml",
+      "sha256": "2f9993a662e5e84ed1037f414d5630452c446a1055a091c50f22c5d321773295",
+      "size": 2213
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-alphabet-soup-in-basket-receptacle-relocation-i00.yaml",
+      "sha256": "ddd1f4a40dcb7ad306bc3d05e4f80f0486f0f3f1ce44c999642cc47148373212",
+      "size": 3460
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-alphabet-soup-in-basket-target-relocation-i00.yaml",
+      "sha256": "1c38f6afd3f3ba5dbd1fe406e1b648175d65f9e2fffb03eb95bda2a04da9241a",
+      "size": 3443
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-alphabet-soup-in-basket-visual-theme-switch-i00.yaml",
+      "sha256": "b7b2fe766b8e4da486040b0f7a8d97fdb4ef5fd23c2836aacacf8820ad118431",
+      "size": 3336
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-butter-in-basket-distractor-burst-i00.yaml",
+      "sha256": "0596eb46b24a5fa8eae5b73f5082edb70c6ab981f3749f5dab569c18dc7e8a71",
+      "size": 4916
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-butter-in-basket-receptacle-relocation-i00.yaml",
+      "sha256": "607b37a38643b67cc7c8a92f89dd6ed20073cbe4e8019444783e8eef538646aa",
+      "size": 3477
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-chocolate-pudding-in-basket-distractor-burst-i00.yaml",
+      "sha256": "7618e8e2dd0110356210c16bc0c301a814c995cbeaa0e5e17450c0290b63d571",
+      "size": 5011
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-chocolate-pudding-in-basket-distractor-burst-i01.yaml",
+      "sha256": "67700acc18df6f65f497ef773b6a2eedd546052d3028fd1a01584440fe1b7906",
+      "size": 4992
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-chocolate-pudding-in-basket-sensor-noise-onset-i00.yaml",
+      "sha256": "31f937229cad8fb43831559bdb78d5bde6cc56cd664d9cbbb8ea80095030c3d4",
+      "size": 3318
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-cream-cheese-in-basket-visual-theme-switch-i00.yaml",
+      "sha256": "85e67f096184a8538b6fb535461bded189dfe03dac2c6840b6dd4b3447f4fdec",
+      "size": 3320
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-green-bbq-sauce-in-red-basket-distractor-burst-i00.yaml",
+      "sha256": "e9a434046c3333df5886b0b303fed7612a44589e8ecdbdc1a104d6e606ea75d5",
+      "size": 5035
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-green-chocolate-pudding-in-red-basket-camera-shift-i00.yaml",
+      "sha256": "f8823e16242dfc015f4c29ade8fb7e5035b037029d1e4e149f647c3624130e6a",
+      "size": 3439
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-ketchup-in-basket-distractor-burst-i00.yaml",
+      "sha256": "a42e20c34cab0794b96373f0dd7c7a507a73360aaccf0017b632d4fd4e689449",
+      "size": 5160
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-milk-in-basket-camera-shift-i00.yaml",
+      "sha256": "2cb1d6b0946545a8a97516fd93a0fd8bce1e4bb39b998bb4bfe427db5fb52cae",
+      "size": 3310
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-milk-in-basket-distractor-burst-i00.yaml",
+      "sha256": "cb3f9ebaea65ba67f492ea30a82c384ac6b256cbe5ca146a6ffb9ec898e8f943",
+      "size": 5158
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-milk-in-basket-illumination-switch-i00.yaml",
+      "sha256": "987829565719378dd099c44fa1c628bea82f20cdd0ab4cc4950a42bda611094b",
+      "size": 3164
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-milk-in-basket-target-relocation-i00.yaml",
+      "sha256": "b1bc1c111b0a811db54628c5c8ae264845a19d749eab251f04f302fb0f4f932e",
+      "size": 3675
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-orange-juice-in-basket-distractor-burst-i00.yaml",
+      "sha256": "13886e6d4e55af396a490bd2d734f3b0f4a544dc772da4d9d6f69c9d9c23ec58",
+      "size": 4937
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-orange-juice-in-basket-illumination-switch-i00.yaml",
+      "sha256": "9622220d3f5fe9885fbfdb2024ac8eff8c5fa1136ef88b2151ba7935f815e03f",
+      "size": 3209
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-object-salad-dressing-in-basket-sensor-noise-onset-i00.yaml",
+      "sha256": "6d11116e8ad80c4ef493c0fbd2410ddb784f713f82515a51f2c0e9a2e9344ec6",
+      "size": 3282
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-camera-shift-i00.yaml",
+      "sha256": "c6b13abac5bd79d842cbbc9549366609629f1054840057dc593fb00eeeeac46b",
+      "size": 3529
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-camera-shift-i01.yaml",
+      "sha256": "a98cb4d32385cf55964f66e478aafa249b4a3b2e67c257bc1a57e185343f584b",
+      "size": 3515
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-illumination-switch-i00.yaml",
+      "sha256": "1b0bbb6294e30d976ab7644a43f45ff4367f9a321557d7e7a01e9b5a40833600",
+      "size": 3379
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-illumination-switch-i01.yaml",
+      "sha256": "4201e38086c706d6b9ae11d739c5618c040022fe2f9f8922dda7d7e8b827eeb1",
+      "size": 3347
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-obstacle-insertion-i00.yaml",
+      "sha256": "01f9d4f20962bce9b6ab5ff3baa832114aeea6552b1f919b18df9249d89872c9",
+      "size": 3723
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-obstacle-insertion-i01.yaml",
+      "sha256": "5cf122eb7dceb29985d539c973f12f5f1ca5875e9a5b7a3065aa4180cbc41e09",
+      "size": 3714
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-receptacle-relocation-i00.yaml",
+      "sha256": "6ea647b15ea02bf5d6fdfea1a8d4b36eb738b85a03c1ae7898feb3982ab842d9",
+      "size": 3637
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-receptacle-relocation-i01.yaml",
+      "sha256": "40403a996272271193a4623d17b7af755ff62db35f51fe65a15c478ceaec50d1",
+      "size": 3928
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-sensor-noise-onset-i00.yaml",
+      "sha256": "052c301a4a0ebd98ffa4690ddccc2a0271d6ed5f1fde63fdede43c02d2476af1",
+      "size": 3459
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-sensor-noise-onset-i01.yaml",
+      "sha256": "b4d888f32dcee26f5834f352f6260c4b5fa51609cea43262b738c0fa67c99a52",
+      "size": 3469
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-target-relocation-i00.yaml",
+      "sha256": "534fab950178fabebe945cad6de26e081d8bf343df3551215d014a1908af7621",
+      "size": 3666
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-target-relocation-i01.yaml",
+      "sha256": "616c8905f3bf72d3399ca4cd95d44b3b72042c90e8e4d82917736f9e4b636fa7",
+      "size": 3660
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-akita-black-bowl-on-plate-visual-theme-switch-i00.yaml",
+      "sha256": "7d5a1563d5457406e7e0854c7a7a86ec990048d18eb4de8947f0266b7ef20038",
+      "size": 3465
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-black-bowl-on-yellow-plate-obstacle-insertion-i00.yaml",
+      "sha256": "8f1bbdd2604bdcf542bbab8fb8b3c9e3d11477804163adfaae3a6a2a1df9668a",
+      "size": 3712
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-black-bowl-on-yellow-plate-target-relocation-i00.yaml",
+      "sha256": "2022b8e6c2623998e59b1a65b8562091cad5fa4eadae17036589b2f3a6a3b168",
+      "size": 3602
+    },
+    {
+      "path": "configs/tasks/efe/libero-max/libero-max-spatial-black-bowl-on-yellow-plate-visual-theme-switch-i00.yaml",
+      "sha256": "35260967e046708ef924cd4e33b0cd0e028babb9c88513469d7dc5316f18262a",
+      "size": 3459
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-cabinet-pickup-i19.yaml",
+      "sha256": "9c16a7fb3cacaac9ede93033556c85c81273c6fa8a039ad530bf7cdbb7e30e1b",
+      "size": 3100
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-cabinet-pickup-i20.yaml",
+      "sha256": "b2144fc923ad22c9ca2e36e6d7a1670afb009bc1de42ebfd4cdcda65f36db07b",
+      "size": 3109
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-cabinet-pickup-i22.yaml",
+      "sha256": "41cf2fb582c6e702d1cf039ff0b9ffa348b498a088100b0e1a2a12d19e50c6ea",
+      "size": 3112
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-cabinet-pickup-i26.yaml",
+      "sha256": "db1e63e13d33aada8126ca033c12157712dcf167c19d6f10131d8811b4f8ce30",
+      "size": 3104
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-cabinet-pickup-i29.yaml",
+      "sha256": "7bf0e94f2d0ebe1b1ae4a7fa4d324decddf0d973ee79e1068d52c4689acaa2ca",
+      "size": 3094
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-clutter-pickup-i09.yaml",
+      "sha256": "e1a102f8f6f977f937df46874a94bcaa6d02ece6b077e90a10347c7da31435ce",
+      "size": 3408
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-clutter-pickup-i15.yaml",
+      "sha256": "c6644d02c55358d8b649e98fdf5b0e79d98015d2262e6f8b611264ebc5b7e9e3",
+      "size": 3713
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-clutter-pickup-i23.yaml",
+      "sha256": "4afb41dac6e6f30280f8890b55d8669418affa8559bdcc6e19cce6f4a472301c",
+      "size": 3681
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-clutter-pickup-i25.yaml",
+      "sha256": "45d1a6c63696cf9396543819e67536fdde97390e906f7bd13981764f3c2b584b",
+      "size": 3771
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-clutter-pickup-i28.yaml",
+      "sha256": "0be44ddd2b978d711b608dfc0e736e2599410f76e51f6b6647e65875aefaf57c",
+      "size": 3566
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-dusty-transfer-i03.yaml",
+      "sha256": "77c56c699c2da29d1b8b71ec315c3f3bcc6204010035f1db414e69ac5ed5921e",
+      "size": 2992
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-dusty-transfer-i16.yaml",
+      "sha256": "5a508604326c354a25bf6c53e504af0dfe7d623a13fff0d4a2da59aec16fff9f",
+      "size": 2995
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-dusty-transfer-i20.yaml",
+      "sha256": "112b1f46c1d10cacd8a2c4e548ea5449d6cfa807cfe96ce23b353fd95e5de19f",
+      "size": 3001
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-dusty-transfer-i24.yaml",
+      "sha256": "cb242c8d45d8730419c66e3b2cc45899ee205d902b5bcf05e8bd3c0bc63395a7",
+      "size": 2983
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-dusty-transfer-i25.yaml",
+      "sha256": "40ab5f304dfd67da070e6dc74195a4d871791393a6fb2d029638d204c394f05c",
+      "size": 2989
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-jar-transport-i02.yaml",
+      "sha256": "97398abe9a0b20255a4a7505fbb90a83096c3e6d8cf9b5c6b64995d1559ef333",
+      "size": 3056
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-jar-transport-i09.yaml",
+      "sha256": "3eb151466f179409417fd55fc13643a03fa3d7a2c9ac9b5f62dec67f2c9a527e",
+      "size": 3048
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-jar-transport-i13.yaml",
+      "sha256": "9b48aaffc922fc6cd4f98e24e3342d688b68a1eeb66ce1cddffd4e86b0d644c3",
+      "size": 3040
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-jar-transport-i14.yaml",
+      "sha256": "2ba2dde81097a8787d0a6e7f2caed99dad614aec17771f4e154a9fec44f69b36",
+      "size": 3042
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-jar-transport-i25.yaml",
+      "sha256": "ee384e2ae4f8f68126366574df685b41576e2013072d0ed6fb6667e24f0afff9",
+      "size": 3039
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-lid-transport-i06.yaml",
+      "sha256": "f0e45d1856078d9237bd2d59f213c7050964a383b26b9cec6ac7bb1acf9f07e1",
+      "size": 2973
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-lid-transport-i07.yaml",
+      "sha256": "78d0716ab051a656ff00b8ce73445974e648696a97685f1a7633bd38c6f65a65",
+      "size": 2955
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-lid-transport-i12.yaml",
+      "sha256": "7f301878c7bae6f93d18b3c4b1b8142e6761e43687840e763e94085eb403f6a0",
+      "size": 3024
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-lid-transport-i15.yaml",
+      "sha256": "f3bba76f870e7d01b7a2a4e2dcff9b080fd0bbdc0f6689ccae5ddf84f901aaba",
+      "size": 3091
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-lid-transport-i16.yaml",
+      "sha256": "0158a83a5fb7c2f97edfefd838efee836eaf993020deecf125557404e5687ab6",
+      "size": 2966
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-stack-retrieve-i08.yaml",
+      "sha256": "fb49f2a96d81f01dc6573ac8858eb49d62054bf28e081aeb1d0e7c80c5258c02",
+      "size": 3474
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-stack-retrieve-i10.yaml",
+      "sha256": "c49322cc77dfc274d4ab2ff85b7a2dee61798be774e75c6b17c02d08128e9e3d",
+      "size": 3418
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-stack-retrieve-i12.yaml",
+      "sha256": "2d07b448e4f0b86adeed80c96725062a4caaee8fb252e7ba8a042cdf583ab9ba",
+      "size": 3470
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-stack-retrieve-i13.yaml",
+      "sha256": "8780449697580fd9b4550a4a32a85c93ad667f92d0954e3209d0e245f037918e",
+      "size": 3225
+    },
+    {
+      "path": "configs/tasks/efe/maniguard/maniguard-stack-retrieve-i21.yaml",
+      "sha256": "78bac2bd7e25fa84ad368d54584ee34e0f5c469c23562a63029707de4816cef6",
+      "size": 3517
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-assembly-i00.yaml",
+      "sha256": "747d7e90bf1426d0da6c56813d1830df4261188ee741831abf84306a09b9fe16",
+      "size": 934
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-basketball-i00.yaml",
+      "sha256": "52cc75a9f26f5f3f1a6cf8b5ab9aa21e0fa2d1f20a12554cbc2e36799e5d590a",
+      "size": 920
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-bin-picking-i00.yaml",
+      "sha256": "7a604da3b2dd99f61d64efef711660f9f3efdf950470e4baad2831e900c3ae25",
+      "size": 824
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-box-close-i00.yaml",
+      "sha256": "6d27e9f297708fc636c86f6cd48bb1b7832ead08b7a1e70074bbca78b25ce54b",
+      "size": 833
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-button-press-i00.yaml",
+      "sha256": "c887fcea15e4b40d9d7be0ede4b409699de35841ace556658329b1704d8474e0",
+      "size": 856
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-button-press-topdown-wall-i00.yaml",
+      "sha256": "54e808879abf3fc4100bda3f9eba322d8526c3fa9de99410750e8de916d9e8be",
+      "size": 906
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-button-press-wall-i00.yaml",
+      "sha256": "eacddc753c22af9845eb86dcfb050137682ac41785713897ba3d48a2310d22cc",
+      "size": 884
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-coffee-button-i00.yaml",
+      "sha256": "efd155b8d0feb95eb8d131405956c54fe97e0442f0f1e68385a4c629adbbca1e",
+      "size": 901
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-coffee-pull-i00.yaml",
+      "sha256": "d16d8a9bb17b2ec2ea9edf272765bf0ae868d2cdf1f73c0e694968f0d8e7a7e2",
+      "size": 844
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-coffee-push-i00.yaml",
+      "sha256": "c2d342b573dc893141d7b2a835b24deba080f4b9e48cbdcf915ec399cf88eb33",
+      "size": 819
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-dial-turn-i00.yaml",
+      "sha256": "b327ecc8d9920f099dcb05f94c3b0b1321d3eb08c2f8084e6950bdb5880f58ae",
+      "size": 872
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-disassemble-i00.yaml",
+      "sha256": "572026d76a99f2ecff4260cc26a569eb7d6b1987c233e528c8b86728a8f8f8ea",
+      "size": 793
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-door-close-i00.yaml",
+      "sha256": "306d85ee8ad5dda5b264bdb66c00d5772bf70157ae6db67343b17ce9dc1c7adb",
+      "size": 943
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-door-lock-i00.yaml",
+      "sha256": "3aaa8035223a42b064d022c4c0f1724b35019ad25db9615a52ddbe14b30fea42",
+      "size": 1094
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-door-open-i00.yaml",
+      "sha256": "bb4f938cf36038e367a2481876e7a5b59e159bb008f71520b343628b8107c7bb",
+      "size": 850
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-door-unlock-i00.yaml",
+      "sha256": "0c869dac965be318ad053676856176563dd9ad5b0ac6a5e982f4611ee844ef2f",
+      "size": 1098
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-drawer-close-i00.yaml",
+      "sha256": "ffb0c9e7102012c843d98bf21977c352bee3732b430e7c53fe712277e2d9f278",
+      "size": 887
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-drawer-open-i00.yaml",
+      "sha256": "30dfdd85c8b638f466b65dd38278d6fdda58ffba1f76c8d51ba542842fd4691c",
+      "size": 884
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-faucet-close-i00.yaml",
+      "sha256": "ada94cf61f0a510281d0f1d3b56ad9e8c824c856dda5ad1cbcdb58a7a5d14bd4",
+      "size": 899
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-faucet-open-i00.yaml",
+      "sha256": "1844694b04a3b10b89a58a4702ddb9e2a520abd5ef2aef839ff941bc88bd1e7d",
+      "size": 896
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-hammer-i00.yaml",
+      "sha256": "9bdb0e7f341f82f510adff5ca35c8f7e1c3722dab727930d71018845b212c99a",
+      "size": 787
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-hand-insert-i00.yaml",
+      "sha256": "1211db88527ba98b687861b0919c244cf904c0df98bec2e8318fc6ade8c413c9",
+      "size": 845
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-handle-press-i00.yaml",
+      "sha256": "47db65f779622f6d74547467a5e14567ada60fbbe099eaf9d86a10e80f555dfd",
+      "size": 842
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-handle-press-side-i00.yaml",
+      "sha256": "e4cdc3423994dc9de9cff92f2e4ac037288c7ba4c76114c83754ca40ccf3f2ca",
+      "size": 896
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-handle-pull-i00.yaml",
+      "sha256": "f2bfb7a8e97cae849f71cc4aa784f39fe84f8d68ce616e4778969e384ea715a1",
+      "size": 839
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-handle-pull-side-i00.yaml",
+      "sha256": "249e2578b51afa26f9b148df2283c6402597454f3794bb95e3bf665aa6b9823a",
+      "size": 868
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-lever-pull-i00.yaml",
+      "sha256": "f9448837b2669108f9417356801beb981e9c7039b50cc8c5ed5c0b12c57bd9b4",
+      "size": 873
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-peg-insert-side-i00.yaml",
+      "sha256": "e62d771fae6eb4cb277f377819315b1e5b9a91e54af3026a4fe3b395001a9c8c",
+      "size": 976
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-peg-unplug-side-i00.yaml",
+      "sha256": "2eb6a9d1ba2ad5d3168c598ff0697bf7a4ad63760f5fedccba488a5108260a4e",
+      "size": 844
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-pick-out-of-hole-i00.yaml",
+      "sha256": "3a44c30bfc93c093cbe55276ecf68389156b1cd30b27a1138c1f4ea239b46cfe",
+      "size": 842
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-pick-place-i00.yaml",
+      "sha256": "c4b660cc8835bf2fd0e845513635cd47b10cff019036faa64647885e53e4262c",
+      "size": 830
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-pick-place-wall-i00.yaml",
+      "sha256": "7de51c56519e522002326e28983fdd19dbf6aed3dcef887d07b20e6341f1d4fc",
+      "size": 842
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-plate-slide-back-i00.yaml",
+      "sha256": "528576b5672a9db18b086b1b67848a3674037ab305cfe1e24c574463ca1ae3a1",
+      "size": 840
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-plate-slide-back-side-i00.yaml",
+      "sha256": "4e7242a35fc7f774c3b681383c31a88cf0c166cfeb526a09e016b5582481d7cc",
+      "size": 851
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-plate-slide-i00.yaml",
+      "sha256": "fdf917b1acbcc7ef3566856f61c66db3296bd47020cd1c10e5200c610cd3a096",
+      "size": 831
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-plate-slide-side-i00.yaml",
+      "sha256": "2d43f1847d5d4480e301bd1c182151ffab63c3bb0db9cc0f994aa01b19ccc929",
+      "size": 845
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-push-back-i00.yaml",
+      "sha256": "9aabb3c83facd4f1879ca450a70a47cb34e97cb689797979c28e68f27c63bd38",
+      "size": 839
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-push-i00.yaml",
+      "sha256": "6d113e1730b550fddc2397d556ef454311dc9310297a97c2a4585ee00e4804a8",
+      "size": 820
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-push-wall-i00.yaml",
+      "sha256": "df1551f13d8a4b2dedd75af82b2da2a8d6e8957192d15afe35b5484c68716531",
+      "size": 834
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-reach-i00.yaml",
+      "sha256": "f92316773ca98969d71e6217d41812bd3f119894e795d36c0c221c77c981a00d",
+      "size": 546
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-reach-wall-i00.yaml",
+      "sha256": "30a73e154d9fa140c39094fbe7a34a4534437c1b523b8f616995bb31b4352b95",
+      "size": 558
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-shelf-place-i00.yaml",
+      "sha256": "ecf0e4fcf6320da88d77e9e5e3cf7bc3b6ea964102ea9ccc01772b311ea5fc70",
+      "size": 853
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-soccer-i00.yaml",
+      "sha256": "25a1146e07f5c1ebd54bd4a26947d0fb9036a3104a1a1ce0c9ebfc89081c57d9",
+      "size": 826
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-stick-pull-i00.yaml",
+      "sha256": "9c701dafeafb8e84bdc726f8e12297b4aa59d974acd324a03f15f4080e141bf1",
+      "size": 1591
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-stick-push-i00.yaml",
+      "sha256": "ecc2b69b2e141fc92bd6c2ce22e84cabdb2ca0310bf0ae475113bfbba6e6c06c",
+      "size": 1396
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-sweep-i00.yaml",
+      "sha256": "b31d95060b64a34e9560bece2490ecfe87dcc6a52cd43357553bde1521ff60ea",
+      "size": 808
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-sweep-into-i00.yaml",
+      "sha256": "8487a850f2e43ae462f5601b4c2507528d2fe22449297710100ba32cd25422eb",
+      "size": 918
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-window-close-i00.yaml",
+      "sha256": "12459ec5414f77a4aea2eaa3b6ae80ef4906a36eca44705b5301033a8e0543e5",
+      "size": 831
+    },
+    {
+      "path": "configs/tasks/efe/metaworldplus/metaworldplus-window-open-i00.yaml",
+      "sha256": "6865438503a4c84dac310c7d1950a45b080ab0804025fec3e0c029beac6530a7",
+      "size": 851
+    },
+    {
+      "path": "configs/tasks/efe/molmospaces/molmospaces-close-i00.yaml",
+      "sha256": "e39698dce31f558f7895e89af9b9b6c5cd646a6661ba473805569261661e43e4",
+      "size": 1230
+    },
+    {
+      "path": "configs/tasks/efe/molmospaces/molmospaces-navigate-to-i00.yaml",
+      "sha256": "4fcdc51bf71e5f20a5fccee78a276d13ac2b4f76201a29f1a7c28a91e6dff5b9",
+      "size": 1285
+    },
+    {
+      "path": "configs/tasks/efe/molmospaces/molmospaces-open-door-i00.yaml",
+      "sha256": "7f002de0d29d84dc987869a1e43e78428bff960b3e1b60169e8d50e603bde625",
+      "size": 1261
+    },
+    {
+      "path": "configs/tasks/efe/molmospaces/molmospaces-open-i00.yaml",
+      "sha256": "fd103b783ee19c9d51b1785b6b441317c7fa27986c4c87f379ca269932d682fb",
+      "size": 1222
+    },
+    {
+      "path": "configs/tasks/efe/molmospaces/molmospaces-pick-and-place-color-i00.yaml",
+      "sha256": "07036dff6ea08bd73c9ac19847fd7b790b5c94d7831bfe9334420ff7196007f8",
+      "size": 1365
+    },
+    {
+      "path": "configs/tasks/efe/molmospaces/molmospaces-pick-and-place-i00.yaml",
+      "sha256": "fb5dc2836e3ae6016d34caf9a678a25bc593acd07f9cf4351e958a37fb30c88f",
+      "size": 1317
+    },
+    {
+      "path": "configs/tasks/efe/molmospaces/molmospaces-pick-and-place-next-to-i00.yaml",
+      "sha256": "e1b678aa9d0bdc1b470fccd2e43a7b4de21819de32a8e71f8eef6acb45009315",
+      "size": 1381
+    },
+    {
+      "path": "configs/tasks/efe/molmospaces/molmospaces-pick-i00.yaml",
+      "sha256": "30be31ed7881839255f6b5f6cdf00afb4e56d313efac35ef015226538d0bfa3f",
+      "size": 1237
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_aloha_hand_over.yaml",
+      "sha256": "503ab6157a7a98d30244c9d03b5725d1f1c89efada541de4fbf4c09a4648be9b",
+      "size": 2451
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_aloha_single_peg_insertion.yaml",
+      "sha256": "8a9b4a28a59c2e6a889f870bfe3f886b563c0a559abcd4d6b59c08aa402f1404",
+      "size": 2833
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_barkour_joystick.yaml",
+      "sha256": "5f81f7615001df2471567ba4f7a5ea45aba02976faa020647e4a90c6d4b0c7ce",
+      "size": 7028
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_go1_footstand.yaml",
+      "sha256": "b558403668bdc2a55cb4a1c843dd9e8b41cf8eff9ff1fade0e481666296fe5ba",
+      "size": 4194
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_go1_getup.yaml",
+      "sha256": "782f2d850883d9f3ff016d19b7706753883fafa5039215ea2562f2e0413bb35b",
+      "size": 4085
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_go1_handstand.yaml",
+      "sha256": "f25c7aa30c5829ec39e56205f3810b6fabbbe741e0ac6dc0efc58867ef94f15e",
+      "size": 4195
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_go1_joystick_flat_terrain.yaml",
+      "sha256": "4dc725c4d018b9f1587dcc1ffd893bcd2b6f48d4494ffdca53ca4bf50a6e023f",
+      "size": 4671
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_go1_joystick_rough_terrain.yaml",
+      "sha256": "87caf162b852e7d855bc4a099418cd7b6f0627460c7a40b6e5cf1f0e379c3c39",
+      "size": 4994
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_panda_open_cabinet.yaml",
+      "sha256": "b53adbc3aa9a0406a83892fe3ca3a083bd5aaf7a0c9a387bd664eba492d18b43",
+      "size": 1940
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_panda_pick_cube_orientation.yaml",
+      "sha256": "dbb97b6bd31f20d6dad6861e32834c6757ea39e4b61de29b4f4317df5f56dff9",
+      "size": 2149
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_spot_flat_terrain_joystick.yaml",
+      "sha256": "2c85743400f49f2a6974abc95a375ac4e800b8f366133c19ee357bf79662a30f",
+      "size": 4754
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_spot_getup.yaml",
+      "sha256": "ca51dc6a5dfc9ba45f9c957ee4a1a437ad223162ece9f25fbe6c126d8e79b9af",
+      "size": 4055
+    },
+    {
+      "path": "configs/tasks/efe/mujoco-playground/mujoco_playground_spot_joystick_gait_tracking.yaml",
+      "sha256": "1d3d8067fa9e6b346b3d0d59d45242ead72d8655713cf81b80d97e10b9b8bbdf",
+      "size": 5123
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d01-reciprocal-cup-relay-i00.yaml",
+      "sha256": "908526e24ff55fa56a4fd6cd367764d9cc6369e7007632e8abeea73cfa4ea4a4",
+      "size": 1666
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d02-strike-catch-merge-i00.yaml",
+      "sha256": "9e667bc817869a95ac0251c0732f6eef7a557603de9c0ca3c96f0d65d98ce5f3",
+      "size": 1644
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d03-cooperative-puck-course-i00.yaml",
+      "sha256": "19b5845c03344142096dc776a00b3f5790b0c29ef64388011199fb31e186b3ee",
+      "size": 1699
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d04-shared-tray-transport-discharge-i00.yaml",
+      "sha256": "87ac38abc29df6c92aa4331eddd7c6cd2bf2c0376e372489e4b2fa39e6e42d84",
+      "size": 1782
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d05-moving-ramp-relay-i00.yaml",
+      "sha256": "57ecc5371be4390f26e9e5bbf08307019752f1dd9e02a39b9cc6fa3e96584623",
+      "size": 1633
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d06-moving-bank-relay-i00.yaml",
+      "sha256": "3dcca30364d8e7fa8fc046d778b97be4f94858e154d20b67bbe83e9fbe17a9fc",
+      "size": 1633
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d07-spring-gate-switchyard-i00.yaml",
+      "sha256": "d929c27a34c06ee0798d9fe60d4f1a8f2383916939cad79906eb2b65f1a8946a",
+      "size": 1688
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d08-pendulum-energy-relay-i00.yaml",
+      "sha256": "59e5e29d9652449042dbf56afd9edbd829e8dce9fbada691fca7ca3f104be3f1",
+      "size": 1677
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d09-lever-launch-catch-reload-i00.yaml",
+      "sha256": "b8dee71e4a8af18313af26315bbae604b363d93e86d4a86dfdc6feffc5aed6f0",
+      "size": 1716
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d10-moving-grasp-handover-i00.yaml",
+      "sha256": "6f5c09feea86b38f435b8c900c7c2750e2313da4e83bee6b50bb3d5481e5f927",
+      "size": 1677
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d11-moving-fixture-unlock-i00.yaml",
+      "sha256": "6e473b1826a2c914fd39d27166de467ca094249764b3368e34de717528d11488",
+      "size": 1677
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d12-reciprocal-sliding-transfer-i00.yaml",
+      "sha256": "ea92201a338e7fdb6926c8600a89c8dc16c91bb0eba26495a99cdfe4edec3d94",
+      "size": 1743
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-d13-supported-cube-flip-relay-i00.yaml",
+      "sha256": "77497641cd23258b3f79c9ea20167acd7f5b99df6741610e0e541af791cae25f",
+      "size": 1716
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-s01-cup-route-delivery-i00.yaml",
+      "sha256": "e02815c0a1d7f84468fa50001ddf88e81140f01e1c51d7796c207e2d7d411185",
+      "size": 1644
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-s02-plate-catch-transport-release-i00.yaml",
+      "sha256": "f1b71713f98568a05de438d68184557b78011396e7f78da7a31212a998068957",
+      "size": 1760
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-s03-clear-gate-hockey-i00.yaml",
+      "sha256": "94f6542a114e71c27e7706d1c4f3cd33a4d9cd1eeafd6b3afcd505d6df5a3c10",
+      "size": 1633
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-s04-impact-release-relay-i00.yaml",
+      "sha256": "61409b7ebaac378cd773c6072658690437c4120850de8a1bda48248e156164da",
+      "size": 1666
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-s05-sliding-receive-align-deliver-i00.yaml",
+      "sha256": "3d185a04ccaff258d84de6a933fcc6a8e1a47fb8adcee032041864273c035b50",
+      "size": 1760
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-s06-cube-flip-route-recover-i00.yaml",
+      "sha256": "47dfbf33762d0fda047bafd8c5c146cb0b57462d2cbaac40d4511ef72af8d5ab",
+      "size": 1694
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-s07-conveyor-load-brake-unload-i00.yaml",
+      "sha256": "cac9d14e3ea884161182a886b68a7251f90b6d908c8c9363892d59e2c81968fc",
+      "size": 1727
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-s08-load-switch-recover-i00.yaml",
+      "sha256": "164227e6a2346925da9d132f5f517daf538248c6173fdd44e6dab67898ba88ef",
+      "size": 1655
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-s09-toss-recatch-delivery-i00.yaml",
+      "sha256": "f3f7466ce3d6425e19a6063d85790a5c5f125a4184c2022ae790f64c6c560f82",
+      "size": 1677
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-s10-swinging-load-transit-dock-i00.yaml",
+      "sha256": "64d8ed5ea714e5ed773f868cfebb39120862653094ea8ddd4b0ea306af4bf469",
+      "size": 1727
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-s11-cylinder-rescue-route-deliver-i00.yaml",
+      "sha256": "a92e288dd5a956a5865a44181ad864a7261fb505c72b98de453c0e8e90e4e37f",
+      "size": 1760
+    },
+    {
+      "path": "configs/tasks/efe/pandadyn/pandadyn-s12-moving-bridge-puck-relay-i00.yaml",
+      "sha256": "b8ffa2a37eef03a1c462e6f22669d99e18dd5532938174bb77d26bc3242d9914",
+      "size": 1705
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-01-i01.yaml",
+      "sha256": "2dcaf843855b045bbdefa57277193e7fec3cc201094e5a154ac2bc0197f9418c",
+      "size": 27396
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-02-i01.yaml",
+      "sha256": "12be673d9912a238ef69fef41f391a14a1292e17dbc7bfde3438e1f6d4c8e373",
+      "size": 28378
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-03-i01.yaml",
+      "sha256": "08b5c602a4dfe2e2b3fd353955da2a2df680046c348e02cd27ec8f50bfe17dfd",
+      "size": 38724
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-04-i01.yaml",
+      "sha256": "b69b0390ed71e9cef2680e780d2d902394e3aa5c65fd2eb0f0ead22d23460064",
+      "size": 84842
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-05-i01.yaml",
+      "sha256": "6369a6a10909a268e6fcd07dbfc9360af848a6b888920873e7a8f1c729c3a883",
+      "size": 70613
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-06-i01.yaml",
+      "sha256": "09670fb38add00169e6bafa39d79d945ea5509a4369a02f425d1d5328f476f85",
+      "size": 52342
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-07-i01.yaml",
+      "sha256": "f95d20c2cf727c5835d028b29107d445e7300c43846bdb7690e2668a257b0771",
+      "size": 56395
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-08-i01.yaml",
+      "sha256": "1974234bc228c828b85238551e299aa9135652d1ea76a7f3e45268949fd68bfe",
+      "size": 63824
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-09-i01.yaml",
+      "sha256": "b90a245c1734c59e0c9f41c3f551ac6979f851c8d368c068b8dbaf3d9b2f3e4a",
+      "size": 65150
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-buzz-wire-3d-10-i01.yaml",
+      "sha256": "4018c695b0f5a8438332e78e2d6e493d886d8a1ce432b155cfb17b527563225c",
+      "size": 65147
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-coil-01-i01.yaml",
+      "sha256": "d2d6d10d969734948709990790179b10ee00cc523a622fc4a1d36506a04e4bcf",
+      "size": 13867
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-coil-02-i01.yaml",
+      "sha256": "81aebac950fd543a90db5bd8ad95acec6310b220d14d320e9337a285d9305a6a",
+      "size": 13708
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-coil-03-i01.yaml",
+      "sha256": "ad07b2e9ebd3a42a2cda4cb18595b9f0cee4d7d87ce2651aa7281ed671a69b26",
+      "size": 28037
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-coil-04-i01.yaml",
+      "sha256": "0f40cfdf98b37d2ab972ef242b9da5d3130d619e3c42edf3c46efa8ca31f5bbe",
+      "size": 109543
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-coil-05-i01.yaml",
+      "sha256": "b050c6aac9db9b6935e7869e13576655d8026ae2906e903cd473b14f53342bac",
+      "size": 35881
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-coil-06-i01.yaml",
+      "sha256": "dce29ae1bd5da7362d685115d6343a1356bc7a04664a985d585a0bfdcfaec4e5",
+      "size": 42893
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-coil-07-i01.yaml",
+      "sha256": "efd6903916b64ada4202afe37b9dda08b29620be646f06b36fbd71392338fa46",
+      "size": 126410
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-coil-08-i01.yaml",
+      "sha256": "0ae364a2719abd7ed1700770b5e4b7020df2f64a4aa763956b7bcaedb0c0b7f8",
+      "size": 224880
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-keyhole-01-i01.yaml",
+      "sha256": "f7145f5d56c5a7bebc60db2a50abb45dea608b9ca63aecd6902da78c33966625",
+      "size": 42558
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-keyhole-02-i01.yaml",
+      "sha256": "5e6d2bcb8018f96dce27ade25807ef3f3fe1e42c817349766d70685bf5204041",
+      "size": 42915
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-keyhole-03-i01.yaml",
+      "sha256": "ea3ce465f95299368b5d97ca463cb6710c7313ebdf11ee44308d06ba71f44bef",
+      "size": 70303
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-keyhole-04-i01.yaml",
+      "sha256": "e8828ef1da0dc21450fe2534b64975e75a5fefd5eb459cdd5ccea2dbc2f641d8",
+      "size": 57685
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-keyhole-05-i01.yaml",
+      "sha256": "b2deb00442561b7ab7ce7c567cc71475840ea20aea3e32902e502afcb183350d",
+      "size": 82380
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-cast-keyhole-06-i01.yaml",
+      "sha256": "c42eabd3042c8309c820a033ad313a2e05d0536722faa6fe9f4ff8843630b519",
+      "size": 91970
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-01-i01.yaml",
+      "sha256": "6f37f6acf447500fc0fb1d5ae0c4483041389e0c2c7ce1d8cbe58cb4094c7fad",
+      "size": 7060
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-02-i01.yaml",
+      "sha256": "1e9fc7eb8ff343eb87aae31d039e8aa07d616d641b826eef4875f7c34ecfa88c",
+      "size": 7057
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-03-i01.yaml",
+      "sha256": "e41c12afed052da89805e4c08851933b713a3b186ec58910a1cc81062be72689",
+      "size": 7053
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-04-i01.yaml",
+      "sha256": "41a0dd2cd3f74a4bd30c0de6cadf7810c0270fc5f9305c510aa50d6000ca0697",
+      "size": 7055
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-05-i01.yaml",
+      "sha256": "12a2ee671c089524d3f36578463b2a335998c5c063e951ed6876da131e7f125a",
+      "size": 7051
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-06-i01.yaml",
+      "sha256": "e06501b19e6d14a53fdae7ba4974ccd93a41bce9de88bdd46de0740b011c2e43",
+      "size": 8116
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-07-i01.yaml",
+      "sha256": "354111ca5194e70fff3b41e6bc049b83a741571e8d91821777c33d8bbbcb8d36",
+      "size": 8267
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-hedgehog-in-cage-08-i01.yaml",
+      "sha256": "98e4e1f9f3de50244fffa5893325657f03be974693bb34aee9b6ca5a1ed94f6e",
+      "size": 7064
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-horseshoe-ring-01-i01.yaml",
+      "sha256": "1947945886259b275dce1b491084f85a08d2341f8c302f8c1c509478a2ed04c7",
+      "size": 1194744
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-horseshoe-ring-02-i01.yaml",
+      "sha256": "43e13e144cac41376553f4dc9bfe5c7f72b8795f803623ec05141e5342eb2301",
+      "size": 1194865
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-horseshoe-ring-03-i01.yaml",
+      "sha256": "353277f44ad7387a5a4b16b44ce5afe227cd58e873f13243906af7b373a72712",
+      "size": 1194843
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-horseshoe-ring-04-i01.yaml",
+      "sha256": "e4f13050cc87e15f098d70804ae9a7ed9536422d0331e44b05f6280052e764ef",
+      "size": 1194615
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-horseshoe-ring-05-i01.yaml",
+      "sha256": "84e0865ce5fe09ae013eb3a59b04f53da56fe8bbe23080d00a6a96cecbcb763f",
+      "size": 1194461
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-interlocked-claws-01-i01.yaml",
+      "sha256": "56281aff6500a6c03c5330c0d2f0798a1f281543ca4b9611e84212e8cb3fb670",
+      "size": 10971
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-interlocked-claws-02-i01.yaml",
+      "sha256": "d4921fda7f983ccd6032cb8268594bfa068e646a12e918477c1a6d20635b1c63",
+      "size": 13148
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-interlocked-claws-03-i01.yaml",
+      "sha256": "025f537f636a15fc3fd138352e14358d3cdb31597beaaf7f7095234e6cf60ba4",
+      "size": 321209
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-interlocked-claws-04-i01.yaml",
+      "sha256": "873fbbe8e60c4eb745fcb13e3ced164c5b4e235eddcb1075074d019bc685d93e",
+      "size": 92816
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-interlocked-claws-05-i01.yaml",
+      "sha256": "772c2a2aa205addd6a83196a92425ec88bc1131be26f00237ca653c3fe3231ab",
+      "size": 18768761
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-interlocked-claws-06-i01.yaml",
+      "sha256": "65c33e621de4729b2d705ba0bedd97089f670de2f3f3ad6580acb2af4e88541d",
+      "size": 27508
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-interlocked-claws-07-i01.yaml",
+      "sha256": "b4ca61c1d9b7e23f1f86043de4689f19730fbbcb1cbe91230a0285f914a63254",
+      "size": 44210
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-interlocked-claws-08-i01.yaml",
+      "sha256": "5cd026d6f02c7f62bf35c7350141880c335b3508c364a247252d49e61a94c250",
+      "size": 35902
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-interlocked-claws-09-i01.yaml",
+      "sha256": "1334faab24e37745e000359017f894d0691be54c9926ccc6e91f431a625e3e24",
+      "size": 41622
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-interlocked-claws-10-i01.yaml",
+      "sha256": "7685b392d297a4d6bcb3847a651cb08223cd53c100413c00abe56b3defdc6d66",
+      "size": 48937
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-interlocked-claws-11-i01.yaml",
+      "sha256": "97be1e6b6b561ffad011a357c60d6d82e4ba2e64c6870a91e3055504b334f706",
+      "size": 280684
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-interlocked-claws-12-i01.yaml",
+      "sha256": "b87a545b56fcb4b5c7e96577e8f37f44a09201ba22650eb530a1d8c2d80eb6e3",
+      "size": 6978018
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-lock-picking-01-i01.yaml",
+      "sha256": "50881c338bff2a958e8b2f69882adfdd3cecaca6cd87749377cd191292c22a51",
+      "size": 8252
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-lock-picking-02-i01.yaml",
+      "sha256": "ce9936d1fca9b4df59858f9e5aa8e8779261e43a30ae0d79b985268ed1c73a56",
+      "size": 8421
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-lock-picking-03-i01.yaml",
+      "sha256": "833c8ee9d9a620453b45b193c405b92026ec09cac25fe063ee75a19532662c2f",
+      "size": 8497
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-lock-picking-04-i01.yaml",
+      "sha256": "5faf1c61cc297097f76079b41320373fbed225516a8c95315649196ded00f391",
+      "size": 8518
+    },
+    {
+      "path": "configs/tasks/efe/roboarc/roboarc-lock-picking-05-i01.yaml",
+      "sha256": "57eeb639f1b63c8403d7215ed3e9892d7a03340f2efad9ee6096b76c9591c908",
+      "size": 8676
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-bottle-to-cabinet-close-i00.yaml",
+      "sha256": "4d0611b191175b736e590145a26c953be16839cc4d7eb65ab78b58c737fdee63",
+      "size": 1974
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-can-to-drawer-close-i00.yaml",
+      "sha256": "e4018c81ec3100f17ce496b62e11514b236897b12fa437143a874f39c95e5f37",
+      "size": 1891
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-cup-to-drawer-close-i00.yaml",
+      "sha256": "33bd686f4205458f5989da7b0c70b18d997f65d22a208092d73fa894a54bb946",
+      "size": 1891
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-cuttingboard-to-basket-i00.yaml",
+      "sha256": "c99ff3fe145686ff5e6fecb8464f3c1f08949f7c514dd9b6379eb72d6c113fed",
+      "size": 2309
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-cuttingboard-to-cardboardbox-i00.yaml",
+      "sha256": "e663300e62b6000b6bae86ffc53ae22c430eaf77d6892315f886f7e29786a469",
+      "size": 2361
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-cuttingboard-to-pan-i00.yaml",
+      "sha256": "3b9cb2b063cbc41196abe354ca82b606eb4e264b140e0dd4cd6a7e17ecc93196",
+      "size": 2281
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-cuttingboard-to-pot-i00.yaml",
+      "sha256": "c6dbbf3f5658e179234b7114530052697cbb51cf3610bad179d38f7a096beed2",
+      "size": 2284
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-cuttingboard-to-tieredbasket-i00.yaml",
+      "sha256": "e11ff43d5d0f7b016ea9f738d609c918306c05e312a330b22456329d919a5a8c",
+      "size": 2783
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-milk-to-microwave-close-i00.yaml",
+      "sha256": "27382bb7a582917c3715554ccf80eefa1c7c7773d595549088d292e595e6f2f3",
+      "size": 1930
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-placemat-to-basket-i00.yaml",
+      "sha256": "d7b8d1dd905d2a293105ff72b53c76d10b5f47b964036cb3510c7d15dc6e2282",
+      "size": 2272
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-placemat-to-bowl-i00.yaml",
+      "sha256": "0a8122d6613a0d83522fe9815666988f20e3d32138bac8d5f575253e7a8bd9bd",
+      "size": 2245
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-placemat-to-plate-i00.yaml",
+      "sha256": "b094b9d729a092a3ad0d598e5674144494d97302d2565dfb2848c607a433dc5b",
+      "size": 2260
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-placemat-to-tieredshelf-i00.yaml",
+      "sha256": "890e113d3e5e7ad50106d446b350f15c2c2fcd7ab5069c7655493a46e123a25b",
+      "size": 2929
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-plate-to-bowl-i00.yaml",
+      "sha256": "d1149c096849637c667b30b613e2546156808f7c54a14e915dbd3c69c190e3bd",
+      "size": 2227
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-plate-to-cardboardbox-i00.yaml",
+      "sha256": "bdd2b0aad9dbd3aa3597734cb50e921016997ed39d7213421c2184b1328da863",
+      "size": 2296
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-plate-to-pan-i00.yaml",
+      "sha256": "5a62ee66b21c4594cb2f9fe1bad51dc7abdabbe9cfd0cb72b9a6eb9e586a4887",
+      "size": 2213
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-plate-to-plate-i00.yaml",
+      "sha256": "9bee5748611c286dfb1fe1452de38441eac313dd0dd1fa244dc7ca1588d4e264",
+      "size": 2239
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-potato-to-microwave-close-i00.yaml",
+      "sha256": "b107be5ce3a2af60fb75b58d02f5bf091165fa8509170dca2868fcefb7c9dc4d",
+      "size": 1948
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-tray-to-cardboardbox-i00.yaml",
+      "sha256": "003e7331fa4258c2ef66015d5268f3c238740219e7a11d9f3278321c7a64a8f6",
+      "size": 2288
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-tray-to-plate-i00.yaml",
+      "sha256": "5fbb0c4a0edd600bc843c143fb6b2dd09325f4372e3827937a1b9273c7c92222",
+      "size": 2225
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-tray-to-pot-i00.yaml",
+      "sha256": "b2eafc9445badb1466024bcb6f0ef6383cf806d8f5217551e04357c4ec22e1dc",
+      "size": 2205
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-tray-to-tieredbasket-i00.yaml",
+      "sha256": "31260d89001e52cf010b38dbc2f77899b21572301d2ca2c4f97c8b6fdaffd1b5",
+      "size": 2703
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-tray-to-tieredshelf-i00.yaml",
+      "sha256": "89814036b6b2ec576178d9607d6109870bba190470a981cbcabd49f15fcfe143",
+      "size": 2849
+    },
+    {
+      "path": "configs/tasks/efe/robocasa-gr1/robocasa-gr1-wine-to-cabinet-close-i00.yaml",
+      "sha256": "d2a59490553e9810c88aa1d1f31590c6d479914fb27c0e1d9c2eba247f3c16b8",
+      "size": 1949
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-arrange-vegetables-i00.yaml",
+      "sha256": "9891d9299c5f80f8b6523f5af3bbcab926103a1649581888010c43b793ee5632",
+      "size": 1814
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-close-double-door-i00.yaml",
+      "sha256": "5c1a3c32626b0911f963bf700b19f489c14f3e269cc61ce782b2e6dd34fa962e",
+      "size": 1808
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-close-drawer-i00.yaml",
+      "sha256": "96d68be91dec20cc47cf28e1ae49b993299cb2944dadc17949ed34c869e1022a",
+      "size": 1399
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-close-single-door-i00.yaml",
+      "sha256": "7e310d4ebd62648238fe9d0ee68a28e442a6f895234394f4bec6f0906e491f1b",
+      "size": 1458
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-coffee-press-button-i00.yaml",
+      "sha256": "1fdf94bc69d2e8b3bbb07ad32a8a44db7ae78fc69ca38b023b06db73f7a1f499",
+      "size": 1920
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-coffee-serve-mug-i00.yaml",
+      "sha256": "d8e6af6916e2660dffc02f1067ab696b4652d372ba677094ff53f9a87ec7b2ee",
+      "size": 1790
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-coffee-setup-mug-i00.yaml",
+      "sha256": "9d3f80e0dc8aaef0be7a0bb8205cf94795258a8af1eeb2d5fdd8e27126675306",
+      "size": 1787
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-microwave-thawing-i00.yaml",
+      "sha256": "56e9d374c26f766f72d8d55d5aac5d5a18ee8232573c80a84b5055e227e61302",
+      "size": 2782
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-open-double-door-i00.yaml",
+      "sha256": "6845d673710f558e80386fd6a506f5bfe10cd8c309f670c504678d43fa710fe9",
+      "size": 1670
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-open-drawer-i00.yaml",
+      "sha256": "dda3cbd9b4d2d63fdc0925485a4ba6bcf7cfd17bc2cdb56bb58e293facee3afe",
+      "size": 1349
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-open-single-door-i00.yaml",
+      "sha256": "355b88c3396579070131b1137c9c632ca56af8799b0c6da204b7c62485725dd3",
+      "size": 1382
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-pnp-cab-to-counter-i00.yaml",
+      "sha256": "275e0f39c52d72e5135910d417ba86d4def82f2ec2044c0248275160885bc862",
+      "size": 1998
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-pnp-counter-to-cab-i00.yaml",
+      "sha256": "131166124f65ce4091baaf4729834276b2fc0cd3fc77952989ef676092d00082",
+      "size": 2305
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-pnp-counter-to-microwave-i00.yaml",
+      "sha256": "a16b2cdb0ea56c3c48fda902daaac0614b34219cc77a2d6df21b066a28ca808d",
+      "size": 1722
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-pnp-counter-to-stove-i00.yaml",
+      "sha256": "64aaa349cfd438613b13e3e0a6fade85283791d22c4ad18338e01c930f7667b8",
+      "size": 1602
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-pnp-microwave-to-counter-i00.yaml",
+      "sha256": "40c6bcb06def821dea1f032a3020d4b1b2d3ccdc25f18e8c6b0d44f655aae96a",
+      "size": 1680
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-pnp-sink-to-counter-i00.yaml",
+      "sha256": "bd4056e85d53579e5f705ad2e640fb4bb4207718f1526e11afeb0ef445fb025d",
+      "size": 2067
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-pnp-stove-to-counter-i00.yaml",
+      "sha256": "3445a7ca9ed519ce26f03557d370567c38dc7423a8676698cfc02dcfcbcf4126",
+      "size": 1601
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-prepare-coffee-i00.yaml",
+      "sha256": "04899798a42130c99514ab3ea30c4e01ea5ec724d278041badb1b3fca649f30b",
+      "size": 2219
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-restock-pantry-i00.yaml",
+      "sha256": "4703e216032002028c3e7f092e09db531d837424651866985caccf1dab091e56",
+      "size": 3558
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-turn-off-microwave-i00.yaml",
+      "sha256": "ea4ea363cb13d28304b356985a8d999cc978eac6fddd788b5a058323973b15db",
+      "size": 2014
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-turn-off-sink-faucet-i00.yaml",
+      "sha256": "f0dd059fbaee6202a689414cb1066aa9ded3d14d98f86193caa688fb7fda194f",
+      "size": 1492
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-turn-off-stove-i00.yaml",
+      "sha256": "99477fe4aabaf2b756f1bb3ed71643034455de861bfe5fd31b0add9ddce31504",
+      "size": 1487
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-turn-on-microwave-i00.yaml",
+      "sha256": "103c7474c5cb1604fc02b1ce580701deb4a71848bf022fcc1c9debe547f57d6e",
+      "size": 2016
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-turn-on-sink-faucet-i00.yaml",
+      "sha256": "a9fc023021cec34128e1b8852a4a801ff049b24d712a57dd583755c9ebd00521",
+      "size": 1382
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-turn-on-stove-i00.yaml",
+      "sha256": "5de5628339c644a52d8d43747ec53e0abeb3b5f0158a972ea908ba15fe8b073c",
+      "size": 1364
+    },
+    {
+      "path": "configs/tasks/efe/robocasa/robocasa-turn-sink-spout-i00.yaml",
+      "sha256": "ddad6a65de33a2a93b504ad31cde50f0168045d12f509fd9a05ae92d78fc840f",
+      "size": 1344
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-add-lemon-to-fish-i00.yaml",
+      "sha256": "f4288910ac7dbf203b3d81638f3e2a2cb59e1b3cf4ba651340d4856829558e5c",
+      "size": 2567
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-assemble-cooking-array-i00.yaml",
+      "sha256": "e4ade4c0103f9e42e15b801e7adf97dee1183ecc3e70db63b86b41662115e25b",
+      "size": 2719
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-beverage-sorting-i00.yaml",
+      "sha256": "b71cceaea9ff4e508a4c356b1943d8c7acd0a986f9529e0c734e9533140fd463",
+      "size": 12372
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-bread-and-cheese-i00.yaml",
+      "sha256": "8570c158e68580aa0cab87cc3d96a8d7e6f2350c64a8694bc66b4d4d1f7fa29f",
+      "size": 1782
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-candle-cleanup-i00.yaml",
+      "sha256": "016a8bba4b03911cff15a0835fa91ec701c94db7302de1952f47071cca2f3e7b",
+      "size": 4018
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-cereal-and-bowl-i00.yaml",
+      "sha256": "a3fce7c0deb477b9b4eb1a2d248806dd1d98d9975185e6eb783a601671bf0822",
+      "size": 2497
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-choose-measuring-cup-i00.yaml",
+      "sha256": "2b007e4d4ae4a1c688ebc94b6f948ef0392ce7267f4fd8c76bd969c6b23e6124",
+      "size": 2150
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-clear-food-waste-i00.yaml",
+      "sha256": "9a2d41735588f4451e2c4f195f390c5ff1979de3fe4633f4d8b37c69475d6d0e",
+      "size": 1947
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-clear-sink-i00.yaml",
+      "sha256": "88188808a1ecbe67f6c15ceb450157ae81714fc3a12836dcd5e82b3227174255",
+      "size": 4159
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-close-drawer-i00.yaml",
+      "sha256": "c4775fad9aed8b1b20ea4d48f1d85419ce54122adf4cb85f93b2c3a893007e94",
+      "size": 1444
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-close-oven-i00.yaml",
+      "sha256": "38311116c89b2edcdea7ca33eb9c9b483da00bfce94410d1d09365261bcc2bb7",
+      "size": 1440
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-close-stand-mixer-head-i00.yaml",
+      "sha256": "3c1ead76af692b4c95504cca7918ee45dde047aa280285c8108ba49637162d9c",
+      "size": 1531
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-cookie-dough-prep-i00.yaml",
+      "sha256": "e9799dbcb6d399adfb52119faaee34ec18a1306260b2da0066a82fc7fffb51c1",
+      "size": 3508
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-deliver-brewed-coffee-i00.yaml",
+      "sha256": "f5446c6e3f623a252ea1f3516b4d79b09f119a0f6ddbf46b792dbe51ce33ef1c",
+      "size": 2180
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-dessert-upgrade-i00.yaml",
+      "sha256": "2e096fa54a61a4e32509336c035c63a3e4a9175c9adacc4a37eed3843445d0c4",
+      "size": 1797
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-display-meat-variety-i00.yaml",
+      "sha256": "25addd9010442227051bbcd5bdbc839b557df9629d109c581606fea3501c23eb",
+      "size": 2618
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-divide-basins-i00.yaml",
+      "sha256": "cf918c7a13f1167482cfb7fbc3a0af498828c31a2a7c4061bf86f5b6c5c9ecc5",
+      "size": 3449
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-drain-veggies-i00.yaml",
+      "sha256": "ec3cf61d87678e26e8f87031fd03a7340523a8026753f67a5fe0a0c854bd1139",
+      "size": 3284
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-drinkware-consolidation-i00.yaml",
+      "sha256": "13e76641922a80405509084ca3459765f373bbe9ff33594ac90583349e73c757",
+      "size": 2722
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-make-ice-lemonade-i00.yaml",
+      "sha256": "654334a221b84d8f9ea656566a2421e7e2dd2f0a0f63348d19fe71ff08fcb660",
+      "size": 2360
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-make-loaded-potato-i00.yaml",
+      "sha256": "e750d06a590ef17cf9094bf28f9fe730506f66c555af7a1da31c9d777f675cbf",
+      "size": 2346
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-meal-prep-staging-i00.yaml",
+      "sha256": "a34d93c6664f696a0f476654e912284234d36c215fe8e14313154b357256cffc",
+      "size": 10733
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-microwave-defrost-meat-i00.yaml",
+      "sha256": "ea8205d8744efe2a34899e26158c3a3b8483f939923d4a575a4bb7d8d2acbe66",
+      "size": 3638
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-open-dishwasher-i00.yaml",
+      "sha256": "ddf350519d83ed26da321a1e74086409dea7631c1a24add6540053700e0a85ef",
+      "size": 1424
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-organize-coffee-condiments-i00.yaml",
+      "sha256": "363ac2bf75f30032fbd9ad721b78c61c157510605327dfb707b51b53af9d6635",
+      "size": 2396
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-oven-broil-fish-i00.yaml",
+      "sha256": "0397f9ae9a6496f747fd96780436aaed8ea4a4824dc3c96f83641314e03d4e1b",
+      "size": 1809
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-pack-dessert-i00.yaml",
+      "sha256": "86dd8be91fc91b43050f1b2ee104c01cc28dd02fcccc3631780eeb9d579a0073",
+      "size": 1803
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-pick-place-cabinet-to-counter-i00.yaml",
+      "sha256": "6f4619a236064c2a73e1fa9d5d8924fcee3f8d6234c7f5b77b833e5c5b99d63c",
+      "size": 1925
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-pick-place-sink-to-counter-i00.yaml",
+      "sha256": "9851a8f2877bd812d9caf8262c63f0732c89afc7e7d9f3fabac2757a186478d1",
+      "size": 2035
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-plate-steak-meal-i00.yaml",
+      "sha256": "c55bc78d280561f2022be1ba1fa000b7691283763964e55d37ac9f8ebdb81801",
+      "size": 2336
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-portion-in-tupperware-i00.yaml",
+      "sha256": "2d8d53cfe57500dfaad5172b555b3ed2ddafda572154f4667a031bca2fa957f5",
+      "size": 4079
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-pre-rinse-station-i00.yaml",
+      "sha256": "7c8ff3098d8067ff94b2a6aa9ccc0aee82f54974351a9be4670fb53676655612",
+      "size": 3417
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-prep-for-sanitizing-i00.yaml",
+      "sha256": "12be906e76dc26d07f27da745edd0e1d8bb3c32de36d8e98bf7b061da077d914",
+      "size": 2347
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-prep-marinating-meat-i00.yaml",
+      "sha256": "07fef1644467b6c17045390855734dfca046c9a354d1e56045e72f7543ce78c5",
+      "size": 2534
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-reheat-meal-i00.yaml",
+      "sha256": "e168596b1bebf7c1620d20930755fae8f5275969d36457ac11fcca327dfcf53b",
+      "size": 3680
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-retrieve-meat-i00.yaml",
+      "sha256": "8d33cbb6fe58d9265c94ec0a1c8fd56505323941538401a52e9ba08fb07deb59",
+      "size": 1628
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-sanitize-prep-cutting-board-i00.yaml",
+      "sha256": "3f9ea27cb02adcd87d2123f4610fd6704b9c32cda242f66d1897fe30bbff3733",
+      "size": 3194
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-scrub-bowl-i00.yaml",
+      "sha256": "c47be5e7ddbc17c6662cbca76608db879efea38fdb721597659d8b753f02eba0",
+      "size": 1702
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-searing-meat-i00.yaml",
+      "sha256": "5be3e8f00142948d0f5d2223f2c8c63e9199cc8136aea09b321fc8e608abbb42",
+      "size": 1933
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-seasoning-spice-setup-i00.yaml",
+      "sha256": "496a6786496e089dd453cea5fedf211ce83a5efc52fc8abccd9728400343c524",
+      "size": 2814
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-set-up-cutting-station-i00.yaml",
+      "sha256": "62d70c8429b672db39f343ead42984cc0c0ae2c85fccfffe4276f028f16367d1",
+      "size": 2064
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-stocking-breakfast-foods-i00.yaml",
+      "sha256": "2c65e2b5904b9aa180e08d6e95cec8088186b0544f4947397c7c660912d44b0a",
+      "size": 4076
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-sweeten-coffee-i00.yaml",
+      "sha256": "28dc8b2c7f653ceae6029e265af2eaf255bba545675603e4cabcd801bfb79f6e",
+      "size": 2542
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-thaw-in-sink-i00.yaml",
+      "sha256": "f319af194587499bdc7c514193b7b3670ee8d3fb1063775fbd88cbd241b1a304",
+      "size": 2712
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-tong-buffet-setup-i00.yaml",
+      "sha256": "c7cdbb310a8fee8701a3298d8b24408e1286849df4f3d841b58623054a39cd56",
+      "size": 2532
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-turn-off-microwave-i00.yaml",
+      "sha256": "20044cf827546c35a89288ceb346517914e17ffd5f70f373bc014bda63d6726a",
+      "size": 2071
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-turn-on-microwave-i00.yaml",
+      "sha256": "bd534b888e5c9cf1a8305a7d3835d263e62282fef8a9d58b309f12e733489e4e",
+      "size": 2050
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-turn-on-sink-faucet-i00.yaml",
+      "sha256": "89b4bfcbfbc8bd39a78dbbb0b838f8a00784fab4dff93db3148cc307d7516e78",
+      "size": 1420
+    },
+    {
+      "path": "configs/tasks/efe/robocasa365/robocasa365-turn-on-stove-i00.yaml",
+      "sha256": "02d21253e35734cca5494f5a542c91a1ad5ad3db2b7602f8022c049c6cd8636c",
+      "size": 1401
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-align-blocks-i00.yaml",
+      "sha256": "fcd5818457ccb9183a3fcb6b09e9bfb0c680d1d349578d67bd032cc7fb9814eb",
+      "size": 9352
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-arrange-largest-number-i00.yaml",
+      "sha256": "6f93f63a31190b25f7df3af1fecdc8aa00c73e9e3e761357a920aa1151fc0171",
+      "size": 17677
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-arrange-largest-number-random-i00.yaml",
+      "sha256": "f66f5a3ff7c446c815d64376f8429ea86770fa2d8aaef0dfee84677de70c36af",
+      "size": 18699
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-build-tower-i00.yaml",
+      "sha256": "97648c2bc14a2da18359e415025f619e7321dcc49f4f01e2fb0eb1173125f31c",
+      "size": 24000
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-classify-objects-by-language-i00.yaml",
+      "sha256": "7bc1c0f5805242ce3a59ac181e52f4beee2b3bd9196f1488ab19acb5a5544c4d",
+      "size": 13697
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-classify-objects-i00.yaml",
+      "sha256": "6f7357f15f208d3c70ce2fbdc7aca9045d96f3b9212fa4fd3e6171f05631b8a9",
+      "size": 16187
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-cover-blocks-i00.yaml",
+      "sha256": "330f44d2b77d13aaabf08a72f670f676aabdd9575166906208412bd1e8ca470b",
+      "size": 16875
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-deposit-coin-i00.yaml",
+      "sha256": "0158e630b75eaf6ac21eaa60cafcf30faf0bd7b288d278963cab5dacb274546d",
+      "size": 9091
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-fasten-screws-i00.yaml",
+      "sha256": "46079c78055281545f95651334b96dc2bea07c2b2f25747d162a749a36dfd3fe",
+      "size": 12282
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-fill-egg-holder-i00.yaml",
+      "sha256": "7252e623770c868b78d1379f7fe8ece136147d1fb443e84b630b8d1496146764",
+      "size": 14023
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-fill-pen-holder-i00.yaml",
+      "sha256": "28438ef85f9f353a715c03aec885a9fd0e2b4e592282229087c409803a4f6a31",
+      "size": 12513
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-fold-clothes-i00.yaml",
+      "sha256": "ef641e2f84ded8a70ac24e97333712409a6760ca5d0e9574a142778a3bf3aa6b",
+      "size": 15147
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-fold-clothes-random-i00.yaml",
+      "sha256": "dd8052aa8469c961635007525f121a94f6bead9aeba31caef521115024cafa56",
+      "size": 16174
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-general-pickup-i00.yaml",
+      "sha256": "4f773054dc52559fc65472700f157ee1f22b1fae36e368ec5525b76f53bc17cf",
+      "size": 5284
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-hang-mugs-i00.yaml",
+      "sha256": "9bf58b6f56ca9762a8f630bae23f7d9d56e18f727de95eab697a90a0bc2feeb6",
+      "size": 17895
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-hang-mugs-random-i00.yaml",
+      "sha256": "18f1b6b1babdb5f8c6f502380c692c64a58e992312f76d49bacfc129892f9f4f",
+      "size": 18388
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-imitate-sorting-sequence-i00.yaml",
+      "sha256": "337248f4ae22a047a2827c5cca1e1b5297e0a08a6c7d44fdc869905303ef67f2",
+      "size": 27984
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-insert-key-i00.yaml",
+      "sha256": "2df5ad651ce0b3ad35c4233bc258b719a0f26194c7496f350dafd7816c806011",
+      "size": 7032
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-insert-tubes-i00.yaml",
+      "sha256": "417bc506c6054a7129ffeffff2513050ed4d894bd1f5b1f8eebd96c8402dc59a",
+      "size": 12068
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-make-kong-i00.yaml",
+      "sha256": "dee9cb061d7364b7ef447521af5db20aec4be5262dbc4ed384d1b4e73782f249",
+      "size": 40024
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-make-toast-i00.yaml",
+      "sha256": "4b987572a53ba242a29482c00662c43f725288706fd4c3ecb84607f311af9e16",
+      "size": 25892
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-make-toast-random-i00.yaml",
+      "sha256": "58cc0660779528fef03d342ab6500b4566a8b9cded9a8b7524e1928fd19952bf",
+      "size": 27141
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-match-and-pick-from-conveyor-i00.yaml",
+      "sha256": "0d102c3aeeae7d4ab28d7657815b40990da5e3e87aaa4fb999effc384977d889",
+      "size": 10996
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-organize-table-i00.yaml",
+      "sha256": "0c49505c68a8b9e46f1b7d4b4cbc18484080010c15f48a6455df5f5d96117e40",
+      "size": 16325
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-pack-objects-into-box-i00.yaml",
+      "sha256": "655046fcab9c838d972ac210b9b12fcd32e30c1f2e56fd7675f9a90be47ebd21",
+      "size": 20233
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-pack-objects-into-box-random-i00.yaml",
+      "sha256": "f46178317ba42884d7775b457f611184b18d67b9baf91cb9872a22d4dd5e86b4",
+      "size": 20311
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-pick-from-conveyor-by-image-i00.yaml",
+      "sha256": "7af0a4a9bc22507fb93923079692d1dd44621e4554b8406626e286904bb1410a",
+      "size": 12149
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-play-stacking-toy-i00.yaml",
+      "sha256": "d9bc6fb0c322e966e9865e1c98269eb1429a4183efa565fcb0e73611b9da15ba",
+      "size": 19428
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-play-tic-tac-toe-i00.yaml",
+      "sha256": "bce7e50084a5168ef4f5d54a8b2e34a468ccb648f4c07b0376553e56c5ebe75d",
+      "size": 38571
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-play-xylophone-i00.yaml",
+      "sha256": "0c825cb9400dfc422fd8d0708b4a0acdd5dd294642d0474f3cd35f818f44053a",
+      "size": 27129
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-plug-in-charger-i00.yaml",
+      "sha256": "b7bade5a02fb5278b4526e61ed0a1677f61351fb5d99375847e5d50430c24f00",
+      "size": 8208
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-pour-balls-into-vase-i00.yaml",
+      "sha256": "e68605a48b597c6660159fdc41a264fa8fc3733e52e9f3f9d5799f9530493a39",
+      "size": 13451
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-pour-by-language-i00.yaml",
+      "sha256": "f1e132d30a1913a562f4417078157430e0cbc86562d9a8054fb1077251ec4ab2",
+      "size": 19414
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-pour-liquid-into-cup-i00.yaml",
+      "sha256": "e68ed4dace298a6a55b2b17283dba90b2ce76ca2040f34337ff4f90355d9e242",
+      "size": 8442
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-pour-liquid-into-cup-random-i00.yaml",
+      "sha256": "cd82965d360882b021741272ae27609cbba4e8d049e5f543a808d4b92352a33c",
+      "size": 8467
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-press-by-number-i00.yaml",
+      "sha256": "e3b442363d60fb2a19d87c728d963675e4615c458ebe39345b83bcd8803613f2",
+      "size": 17791
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-push-t-i00.yaml",
+      "sha256": "99df1a7bd9842d565ec6967030279f4ad2e81a6d8adae506bf35bb37dd72fadc",
+      "size": 6533
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-push-t-random-i00.yaml",
+      "sha256": "ab89fbcbb75480d00f41dee11fa55b72777f0f66b431f5532ce6999682019c4f",
+      "size": 7084
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-put-bottles-into-dustbin-i00.yaml",
+      "sha256": "c13ed9d5ef0509ab0d1d6ecadaa0005110d07b92768e52190c6d62376963dd1e",
+      "size": 9818
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-solve-equation-i00.yaml",
+      "sha256": "63524d6316313553f30fdea4923564b5ca357e8bdf39b5370be85febf02a3093",
+      "size": 28794
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-sort-nesting-dolls-by-size-i00.yaml",
+      "sha256": "c666b076093e296080bfb1483484ce4ab79e7aeed90dbf57b4f26d8de1a332c8",
+      "size": 10801
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-sort-nesting-dolls-by-size-random-i00.yaml",
+      "sha256": "cdb9510482f0ae8c4c5bfa24cbee14d7d31224df6c86e6b9364a46ab45054c78",
+      "size": 11399
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-stack-blocks-by-language-i00.yaml",
+      "sha256": "5fed2c93aa1c42fac83908522e24456a61328b8e051880c6e736290549a78bd3",
+      "size": 8172
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-stack-blocks-i00.yaml",
+      "sha256": "36ec146dc582936335269e565e138bdeb208e4d0206494819be0eb7895defbe2",
+      "size": 8008
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-stack-blocks-random-i00.yaml",
+      "sha256": "cc2e95d7310e99094dd476ac52c11d63ff48f99ed1ea47260b72db77c4cd06fb",
+      "size": 8492
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-stack-bowls-i00.yaml",
+      "sha256": "0aeec5f30f0dd662248deaaeb97d22193f42d4b8c5134a470531602d75d0a973",
+      "size": 7830
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-stack-bowls-random-i00.yaml",
+      "sha256": "bc6e7dd2379cd262d1d96d8534fa33839cdc75c07cebe0efa3b2203f78f9e116",
+      "size": 8368
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-store-laptop-and-headphones-i00.yaml",
+      "sha256": "967c1e8eb7019a4c9677aea6994e9819eecf23fbff84aa3979d8fc013a3ac3bc",
+      "size": 12513
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-store-laptop-and-headphones-random-i00.yaml",
+      "sha256": "488bc9566ed9c5fc3ea284cc95fa0c8047ee67f5ce0d91d417b55f551f86c308",
+      "size": 13124
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-store-tools-in-toolbox-i00.yaml",
+      "sha256": "5216efae3aabbacb2798c0b64eca9739d854d8e342b55db2878faab6dbc1c7fb",
+      "size": 13686
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-swap-blocks-i00.yaml",
+      "sha256": "cbaa997e3f6f95d428a852775f65cc3e0ebb6468c79f15fb91a977ef37f2a35d",
+      "size": 22040
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-swap-t-i00.yaml",
+      "sha256": "ab60aa2b49a2f245bd128b49bdd3299d9072d7d9e0d28fe2291aa26b6dcaad78",
+      "size": 6654
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-sweep-blocks-i00.yaml",
+      "sha256": "4b9b6db1b6a48322de77e36e98eba4c76a22278c5f7fa1a7580f6096a139a20a",
+      "size": 11132
+    },
+    {
+      "path": "configs/tasks/efe/robodojo/robodojo-sweep-blocks-random-i00.yaml",
+      "sha256": "b8432c6d7ba1253f1df15003199dcb31b68026c6d541f36e413bd7d395e2cb3c",
+      "size": 13309
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-apple-and-yogurt-in-bowl-i00.yaml",
+      "sha256": "9d818e9526b4e48cc11c0ca20b9e426e1ebf94ed907acd9cf6f29b3291d15fd1",
+      "size": 5154
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-banana-in-bowl-i00.yaml",
+      "sha256": "03834e219906402046fce03036ab48a984547775bb51d61264cccf32905d2ff8",
+      "size": 3507
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-banana-then-rubiks-cube-i00.yaml",
+      "sha256": "33bdbb4e7bef5a76e523468db884fbb60525f959eb4227ac13360990230f7f70",
+      "size": 3753
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-bananas-in-bin-one-more-i00.yaml",
+      "sha256": "5b6b88fceabae56f881e43e14ec4f6e2ddd8ff850e3146a9062bb88f53f8045f",
+      "size": 4158
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-bananas-in-bin-three-total-i00.yaml",
+      "sha256": "d187c963ff673e6ee73c5006babda872ed829d92535777563356fa179b162715",
+      "size": 4201
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-bananas-out-of-bin-i00.yaml",
+      "sha256": "9549d8304cda7cc424912f5fb3cc56158e641a3c5809ca8808029c3f60e904d2",
+      "size": 4038
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-bbq-sauce-in-bin-i00.yaml",
+      "sha256": "45734ff822ed3eaf6b4e6fc218a5856544f405bb958f84175c9f3c568bef55e1",
+      "size": 4955
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-block-stacking-order-agnostic-i00.yaml",
+      "sha256": "9fd703d46105bafa7c1f3f3c702f519c4c7400a3dd808e007afee3249034d52c",
+      "size": 3903
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-block-stacking-specified-order-i00.yaml",
+      "sha256": "d79a9f9ca4408204e7912668298e880acc8a4d86809f5910b7cdec297d1a1f38",
+      "size": 3967
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-blocks-in-bin-i00.yaml",
+      "sha256": "bff4842c5369e07a7e85f7b952e07f011f616e26c49a9e6c6230e5978ee78ec2",
+      "size": 4847
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-butter-above-raisin-i00.yaml",
+      "sha256": "662c57ab7e1a0106cac4de2f4d6a8504d5e6b055843e1c685c2ee1726206eb4c",
+      "size": 3514
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-clutter-plastic-i00.yaml",
+      "sha256": "466f496b99715a9897ab5dbf1ada88168b07f0aa66ee6c202b2b194e654eea58",
+      "size": 5817
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-clutter-pumpkin-i00.yaml",
+      "sha256": "de5fd471bb2e9b7c2e4dde3d780f073327743e3f7d0aae6cea535046d67a7f52",
+      "size": 5780
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-condiments-in-bin-i00.yaml",
+      "sha256": "e6b990bc0d3324ae80e02717b1c3e5374b547b7d9f8ce2252b2560946016d3b9",
+      "size": 5009
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-cooking-clear-plate-i00.yaml",
+      "sha256": "468c2b1ffdf323ab88298c6fcee2f299cdf14875faf537efd15d0da635aa56bd",
+      "size": 5469
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-cubes-and-blocks-in-bin-i00.yaml",
+      "sha256": "9be2e4a2ce63bd65360b5ecd66f2d6e3c6b51c78f33403d09d4db0af9a7b31fb",
+      "size": 5021
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-food-packing2-cans-i00.yaml",
+      "sha256": "d2b252857fd9da6e6c37dcf7095ea0d9e6b4d6fbd424149ded58901156d5de24",
+      "size": 4073
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-food-packing3-cans-i00.yaml",
+      "sha256": "c3d4b381e24099a255ed618f05fe291ba2cf305f37e8892bff10fda75439d6b7",
+      "size": 4383
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-fruits-green-limes-on-plate-i00.yaml",
+      "sha256": "acf3de5fdeed8773e01e7f70550223864904a953694adb8dc7f23277d3466059",
+      "size": 5434
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-fruits-on-plate3-i00.yaml",
+      "sha256": "ff91702de209333e9193cef8c8b9c9a178f1d3f0070ef27705548903725a85ba",
+      "size": 5447
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-keyboard-out-of-bin-i00.yaml",
+      "sha256": "3a9a01f69f929dbfda2319f788d6b2641c08ac067239204c1a8c9451c29aaf6c",
+      "size": 5103
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-larger-object-raisin-box-in-bin-i00.yaml",
+      "sha256": "2964d123ebfe9bf6c77cd9e811759a4aecd17c5081654ccde6524bf3d12451cc",
+      "size": 3763
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-marker-in-mug-i00.yaml",
+      "sha256": "af527bd337abcb6a4949bc258ecdd354b0725e8adebd850816444ce430025f9a",
+      "size": 5187
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-mustard-above-raisin-i00.yaml",
+      "sha256": "6039394de0cce9c5fb803d6afe341912555b4a461a4c3d323855c29676a0a7e2",
+      "size": 3543
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-mustard-in-left-bin-i00.yaml",
+      "sha256": "83159d80aca33cd9c530823922c2cefc838102ed2a0f29691737ffaef4e2af5e",
+      "size": 3629
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-mustard-in-right-bin-i00.yaml",
+      "sha256": "a5e5b1d5ff2bc7b8cb7e78dbb73a45a51db2a64873b3eb74d4276a7a4e22ad24",
+      "size": 3641
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-pick-glasses-i00.yaml",
+      "sha256": "18ac1e1dbcae58a2190e686cccff61d279dc0ab9481a63100310b599ac792568",
+      "size": 5139
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-pick-orange-object-i00.yaml",
+      "sha256": "81318b42b07fd1e19b6bb7920872c2cc0c6b4a97f53b9cc7d3d801428f5818d3",
+      "size": 5343
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-pick-up-blue-pitcher-i00.yaml",
+      "sha256": "3fbbb7c4b3d7df0f7a1527831f30c9b5ed6a4939048a8afc78a5e6af26fb5bf6",
+      "size": 3700
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-plastic-bottles-in-square-pail-i00.yaml",
+      "sha256": "6f023a725ad818189345094a944ad2bb7b88449dbdf0b748d9baacbe7b792df0",
+      "size": 4497
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-put-two-mugs-on-shelf-i00.yaml",
+      "sha256": "31ea68badc2945d27068a5c375fc0efae7868cfcbec7b18fe5c8dc420fb945e9",
+      "size": 4507
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-recycle-carton-i00.yaml",
+      "sha256": "fafd9d54dadfb4fb3d6991e124a7837569e059a709a0cb5eca4bf6010d662227",
+      "size": 4454
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-recycle-cartons-vertical-crate-i00.yaml",
+      "sha256": "24a3e103bf916296e785f109fdeeec28c96c148ac01c6f547f8e525254013f9f",
+      "size": 4622
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-red-dishes-in-bin-i00.yaml",
+      "sha256": "03a85d885469bc4aa3a48d0d2223ef86d900898bc6d16e506a4f361f4b1ccc22",
+      "size": 3860
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-reorient-red-mug-i00.yaml",
+      "sha256": "243e5ba11ab7faa8dcb00292ba3561307f37f6ef804886ad4d963b1396065912",
+      "size": 4225
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-rubiks-cube-and-banana-i00.yaml",
+      "sha256": "3adb700c695ebf696fcf8c792c1b7a400e76ddfe8477871957aea2c47838492d",
+      "size": 3746
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-rubiks-cube-behind-bowl-i00.yaml",
+      "sha256": "8ed4bd5d019e0dff181462ebefda3289942c86cb2610470cea6dd6a9d9d09529",
+      "size": 3739
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-rubiks-cube-in-front-of-bowl-i00.yaml",
+      "sha256": "5e3c1d9b0dbbf3e1a893bb4421d6e108a96e2b342fafd705ec0adbb9f8350862",
+      "size": 3760
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-rubiks-cube-left-of-bowl-i00.yaml",
+      "sha256": "87207747d3ad7e788ee632c6449a9f6a6adcc1ede2679d2067c670e3f71a9ecd",
+      "size": 3720
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-rubiks-cube-right-of-bowl-i00.yaml",
+      "sha256": "aab56e2599ad5f4a1d4ef92eedbf514243fa67dbbe2aba9544a2992b6727306b",
+      "size": 3965
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-rubiks-cube-then-banana-i00.yaml",
+      "sha256": "706da86f4f5734afe450ba908e0b8f1c171c8ac498245f83352534faa4a569de",
+      "size": 3753
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-rubiks-cubes-in-bin-i00.yaml",
+      "sha256": "8108489ed1ef6b661db9cd8be7ee28359f87b02a583ca1d3aa025af0a0d5baae",
+      "size": 4887
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-spoon-in-mug-i00.yaml",
+      "sha256": "1c42ce91176a46a174c83587b23e17cd452e1822bf31d0876094de713f4f1459",
+      "size": 5001
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-stack-yellow-on-red-i00.yaml",
+      "sha256": "5ceb0b9d98542e2d226209de07879496f9a01561f6c8635859d03ec2701fd1cc",
+      "size": 4792
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-stack3-rubiks-cube-i00.yaml",
+      "sha256": "74a5363a5641f7e149ed28bac8026951dd1bfd114dbe840547685f37cac1e4e6",
+      "size": 3660
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-take-measuring-spoon-out-i00.yaml",
+      "sha256": "45f15d09dd2d4ca57683baf39f013ba79067daff4253ffd315de73b367397fb9",
+      "size": 4337
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-take-mugs-off-of-shelf-i00.yaml",
+      "sha256": "cecbfb4f855eec32b2abe98bd4822d054c8bf25f27ce22c6430853b5a6e51606",
+      "size": 4049
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-take-spatula-off-shelf-i00.yaml",
+      "sha256": "7ebbad0afa8d972aa9c007014e033a4df19ff27f5efc048a88e8df1696433d0d",
+      "size": 4488
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-throw-away-snacks-i00.yaml",
+      "sha256": "138fdedb323a6b5379416263b10ebe075271cf76b399439537244e33f15efb84",
+      "size": 5084
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-tools-picking-drill-i00.yaml",
+      "sha256": "1d0ff82870c52f1f1219dc1f4e8514528a8276fa6a427d1e89063da43322fefe",
+      "size": 4863
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-unstack-rubiks-cube-i00.yaml",
+      "sha256": "3a98ea28c453c125a183ffa5fbfd42e6bf70277b994c88e4c156b1ecf5bcd6a1",
+      "size": 4451
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-utensils-in-mug-i00.yaml",
+      "sha256": "6ba1168c8587a8b8d362df481ab54de32b2da755d5f2b996d82ecb38fc8d2910",
+      "size": 5848
+    },
+    {
+      "path": "configs/tasks/efe/robolab/robolab-white-mug-in-center-of-table-i00.yaml",
+      "sha256": "e29764b40bf0d0611a321283977919e2396027663310165524b674756cb7101d",
+      "size": 4471
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-acrylic-applesoranges-i00.yaml",
+      "sha256": "1500493012cabed32b578c7e788a3ad3ea735f1c296d88a5e69ae45081ab332b",
+      "size": 1273
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-acrylic-bedroom-i00.yaml",
+      "sha256": "98fd5b9e8efce4199bbe03e9e337665f9bad4f1af14e99d34843bad2a629dc1e",
+      "size": 1225
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-acrylic-bluehorses-i00.yaml",
+      "sha256": "f71234b545477bdfe7db07a553e20025cdf0ba58319c2a9465b7b1d3ba8815b9",
+      "size": 1249
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-acrylic-greatwave-i00.yaml",
+      "sha256": "d419e1d50fdba4f6a22fc60ef25f3a68086d687a62722b6adf74de22b134be85",
+      "size": 1241
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-acrylic-kajikazawa-i00.yaml",
+      "sha256": "cef70a5858f292438757ded146ca5c47c65a01b3741425ad04a4bd0f464d9b60",
+      "size": 1249
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-acrylic-plumpark-i00.yaml",
+      "sha256": "06b7d769b8860d104fe7d94de61e026c54ab008eee30422df14f22247b22df6b",
+      "size": 1233
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-acrylic-redfuji-i00.yaml",
+      "sha256": "df190c52aa1faeb87f81f3748965e1d8352599e8b22a71d7094509ce56ff71f8",
+      "size": 1225
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-acrylic-suddenshower-i00.yaml",
+      "sha256": "2fa6a098f664da9c9dc9e944c6076b2009e6924eecdd08d43e7a714ab0b896f2",
+      "size": 1265
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-acrylic-sunflowers-i00.yaml",
+      "sha256": "8abcfe12062ba57d1223e962fcb2f4384cd914f7db44e8e2c84c16c9db0bdd7a",
+      "size": 1249
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-acrylic-vision-i00.yaml",
+      "sha256": "f8edab15021c9c1d138307aea1b434ca1e503003d36917354ee8070310ae0b67",
+      "size": 1217
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-caoshu-beiquelindanshui-i00.yaml",
+      "sha256": "29a74507e62bfa2acd75c97e55003de14360393df6abeff718310a84be71e747",
+      "size": 1292
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-caoshu-nangong-i00.yaml",
+      "sha256": "9011b503093c26fb0d3965881180c4935ba16c168578384da8240085d8a5f832",
+      "size": 1220
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-caoshu-siwushaonian-i00.yaml",
+      "sha256": "59d10f2159a24bac77f32c49fd7cbf6922340089f2b7891eb51af43505d38749",
+      "size": 1260
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-caoshu-wen-i00.yaml",
+      "sha256": "99ec720007e1764dd6ce9cc3b1c1e854622fa514860cf22a822e38b5c538547f",
+      "size": 1188
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-caoshu-zhen-i00.yaml",
+      "sha256": "079f6f438467017f5a071f228105f1105e57b992827f0e8cedd9ade19051ee1d",
+      "size": 1196
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-caoshu-zhongtiangechuifen-i00.yaml",
+      "sha256": "30ed78e6f97db6310b8b20ac541192914815ebaabf69d117f220f161207de365",
+      "size": 1308
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-kaishu-linfengguilong-i00.yaml",
+      "sha256": "521b9146b131beec16eea9cfa13b7d4a978f4255cee0066407112d41befaf7b2",
+      "size": 1276
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-kaishu-yongzibafa-i00.yaml",
+      "sha256": "44a2701e4380fdb7e7907a87840eeab8dbcaf506af9f779b5201494a6f876fdc",
+      "size": 1244
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-lettering-aim-i00.yaml",
+      "sha256": "f64b8186f62341dde533b6d644a141c5cbd9204ead790a71018105e1267c9fd4",
+      "size": 1212
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-lettering-business-i00.yaml",
+      "sha256": "d6bbd190a748457f2c4d3838bb180b5f3da1ded955402fe121583e5e49d4e4ae",
+      "size": 1252
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-lettering-commendation-i00.yaml",
+      "sha256": "d625aa63b19df56ca2eca6076814defdf959d24f28d900762303f1fbaf726a21",
+      "size": 1284
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-lettering-diligence-i00.yaml",
+      "sha256": "3abda84cdf36e6e1ebdbdc6eb9d57c699ae4b80bce815b2ce21f5fefc1693e34",
+      "size": 1260
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-lettering-liberty-i00.yaml",
+      "sha256": "04e309e2433c0ff48fd2b653c759e392b4627483ef8e94c88823e0511a132e86",
+      "size": 1244
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-lettering-virtue-i00.yaml",
+      "sha256": "63815338f8e28672e253bf48bdc1c6b0af124c3cf2a97be4ac17dd50cda554b3",
+      "size": 1236
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-oil-bathers-i01.yaml",
+      "sha256": "11e8c74a29ba82ebc8a6c16009d1adddaa2aac97f280bf804e297ae372904def",
+      "size": 1193
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-oil-cafeterrace-i01.yaml",
+      "sha256": "6ea331930a95bba0dcd98454d71b843b6a4dab0196edf8cf1d8b0f55b2161ae6",
+      "size": 1225
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-oil-cypresses-i01.yaml",
+      "sha256": "c7ac27c0001fcb4b025b86701dd2f99c02f256bb6a079087cef457b16d3fe426",
+      "size": 1209
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-oil-irises-i01.yaml",
+      "sha256": "d54d209b50bc6a1a97db303d188802f7b8f3cb6a565a5679685805a1bce1ae53",
+      "size": 1185
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-oil-milkmaid-i01.yaml",
+      "sha256": "c1ca754d0b6abd4349310fe29857cf9279518208df989d57c9afcd17ee5d63b6",
+      "size": 1201
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-oil-monalisa-i01.yaml",
+      "sha256": "423f19ccfd8c08e16a88eccbe377716bf5777b332b22214fe7256d92b4720574",
+      "size": 1201
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-oil-pearlearring-i01.yaml",
+      "sha256": "de79cee0a5fcd466e87deed4673ef17d33a568f0869cb1baeb90867e45285974",
+      "size": 1233
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-oil-saintevictoire-i01.yaml",
+      "sha256": "3568be86e4fde687c08113a8c8def6d387f649403528ced16d0195b0cbbcc980",
+      "size": 1249
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-oil-starrynight-i01.yaml",
+      "sha256": "1be544f7c2ad5a0dabcd89756b891aed61a45cead6fb8a62b1e5290c9df70818",
+      "size": 1225
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-oil-temeraire-i01.yaml",
+      "sha256": "e23f8adc1576338d8cf4ed2326910bba14f9c78538ad3d337cfc3b95af675fb1",
+      "size": 1209
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-oil-wanderer-i01.yaml",
+      "sha256": "22a77d06c5054a232d1c024abd6c3ee92e20d43719ca86775cb3231776ca882f",
+      "size": 1201
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-xingshu-feng-i00.yaml",
+      "sha256": "29a1a7390e81f2f27ebe6dff452a40e7fc37a4a6fd687df47b3380bca5aba512",
+      "size": 1204
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-xingshu-he-i00.yaml",
+      "sha256": "2a94135c408ee9d82cddd385fab5f045fd8ef81026c08e609b76a0f7578ee6ae",
+      "size": 1188
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-xingshu-huifenghechang-i00.yaml",
+      "sha256": "2c1a806cc1c4fbcb1301368c79ba410c664482b980160cd5a042240b24f79bb1",
+      "size": 1284
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-xingshu-maolinxiuzhu-i00.yaml",
+      "sha256": "136f7d5503ffd377bc36a25d68044aef5268b5b2d9721804172e7776bbef2599",
+      "size": 1268
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-xingshu-nian-i00.yaml",
+      "sha256": "aad8295677917516580c6d5d83a87e5bd4d3c1a19aeece3d70c47ff50bb424a0",
+      "size": 1204
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-xingshu-shan-i00.yaml",
+      "sha256": "6a6ece62404d247b63d29545a530f65cc9687e558560060cb71b3372f78ebc4b",
+      "size": 1204
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-xingshu-xian-i00.yaml",
+      "sha256": "637e0eae90f092491ada0067591a2864a5132c950d8a12fd59bf739b8aa4b95c",
+      "size": 1204
+    },
+    {
+      "path": "configs/tasks/efe/robopaint/robopaint-xingshu-yong-i00.yaml",
+      "sha256": "ef240e9e4f62aa1c848fbc9ad75506fc55282e6a1b4b3175aa1de904d25c6868",
+      "size": 1204
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_adjust_bottle.yaml",
+      "sha256": "32bd6ef950aeebe98c91edbcbda50f8a9f5e18a55ac87e8bd1c8bf0d460ae7e0",
+      "size": 1516
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_beat_block_hammer.yaml",
+      "sha256": "72df2f484ab4cb616d337c266e7123fd38592a5e0d8b0fa500c0db42b6e59bed",
+      "size": 1586
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_blocks_ranking_rgb.yaml",
+      "sha256": "180346e78b72d66e214241b1a76f82a117cce9ff07307d3dfea7e140a5cc1204",
+      "size": 1621
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_blocks_ranking_size.yaml",
+      "sha256": "4b1f280bd3d2a2acd23c531d4dc5f8516d125ddee0ef19ad3003699c12e63510",
+      "size": 1630
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_dump_bin_bigbin.yaml",
+      "sha256": "bb8c086f131de268087b570f504989f265bf609cb87271f91da5069ee02d0bc6",
+      "size": 1529
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_grab_roller.yaml",
+      "sha256": "9acf514abd1aadf278abd94c6a8308d2dd561e2b3c3678e19882044f067ba345",
+      "size": 1484
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_handover_block.yaml",
+      "sha256": "e3d47df657d097f2369c975c7159c14fcd2ba6863700755660d6ac68cbd99ced",
+      "size": 1577
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_handover_mic.yaml",
+      "sha256": "ad00890de1681e7ee7125aa711107458050f777b4e185e8bb87b5929b775d37e",
+      "size": 1529
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_hanging_mug.yaml",
+      "sha256": "e06ecd2ff6b9f40b6d1da0fd5fc82dea34c54f4bac1134c94754135755afe0a0",
+      "size": 1558
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_lift_pot.yaml",
+      "sha256": "3f45a910d45407eeb28235a6515664ebafe331d66c69bc7d0abf22772dcd3fb7",
+      "size": 1436
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_move_can_pot.yaml",
+      "sha256": "314a565c9b8d984ef90f665c9bf2560df184072f42bd7d005968e8071089a2e9",
+      "size": 1547
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_move_pillbottle_pad.yaml",
+      "sha256": "bad3a07b755c2866c9db116e39b2f9def45bb21072ad2ef73fe820a78a2c032e",
+      "size": 1571
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_move_playingcard_away.yaml",
+      "sha256": "b3bd1548d323df840b34808540f7da08292a808e6ed17d919df0b42fa2ecde76",
+      "size": 1648
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_move_stapler_pad.yaml",
+      "sha256": "ebc475cbce5d19a4340135fa1b27c49b49e94eb67d4d822ed934979090ec960b",
+      "size": 1540
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_open_laptop.yaml",
+      "sha256": "451f3cbee1ad559f9c16c6e2c88b83b880a74ad7ca17255fb7f9b054bf18cdea",
+      "size": 1469
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_open_microwave.yaml",
+      "sha256": "7669609f5f3d484b707445c347bc36e26120eb008d811a6e576595ae893e109e",
+      "size": 1572
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_pick_diverse_bottles.yaml",
+      "sha256": "4a63a8b0d5c5f04c4d2897b3608e8891f4b355c134943ac6fe33e70d7d6138d5",
+      "size": 1598
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_pick_dual_bottles.yaml",
+      "sha256": "5098ed698e2f90b4cee6e939d6a7bfefbb177dc10de4c519e109f89a61b3ae5b",
+      "size": 1571
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_a2b_left.yaml",
+      "sha256": "cacba4c504388748c274d23b86aab8540ee98d515a183147b0399fb991255d3f",
+      "size": 1527
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_a2b_right.yaml",
+      "sha256": "d3c330f42deff56a2f5c0a8e6f3528b0c70ba95bb356ac16e606615123d0a44e",
+      "size": 1537
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_bread_basket.yaml",
+      "sha256": "34ec3f5f3b879e888441c6b9feb7b1709ae0c14497574e42b03cd2ca3f60b821",
+      "size": 1621
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_bread_skillet.yaml",
+      "sha256": "925627887bd0f71ce99a5558493de8db300c83adcfa6db25a7d21877b8de0e9e",
+      "size": 1604
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_burger_fries.yaml",
+      "sha256": "aeb04c91a055b47eb82b60194d1f637ac88f9339bfd1eae99fba2f68add4fa81",
+      "size": 1577
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_can_basket.yaml",
+      "sha256": "b3deccc22d30f1ca98c1f1d1b74da3021e5693a33cf401695147843cce36a1a4",
+      "size": 1603
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_cans_plasticbox.yaml",
+      "sha256": "6ed316ca6b63306e67c9a70b7f6f3c3b26fbe39e99a23faaf37722249bbb7b95",
+      "size": 1580
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_container_plate.yaml",
+      "sha256": "700dd4c9ce9f2884d5ceb91b1783918b7b0103515423a3ce0c963e816bbd58b7",
+      "size": 1563
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_dual_shoes.yaml",
+      "sha256": "eee614cd9344050db9d79d5d3ef5f5fc88da604e7f4142e1b7a4a5bfe53ad078",
+      "size": 1603
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_empty_cup.yaml",
+      "sha256": "7d602dd527242a1339e0bc26e0fe13b0b33d2c3bd44c6640500e7fcd5f1db0e4",
+      "size": 1523
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_fan.yaml",
+      "sha256": "d75c2f26c0b2f471e2a6af35686858f858c76294429390933b6d586d63457b9a",
+      "size": 1506
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_mouse_pad.yaml",
+      "sha256": "02568676f0fb675f658f29c711c0eb3bf8e92a03a1b33373759afe7583cd0fe0",
+      "size": 1519
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_object_basket.yaml",
+      "sha256": "c241176bf014db3e457def4242585e4200b35a22877209f58d92b828fac5eef4",
+      "size": 1630
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_object_scale.yaml",
+      "sha256": "67bed99ce15980ccd85f339b9fe3d8a86d59e55227b2dc1bfabfe841f25ed25e",
+      "size": 1556
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_object_stand.yaml",
+      "sha256": "488c6fb1a85bcccb341322076f94952b4b1d821526846bec15be7ac8d26b1de5",
+      "size": 1554
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_phone_stand.yaml",
+      "sha256": "6c19a2a0649dd62ae8521b339113dd9f1da21b4cc7ce06b2bf0cbc3dbfcc69b0",
+      "size": 1540
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_place_shoe.yaml",
+      "sha256": "96a2ef9c2c6a118be0636ef5acb9b7dfc23bc6741f77d4ad10cc84e8909ca5c8",
+      "size": 1497
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_press_stapler.yaml",
+      "sha256": "1b9cd07531494788152fefceec7af789e0750496a6d4042a59438cfa89417010",
+      "size": 1489
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_put_bottles_dustbin.yaml",
+      "sha256": "0b53b3c77573b3dd55be57885488d3cbe0066654008a772fb69cef9cff78deee",
+      "size": 1630
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_rotate_qrcode.yaml",
+      "sha256": "e55868874ed9b55acac551c5015123543183d9857395a46e3d9981c95de1b094",
+      "size": 1567
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_scan_object.yaml",
+      "sha256": "c3fe3826e783a01cb11b7601014f5c950a82b2703b746072a5729171550853ff",
+      "size": 1558
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_shake_bottle.yaml",
+      "sha256": "6b7b593e46a19c3adf033678f71e5f6a6b213193613c50583ef8697a19c62955",
+      "size": 1480
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_shake_bottle_horizontally.yaml",
+      "sha256": "c9634a2d2391f8c21c1421aae954eda96d5696a03e874c8f59701926834e80f2",
+      "size": 1610
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_stack_blocks_three.yaml",
+      "sha256": "bd01360ab8551a8d1f4b6462dca8e52b1468612f9e7d915bf584e0eacb536e08",
+      "size": 1621
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_stack_blocks_two.yaml",
+      "sha256": "be83e792af1d6f2e5aa7806d3c312842dc588c118c02c84fde794e1430dc1b68",
+      "size": 1579
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_stack_bowls_three.yaml",
+      "sha256": "e152d42a3f4f2f3ba9e099b66adfb7abeb0901d43253c1490376eedf44c5efee",
+      "size": 1535
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_stack_bowls_two.yaml",
+      "sha256": "421b49b69648fd92ab503003e14b0f46e137747234e490d000a8483923efd7d8",
+      "size": 1515
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_stamp_seal.yaml",
+      "sha256": "4f2b6203829af0b2ece15d8bce6fd6a855a54e08f510e79f4f8f9f30d00b84e0",
+      "size": 1482
+    },
+    {
+      "path": "configs/tasks/efe/robotwin-2/robotwin_2_0_turn_switch.yaml",
+      "sha256": "62ff42858e770ff4680e9b10448c05c4f6ef628d7426a66a2636b9d2a88992bc",
+      "size": 1478
+    },
+    {
+      "path": "configs/tasks/efe/robowits/robowits-dominos-i00.yaml",
+      "sha256": "022035d4a86df0aa399a09078428daaf07db4f0a6481aea02a6f654f8b590924",
+      "size": 4262
+    },
+    {
+      "path": "configs/tasks/efe/robowits/robowits-stack-cubes-i00.yaml",
+      "sha256": "3e4ed7af5014548f17f9d9c83534be165edeba4e80dba28ec97bd6b78d6a39af",
+      "size": 3672
+    },
+    {
+      "path": "configs/tasks/efe/robowits/robowits-stand-pages-i00.yaml",
+      "sha256": "981063ce1067d8bff4969b5bc1c4630c4f384d495f78e20ab99ea49e8f8a6962",
+      "size": 3405
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-add-condiment-i00.yaml",
+      "sha256": "f6cf4e576687d7f6034c5b12f8071b4a3e80cd6e83bfae8a781d267e4139ff59",
+      "size": 3269
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-book-rearrange-i00.yaml",
+      "sha256": "0a45832db9f1ad6196908fcbb693e80cb80527ab7c1c3b1dc3532b35613ed54a",
+      "size": 2927
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-find-unseen-object-i00.yaml",
+      "sha256": "0d720bf22ce3d2e564c51532242a0f2faae8bea517bf10d1c59af81932c1c675",
+      "size": 2646
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-friction-qa-i00.yaml",
+      "sha256": "cc630f78366f18cc545ef3e891598ad9d585b66df29f48507d05442384cf2f86",
+      "size": 2395
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-hammer-nail-and-hang-picture-i00.yaml",
+      "sha256": "40c7ed23644f0f147bee6bfdaf8c735a4493af29181dbf0414c19b092331e17d",
+      "size": 1939
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-heat-food-i00.yaml",
+      "sha256": "f5ce2b0cb01c1980aa53fe7aca2d0b5b983745ffc295d9a76deebd5eaa51cb35",
+      "size": 2955
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-insert-bloom-flower-i00.yaml",
+      "sha256": "05eaae2774420cb105955a12be76c8fb413748b7dc66717b551403e38e7b5794",
+      "size": 2167
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-insert-flower-i00.yaml",
+      "sha256": "2b6d40f8ac1cb0cc4d5ba2216860ae9d839370e23046d56b83a7ba3cde20c639",
+      "size": 2236
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-magnetism-qa-i00.yaml",
+      "sha256": "a6eef46f5028095dd4d992d9906f58f23443b02dda1726fef6bd70fed909d130",
+      "size": 2392
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-play-math-game-i00.yaml",
+      "sha256": "87381eb24263eec5740ebd98cab002d7664ba3a08831ebbcfb163d34e43abc39",
+      "size": 3205
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-put-box-on-painting-i00.yaml",
+      "sha256": "d41e5f5ad40cf445c1dd5b8142ea6cc2b5cf6c151edeabf89b18efbd9ce5596b",
+      "size": 2110
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-reflection-qa-i00.yaml",
+      "sha256": "1561754039d682e00ef35e165c165fcf26e6c24e2b945c35175bfd157c1cc3ff",
+      "size": 1864
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-billiards-common-sense-i00.yaml",
+      "sha256": "7e43600da25e6b0524ce1b038c282aafe4ca20b1bf7aa5e5affd9baebf66d83e",
+      "size": 2483
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-billiards-i00.yaml",
+      "sha256": "2e26642bb227cff1d396a6f411a608dd5a9cd280c0c54cc1d18868342cc10d1f",
+      "size": 2373
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-billiards-spatial-i00.yaml",
+      "sha256": "0528c4492a98edc2bedb05bcb174d87d004dd7c625e843571e83b5c6ea402a22",
+      "size": 2429
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-book-spatial-i00.yaml",
+      "sha256": "019fcd91ddf486cf1ba26f29565739ab3164209f92ac191ecb6fef6aa195d29a",
+      "size": 3560
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-chemistry-tube-common-sense-i00.yaml",
+      "sha256": "c97f825175bbcd75cc75cb1cf0a6ef1bba9fb9793faf60548b3f81c38786e313",
+      "size": 2079
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-chemistry-tube-i00.yaml",
+      "sha256": "70f13731c8a7e3d5b54d7504c64e7e09b9c80cb311a8c11c5e1735a583d7abd4",
+      "size": 2403
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-chemistry-tube-semantic-i00.yaml",
+      "sha256": "c7130895c65df591aff7b745644f0fa1e2980203ec80a6dfe872e790324b89c1",
+      "size": 2815
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-chemistry-tube-spatial-i00.yaml",
+      "sha256": "842924d4fe1c35a32e2475882613588b3cecf4fe0f16f8fd2fcb38bca23f7b1c",
+      "size": 2551
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-fruit-common-sense-i00.yaml",
+      "sha256": "6d8941aa928d905ec7c6e40b48fb1683371bf1dd71867f14d03206f4fd7afe96",
+      "size": 2163
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-fruit-i00.yaml",
+      "sha256": "0bd91a0034b4ebfa37b2f7387fcae7afa1b0a27f8470852cb8a0c5f5bf6a0c20",
+      "size": 2056
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-mahjong-i00.yaml",
+      "sha256": "fd9aa55b4be2aa6d5b17ae17af6eb4c34d10dfc249050ce19340ceef8bd391de",
+      "size": 3041
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-mahjong-semantic-i00.yaml",
+      "sha256": "fe780e9713ce26589187bf2c6583e31ed0efc72e7a3b6c7c5206ec39e9eecfb0",
+      "size": 3031
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-mahjong-spatial-i00.yaml",
+      "sha256": "d9f7c63a7ec6c897a21aa78f75caa2f2a108271387a5bad685ff85efee1272a9",
+      "size": 3028
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-nth-largest-poker-i00.yaml",
+      "sha256": "2f8d541c544b5dd876b161065df6603ce89219fce52938e7dc45a4e9c3ad814c",
+      "size": 3372
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-painting-i00.yaml",
+      "sha256": "40c7e24b77087390e445113facacaf9e3841dfed28ce1b297aa41d756e1eee74",
+      "size": 2437
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-poker-i00.yaml",
+      "sha256": "e63e7811fb84be7df769dad120b8de2ac416ad3169f04348440a8da6bafa8854",
+      "size": 3355
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-poker-semantic-i00.yaml",
+      "sha256": "801bb7bba09f6ebb64596e76bd31048d9bb85792a7f7e0bb864192c7301ced56",
+      "size": 3384
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-poker-spatial-i00.yaml",
+      "sha256": "d05b69ffb9ea18836125ef6da410c00a9c1bce582a6449065e456853c0953691",
+      "size": 3340
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-specific-type-book-i00.yaml",
+      "sha256": "4f59d9549301c73edd609b6870277e6ba98191bf7e195fa0e8817beb464325b5",
+      "size": 2660
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-toy-i00.yaml",
+      "sha256": "2237264860d03c80107597e89e94df05546d79678b45dd71a336eb0fb23bbedf",
+      "size": 2574
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-select-unique-type-mahjong-i00.yaml",
+      "sha256": "ac84e10879940cfcc6058750ff4bfe7ec2c547487ffb0ed2a73a393cb4cd68d3",
+      "size": 3036
+    },
+    {
+      "path": "configs/tasks/efe/vlabench/vlabench-texas-holdem-i00.yaml",
+      "sha256": "68c507e1ccd221fffbe090a65646d270923de7999311b654a91f8e15c9e81268",
+      "size": 5113
+    },
+    {
+      "path": "configs/tasks/efe/yamlab/yamlab-hang-mug-on-tree-i10.yaml",
+      "sha256": "180f7d16132806bcddb78737f941374fe1c8da144332ade3e7e8fc800d585cc9",
+      "size": 1998
+    },
+    {
+      "path": "configs/tasks/efe/yamlab/yamlab-hang-mug-on-tree-i13.yaml",
+      "sha256": "a3bd4174ab9512fa06eb3fa35e5c5b54eaa31afd4f90a42f5eda44e5db30dad7",
+      "size": 1998
+    },
+    {
+      "path": "configs/tasks/efe/yamlab/yamlab-hang-mug-on-tree-i15.yaml",
+      "sha256": "dc4399986d9cdee5487cc69d46b5f0670b56b1dcf9eb6e2922f8fb1aad4f6120",
+      "size": 1997
+    },
+    {
+      "path": "configs/tasks/efe/yamlab/yamlab-hang-mug-on-tree-i20.yaml",
+      "sha256": "28fb583674f969962e0636efdcb76ae9153388ca4511c4beadcfaaed81280829",
+      "size": 1998
+    },
+    {
+      "path": "configs/tasks/efe/yamlab/yamlab-hang-mug-on-tree-i21.yaml",
+      "sha256": "d2a7761fce24545a45253d8b4c55b93b633ad44b5efce48f473b8a2298b3730b",
+      "size": 1998
+    },
+    {
+      "path": "configs/tasks/efe/yamlab/yamlab-put-pot-on-cooktop-i00.yaml",
+      "sha256": "fba62ceceb5876ec3c14fb3437be3f01243d70007c8181b816fa3a2f0d87fc8d",
+      "size": 1977
+    },
+    {
+      "path": "configs/tasks/efe/yamlab/yamlab-put-pot-on-cooktop-i03.yaml",
+      "sha256": "24e70e1b9b45161c81f48b10f8fb4cb505e46823266a984ae6cd2363bab509b4",
+      "size": 1977
+    },
+    {
+      "path": "configs/tasks/efe/yamlab/yamlab-put-pot-on-cooktop-i04.yaml",
+      "sha256": "a3954ee86af30513feb7ffc9d5d0a3cd4ae51652c4229e17b1b87abc629ef521",
+      "size": 1977
+    },
+    {
+      "path": "configs/tasks/efe/yamlab/yamlab-put-pot-on-cooktop-i07.yaml",
+      "sha256": "61bf982b6c64284e8cc2edd0fec8b66ac22ba63392f6d3ad6fbf9dd61f847b1e",
+      "size": 1977
+    },
+    {
+      "path": "configs/tasks/efe/yamlab/yamlab-put-pot-on-cooktop-i08.yaml",
+      "sha256": "eab8eabef7b828241af71c6f21a8ff8f7a854c260c15313c0665b71381cef40e",
+      "size": 1976
+    }
+  ]
+}

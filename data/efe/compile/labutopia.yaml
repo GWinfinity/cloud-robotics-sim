@@ -1,0 +1,1206 @@
+suite: labutopia
+robot: labutopia_franka
+scene: efe_world
+source:
+  benchmark: LabUtopia (Rui-li023/LabUtopia @ 8df7278, MIT; NeurIPS 2025 D&B)
+  repo: mll-lab-nu/embodied-first-exam (tasks/labutopia)
+  ref: efe:labutopia image recipe (Isaac Sim 6.1, PhysX CPU)
+  simulator: labutopia
+  robot: franka-panda (NVIDIA FrankaPanda USD, world-external)
+  note: 世界=舞台 USD 导出（tools/labutopia_usd.py + labutopia_worlds.py）；摆放=种子抽取复现；判官=rcb_labutopia.py 8 规则逐字移植；placement_sha 含
+    settle 物理，不作离线门（oracle 门代替）
+pending_tasks: []
+pending_reasons: {}
+tasks:
+  labutopia-pick-i00:
+    family: pick
+    goal: the object's centre is more than 0.10 m above where it started, for 60 consecutive control steps (1 s)
+    robot: labutopia_franka
+    scene: efe_world
+    task_type: efe_labutopia
+    max_episode_steps: 36000
+    world:
+      mjcf_path: assets/labutopia/worlds/labutopia-pick.xml
+      meta_path: assets/labutopia/worlds/labutopia-pick.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/labutopia/worlds/labutopia-pick.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    robot_kwargs:
+      urdf_path: assets_genesis/embodiments/franka-panda/panda.urdf
+      base_position:
+      - -0.4
+      - 0.0
+      - 0.71
+      arm_init: &id001
+      - 0.004444141406565905
+      - -0.22532685101032257
+      - 4.658401303458959e-05
+      - -0.22903233766555786
+      - -0.0005410049925558269
+      - 0.30275994539260864
+      - 0.2972480356693268
+      - 5.563470949709881e-06
+      - 9.529889211989939e-05
+      initial_command: &id002
+      - 0.012000000104308128
+      - -0.5700000524520874
+      - 0.0
+      - -2.809999942779541
+      - 0.0
+      - 3.0369999408721924
+      - 0.7409999966621399
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    success:
+      type: labutopia_verdict
+    simulation_overrides:
+      dt: 0.016666666666666666
+      substeps: 4
+    labutopia:
+      family: pick
+      config: level1_pick
+      stage: lab_001
+      seed: 0
+      control_hz: 60
+      action_dim: 18
+      dof_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+      - panda_finger_joint1
+      - panda_finger_joint2
+      action_limits:
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -1.8627999782562257
+        - 1.8627999782562257
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -3.1717999935150147
+        - 0.030200003087520605
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.11750000007450581
+        - 3.852500057220459
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.1
+        - 0.1
+      - - -0.1
+        - 0.1
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      initial_joint_positions: *id001
+      initial_command: *id002
+      objects:
+        object: /World/conical_bottle02
+      placement:
+        /World/conical_bottle02:
+        - 0.2923220255890987
+        - 0.034430298619587116
+        - 0.8
+      rule: PickRule
+      rule_text: the object's centre is more than 0.10 m above where it started, for 60 consecutive control steps (1 s)
+      reference_rows: 478
+      reference_source: LabUtopia's scripted controller (pick, config level1_pick @ 8df7278), seed 0
+  labutopia-place-i00:
+    family: place
+    goal: the object's centre has been more than 0.10 m above where it started; after that it is within 0.05 m (horizontally)
+      of the target's centre and within 0.05 m of its initial height, with the hand more than 0.05 m from the object's centre
+      (released), for 60 consecutive control steps (1 s)
+    robot: labutopia_franka
+    scene: efe_world
+    task_type: efe_labutopia
+    max_episode_steps: 36000
+    world:
+      mjcf_path: assets/labutopia/worlds/labutopia-place.xml
+      meta_path: assets/labutopia/worlds/labutopia-place.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/labutopia/worlds/labutopia-place.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    robot_kwargs:
+      urdf_path: assets_genesis/embodiments/franka-panda/panda.urdf
+      base_position:
+      - -0.4
+      - 0.0
+      - 0.71
+      arm_init: &id003
+      - 0.004444141406565905
+      - -0.22532685101032257
+      - 4.658401303458959e-05
+      - -0.22903233766555786
+      - -0.0005410049925558269
+      - 0.30275994539260864
+      - 0.2972480356693268
+      - 5.563470949709881e-06
+      - 9.529889211989939e-05
+      initial_command: &id004
+      - 0.012000000104308128
+      - -0.5700000524520874
+      - 0.0
+      - -2.809999942779541
+      - 0.0
+      - 3.0369999408721924
+      - 0.7409999966621399
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    success:
+      type: labutopia_verdict
+    simulation_overrides:
+      dt: 0.016666666666666666
+      substeps: 4
+    labutopia:
+      family: place
+      config: level1_place
+      stage: lab_001
+      seed: 0
+      control_hz: 60
+      action_dim: 18
+      dof_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+      - panda_finger_joint1
+      - panda_finger_joint2
+      action_limits:
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -1.8627999782562257
+        - 1.8627999782562257
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -3.1717999935150147
+        - 0.030200003087520605
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.11750000007450581
+        - 3.852500057220459
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.1
+        - 0.1
+      - - -0.1
+        - 0.1
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      initial_joint_positions: *id003
+      initial_command: *id004
+      objects:
+        object: /World/beaker2
+        target: /World/target_plat
+      placement:
+        /World/beaker2:
+        - 0.27232202558909874
+        - 0.20727840495586292
+        - 0.84
+      rule: PlaceRule
+      rule_text: the object's centre has been more than 0.10 m above where it started; after that it is within 0.05 m (horizontally)
+        of the target's centre and within 0.05 m of its initial height, with the hand more than 0.05 m from the object's centre
+        (released), for 60 consecutive control steps (1 s)
+      reference_rows: 836
+      reference_source: LabUtopia's scripted controller (place, config level1_place @ 8df7278), seed 0
+  labutopia-pour-i00:
+    family: pour
+    goal: the container's centre has been more than 0.12 m above where it started; then, counted only while its centre is
+      within the pour distance of the target container's centre (horizontally), it has been turned more than 50 degrees, then
+      brought back to within 30 degrees of its orientation before the turn, and then stays more than 0.05 m above where it
+      started for 84 control steps (1.4 s)
+    robot: labutopia_franka
+    scene: efe_world
+    task_type: efe_labutopia
+    max_episode_steps: 36000
+    world:
+      mjcf_path: assets/labutopia/worlds/labutopia-pour.xml
+      meta_path: assets/labutopia/worlds/labutopia-pour.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/labutopia/worlds/labutopia-pour.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    robot_kwargs:
+      urdf_path: assets_genesis/embodiments/franka-panda/panda.urdf
+      base_position:
+      - -0.4
+      - 0.0
+      - 0.71
+      arm_init: &id005
+      - 0.004444141406565905
+      - -0.22532685101032257
+      - 4.658401303458959e-05
+      - -0.22903233766555786
+      - -0.0005410049925558269
+      - 0.30275994539260864
+      - 0.2972480356693268
+      - 5.563470949709881e-06
+      - 9.529889211989939e-05
+      initial_command: &id006
+      - 0.012000000104308128
+      - -0.5700000524520874
+      - 0.0
+      - -2.809999942779541
+      - 0.0
+      - 3.0369999408721924
+      - 0.7409999966621399
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    success:
+      type: labutopia_verdict
+    simulation_overrides:
+      dt: 0.016666666666666666
+      substeps: 4
+    labutopia:
+      family: pour
+      config: level1_pour
+      stage: lab_001
+      seed: 0
+      control_hz: 60
+      action_dim: 18
+      dof_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+      - panda_finger_joint1
+      - panda_finger_joint2
+      action_limits:
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -1.8627999782562257
+        - 1.8627999782562257
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -3.1717999935150147
+        - 0.030200003087520605
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.11750000007450581
+        - 3.852500057220459
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.1
+        - 0.1
+      - - -0.1
+        - 0.1
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      initial_joint_positions: *id005
+      initial_command: *id006
+      objects:
+        container: /World/beaker2
+        target: /World/beaker1
+      placement:
+        /World/beaker2:
+        - 0.3023220255890987
+        - 0.10727840495586292
+        - 0.87
+        /World/beaker1:
+        - 0.26173247744953454
+        - -0.2564517800991643
+        - 0.87
+      rule: PourRule
+      rule_text: the container's centre has been more than 0.12 m above where it started; then, counted only while its centre
+        is within the pour distance of the target container's centre (horizontally), it has been turned more than 50 degrees,
+        then brought back to within 30 degrees of its orientation before the turn, and then stays more than 0.05 m above where
+        it started for 84 control steps (1.4 s)
+      reference_rows: 985
+      reference_source: LabUtopia's scripted controller (pour, config level1_pour @ 8df7278), seed 0
+  labutopia-open-door-i00:
+    family: open_door
+    goal: the handle's centre is more than 0.12 m from where it started and the hand is more than 0.04 m from the handle's
+      centre (the handle is released), for 60 consecutive control steps (1 s)
+    robot: labutopia_franka
+    scene: efe_world
+    task_type: efe_labutopia
+    max_episode_steps: 36000
+    world:
+      mjcf_path: assets/labutopia/worlds/labutopia-open_door.xml
+      meta_path: assets/labutopia/worlds/labutopia-open_door.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/labutopia/worlds/labutopia-open_door.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    robot_kwargs:
+      urdf_path: assets_genesis/embodiments/franka-panda/panda.urdf
+      base_position:
+      - -0.4
+      - 0.0
+      - 0.71
+      arm_init: &id007
+      - 0.004444141406565905
+      - -0.22532685101032257
+      - 4.658401303458959e-05
+      - -0.22903233766555786
+      - -0.0005410049925558269
+      - 0.30275994539260864
+      - 0.2972480356693268
+      - 5.563470949709881e-06
+      - 9.529889211989939e-05
+      initial_command: &id008
+      - 0.012000000104308128
+      - -0.5700000524520874
+      - 0.0
+      - -2.809999942779541
+      - 0.0
+      - 3.0369999408721924
+      - 0.7409999966621399
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    success:
+      type: labutopia_verdict
+    simulation_overrides:
+      dt: 0.016666666666666666
+      substeps: 4
+    labutopia:
+      family: open_door
+      config: level1_open_door
+      stage: lab_001
+      seed: 4
+      control_hz: 60
+      action_dim: 18
+      dof_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+      - panda_finger_joint1
+      - panda_finger_joint2
+      action_limits:
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -1.8627999782562257
+        - 1.8627999782562257
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -3.1717999935150147
+        - 0.030200003087520605
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.11750000007450581
+        - 3.852500057220459
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.1
+        - 0.1
+      - - -0.1
+        - 0.1
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      initial_joint_positions: *id007
+      initial_command: *id008
+      objects:
+        handle: /World/DryingBox_01/handle
+      placement: {}
+      rule: OpenRule
+      rule_text: the handle's centre is more than 0.12 m from where it started and the hand is more than 0.04 m from the handle's
+        centre (the handle is released), for 60 consecutive control steps (1 s)
+      reference_rows: 687
+      reference_source: LabUtopia's scripted controller (open, config level1_open_door @ 8df7278), seed 4
+  labutopia-open-drawer-i00:
+    family: open_drawer
+    goal: the handle's centre is more than 0.12 m from where it started and the hand is more than 0.04 m from the handle's
+      centre (the handle is released), for 60 consecutive control steps (1 s)
+    robot: labutopia_franka
+    scene: efe_world
+    task_type: efe_labutopia
+    max_episode_steps: 36000
+    world:
+      mjcf_path: assets/labutopia/worlds/labutopia-open_drawer.xml
+      meta_path: assets/labutopia/worlds/labutopia-open_drawer.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/labutopia/worlds/labutopia-open_drawer.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    robot_kwargs:
+      urdf_path: assets_genesis/embodiments/franka-panda/panda.urdf
+      base_position:
+      - -0.4
+      - 0.0
+      - 0.71
+      arm_init: &id009
+      - 0.004444141406565905
+      - -0.22532685101032257
+      - 4.658401303458959e-05
+      - -0.22903233766555786
+      - -0.0005410049925558269
+      - 0.30275994539260864
+      - 0.2972480356693268
+      - 5.563470949709881e-06
+      - 9.529889211989939e-05
+      initial_command: &id010
+      - 0.012000000104308128
+      - -0.5700000524520874
+      - 0.0
+      - -2.809999942779541
+      - 0.0
+      - 3.0369999408721924
+      - 0.7409999966621399
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    success:
+      type: labutopia_verdict
+    simulation_overrides:
+      dt: 0.016666666666666666
+      substeps: 4
+    labutopia:
+      family: open_drawer
+      config: level1_open_drawer
+      stage: lab_001
+      seed: 2
+      control_hz: 60
+      action_dim: 18
+      dof_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+      - panda_finger_joint1
+      - panda_finger_joint2
+      action_limits:
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -1.8627999782562257
+        - 1.8627999782562257
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -3.1717999935150147
+        - 0.030200003087520605
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.11750000007450581
+        - 3.852500057220459
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.1
+        - 0.1
+      - - -0.1
+        - 0.1
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      initial_joint_positions: *id009
+      initial_command: *id010
+      objects:
+        handle: /World/Cabinet_01/drawer_handle_top
+      placement: {}
+      rule: OpenRule
+      rule_text: the handle's centre is more than 0.12 m from where it started and the hand is more than 0.04 m from the handle's
+        centre (the handle is released), for 60 consecutive control steps (1 s)
+      reference_rows: 641
+      reference_source: LabUtopia's scripted controller (open, config level1_open_drawer @ 8df7278), seed 2
+  labutopia-open-close-i00:
+    family: open_close
+    goal: first the handle's centre is more than 0.13 m from where it started with the hand more than 0.04 m from it, for
+      60 consecutive control steps (opened and released); then, measured from where the handle is at that moment, the handle
+      is more than 0.13 m from there and nearer to where it started than it was, with the hand more than 0.04 m from it, for
+      60 consecutive control steps (closed and released)
+    robot: labutopia_franka
+    scene: efe_world
+    task_type: efe_labutopia
+    max_episode_steps: 36000
+    world:
+      mjcf_path: assets/labutopia/worlds/labutopia-open_close.xml
+      meta_path: assets/labutopia/worlds/labutopia-open_close.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/labutopia/worlds/labutopia-open_close.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    robot_kwargs:
+      urdf_path: assets_genesis/embodiments/franka-panda/panda.urdf
+      base_position:
+      - -0.4
+      - 0.0
+      - 0.71
+      arm_init: &id011
+      - 0.004444141406565905
+      - -0.22532685101032257
+      - 4.658401303458959e-05
+      - -0.22903233766555786
+      - -0.0005410049925558269
+      - 0.30275994539260864
+      - 0.2972480356693268
+      - 5.563470949709881e-06
+      - 9.529889211989939e-05
+      initial_command: &id012
+      - 0.012000000104308128
+      - -0.5700000524520874
+      - 0.0
+      - -2.809999942779541
+      - 0.0
+      - 3.0369999408721924
+      - 0.7409999966621399
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    success:
+      type: labutopia_verdict
+    simulation_overrides:
+      dt: 0.016666666666666666
+      substeps: 4
+    labutopia:
+      family: open_close
+      config: level2_openclose
+      stage: lab_001
+      seed: 0
+      control_hz: 60
+      action_dim: 18
+      dof_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+      - panda_finger_joint1
+      - panda_finger_joint2
+      action_limits:
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -1.8627999782562257
+        - 1.8627999782562257
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -3.1717999935150147
+        - 0.030200003087520605
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.11750000007450581
+        - 3.852500057220459
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.1
+        - 0.1
+      - - -0.1
+        - 0.1
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      initial_joint_positions: *id011
+      initial_command: *id012
+      objects:
+        handle: /World/Cabinet_01/drawer_handle_top
+      placement: {}
+      rule: OpenCloseRule
+      rule_text: first the handle's centre is more than 0.13 m from where it started with the hand more than 0.04 m from it,
+        for 60 consecutive control steps (opened and released); then, measured from where the handle is at that moment, the
+        handle is more than 0.13 m from there and nearer to where it started than it was, with the hand more than 0.04 m from
+        it, for 60 consecutive control steps (closed and released)
+      reference_rows: 1341
+      reference_source: LabUtopia's scripted controller (openclose, config level2_openclose @ 8df7278), seed 0
+  labutopia-press-i00:
+    family: press
+    goal: the target button's cap is pushed in beyond x = 0.405 m (it starts at x = 0.40), for 60 consecutive control steps
+      (1 s)
+    robot: labutopia_franka
+    scene: efe_world
+    task_type: efe_labutopia
+    max_episode_steps: 36000
+    world:
+      mjcf_path: assets/labutopia/worlds/labutopia-press.xml
+      meta_path: assets/labutopia/worlds/labutopia-press.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/labutopia/worlds/labutopia-press.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    robot_kwargs:
+      urdf_path: assets_genesis/embodiments/franka-panda/panda.urdf
+      base_position:
+      - -0.4
+      - 0.0
+      - 0.71
+      arm_init: &id013
+      - 0.004444141406565905
+      - -0.22532685101032257
+      - 4.658401303458959e-05
+      - -0.22903233766555786
+      - -0.0005410049925558269
+      - 0.30275994539260864
+      - 0.2972480356693268
+      - 5.563470949709881e-06
+      - 9.529889211989939e-05
+      initial_command: &id014
+      - 0.012000000104308128
+      - -0.5700000524520874
+      - 0.0
+      - -2.809999942779541
+      - 0.0
+      - 3.0369999408721924
+      - 0.7409999966621399
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    success:
+      type: labutopia_verdict
+    simulation_overrides:
+      dt: 0.016666666666666666
+      substeps: 4
+    labutopia:
+      family: press
+      config: level1_press
+      stage: lab_003
+      seed: 0
+      control_hz: 60
+      action_dim: 18
+      dof_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+      - panda_finger_joint1
+      - panda_finger_joint2
+      action_limits:
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -1.8627999782562257
+        - 1.8627999782562257
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -3.1717999935150147
+        - 0.030200003087520605
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.11750000007450581
+        - 3.852500057220459
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.1
+        - 0.1
+      - - -0.1
+        - 0.1
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      initial_joint_positions: *id013
+      initial_command: *id014
+      objects:
+        button: /World/target_button/button
+      placement: {}
+      rule: PressRule
+      rule_text: the target button's cap is pushed in beyond x = 0.405 m (it starts at x = 0.40), for 60 consecutive control
+        steps (1 s)
+      reference_rows: 328
+      reference_source: LabUtopia's scripted controller (press, config level1_press @ 8df7278), seed 0
+  labutopia-shake-i00:
+    family: shake
+    goal: 'counted only while the beaker''s centre is at least 0.05 m above where it started: five times in a row the centre
+      moves 0.05 m or more (horizontally) from where it was when that count began; after the fifth, the centre stays within
+      0.01 m in x and in y over 60 control steps (1 s)'
+    robot: labutopia_franka
+    scene: efe_world
+    task_type: efe_labutopia
+    max_episode_steps: 36000
+    world:
+      mjcf_path: assets/labutopia/worlds/labutopia-shake.xml
+      meta_path: assets/labutopia/worlds/labutopia-shake.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/labutopia/worlds/labutopia-shake.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    robot_kwargs:
+      urdf_path: assets_genesis/embodiments/franka-panda/panda.urdf
+      base_position:
+      - -0.4
+      - 0.0
+      - 0.71
+      arm_init: &id015
+      - 0.004444141406565905
+      - -0.22532685101032257
+      - 4.658401303458959e-05
+      - -0.22903233766555786
+      - -0.0005410049925558269
+      - 0.30275994539260864
+      - 0.2972480356693268
+      - 5.563470949709881e-06
+      - 9.529889211989939e-05
+      initial_command: &id016
+      - 0.012000000104308128
+      - -0.5700000524520874
+      - 0.0
+      - -2.809999942779541
+      - 0.0
+      - 3.0369999408721924
+      - 0.7409999966621399
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    success:
+      type: labutopia_verdict
+    simulation_overrides:
+      dt: 0.016666666666666666
+      substeps: 4
+    labutopia:
+      family: shake
+      config: level1_shake
+      stage: lab_003
+      seed: 0
+      control_hz: 60
+      action_dim: 18
+      dof_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+      - panda_finger_joint1
+      - panda_finger_joint2
+      action_limits:
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -1.8627999782562257
+        - 1.8627999782562257
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -3.1717999935150147
+        - 0.030200003087520605
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.11750000007450581
+        - 3.852500057220459
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.1
+        - 0.1
+      - - -0.1
+        - 0.1
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      initial_joint_positions: *id015
+      initial_command: *id016
+      objects:
+        beaker: /World/beaker_2
+      placement:
+        /World/beaker_2:
+        - 0.27232202558909874
+        - 0.03227840495586293
+        - 0.8
+      rule: ShakeRule
+      rule_text: 'counted only while the beaker''s centre is at least 0.05 m above where it started: five times in a row the
+        centre moves 0.05 m or more (horizontally) from where it was when that count began; after the fifth, the centre stays
+        within 0.01 m in x and in y over 60 control steps (1 s)'
+      reference_rows: 1087
+      reference_source: LabUtopia's scripted controller (shake, config level1_shake @ 8df7278), seed 0
+  labutopia-heat-liquid-i00:
+    family: heat_liquid
+    goal: the beaker's centre has been above z = 0.82 m; after that the beaker is on the heater's plate (its centre at or
+      below z = 0.86 m and within 0.05 m in x and in y of the plate's centre); and, with the beaker there, the heater's button
+      is pressed (the button below z = 0.761 m)
+    robot: labutopia_franka
+    scene: efe_world
+    task_type: efe_labutopia
+    max_episode_steps: 36000
+    world:
+      mjcf_path: assets/labutopia/worlds/labutopia-heat_liquid.xml
+      meta_path: assets/labutopia/worlds/labutopia-heat_liquid.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/labutopia/worlds/labutopia-heat_liquid.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    robot_kwargs:
+      urdf_path: assets_genesis/embodiments/franka-panda/panda.urdf
+      base_position:
+      - -0.4
+      - 0.0
+      - 0.71
+      arm_init: &id017
+      - 0.004444141406565905
+      - -0.22532685101032257
+      - 4.658401303458959e-05
+      - -0.22903233766555786
+      - -0.0005410049925558269
+      - 0.30275994539260864
+      - 0.2972480356693268
+      - 5.563470949709881e-06
+      - 9.529889211989939e-05
+      initial_command: &id018
+      - 0.012000000104308128
+      - -0.5700000524520874
+      - 0.0
+      - -2.809999942779541
+      - 0.0
+      - 3.0369999408721924
+      - 0.7409999966621399
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    success:
+      type: labutopia_verdict
+    simulation_overrides:
+      dt: 0.016666666666666666
+      substeps: 4
+    labutopia:
+      family: heat_liquid
+      config: level2_HeatLiquid
+      stage: lab_003
+      seed: 1
+      control_hz: 60
+      action_dim: 18
+      dof_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+      - panda_finger_joint1
+      - panda_finger_joint2
+      action_limits:
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -1.8627999782562257
+        - 1.8627999782562257
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -3.1717999935150147
+        - 0.030200003087520605
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.11750000007450581
+        - 3.852500057220459
+      - - -2.9973000049591065
+        - 2.9973000049591065
+      - - -0.1
+        - 0.1
+      - - -0.1
+        - 0.1
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      - - -10.0
+        - 10.0
+      initial_joint_positions: *id017
+      initial_command: *id018
+      objects:
+        beaker: /World/beaker_2
+        plate: /World/heat_device/heat_device/heat_device/plat
+        button: /World/heat_device/button
+      placement:
+        /World/beaker_2:
+        - 0.19255330070538612
+        - 0.15804867401632372
+        - 0.77
+      rule: HeatLiquidRule
+      rule_text: the beaker's centre has been above z = 0.82 m; after that the beaker is on the heater's plate (its centre
+        at or below z = 0.86 m and within 0.05 m in x and in y of the plate's centre); and, with the beaker there, the heater's
+        button is pressed (the button below z = 0.761 m)
+      reference_rows: 1264
+      reference_source: LabUtopia's scripted controller (placepress, config level2_HeatLiquid @ 8df7278), seed 1

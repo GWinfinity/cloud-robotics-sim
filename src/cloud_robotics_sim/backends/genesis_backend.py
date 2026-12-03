@@ -277,6 +277,11 @@ class GenesisEntityBackend(EntityBackend):
     def name(self) -> str | None:
         return self._name
 
+    @property
+    def gs_entity(self) -> Any:
+        """The wrapped Genesis entity (``RigidEntity`` or deformable)."""
+        return self._resolve_entity()
+
     def _resolve_entity(self) -> Any:
         if self._entity is None:
             raise RuntimeError("Entity has not been added to a Genesis scene yet.")

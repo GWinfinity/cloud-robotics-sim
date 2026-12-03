@@ -1,5 +1,13 @@
 # Agent Development Notes
 
+## 当前阶段方向（2026-12-03 用户定调，先于一切细节）
+
+- **北极星：EFE 是手段，平台才是目的。** 项目本体是 README 承诺的云原生仿真平台（K8s/KEDA、大规模并行训练、学习链路、sim2real、多物理场 solver）；EFE 迁移为平台提供评测语料，不为满编而满编。
+- **EFE 迁移劳动阶段已收官**（913/1211，75%；论文范围 79%）。剩余项已全部定谳：**永久排除**——BEHAVIOR-1K 100 + iSpatialGym 12（不拉 OmniGibson）、RoboWits BlenderKit 族 12（不购买）、RoboARC 软体/引擎族 44 + DexHand 1（不做 flex/软体 solver）、MyoSuite 22、HumanCLAW 55、RoboEngineer 30（以上 2026-12-03 用户决策，详见 `docs/efe/known-gaps.md` §3）；**仍 pending 仅 11**：RoboARC IKEA 8（独立工具链）、VLABench 2（上游实例缺陷，待上报）、MetaWorld+ 1（物理不可达）；**EmbodiedSWE 后续轨**（grader 移植、双臂、G1 pink-ik/loco）按套件 note 另行立项。
+- **套件完成定义**：编译 + nop 门 + 引擎冒烟 + 判据抽样对齐即完成；引擎级保真度深挖（流体耦合、布料、单任务攻坚）一律记 known limitation，不开无底洞。判据成色以 `docs/efe/suite-matrix.md` 为准（nop-safe ≠ 可评测）。
+- **度量衡已统一**：所有 `<suite>_verdict` 共用一个 `EfeVerdictCondition`（新套件免写判据类）；任务台账以 `tools/efe_census.py --check` 为准（`data/efe/census.json` 生成物），suite 命名以 `data/efe/suites/*.yaml` 的 `name` 为唯一口径。
+- 每个 session 开始先读本节与 `docs/efe/known-gaps.md`，不要从最近的提交线程推断方向。
+
 ## 环境与依赖
 
 - 使用 `uv` 管理依赖，锁文件为 `uv.lock`；修改 `pyproject.toml` 中的依赖后必须运行 `uv lock`。

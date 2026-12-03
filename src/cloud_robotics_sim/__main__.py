@@ -21,34 +21,34 @@ logger = logging.getLogger(__name__)
 
 
 def train_command(args: argparse.Namespace) -> int:
-    """Run training with specified configuration.
-
-    Supports both reinforcement learning (RL) and imitation learning (IL).
-    """
-    logger.info(f"Starting training with config: {args.config}")
-
+    """Direct users to the implemented vectorized PPO training entry point."""
     config_path = Path(args.config)
     if not config_path.exists():
-        logger.error(f"Config file not found: {config_path}")
+        logger.error("Config file not found: %s", config_path)
         return 1
 
-    # Training implementation would go here
-    logger.info("Training completed")
-    return 0
+    logger.error(
+        "Generic YAML training is not implemented. For the supported Franka "
+        "PPO pipeline, run `uv run python tools/train_vec_rl.py --help`; "
+        "see docs/architecture/learning.md."
+    )
+    return 2
 
 
 def eval_command(args: argparse.Namespace) -> int:
-    """Evaluate a trained policy."""
-    logger.info(f"Evaluating checkpoint: {args.checkpoint}")
-
+    """Direct users to the implemented vectorized policy evaluator."""
     checkpoint_path = Path(args.checkpoint)
     if not checkpoint_path.exists():
-        logger.error(f"Checkpoint not found: {checkpoint_path}")
+        logger.error("Checkpoint not found: %s", checkpoint_path)
         return 1
 
-    # Evaluation implementation would go here
-    logger.info("Evaluation complete. Success rate: 0.0")
-    return 0
+    logger.error(
+        "Generic checkpoint evaluation is not implemented. For checkpoints "
+        "from tools/train_vec_rl.py, run "
+        "`uv run python tools/eval_vec_policy.py --help`; "
+        "see docs/architecture/learning.md."
+    )
+    return 2
 
 
 def _parse_cli_value(value: str) -> Any:
@@ -415,7 +415,7 @@ Examples:
     # Train command
     train_parser = subparsers.add_parser(
         "train",
-        help="Train a policy using RL or IL",
+        help="Explain the available policy-training entry point",
     )
     train_parser.add_argument(
         "--config",
@@ -434,7 +434,7 @@ Examples:
     # Eval command
     eval_parser = subparsers.add_parser(
         "eval",
-        help="Evaluate a trained policy",
+        help="Explain the available policy-evaluation entry point",
     )
     eval_parser.add_argument(
         "--checkpoint",

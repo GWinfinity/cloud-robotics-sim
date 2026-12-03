@@ -1,0 +1,1066 @@
+# 编译知识库（生成物）：--resolve 从判据表+上游模型生成；人工修正会被下次 --resolve 覆盖，
+# 持久标注请改 .predicates.yaml。
+suite: pandadyn
+robot: pandadyn_baked
+scene: efe_world
+source:
+  benchmark: PandaDyn (Panda Dynamic Scenes)
+  repo: mll-lab-nu/embodied-first-exam (tasks/pandadyn)
+  ref: efe:pandadyn-0.1.0 (ManiSkill 3.0.1 / SAPIEN 3.0.3 / PhysX CPU)
+  simulator: sapien
+  robot: franka-panda x1/x2 + motorized fixture carts (world-baked)
+  note: 世界=整包转储（凸网格→STL、动态体→freebody、冻结 qpos 按名记录）；pinocchio 无 Windows 轮，以 quadrants
+    qd_rbd 替代（FK 1.5e-6 m）；判据=分阶段事件账本（Phase 2 桥接），Phase 1 编译到 nop 门 + 引擎冒烟
+pending_tasks: []
+pending_reasons: {}
+tasks:
+  pandadyn-d01-reciprocal-cup-relay-i00:
+    family: D01-ReciprocalCupRelay
+    goal: D01-ReciprocalCupRelay
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d01-reciprocal-cup-relay-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d01-reciprocal-cup-relay-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d01-reciprocal-cup-relay-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d01-reciprocal-cup-relay-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d01-reciprocal-cup-relay-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D01-ReciprocalCupRelay
+      env_id: PandaMultiStage/D01-ReciprocalCupRelay-v0
+      seed: 0
+      expected_state_sha: ec90d1eba7de8aa0ec1cf43a36265bb50f0ee205b069cf4384ee0b9460fd566a
+      hash_deviation: true
+      nq_world: 26
+      n_arms: 2
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D01-ReciprocalCupRelay seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-d02-strike-catch-merge-i00:
+    family: D02-StrikeCatchMerge
+    goal: D02-StrikeCatchMerge
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d02-strike-catch-merge-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d02-strike-catch-merge-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d02-strike-catch-merge-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d02-strike-catch-merge-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d02-strike-catch-merge-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D02-StrikeCatchMerge
+      env_id: PandaMultiStage/D02-StrikeCatchMerge-v0
+      seed: 0
+      expected_state_sha: 5af2753df0137ee52211fd0e2ca70996cfd77c6717d06b1e5719d2029b974306
+      hash_deviation: true
+      nq_world: 34
+      n_arms: 2
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D02-StrikeCatchMerge seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-d03-cooperative-puck-course-i00:
+    family: D03-CooperativePuckCourse
+    goal: D03-CooperativePuckCourse
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d03-cooperative-puck-course-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d03-cooperative-puck-course-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d03-cooperative-puck-course-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d03-cooperative-puck-course-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d03-cooperative-puck-course-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D03-CooperativePuckCourse
+      env_id: PandaMultiStage/D03-CooperativePuckCourse-v0
+      seed: 0
+      expected_state_sha: ee8fe5e580e4888c1339f5dda3fb6746d026fb78b74ba05391dfb0565901d6db
+      hash_deviation: true
+      nq_world: 25
+      n_arms: 2
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D03-CooperativePuckCourse seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-d04-shared-tray-transport-discharge-i00:
+    family: D04-SharedTrayTransportDischarge
+    goal: D04-SharedTrayTransportDischarge
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d04-shared-tray-transport-discharge-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d04-shared-tray-transport-discharge-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d04-shared-tray-transport-discharge-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d04-shared-tray-transport-discharge-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d04-shared-tray-transport-discharge-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D04-SharedTrayTransportDischarge
+      env_id: PandaMultiStage/D04-SharedTrayTransportDischarge-v0
+      seed: 1
+      expected_state_sha: 6c202dbdc4b8f2a690d195c50253c659e32e5ff3a5c42757f49cfe7b74627096
+      hash_deviation: true
+      nq_world: 32
+      n_arms: 2
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D04-SharedTrayTransportDischarge seed=1，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-d05-moving-ramp-relay-i00:
+    family: D05-MovingRampRelay
+    goal: D05-MovingRampRelay
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d05-moving-ramp-relay-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d05-moving-ramp-relay-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d05-moving-ramp-relay-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d05-moving-ramp-relay-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d05-moving-ramp-relay-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D05-MovingRampRelay
+      env_id: PandaMultiStage/D05-MovingRampRelay-v0
+      seed: 0
+      expected_state_sha: 211481317fc25fe9abe7094c907b7b66aadc70f47235e2b19e88950adeb8e0cd
+      hash_deviation: true
+      nq_world: 25
+      n_arms: 2
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D05-MovingRampRelay seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-d06-moving-bank-relay-i00:
+    family: D06-MovingBankRelay
+    goal: D06-MovingBankRelay
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d06-moving-bank-relay-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d06-moving-bank-relay-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d06-moving-bank-relay-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d06-moving-bank-relay-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d06-moving-bank-relay-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D06-MovingBankRelay
+      env_id: PandaMultiStage/D06-MovingBankRelay-v0
+      seed: 0
+      expected_state_sha: 4cab3eac66f9ce50f084202789335d436b443a114bf9c1577698614cc465b679
+      hash_deviation: true
+      nq_world: 26
+      n_arms: 2
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D06-MovingBankRelay seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-d07-spring-gate-switchyard-i00:
+    family: D07-SpringGateSwitchyard
+    goal: D07-SpringGateSwitchyard
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d07-spring-gate-switchyard-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d07-spring-gate-switchyard-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d07-spring-gate-switchyard-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d07-spring-gate-switchyard-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d07-spring-gate-switchyard-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D07-SpringGateSwitchyard
+      env_id: PandaMultiStage/D07-SpringGateSwitchyard-v0
+      seed: 0
+      expected_state_sha: 09f02cb9cf2b17792cefa8e0994c923c47d9d3f2f527acebaab5886e7ad5230f
+      hash_deviation: true
+      nq_world: 26
+      n_arms: 2
+      horizon_s: 35.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D07-SpringGateSwitchyard seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-d08-pendulum-energy-relay-i00:
+    family: D08-PendulumEnergyRelay
+    goal: D08-PendulumEnergyRelay
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d08-pendulum-energy-relay-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d08-pendulum-energy-relay-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d08-pendulum-energy-relay-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d08-pendulum-energy-relay-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d08-pendulum-energy-relay-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D08-PendulumEnergyRelay
+      env_id: PandaMultiStage/D08-PendulumEnergyRelay-v0
+      seed: 0
+      expected_state_sha: 31ce63f7ddc669b05f2d995848c07a74d2fa39da6a4bfa465bd4a7403e179207
+      hash_deviation: true
+      nq_world: 19
+      n_arms: 2
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D08-PendulumEnergyRelay seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-d09-lever-launch-catch-reload-i00:
+    family: D09-LeverLaunchCatchReload
+    goal: D09-LeverLaunchCatchReload
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d09-lever-launch-catch-reload-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d09-lever-launch-catch-reload-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d09-lever-launch-catch-reload-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d09-lever-launch-catch-reload-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d09-lever-launch-catch-reload-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D09-LeverLaunchCatchReload
+      env_id: PandaMultiStage/D09-LeverLaunchCatchReload-v0
+      seed: 0
+      expected_state_sha: 7c84dee30e4f1c202cef27767f188622b5078a2c03cb4da90954233d9b008761
+      hash_deviation: true
+      nq_world: 28
+      n_arms: 2
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D09-LeverLaunchCatchReload seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-d10-moving-grasp-handover-i00:
+    family: D10-MovingGraspHandover
+    goal: D10-MovingGraspHandover
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d10-moving-grasp-handover-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d10-moving-grasp-handover-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d10-moving-grasp-handover-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d10-moving-grasp-handover-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d10-moving-grasp-handover-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D10-MovingGraspHandover
+      env_id: PandaMultiStage/D10-MovingGraspHandover-v0
+      seed: 0
+      expected_state_sha: 3bb10643ceecda477777fee083f6d6f7e463b1a17a76ebe4860af8786f76b81c
+      hash_deviation: true
+      nq_world: 46
+      n_arms: 2
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D10-MovingGraspHandover seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-d11-moving-fixture-unlock-i00:
+    family: D11-MovingFixtureUnlock
+    goal: D11-MovingFixtureUnlock
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d11-moving-fixture-unlock-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d11-moving-fixture-unlock-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d11-moving-fixture-unlock-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d11-moving-fixture-unlock-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d11-moving-fixture-unlock-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D11-MovingFixtureUnlock
+      env_id: PandaMultiStage/D11-MovingFixtureUnlock-v0
+      seed: 0
+      expected_state_sha: 184c99782af79830c7fccfff75eaf2b3238dca0a5f45fc0450434628c06040c2
+      hash_deviation: true
+      nq_world: 26
+      n_arms: 2
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D11-MovingFixtureUnlock seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-d12-reciprocal-sliding-transfer-i00:
+    family: D12-ReciprocalSlidingTransfer
+    goal: D12-ReciprocalSlidingTransfer
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d12-reciprocal-sliding-transfer-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d12-reciprocal-sliding-transfer-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d12-reciprocal-sliding-transfer-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d12-reciprocal-sliding-transfer-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d12-reciprocal-sliding-transfer-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D12-ReciprocalSlidingTransfer
+      env_id: PandaMultiStage/D12-ReciprocalSlidingTransfer-v0
+      seed: 0
+      expected_state_sha: 2a3820b2e18a91fc124241639a0fa8cc474548582e15c457322defb79e1a86fc
+      hash_deviation: true
+      nq_world: 25
+      n_arms: 2
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D12-ReciprocalSlidingTransfer seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-d13-supported-cube-flip-relay-i00:
+    family: D13-SupportedCubeFlipRelay
+    goal: D13-SupportedCubeFlipRelay
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d13-supported-cube-flip-relay-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-d13-supported-cube-flip-relay-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-d13-supported-cube-flip-relay-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-d13-supported-cube-flip-relay-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-d13-supported-cube-flip-relay-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: D13-SupportedCubeFlipRelay
+      env_id: PandaMultiStage/D13-SupportedCubeFlipRelay-v0
+      seed: 0
+      expected_state_sha: b4bcb558a86920752584d51f5301f62aa45cf2c27b439caa138fbcec0882ea4a
+      hash_deviation: true
+      nq_world: 25
+      n_arms: 2
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=D13-SupportedCubeFlipRelay seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-s01-cup-route-delivery-i00:
+    family: S01-CupRouteDelivery
+    goal: S01-CupRouteDelivery
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s01-cup-route-delivery-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-s01-cup-route-delivery-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-s01-cup-route-delivery-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-s01-cup-route-delivery-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s01-cup-route-delivery-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: S01-CupRouteDelivery
+      env_id: PandaMultiStage/S01-CupRouteDelivery-v0
+      seed: 0
+      expected_state_sha: b411c3326c4fe10d0f163a7cf3355c3c40fbc9def2d8f8f7d51f9695457c1e9e
+      hash_deviation: true
+      nq_world: 17
+      n_arms: 1
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=S01-CupRouteDelivery seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-s02-plate-catch-transport-release-i00:
+    family: S02-PlateCatchTransportRelease
+    goal: S02-PlateCatchTransportRelease
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s02-plate-catch-transport-release-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-s02-plate-catch-transport-release-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-s02-plate-catch-transport-release-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-s02-plate-catch-transport-release-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s02-plate-catch-transport-release-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: S02-PlateCatchTransportRelease
+      env_id: PandaMultiStage/S02-PlateCatchTransportRelease-v0
+      seed: 0
+      expected_state_sha: 7e652620c9b1c253d037df719b5406ebbefc597bf80d8258632b009b788af1ff
+      hash_deviation: true
+      nq_world: 17
+      n_arms: 1
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=S02-PlateCatchTransportRelease seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-s03-clear-gate-hockey-i00:
+    family: S03-ClearGateHockey
+    goal: S03-ClearGateHockey
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s03-clear-gate-hockey-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-s03-clear-gate-hockey-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-s03-clear-gate-hockey-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-s03-clear-gate-hockey-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s03-clear-gate-hockey-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: S03-ClearGateHockey
+      env_id: PandaMultiStage/S03-ClearGateHockey-v0
+      seed: 0
+      expected_state_sha: bcbfb438eec4fceae70f69eed3e3c9a0a0745582dfa6387be88b2f4ef8269ecb
+      hash_deviation: true
+      nq_world: 17
+      n_arms: 1
+      horizon_s: 35.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=S03-ClearGateHockey seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-s04-impact-release-relay-i00:
+    family: S04-ImpactReleaseRelay
+    goal: S04-ImpactReleaseRelay
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s04-impact-release-relay-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-s04-impact-release-relay-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-s04-impact-release-relay-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-s04-impact-release-relay-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s04-impact-release-relay-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: S04-ImpactReleaseRelay
+      env_id: PandaMultiStage/S04-ImpactReleaseRelay-v0
+      seed: 0
+      expected_state_sha: 83eae09aec3383b65f3c3abc3b39b842b4c1dbca5b1c4d48a24209e858f3e584
+      hash_deviation: true
+      nq_world: 24
+      n_arms: 1
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=S04-ImpactReleaseRelay seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-s05-sliding-receive-align-deliver-i00:
+    family: S05-SlidingReceiveAlignDeliver
+    goal: S05-SlidingReceiveAlignDeliver
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s05-sliding-receive-align-deliver-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-s05-sliding-receive-align-deliver-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-s05-sliding-receive-align-deliver-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-s05-sliding-receive-align-deliver-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s05-sliding-receive-align-deliver-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: S05-SlidingReceiveAlignDeliver
+      env_id: PandaMultiStage/S05-SlidingReceiveAlignDeliver-v0
+      seed: 0
+      expected_state_sha: 3e8c593a279d91761562c5a7bbcf3ba7b67b01cb4ef95a73aeae5a7ba7d6caff
+      hash_deviation: true
+      nq_world: 17
+      n_arms: 1
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=S05-SlidingReceiveAlignDeliver seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-s06-cube-flip-route-recover-i00:
+    family: S06-CubeFlipRouteRecover
+    goal: S06-CubeFlipRouteRecover
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s06-cube-flip-route-recover-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-s06-cube-flip-route-recover-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-s06-cube-flip-route-recover-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-s06-cube-flip-route-recover-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s06-cube-flip-route-recover-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: S06-CubeFlipRouteRecover
+      env_id: PandaMultiStage/S06-CubeFlipRouteRecover-v0
+      seed: 0
+      expected_state_sha: 4511f6c2f6be99c481bc7288a1cb2da7df83392f88f7736110c93c037fa167ca
+      hash_deviation: true
+      nq_world: 16
+      n_arms: 1
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=S06-CubeFlipRouteRecover seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-s07-conveyor-load-brake-unload-i00:
+    family: S07-ConveyorLoadBrakeUnload
+    goal: S07-ConveyorLoadBrakeUnload
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s07-conveyor-load-brake-unload-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-s07-conveyor-load-brake-unload-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-s07-conveyor-load-brake-unload-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-s07-conveyor-load-brake-unload-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s07-conveyor-load-brake-unload-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: S07-ConveyorLoadBrakeUnload
+      env_id: PandaMultiStage/S07-ConveyorLoadBrakeUnload-v0
+      seed: 0
+      expected_state_sha: 143b42d5a40897e6f9dc769b65899c35dff8450310a7595bb501a3c2ed6c0ee6
+      hash_deviation: true
+      nq_world: 37
+      n_arms: 1
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=S07-ConveyorLoadBrakeUnload seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-s08-load-switch-recover-i00:
+    family: S08-LoadSwitchRecover
+    goal: S08-LoadSwitchRecover
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s08-load-switch-recover-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-s08-load-switch-recover-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-s08-load-switch-recover-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-s08-load-switch-recover-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s08-load-switch-recover-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: S08-LoadSwitchRecover
+      env_id: PandaMultiStage/S08-LoadSwitchRecover-v0
+      seed: 0
+      expected_state_sha: 0a283238d57e539784e8d91a46692ec2e016de76fb41f6b58def8a36c223ab0e
+      hash_deviation: true
+      nq_world: 72
+      n_arms: 1
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=S08-LoadSwitchRecover seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-s09-toss-recatch-delivery-i00:
+    family: S09-TossRecatchDelivery
+    goal: S09-TossRecatchDelivery
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s09-toss-recatch-delivery-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-s09-toss-recatch-delivery-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-s09-toss-recatch-delivery-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-s09-toss-recatch-delivery-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s09-toss-recatch-delivery-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: S09-TossRecatchDelivery
+      env_id: PandaMultiStage/S09-TossRecatchDelivery-v0
+      seed: 0
+      expected_state_sha: f5d85574581dd770263a34e4fc7825bbffd2eeb2cf6cd0bb8754cf203287d84c
+      hash_deviation: true
+      nq_world: 17
+      n_arms: 1
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=S09-TossRecatchDelivery seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-s10-swinging-load-transit-dock-i00:
+    family: S10-SwingingLoadTransitDock
+    goal: S10-SwingingLoadTransitDock
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s10-swinging-load-transit-dock-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-s10-swinging-load-transit-dock-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-s10-swinging-load-transit-dock-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-s10-swinging-load-transit-dock-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s10-swinging-load-transit-dock-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: S10-SwingingLoadTransitDock
+      env_id: PandaMultiStage/S10-SwingingLoadTransitDock-v0
+      seed: 0
+      expected_state_sha: be10a4a14935d0d03b400ca963e0fe90197be3b3de84b3922988be116376bcc6
+      hash_deviation: true
+      nq_world: 10
+      n_arms: 1
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=S10-SwingingLoadTransitDock seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-s11-cylinder-rescue-route-deliver-i00:
+    family: S11-CylinderRescueRouteDeliver
+    goal: S11-CylinderRescueRouteDeliver
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s11-cylinder-rescue-route-deliver-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-s11-cylinder-rescue-route-deliver-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-s11-cylinder-rescue-route-deliver-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-s11-cylinder-rescue-route-deliver-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s11-cylinder-rescue-route-deliver-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: S11-CylinderRescueRouteDeliver
+      env_id: PandaMultiStage/S11-CylinderRescueRouteDeliver-v0
+      seed: 0
+      expected_state_sha: eec08812e42872ecea36cfbe7f6676047b1e34b2f53253c74c0ce3599f80e4f8
+      hash_deviation: true
+      nq_world: 17
+      n_arms: 1
+      horizon_s: 25.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=S11-CylinderRescueRouteDeliver seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}
+  pandadyn-s12-moving-bridge-puck-relay-i00:
+    family: S12-MovingBridgePuckRelay
+    goal: S12-MovingBridgePuckRelay
+    robot: pandadyn_baked
+    scene: efe_world
+    task_type: efe_pandadyn
+    world:
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s12-moving-bridge-puck-relay-i00.xml
+      qpos_path: assets/pandadyn/worlds/pandadyn-s12-moving-bridge-puck-relay-i00.qpos.npy
+      qvel_path: assets/pandadyn/worlds/pandadyn-s12-moving-bridge-puck-relay-i00.qvel.npy
+      meta_path: assets/pandadyn/worlds/pandadyn-s12-moving-bridge-puck-relay-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/pandadyn/worlds/pandadyn-s12-moving-bridge-puck-relay-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    pandadyn:
+      task: S12-MovingBridgePuckRelay
+      env_id: PandaMultiStage/S12-MovingBridgePuckRelay-v0
+      seed: 0
+      expected_state_sha: 1f6e3cd472270a39de9047e5343d41da832719203db006837d982b4607c809fe
+      hash_deviation: true
+      nq_world: 18
+      n_arms: 1
+      horizon_s: 32.0
+    success:
+      type: pandadyn_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=SAPIEN 场景整包转储（task=S12-MovingBridgePuckRelay seed=0，哈希偏差已记录=True，双臂+电动夹具+道具同包）；动力学=quadrants
+        qd_rbd 替代 pinocchio（FK 1.5e-6 m）；判据=PandaDyn 分阶段事件账本（随 Phase 2 桥接）
+    simulation_overrides: {}

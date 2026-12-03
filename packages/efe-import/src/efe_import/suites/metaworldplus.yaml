@@ -1,0 +1,14 @@
+# Suite policy only; task facts live in data/efe/compile/<suite>.yaml.
+schema: efe.suite/v1
+suite: metaworldplus
+source_adapter: resolve_metaworldplus
+resolver: efe_import.compile:resolve_metaworldplus
+world_exporter: tabletop
+world_strategy: tabletop
+archetype: predicate
+judge_mode: dsl
+robot_mode: external
+fidelity: spec
+expected_tasks: 49
+notes: Policy only; task facts live in data/efe/compile.
+overrides: {}

@@ -1,0 +1,14 @@
+# Suite policy only; task facts live in data/efe/compile/<suite>.yaml.
+schema: efe.suite/v1
+suite: vlabench
+source_adapter: resolve_vlabench
+resolver: efe_import.compile:resolve_vlabench
+world_exporter: tabletop
+world_strategy: tabletop
+archetype: predicate
+judge_mode: dsl
+robot_mode: external
+fidelity: spec
+expected_tasks: 34
+notes: Policy only; task facts live in data/efe/compile.
+overrides: {}

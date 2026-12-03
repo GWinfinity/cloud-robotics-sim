@@ -208,9 +208,17 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_search = sub.add_parser("search", help="regex-search the catalog")
-    p_search.add_argument("pattern", help="case-insensitive regex, matched on the file name by default")
-    p_search.add_argument("--parquet", default=DEFAULT_PARQUET, help="catalog parquet (default: %(default)s)")
-    p_search.add_argument("--limit", type=int, default=20, help="max rows to print (default: %(default)s)")
+    p_search.add_argument(
+        "pattern", help="case-insensitive regex, matched on the file name by default"
+    )
+    p_search.add_argument(
+        "--parquet",
+        default=DEFAULT_PARQUET,
+        help="catalog parquet (default: %(default)s)",
+    )
+    p_search.add_argument(
+        "--limit", type=int, default=20, help="max rows to print (default: %(default)s)"
+    )
     p_search.add_argument(
         "--full-path",
         dest="name_only",
@@ -227,7 +235,11 @@ def main(argv: list[str] | None = None) -> int:
         required=True,
         help="repo license string exactly as printed by search (mapped to SPDX)",
     )
-    p_fetch.add_argument("--class-name", required=True, help="target class (NNN_name to append instances)")
+    p_fetch.add_argument(
+        "--class-name",
+        required=True,
+        help="target class (NNN_name to append instances)",
+    )
     p_fetch.add_argument(
         "--objects-dir",
         default="assets/robotwin/objects/objects",
@@ -240,7 +252,10 @@ def main(argv: list[str] | None = None) -> int:
         help="largest bounding-box edge after normalization, meters (default: %(default)s)",
     )
     p_fetch.add_argument(
-        "--max-faces", type=int, default=20000, help="decimation cap (default: %(default)s)"
+        "--max-faces",
+        type=int,
+        default=20000,
+        help="decimation cap (default: %(default)s)",
     )
     p_fetch.add_argument(
         "--min-thickness",

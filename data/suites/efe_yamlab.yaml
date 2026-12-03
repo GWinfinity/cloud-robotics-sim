@@ -1,0 +1,14 @@
+# EFE yamlab 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-yamlab
+tasks:
+  - ../../configs/tasks/efe/yamlab/yamlab-hang-mug-on-tree-i10.yaml
+  - ../../configs/tasks/efe/yamlab/yamlab-hang-mug-on-tree-i13.yaml
+  - ../../configs/tasks/efe/yamlab/yamlab-hang-mug-on-tree-i15.yaml
+  - ../../configs/tasks/efe/yamlab/yamlab-hang-mug-on-tree-i20.yaml
+  - ../../configs/tasks/efe/yamlab/yamlab-hang-mug-on-tree-i21.yaml
+  - ../../configs/tasks/efe/yamlab/yamlab-put-pot-on-cooktop-i00.yaml
+  - ../../configs/tasks/efe/yamlab/yamlab-put-pot-on-cooktop-i03.yaml
+  - ../../configs/tasks/efe/yamlab/yamlab-put-pot-on-cooktop-i04.yaml
+  - ../../configs/tasks/efe/yamlab/yamlab-put-pot-on-cooktop-i07.yaml
+  - ../../configs/tasks/efe/yamlab/yamlab-put-pot-on-cooktop-i08.yaml

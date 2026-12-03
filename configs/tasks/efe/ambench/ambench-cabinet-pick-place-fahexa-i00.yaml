@@ -1,0 +1,82 @@
+# EFE 迁移编译物（ambench）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: cabinet_pick_place | goal: CabinetPickPlace
+# fidelity: spec | notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：罐 x ±0.02、y ±0.05）；机器人=FA-Hexa URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+version: 1
+
+task:
+  name: ambench-cabinet-pick-place-fahexa-i00
+  type: efe_ambench
+  robot: fahexa
+  scene: efe_world
+  max_episode_steps: 7199
+  world:
+    mjcf_path: assets/ambench/worlds/ambench-cabinet-pick-place-fahexa-i00.xml
+    qpos_path: assets/ambench/worlds/ambench-cabinet-pick-place-fahexa-i00.qpos.npy
+    meta_path: assets/ambench/worlds/ambench-cabinet-pick-place-fahexa-i00.meta.json
+  ambench:
+    task: cabinet_pick_place
+    control_hz: 120
+    action_dim: 8
+    qpos_names:
+    - pull_door_slide
+    joints:
+      pull_door_slide: 0
+    objects:
+      can:
+        pos:
+        - 2.245961799621582
+        - 0.3016679286956787
+        - 1.17
+      cabinet:
+        pos:
+        - 1.5
+        - 0.0
+        - 0.0
+    arm_init: {}
+    judge:
+      type: and
+      conditions:
+      - type: body_z_window
+        body: can
+        min: 1.67
+        max: 1.72
+      - type: body_speed_lt
+        body: can
+        value: 0.1
+    unknowns:
+    - "can \u6296\u52A8 \xB12/\xB15 cm\uFF08\u7531\u95ED\u5408\u6293\u53D6\u6BB5\u4E2D\
+      \u4F4D + \u5DE5\u5177\u94FE\u4F30\u8BA1\uFF09"
+
+robot:
+  urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+  base_position:
+  - 0.0
+  - 0.0
+  - 1.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/ambench/worlds/ambench-cabinet-pick-place-fahexa-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: ambench_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

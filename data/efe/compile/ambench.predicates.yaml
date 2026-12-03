@@ -1,0 +1,42 @@
+# AM-Bench 判据表。判据的唯一事实来源为 EFE 任务包 instruction.md 的
+# "## Success" 节（逐字摘编于 data/efe/compile/ambench.specs.md，由
+# tools/ambench_specs.py 生成）；机构语义（关节名/行程/限位/弹簧）取自
+# ambench @ 60bf5b7（Apache-2.0）的 tasks/<family>/<family>_env_cfg.py 与
+# assets/object_specs.py。运行时判据由 tools/ambench_worlds.py 烘焙进每个
+# 世界包 meta 的 judge 块（runtime/ambench_judge 逐步评估）。
+#
+# 布局（墙/机构位姿）不可从 instruction 得知：instance.json 仅
+# env_id+seed+initial_sha（Isaac 冻结重置的哈希），本项目以
+# tools/ambench_layout.py 从 oracle 参考轨迹反推（spec 级），
+# 未观测维度（按钮/插座缩放、墙偏航、青柠位置等）记录在各布局的
+# unknowns 里。
+suite: ambench
+specs: data/efe/compile/ambench.specs.md
+families:
+  press_button:
+    success: "PlungerSlideJoint >= 0.004（0..0.01 m，每步评估，无保持）"
+    episode_s: 20.0
+  push_slider:
+    success: "SliderJoint >= 0.45（-0.5..0.5 m，起始 -0.5，每步评估）"
+    episode_s: 26.0
+  rotate_valve:
+    success: "base_to_shaft 解绕角 >= 2.96706 rad（170°，每步评估）"
+    episode_s: 20.0
+  pull_lever:
+    success: "lever_joint > 0.698132 rad（40°，严格大于，每步评估）"
+    episode_s: 20.0
+  peg_in_hole:
+    success: "钉尖入插座系 q.x>0 且 |q.y|,|q.z| < 0.03*scale（严格，每步评估）"
+    episode_s: 20.0
+  open_door:
+    success: "Hinge > 0.349066 rad（20°，严格大于，每步评估）"
+    episode_s: 15.0
+  cabinet_pick_place:
+    success: "罐根 z∈[1.67,1.72) 且 |v|<0.1 m/s（每步评估）"
+    episode_s: 60.0
+  lemon_harvesting:
+    success: "柠檬根在 tote AABB 内且夹爪宽度>0.0898 m（每步评估）"
+    episode_s: 30.0
+  ndt:
+    success: "ee_link 位于目标邻域（|dx|<0.03 且径向<0.08）连续 100 步"
+    episode_s: 20.0

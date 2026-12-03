@@ -53,6 +53,7 @@ class FakeGymVecEnv:
         terminate_at: dict[int, int] | None = None,
         truncate_at: dict[int, int] | None = None,
         freeze_done: set[int] | None = None,
+        list_infos: bool = False,
     ) -> None:
         self.num_envs = num_envs
         self.num_observations = num_observations
@@ -62,6 +63,7 @@ class FakeGymVecEnv:
         self.terminate_at = terminate_at or {}
         self.truncate_at = truncate_at or {}
         self.freeze_done = freeze_done or set()
+        self.list_infos = list_infos
         self.counter = torch.zeros(num_envs, dtype=torch.long)
         self._fresh = torch.zeros(num_envs, dtype=torch.long)
         self.reset_calls: list[torch.Tensor] = []
@@ -107,7 +109,10 @@ class FakeGymVecEnv:
             terminated[i] = False
             truncated[i] = False
         reward = -self.counter.float()
-        return self._obs(), reward, terminated, truncated, {"success": terminated}
+        extras = {"success": terminated}
+        if self.list_infos:
+            extras = [{"success": bool(success)} for success in terminated]
+        return self._obs(), reward, terminated, truncated, extras
 
     def close(self) -> None:
         pass
@@ -220,6 +225,13 @@ class TestStepContract:
         _o, _r, dones, extras = wrapper.step(torch.zeros(4, 2))
         assert dones[0].item() is True
         assert extras["time_outs"].abs().max().item() == 0.0
+
+    def test_success_from_gymnasium_info_list(self):
+        wrapper, _ = _wrap(FakeGymVecEnv(terminate_at={0: 1, 2: 1}, list_infos=True))
+        wrapper.reset()
+        _o, _r, _dones, extras = wrapper.step(torch.zeros(4, 2))
+        assert extras["success"].tolist() == [True, False, True, False]
+        assert extras["log"]["/success"].item() == 0.5
 
     def test_step_accepts_numpy_actions_and_moves_to_device(self):
         wrapper, env = _wrap()

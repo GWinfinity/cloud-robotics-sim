@@ -24,6 +24,6 @@ efe:
   core: 50
 project:
   tier: T1
-  status: planned
+  status: partial
   target: src/cloud_robotics_sim/runtime registry 新 task 族
-  note: 安全请求执行/有害请求拒止/风险解释；拒止判定是规则 verifier，物理要求低，与项目 SafetyViolationError 安全边界同源。本体门通过（UR5e/FR3 单臂、YAM 双臂、TidyBot++ 移动操作），见 data/efe/embodiment_gate.json
+  note: 安全请求执行/有害请求拒止/风险解释；拒止判定是规则 verifier，物理要求低，与项目 SafetyViolationError 安全边界同源。本体门通过（UR5e/FR3 单臂、YAM 双臂、TidyBot++ 移动操作），见 data/efe/embodiment_gate.json。72/72 已编译（2026-11-21，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_ese_{nop,smoke}.py；判据表 data/efe/compile/embodied-safety-exam.predicates.yaml）

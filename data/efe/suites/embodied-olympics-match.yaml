@@ -27,4 +27,4 @@ project:
   tier: T1
   status: partial
   target: plugins/envs/table_tennis + badminton 扩展
-  note: 乒乓/羽毛球/足球/桌上足球/击剑对抗，自带 runtime 与脚本对手，realtime 为主；项目桌球/羽毛球插件是最直接的落点
+  note: 乒乓/羽毛球/足球/桌上足球/击剑对抗，自带 runtime 与脚本对手，realtime 为主；项目桌球/羽毛球插件是最直接的落点。14/14 已编译（2026-11-22，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_match_{nop,smoke}.py；判据表 data/efe/compile/embodied-olympics-match.predicates.yaml）

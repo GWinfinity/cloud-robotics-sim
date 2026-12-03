@@ -91,3 +91,4 @@ evaluation:
 simulation:
   headless: true
   device: cpu
+  substeps: 50

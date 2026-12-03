@@ -96,17 +96,22 @@ DEADLINE = time.time() + 3 * 3600
 
 
 def log(msg: str) -> None:
+    """Timestamped progress line."""
     print(f"[fetch-abc] {msg}", flush=True)
 
 
 def stage_dir() -> Path:
+    """Locate the EFE stage checkout with tasks/abc-sim mirrored."""
     for c in EFE_STAGE_CANDIDATES:
         if (c / "tasks" / "abc-sim").is_dir():
             return c
-    raise SystemExit("EFE stage checkout not found; sparse-checkout tasks/abc-sim first")
+    raise SystemExit(
+        "EFE stage checkout not found; sparse-checkout tasks/abc-sim first"
+    )
 
 
 def mirror_efe_tasks() -> None:
+    """Copy the EFE ABC task files into the local upstream mirror."""
     src = stage_dir() / "tasks" / "abc-sim"
     n = 0
     for task_dir in sorted(src.iterdir()):
@@ -126,6 +131,7 @@ def mirror_efe_tasks() -> None:
 
 
 def mirror_recipe() -> None:
+    """Copy the EFE image recipe (archive pins, assets list, tools)."""
     src = stage_dir() / "images" / "abc-sim"
     n = 0
     for rel in _RECIPE_FILES:
@@ -150,6 +156,7 @@ def mirror_recipe() -> None:
 
 
 def mirror_source() -> None:
+    """Mirror the upstream abc_sim package at the pinned commit."""
     if not ABC_CLONE.is_dir():
         raise SystemExit(f"upstream clone not found at {ABC_CLONE}")
     head = (
@@ -180,6 +187,7 @@ def mirror_source() -> None:
 
 
 def sha256_of(path: Path) -> str:
+    """Hex SHA-256 of one file, streamed in 1 MiB chunks."""
     h = hashlib.sha256()
     with path.open("rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
@@ -189,6 +197,7 @@ def sha256_of(path: Path) -> str:
 
 def archive_table() -> dict[str, tuple[str, str]]:
     """{name: (url, sha256)} parsed from the mirrored image recipe."""
+    """{name: (url, sha256)} parsed from the mirrored image recipe."""
     text = (IMAGES_OUT / "Dockerfile").read_text(encoding="utf-8")
     table = {m.group(3): (m.group(2), m.group(1)) for m in _ARCHIVE_RE.finditer(text)}
     if not table:
@@ -197,6 +206,7 @@ def archive_table() -> dict[str, tuple[str, str]]:
 
 
 def download(url: str, dest: Path, sha256: str) -> None:
+    """Resume-aware, checksum-verified download with backoff retries."""
     if dest.exists() and sha256_of(dest) == sha256:
         log(f"  have {dest.name} ({dest.stat().st_size} B)")
         return
@@ -232,6 +242,7 @@ def download(url: str, dest: Path, sha256: str) -> None:
 
 
 def mirror_assets() -> None:
+    """Fetch the pinned archives and unpack the referenced asset files."""
     table = archive_table()
     keep = {
         line.strip()
@@ -266,8 +277,12 @@ def mirror_assets() -> None:
                 n += 1
     missing = sorted(keep - found)
     if missing:
-        raise SystemExit(f"asset files not found in the packages: {missing[:10]} ({len(missing)})")
-    log(f"assets: extracted {n} new files ({len(found)} total) -> {ASSETS_OUT.relative_to(ROOT)}")
+        raise SystemExit(
+            f"asset files not found in the packages: {missing[:10]} ({len(missing)})"
+        )
+    log(
+        f"assets: extracted {n} new files ({len(found)} total) -> {ASSETS_OUT.relative_to(ROOT)}"
+    )
 
     # The probe venv runs upstream abc_sim, whose env anchors asset lookup at
     # the package's own ``abc_sim/models`` dir (env.py setup_model chdir);
@@ -291,10 +306,13 @@ def mirror_assets() -> None:
             shutil.copy2(src, dst)
         linked += 1
     if linked:
-        log(f"source tree: linked {linked} asset files -> {link_root.relative_to(ROOT)}")
+        log(
+            f"source tree: linked {linked} asset files -> {link_root.relative_to(ROOT)}"
+        )
 
 
 def main(argv: list[str] | None = None) -> int:
+    """CLI entry point."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--tasks-only", action="store_true")
     ap.add_argument("--assets-only", action="store_true")

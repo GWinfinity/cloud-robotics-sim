@@ -1,0 +1,19 @@
+# ManiGuard 判据表。唯一事实来源：EFE 任务包 instruction.md 的 "## Goal"
+# 节 + diagnostics.jsonl 的 ltl_safety 约束（结构化 LTLf）。运行时由
+# runtime/maniguard_judge 评估：家族严格目标保持 10 控制步（0.5s@20Hz）
+# 且安全监视器零违规。LTLf 仅三种句型：G(p) / G(!p) / (p)U(q)；
+# 命题（17 个）语义按家族映射到接触/位姿/关节读数。
+suite: maniguard
+families:
+  cabinet_pickup:
+    goal: "目标罐在抽屉内 ∧ 全部抽屉关闭，保持 0.5s"
+  clutter_pickup:
+    goal: "夹爪持目标杯 ∧ 目标触碰绿色目标球，保持 0.5s"
+  dusty_transfer:
+    goal: "盒内无灰 ∧ 土豆在盒内，保持 0.5s"
+  jar_transport:
+    goal: "罐盖 closed ∧ 夹爪持罐 ∧ 罐触目标球，保持 0.5s"
+  lid_transport:
+    goal: "盖在容器上 ∧ 夹爪持容器 ∧ 触目标球，保持 0.5s"
+  stack_retrieve:
+    goal: "夹爪持目标物 ∧ 无罐再触它 ∧ 触目标球，保持 0.5s"

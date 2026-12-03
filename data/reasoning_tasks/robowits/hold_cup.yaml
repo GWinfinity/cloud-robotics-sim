@@ -1,0 +1,81 @@
+# Ported seed — RoboWits 09 "Hold Cup" (MIT, UMass-Embodied-AGI/RoboWits).
+# Original: bimanual tabletop, Genesis 1.3.1, BlenderKit cup/slope meshes.
+# Port: single-arm franka on empty_room; cup/coaster/slope as primitive
+# placeholders pending asset rebinding. Reasoning core: the slope + cup pair
+# lacks friction, so the coaster (high-friction pad) must go underneath.
+version: 2
+id: hold_cup
+instruction: Put the cup on the green target area on the slope without sliding down.
+category: material
+difficulty: 4
+objects:
+  - name: slope
+    role: obstacle
+    shape_type: box
+    size: [0.25, 0.25, 0.02]
+    position: [0.55, 0.0, 0.03]
+    orientation: [0.9914, 0.0, 0.1305, 0.0]
+    material: rigid
+    static: true
+    attributes:
+      slope_deg: 15
+  - name: target_area
+    role: goal_region
+    shape_type: box
+    size: [0.08, 0.08, 0.004]
+    position: [0.55, 0.0, 0.056]
+    orientation: [0.9914, 0.0, 0.1305, 0.0]
+    material: rigid
+    static: true
+  - name: cup
+    role: target
+    shape_type: box
+    size: [0.07, 0.07, 0.09]
+    position: [0.35, 0.1, 0.045]
+    material: rigid
+    attributes:
+      low_friction: true
+  - name: coaster
+    role: tool
+    shape_type: box
+    size: [0.09, 0.09, 0.004]
+    position: [0.35, -0.1, 0.002]
+    material: rigid
+    attributes:
+      high_friction: true
+success:
+  type: staged
+  params:
+    stages:
+      - stage: place_fail
+        condition:
+          type: distance_threshold
+          params:
+            object: cup
+            target_position: [0.55, 0.0, 0.101]
+            threshold: 0.05
+      - stage: error
+        condition:
+          type: pose_window
+          params:
+            object: cup
+            target_position: [0.55, 0.0, 0.101]
+            target_orientation: [1.0, 0.0, 0.0, 0.0]
+            pos_threshold: 0.05
+            rot_threshold_deg: 20
+solutions:
+  - place the coaster on the slope target area first, then put the cup on the coaster
+provenance:
+  source: robowits/09-hold-cup-v0
+  source_license: MIT (UMass-Embodied-AGI/RoboWits)
+  ported: "2026-11-17"
+  coordinate_map: z' = z - 0.76 (RoboWits table surface -> empty_room ground)
+  metric_note: >
+    Original predicate checks the cup is upright within 20 deg, stationary on
+    the slope target (no slide-down), and released. v1 blocks keep the pose
+    window; the no-slide (stillness) check belongs to the reviewed family
+    metric. Friction materialization for slope/cup/coaster is an open
+    execution-stack gap (attributes carry the intent).
+evaluation:
+  seeds: [0, 1, 2]
+  episodes_per_seed: 1

@@ -26,8 +26,8 @@ The Cloud Robotics Simulation Platform follows a three-layer architecture design
 ┌─────────────────────────────────────────────────────────────┐
 │                    Learning Layer                           │
 │  ┌─────────────────┐  ┌──────────────────────────────────┐ │
-│  │  RL Algorithms  │  │    Imitation Learning            │ │
-│  │  (PPO, SAC)     │  │    (Behavior Cloning, Diffusion) │ │
+│  │ VecTask + PPO   │  │    SuperMimic Plugin             │ │
+│  │ (via rsl-rl)    │  │    (World Model + Imitation)     │ │
 │  └─────────────────┘  └──────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -54,12 +54,17 @@ The Environment Layer provides physics simulation through Genesis, with a compos
 
 ### 3. Learning Layer
 
-The Learning Layer integrates RL and IL algorithms for policy training.
+The Learning Layer connects batched tasks to policy training and evaluation.
+It does not expose a generic `cloud_robotics_sim.learning` algorithm package.
 
 **Key Components:**
-- **RL Module**: PPO, SAC, and other RL algorithms
-- **IL Module**: Behavior cloning, diffusion policies
-- **Evaluator**: Policy evaluation and benchmarking
+- **Vectorized RL**: `VecTask` and `GenesisVectorizedEnv`, adapted to rsl-rl PPO
+- **Training and evaluation tools**: `tools/train_vec_rl.py` and `tools/eval_vec_policy.py`
+- **SuperMimic plugin**: a separate world-model and reference-imitation core
+- **Eden pilot boundary**: an optional application-layer evaluation, not a default dependency or replacement for the runtime and solver layers
+
+See [Learning Architecture](learning.md) for actual entry points and the Eden
+adoption criteria.
 
 ## Design Principles
 

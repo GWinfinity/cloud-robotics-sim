@@ -50,20 +50,27 @@ STAGE_DIR = REPO_ROOT / ".efe_stage" / "packs"
 #: never duplicated.
 SUITE_UNITS = {
     "abc-sim": "abc-sim",
+    "ambench": "ambench",
     "dexhand": "dexhand",
     "dexjoco": "dexjoco",
     "dextoolbench": "dextoolbench",
     "embodied-olympics-fun": "olympics-fun",
     "embodied-olympics-match": "olympics-match",
     "embodied-safety-exam": "ese",
+    "embodiedswe": "embodiedswe",
     "humanoidbench": "humanoidbench",
     "kinder": "kinder",
+    "labutopia": "labutopia",
     "libero-max": "liberomax",
+    "maniguard": "maniguard",
     "metaworldplus": "metaworld",
     "mujoco-playground": "playground",
     "molmospaces": "molmospaces",
     "bigym2": "bigym2",
     "autobio": "autobio",
+    "pandadyn": "pandadyn",
+    "robodojo": "robodojo",
+    "robolab": "robolab",
     "robopaint": "robopaint",
     "robotwin-2": "robotwin2",
     "roboarc": "roboarc",
@@ -72,6 +79,7 @@ SUITE_UNITS = {
     "robocasa-gr1": "robocasa",
     "robowits": "robowits",
     "vlabench": "vlabench",
+    "yamlab": "yamlab",
 }
 
 #: Distinct physical units across all mapped suites.

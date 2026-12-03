@@ -1,0 +1,14 @@
+# Suite policy only; task facts live in data/efe/compile/<suite>.yaml.
+schema: efe.suite/v1
+suite: robocasa365
+source_adapter: robocasa
+resolver: efe_import.resolvers.robocasa_resolver:resolve_suite
+world_exporter: robocasa_worlds
+world_strategy: dump_stack
+archetype: frozen_state
+judge_mode: dsl
+robot_mode: embedded
+fidelity: spec
+expected_tasks: 49
+notes: Policy only; task facts live in data/efe/compile.
+overrides: {}

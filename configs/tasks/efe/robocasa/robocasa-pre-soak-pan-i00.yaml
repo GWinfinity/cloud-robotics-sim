@@ -1,0 +1,143 @@
+# EFE 迁移编译物（robocasa）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: robocasa/PreSoakPan | goal: Pick the pan and sponge and place them into the sink. Then turn on the water.
+# fidelity: spec | notes: 判据逐字转写上游 PreSoakPan._check_success；instance_sha=d4f029590af2
+version: 1
+
+task:
+  name: robocasa-pre-soak-pan-i00
+  type: efe_robocasa
+  robot: franka_panda_omron
+  scene: efe_world
+  max_episode_steps: 9000
+  world:
+    mjcf_path: assets/robocasa/robocasa/worlds/robocasa-pre-soak-pan-i00.xml
+    qpos_path: assets/robocasa/robocasa/worlds/robocasa-pre-soak-pan-i00.qpos.npy
+    qvel_path: assets/robocasa/robocasa/worlds/robocasa-pre-soak-pan-i00.qvel.npy
+    meta_path: assets/robocasa/robocasa/worlds/robocasa-pre-soak-pan-i00.meta.json
+    extra_sites: {}
+    qpos_overrides: {}
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/robocasa/robocasa/worlds/robocasa-pre-soak-pan-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: all
+  params:
+    conditions:
+    - type: rc_joint_state
+      params:
+        joint: sink_main_group_handle_joint
+        mode: mod2pi
+        min: 0.4
+        max: 3.141592653589793
+    - type: rc_inside
+      params:
+        object: obj1_main
+        fixture: sink_main_group_main
+        regions:
+        - center:
+          - 0.0
+          - -0.0275
+          - -0.088324
+          halfsize:
+          - 0.291176
+          - 0.215147
+          - 0.070206
+        object_bbox:
+        - - -0.064775
+          - -0.190493
+          - -0.016597
+        - - 0.064257
+          - -0.190493
+          - -0.016597
+        - - -0.064775
+          - 0.065068
+          - -0.016597
+        - - -0.064775
+          - -0.190493
+          - 0.015727
+        - - 0.064257
+          - 0.065068
+          - 0.015727
+        - - -0.064775
+          - 0.065068
+          - 0.015727
+        - - 0.064257
+          - -0.190493
+          - 0.015727
+        - - 0.064257
+          - 0.065068
+          - -0.016597
+        tolerance: 0.05
+    - type: rc_inside
+      params:
+        object: obj2_main
+        fixture: sink_main_group_main
+        regions:
+        - center:
+          - 0.0
+          - -0.0275
+          - -0.088324
+          halfsize:
+          - 0.291176
+          - 0.215147
+          - 0.070206
+        object_bbox:
+        - - -0.033264
+          - -0.047048
+          - -0.013824
+        - - 0.033263
+          - -0.047048
+          - -0.013824
+        - - -0.033264
+          - 0.0471
+          - -0.013824
+        - - -0.033264
+          - -0.047048
+          - 0.013824
+        - - 0.033263
+          - 0.0471
+          - 0.013824
+        - - -0.033264
+          - 0.0471
+          - 0.013824
+        - - 0.033263
+          - -0.047048
+          - 0.013824
+        - - 0.033263
+          - 0.0471
+          - -0.013824
+        tolerance: 0.05
+    - type: rc_gripper_far
+      params:
+        target: obj1_main
+        sites:
+        - gripper0_right_grip_site
+        threshold: 0.25
+    - type: rc_gripper_far
+      params:
+        target: obj2_main
+        sites:
+        - gripper0_right_grip_site
+        threshold: 0.25
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

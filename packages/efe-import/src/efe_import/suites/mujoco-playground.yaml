@@ -1,0 +1,14 @@
+# Suite policy only; task facts live in data/efe/compile/<suite>.yaml.
+schema: efe.suite/v1
+suite: mujoco-playground
+source_adapter: pg
+resolver: efe_import.resolvers.pg_resolver:resolve_suite
+world_exporter: pg_worlds
+world_strategy: freeze_mjcf
+archetype: frozen_state
+judge_mode: native
+robot_mode: embedded
+fidelity: spec
+expected_tasks: 13
+notes: Policy only; task facts live in data/efe/compile.
+overrides: {}

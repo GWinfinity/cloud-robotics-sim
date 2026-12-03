@@ -6,7 +6,7 @@ version: 1
 task:
   name: embodiedswe-assembly-bulb-franka-osc-i00
   type: efe_embodiedswe
-  robot: franka_panda
+  robot: franka_panda_osc
   scene: efe_world
   max_episode_steps: 20000
   world:
@@ -121,6 +121,17 @@ task:
       scene_class: BulbAssemblyScene
       scene_mirrored: true
 
+robot:
+  base_position:
+  - 0.0
+  - 0.0
+  - 0.0
+  base_orientation:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+
 assets:
   task_relevant:
   - name: world
@@ -136,6 +147,9 @@ assets:
     - 0.0
     - 0.0
 
+success:
+  type: embodiedswe_verdict
+
 evaluation:
   seeds: [0]
   episodes_per_seed: 1
@@ -143,3 +157,5 @@ evaluation:
 simulation:
   headless: true
   device: cpu
+  dt: 0.004166666666666667
+  substeps: 1

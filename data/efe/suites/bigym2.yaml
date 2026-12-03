@@ -19,6 +19,6 @@ efe:
   core: 10
 project:
   tier: T1
-  status: planned
+  status: partial
   target: plugins/envs/humanoid_falling 同层新增
-  note: G1-dex3 人形家务（全身控制器接口）；g1 本体 Menagerie 可转。本体门通过（人形 + 灵巧手），见 data/efe/embodiment_gate.json
+  note: G1-dex3 人形家务（全身控制器接口）；g1 本体 Menagerie 可转。本体门通过（人形 + 灵巧手），见 data/efe/embodiment_gate.json。13/13 已编译（2026-11-23，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_bigym2_{nop,smoke}.py；判据表 data/efe/compile/bigym2.predicates.yaml）

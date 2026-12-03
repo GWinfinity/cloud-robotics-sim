@@ -1,0 +1,74 @@
+# EFE 迁移编译物（ambench）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: ndt | goal: NDT
+# fidelity: spec | notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：无随机化（仓库场景不重建））；机器人=FA-Hexa URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+version: 1
+
+task:
+  name: ambench-ndt-fahexa-i00
+  type: efe_ambench
+  robot: fahexa
+  scene: efe_world
+  max_episode_steps: 2399
+  world:
+    mjcf_path: assets/ambench/worlds/ambench-ndt-fahexa-i00.xml
+    qpos_path: assets/ambench/worlds/ambench-ndt-fahexa-i00.qpos.npy
+    meta_path: assets/ambench/worlds/ambench-ndt-fahexa-i00.meta.json
+  ambench:
+    task: ndt
+    control_hz: 120
+    action_dim: 8
+    qpos_names: []
+    joints: {}
+    objects:
+      marker:
+        pos:
+        - 1.962
+        - 0.0
+        - 7.0
+    arm_init: {}
+    judge:
+      type: ee_hold_region
+      center:
+      - 1.77
+      - 0.0
+      - 7.0
+      abs_dx_lt: 0.03
+      radial_lt: 0.08
+      hold_steps: 100
+    unknowns:
+    - "NVIDIA \u4ED3\u5E93\u573A\u666F\u4E0D\u91CD\u5EFA\uFF08\u5224\u636E\u53EA\u4F9D\
+      \u8D56 ee \u4F4D\u59FF\uFF1B\u4EE5\u7A7A\u5730+\u6807\u8BB0\u66FF\u4EE3\uFF09"
+
+robot:
+  urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+  base_position:
+  - 0.0
+  - 0.0
+  - 1.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/ambench/worlds/ambench-ndt-fahexa-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: ambench_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

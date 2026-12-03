@@ -1,0 +1,72 @@
+# EFE 迁移编译物（ambench）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: rotate_valve | goal: RotateValve
+# fidelity: spec | notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：墙 x/y ±0.2（无倾斜）；阀 y/z ±0.2）；机器人=FA-Hexa URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+version: 1
+
+task:
+  name: ambench-rotate-valve-fahexa-i00
+  type: efe_ambench
+  robot: fahexa
+  scene: efe_world
+  max_episode_steps: 2399
+  world:
+    mjcf_path: assets/ambench/worlds/ambench-rotate-valve-fahexa-i00.xml
+    qpos_path: assets/ambench/worlds/ambench-rotate-valve-fahexa-i00.qpos.npy
+    meta_path: assets/ambench/worlds/ambench-rotate-valve-fahexa-i00.meta.json
+  ambench:
+    task: rotate_valve
+    control_hz: 120
+    action_dim: 8
+    qpos_names:
+    - base_to_shaft
+    joints:
+      base_to_shaft: 0
+    objects:
+      valve:
+        pos:
+        - 1.9252417469024659
+        - -0.1855485724931622
+        - 1.1338182681001845
+    arm_init: {}
+    judge:
+      type: joint_unwrapped
+      joint: base_to_shaft
+      op: '>='
+      value: 2.96706
+    unknowns:
+    - "\u9600\u76D8/\u624B\u67C4\u7CBE\u786E\u51E0\u4F55\uFF08\u5224\u636E\u53EA\u9700\
+      \u5173\u8282\u89D2\uFF0C\u53D6 USD \u540D\u4E49\uFF09"
+
+robot:
+  urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+  base_position:
+  - 0.0
+  - 0.0
+  - 1.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/ambench/worlds/ambench-rotate-valve-fahexa-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: ambench_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

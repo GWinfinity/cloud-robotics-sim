@@ -64,49 +64,52 @@ pending_tasks:
 - roboarc-slotted-post-ring-04-i01
 - roboarc-slotted-post-ring-05-i01
 pending_reasons:
-  roboarc-blanket-flatten-01-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-blanket-flatten-02-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-blanket-flatten-03-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-blanket-flatten-04-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-blanket-flatten-05-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-blanket-flatten-06-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-blanket-flatten-07-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-blanket-flatten-08-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-blanket-fold-01-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-blanket-fold-02-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-blanket-fold-03-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-blanket-fold-04-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-blanket-fold-05-i01: 软体族：MuJoCo flex 布料（VBD GPU），Genesis 无等价求解器
-  roboarc-fiber-bundling-01-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
-    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
-    settle/求解器调参后放活
-  roboarc-fiber-bundling-02-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
-    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
-    settle/求解器调参后放活
-  roboarc-fiber-bundling-03-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
-    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
-    settle/求解器调参后放活
-  roboarc-fiber-bundling-04-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
-    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
-    settle/求解器调参后放活
-  roboarc-fiber-bundling-05-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
-    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
-    settle/求解器调参后放活
-  roboarc-fiber-bundling-06-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
-    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
-    settle/求解器调参后放活
-  roboarc-fiber-bundling-07-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
-    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
-    settle/求解器调参后放活
-  roboarc-fiber-bundling-08-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
-    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
-    settle/求解器调参后放活
-  roboarc-fiber-bundling-09-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
-    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
-    settle/求解器调参后放活
-  roboarc-fiber-bundling-10-i01: 整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在 Genesis Newton
-    复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖，待引擎侧
-    settle/求解器调参后放活
+  roboarc-blanket-flatten-01-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-blanket-flatten-02-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-blanket-flatten-03-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-blanket-flatten-04-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-blanket-flatten-05-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-blanket-flatten-06-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-blanket-flatten-07-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-blanket-flatten-08-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-blanket-fold-01-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-blanket-fold-02-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-blanket-fold-03-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-blanket-fold-04-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-blanket-fold-05-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    布料（VBD GPU），Genesis 无等价求解器
+  roboarc-fiber-bundling-01-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在
+    Genesis Newton 复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖
+  roboarc-fiber-bundling-02-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在
+    Genesis Newton 复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖
+  roboarc-fiber-bundling-03-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在
+    Genesis Newton 复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖
+  roboarc-fiber-bundling-04-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在
+    Genesis Newton 复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖
+  roboarc-fiber-bundling-05-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在
+    Genesis Newton 复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖
+  roboarc-fiber-bundling-06-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在
+    Genesis Newton 复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖
+  roboarc-fiber-bundling-07-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在
+    Genesis Newton 复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖
+  roboarc-fiber-bundling-08-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在
+    Genesis Newton 复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖
+  roboarc-fiber-bundling-09-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在
+    Genesis Newton 复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖
+  roboarc-fiber-bundling-10-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 10 实例：纤维束（多刚体胶囊链+自碰撞+重力补偿，冻结出生接触）在
+    Genesis Newton 复位稳定化时 NaN；dt=0.001/substeps=100 仍失败（与 slotted-post-ring 同类的引擎侧接触状态问题，非步长问题）；判据已移植并单测覆盖
   roboarc-ikea-eket-i00: IKEA 套件独立工具链（rcb_ikea.py），另行排期
   roboarc-ikea-gladom-i00: IKEA 套件独立工具链（rcb_ikea.py），另行排期
   roboarc-ikea-ikea365-i00: IKEA 套件独立工具链（rcb_ikea.py），另行排期
@@ -115,32 +118,48 @@ pending_reasons:
   roboarc-ikea-svallet-i00: IKEA 套件独立工具链（rcb_ikea.py），另行排期
   roboarc-ikea-variera-i00: IKEA 套件独立工具链（rcb_ikea.py），另行排期
   roboarc-ikea-vesken-i00: IKEA 套件独立工具链（rcb_ikea.py），另行排期
-  roboarc-knot-untying-01-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-knot-untying-02-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-knot-untying-03-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-knot-untying-04-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-knot-untying-05-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-knot-untying-06-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-knot-untying-09-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-orbits-01-i01: 软绳 cord（FEM/链式混合），判据含 cord 段，待软体方案
-  roboarc-rope-threading-01-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-rope-threading-02-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-rope-threading-03-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-rope-threading-04-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-rope-threading-05-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-rope-threading-06-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-rope-threading-07-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-rope-threading-08-i01: 软体族：MuJoCo flex 绳索，Genesis 无等价求解器
-  roboarc-slotted-post-ring-01-i01: 整族 5 实例：环穿在绳链/立柱装配件上的冻结出生接触（深互锁）在 Genesis Newton
-    求解器复位稳定化时 NaN（MuJoCo 求解器可解同一状态）；待引擎侧 settle/求解器调参，判据不放宽
-  roboarc-slotted-post-ring-02-i01: 整族 5 实例：环穿在绳链/立柱装配件上的冻结出生接触（深互锁）在 Genesis Newton
-    求解器复位稳定化时 NaN（MuJoCo 求解器可解同一状态）；待引擎侧 settle/求解器调参，判据不放宽
-  roboarc-slotted-post-ring-03-i01: 整族 5 实例：环穿在绳链/立柱装配件上的冻结出生接触（深互锁）在 Genesis Newton
-    求解器复位稳定化时 NaN（MuJoCo 求解器可解同一状态）；待引擎侧 settle/求解器调参，判据不放宽
-  roboarc-slotted-post-ring-04-i01: 整族 5 实例：环穿在绳链/立柱装配件上的冻结出生接触（深互锁）在 Genesis Newton
-    求解器复位稳定化时 NaN（MuJoCo 求解器可解同一状态）；待引擎侧 settle/求解器调参，判据不放宽
-  roboarc-slotted-post-ring-05-i01: 整族 5 实例：环穿在绳链/立柱装配件上的冻结出生接触（深互锁）在 Genesis Newton
-    求解器复位稳定化时 NaN（MuJoCo 求解器可解同一状态）；待引擎侧 settle/求解器调参，判据不放宽
+  roboarc-knot-untying-01-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-knot-untying-02-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-knot-untying-03-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-knot-untying-04-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-knot-untying-05-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-knot-untying-06-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-knot-untying-09-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-orbits-01-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：软绳 cord（FEM/链式混合），判据含
+    cord 段
+  roboarc-rope-threading-01-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-rope-threading-02-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-rope-threading-03-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-rope-threading-04-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-rope-threading-05-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-rope-threading-06-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-rope-threading-07-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-rope-threading-08-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：MuJoCo flex
+    绳索，Genesis 无等价求解器
+  roboarc-slotted-post-ring-01-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 5 实例：环穿在绳链/立柱装配件上的冻结出生接触（深互锁）在
+    Genesis Newton 求解器复位稳定化时 NaN（MuJoCo 求解器可解同一状态）
+  roboarc-slotted-post-ring-02-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 5 实例：环穿在绳链/立柱装配件上的冻结出生接触（深互锁）在
+    Genesis Newton 求解器复位稳定化时 NaN（MuJoCo 求解器可解同一状态）
+  roboarc-slotted-post-ring-03-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 5 实例：环穿在绳链/立柱装配件上的冻结出生接触（深互锁）在
+    Genesis Newton 求解器复位稳定化时 NaN（MuJoCo 求解器可解同一状态）
+  roboarc-slotted-post-ring-04-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 5 实例：环穿在绳链/立柱装配件上的冻结出生接触（深互锁）在
+    Genesis Newton 求解器复位稳定化时 NaN（MuJoCo 求解器可解同一状态）
+  roboarc-slotted-post-ring-05-i01: 永久排除（2026-12-03 用户决策：不做 flex/软体 solver）：整族 5 实例：环穿在绳链/立柱装配件上的冻结出生接触（深互锁）在
+    Genesis Newton 求解器复位稳定化时 NaN（MuJoCo 求解器可解同一状态）
 tasks:
   roboarc-buzz-wire-3d-01-i01:
     family: buzz_wire_3d

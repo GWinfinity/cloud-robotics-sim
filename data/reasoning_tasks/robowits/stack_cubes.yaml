@@ -1,0 +1,58 @@
+# Ported seed — RoboWits 14 "Stack Cubes" (MIT, UMass-Embodied-AGI/RoboWits).
+# Original: bimanual tabletop, Genesis 1.3.1.
+# Port: single-arm franka on empty_room; green dot marker as thin box plate.
+version: 2
+id: stack_cubes
+instruction: Build a stable two-layer stack so the red cube's center is above the green colored dot.
+category: assembly
+difficulty: 3
+objects:
+  - name: apex_target
+    role: goal_region
+    shape_type: box
+    size: [0.03, 0.03, 0.002]
+    position: [0.605, 0.0, 0.001]
+    material: rigid
+    static: true
+  - name: base_cube_1
+    role: tool
+    shape_type: box
+    size: [0.05, 0.05, 0.05]
+    position: [0.52, -0.05, 0.025]
+    material: rigid
+  - name: base_cube_2
+    role: tool
+    shape_type: box
+    size: [0.05, 0.05, 0.05]
+    position: [0.55, 0.08, 0.025]
+    material: rigid
+  - name: apex_cube
+    role: target
+    shape_type: box
+    size: [0.05, 0.05, 0.05]
+    position: [0.45, 0.15, 0.025]
+    material: rigid
+success:
+  type: distance_threshold
+  params:
+    # Raised + centered: target z = marker top (0.002) + RAISE_MIN (0.035) +
+    # half cube (0.025) = 0.062, matching the original raise/center windows
+    # (bottom >= marker top + 3.5 cm, center xy within 2.5 cm).
+    object: apex_cube
+    target_position: [0.605, 0.0, 0.062]
+    threshold: 0.028
+    failure_stage: place_fail
+solutions:
+  - stack the gray cubes under the red cube so it rests stably above the green dot
+provenance:
+  source: robowits/14-stack-cubes-v0
+  source_license: MIT (UMass-Embodied-AGI/RoboWits)
+  ported: "2026-11-17"
+  coordinate_map: z' = z - 0.76 (RoboWits table surface -> empty_room ground)
+  metric_note: >
+    Original predicate also requires the red cube to be released and still
+    (check_still); v1 block keeps only the geometric goal. Add release/still
+    checks in the reviewed family metric.
+evaluation:
+  seeds: [0, 1, 2]
+  episodes_per_seed: 1

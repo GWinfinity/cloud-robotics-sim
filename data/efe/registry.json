@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-21T02:38:17.588624+00:00",
+  "generated_at": "2026-12-03T01:28:14.404158+00:00",
   "paper": {
     "arxiv": "2611.12177",
     "repo": "https://github.com/mll-lab-nu/embodied-first-exam",
@@ -60,9 +60,9 @@
       },
       "project": {
         "tier": "T3",
-        "status": "planned",
-        "target": "待定（需先落地 T3 资产管线）",
-        "note": "空中操作基准，EFE 镜像需接受 Isaac Sim 条款构建"
+        "status": "partial",
+        "target": "src/cloud_robotics_sim/runtime registry 新 task 族（efe_ambbench）",
+        "note": "空中操作基准（EFE 镜像 ambench-files-0.6.0 已本地化，Isaac 条款已过）。Phase 0/1/2（2026-11-26）：9/9 编译并过 nop 门+引擎冒烟（compose+判据桥+ndt 伺服 8/8）。世界=冻结实例由 oracle 行反推（tools/ambench_layout.py；instance.json 仅 env_id+seed+initial_sha，不可观测维度记 unknowns）+ 规格尺寸原语机制（柱塞弹簧/滑轨/阀/杠杆/门/柜/插座/果篮/标记）；机器人=hexa_scorpion URDF 直导（base_link 惯性三角不等式镜像期修正），底座运动学钉住+倾斜、臂 4 关节+腕滚由 reset 时引擎实测 6x7 雅可比 DLS 伺服（绕开 URDF 参考 FK 与 Genesis legacy 解析器约定差；旋翼整机控制器不建模，保真度缺口）；判据=runtime/ambench_judge 逐步评估（instruction.md 逐字转写；float32 阈值余量 1e-6；阀解绕角锚 reset）。oracle 参考解回放 3/9 通过（open_door/press_button/ndt）；slider/valve/lever/peg/cabinet/lemon 6 家族为接触富交互的跨控制器保真度缺口（DLS 单步最小二乘的位形选择偏离上游整机控制器+工具垫标定不确定），布局/判据/资产就位。NVIDIA 仓库（ndt 场景）不重建"
       },
       "inventory": {
         "n_tasks": 9,
@@ -93,9 +93,9 @@
       },
       "project": {
         "tier": "T1",
-        "status": "planned",
+        "status": "partial",
         "target": "src/cloud_robotics_sim/runtime registry 新 task 族",
-        "note": "数字生物实验室自动化；控制率高达 500Hz，需注意 Genesis 步进预算"
+        "note": "数字生物实验室自动化；控制率高达 500Hz，需注意 Genesis 步进预算。9/9 已编译（2026-11-23，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_autobio_{nop,smoke}.py；判据表 data/efe/compile/autobio.predicates.yaml）"
       },
       "inventory": {
         "n_tasks": 9,
@@ -122,9 +122,9 @@
       },
       "project": {
         "tier": "T3",
-        "status": "planned",
+        "status": "excluded",
         "target": "待定（需先落地 T3 资产管线）",
-        "note": "1000 日常活动采 100；32GB 数据集+许可门，core 占比最高(71) 之一，长期价值大"
+        "note": "1000 日常活动采 100；32GB 数据集+许可门，core 占比最高(71) 之一，长期价值大。永久排除（2026-12-03 用户决策：不拉取 OmniGibson/BEHAVIOR-1K 32GB 数据集）"
       },
       "inventory": {
         "n_tasks": 100,
@@ -151,9 +151,9 @@
       },
       "project": {
         "tier": "T1",
-        "status": "planned",
+        "status": "partial",
         "target": "plugins/envs/humanoid_falling 同层新增",
-        "note": "G1-dex3 人形家务（全身控制器接口）；g1 本体 Menagerie 可转。本体门通过（人形 + 灵巧手），见 data/efe/embodiment_gate.json"
+        "note": "G1-dex3 人形家务（全身控制器接口）；g1 本体 Menagerie 可转。本体门通过（人形 + 灵巧手），见 data/efe/embodiment_gate.json。13/13 已编译（2026-11-23，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_bigym2_{nop,smoke}.py；判据表 data/efe/compile/bigym2.predicates.yaml）"
       },
       "inventory": {
         "n_tasks": 13,
@@ -182,9 +182,9 @@
       },
       "project": {
         "tier": "T1",
-        "status": "planned",
+        "status": "partial",
         "target": "plugins/manipulation/dexterous_gnn_qp 扩展为完整 env",
-        "note": "SHARPA Wave 灵巧手翻书/开罐/搅咖啡/USB/折纸/汉堡；接触丰富，复用 dexterous_gnn_qp 的灵巧操作与 Menagerie leap_hand 设施。本体门通过（灵巧手），见 data/efe/embodiment_gate.json"
+        "note": "SHARPA Wave 灵巧手翻书/开罐/搅咖啡/USB/折纸/汉堡；接触丰富，复用 dexterous_gnn_qp 的灵巧操作与 Menagerie leap_hand 设施。本体门通过（灵巧手），见 data/efe/embodiment_gate.json。29/29 已编译（2026-11-22，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_dexhand_{nop,smoke}.py；判据表 data/efe/compile/dexhand.predicates.yaml）"
       },
       "inventory": {
         "n_tasks": 30,
@@ -273,9 +273,9 @@
       },
       "project": {
         "tier": "T1",
-        "status": "planned",
+        "status": "partial",
         "target": "plugins/envs/humanoid_falling 同层新增",
-        "note": "G1/H1-2 体育动作全家桶；项目已有 humanoid_falling 插件与桌球/羽毛球设施可参考。本体门通过（人形 G1/H1-2），见 data/efe/embodiment_gate.json"
+        "note": "G1/H1-2 体育动作全家桶；项目已有 humanoid_falling 插件与桌球/羽毛球设施可参考。本体门通过（人形 G1/H1-2），见 data/efe/embodiment_gate.json。79/79 已编译（2026-11-22，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_olympics_{nop,smoke}.py；判据表 data/efe/compile/embodied-olympics-fun.predicates.yaml）"
       },
       "inventory": {
         "n_tasks": 79,
@@ -310,7 +310,7 @@
         "tier": "T1",
         "status": "partial",
         "target": "plugins/envs/table_tennis + badminton 扩展",
-        "note": "乒乓/羽毛球/足球/桌上足球/击剑对抗，自带 runtime 与脚本对手，realtime 为主；项目桌球/羽毛球插件是最直接的落点"
+        "note": "乒乓/羽毛球/足球/桌上足球/击剑对抗，自带 runtime 与脚本对手，realtime 为主；项目桌球/羽毛球插件是最直接的落点。14/14 已编译（2026-11-22，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_match_{nop,smoke}.py；判据表 data/efe/compile/embodied-olympics-match.predicates.yaml）"
       },
       "inventory": {
         "n_tasks": 14,
@@ -342,9 +342,9 @@
       },
       "project": {
         "tier": "T1",
-        "status": "planned",
+        "status": "partial",
         "target": "src/cloud_robotics_sim/runtime registry 新 task 族",
-        "note": "安全请求执行/有害请求拒止/风险解释；拒止判定是规则 verifier，物理要求低，与项目 SafetyViolationError 安全边界同源。本体门通过（UR5e/FR3 单臂、YAM 双臂、TidyBot++ 移动操作），见 data/efe/embodiment_gate.json"
+        "note": "安全请求执行/有害请求拒止/风险解释；拒止判定是规则 verifier，物理要求低，与项目 SafetyViolationError 安全边界同源。本体门通过（UR5e/FR3 单臂、YAM 双臂、TidyBot++ 移动操作），见 data/efe/embodiment_gate.json。72/72 已编译（2026-11-21，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_ese_{nop,smoke}.py；判据表 data/efe/compile/embodied-safety-exam.predicates.yaml）"
       },
       "inventory": {
         "n_tasks": 72,
@@ -376,8 +376,8 @@
       "project": {
         "tier": "T3",
         "status": "planned",
-        "target": "待定（跨 T1/T3，资产以 Isaac Lab 为主）",
-        "note": "机器人软件工程（修控制器/诊断）；Privileged 答案是程序本体"
+        "target": "src/cloud_robotics_sim/runtime registry 新 task 族（efe_embodiedswe）",
+        "note": "机器人软件工程（程序判分 solve(env)，无 oracle 轨迹）。P0（2026-11-26）spike+输入镜像 100%：协议=program-grading（rcb rollout + esw_proxy 隔离进程，超时按当时状态判）；48 任务目录（24×2 模式）+ robobench 源码 @67f44e8a + 资产 ~1.4GB（HF Apache-2.0，sha256 校验）全部入 .efe_stage；冻结实例 esw-instance/1 的 start_state（全场景状态向量）即 Genesis reset 源，无需 Isaac。P1 进行中（2026-12-02）：编译链落地——resolver（packages/efe-import/.../embodiedswe_resolver.py）+ suite spec + 渲染器套件块，13 个单 Franka OSC 任务编译入 KB（控制面 8 维 EE 增量×pos_scale 0.02/rot_scale 0.097 + 2 指，control_dt 1/15s，physics 1/240；start_state 逐字；grader 溯源到 robobench 场景类），11 个 pending（双臂 3=台架未落地、G1 pink-ik 5=QP 控制器未移植、G1 loco 3=RL 行走策略风险最高）；compile --check 绿。P1b/P2 已落地（2026-12-02/03）：13 世界 USD→MJCF 恢复（tools/embodiedswe_usd.py）、Franka OSC 控制器（runtime/embodiedswe_osc.py，Λ=(JM⁻¹Jᵀ)⁻¹ 逐字，calibrate() 对 FK 扰动一次性标定）、efe_embodiedswe 运行时（冻结基座/关节复位 + 指 PD 2000/100 + on_stabilization_step 逐子步 OSC 驱动 + embodiedswe_verdict nop-safe）与 nop/smoke 门。待办：24 grader 逐字移植（runtime/embodiedswe_judge，verdict 变真判据）、program-grading 运行器（solve(env) 协议）、双臂 3（台架）、G1 pink-ik 5（QP 控制器）、G1 loco 3（RL 策略，风险最高）"
       },
       "inventory": {
         "n_tasks": 24,
@@ -463,9 +463,9 @@
       },
       "project": {
         "tier": "T3",
-        "status": "planned",
+        "status": "excluded",
         "target": "待定（需先落地 T3 资产管线）",
-        "note": "目标仅以图像给出的移动双臂空间推理；依赖 BEHAVIOR-1K 数据集与 OmniGibson 场景"
+        "note": "目标仅以图像给出的移动双臂空间推理；依赖 BEHAVIOR-1K 数据集与 OmniGibson 场景。永久排除（2026-12-03 用户决策：不拉取 OmniGibson；BlenderKit 模型亦不购买）"
       },
       "inventory": {
         "n_tasks": 12,
@@ -492,9 +492,9 @@
       },
       "project": {
         "tier": "T1",
-        "status": "planned",
+        "status": "partial",
         "target": "src/cloud_robotics_sim/runtime registry 新 task 族",
-        "note": "TidyBot++ 移动操作物理推理小套件（5 任务），公开资产，适合 T1 早批次"
+        "note": "TidyBot++ 移动操作物理推理小套件（5 任务），公开资产，适合 T1 早批次。5/5 已编译（2026-11-22，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_kinder_{nop,smoke}.py；判据表 data/efe/compile/kinder.predicates.yaml）"
       },
       "inventory": {
         "n_tasks": 5,
@@ -521,9 +521,9 @@
       },
       "project": {
         "tier": "T3",
-        "status": "planned",
-        "target": "待定（需先落地 T3 资产管线）",
-        "note": "科学实验室层级基准，franka 本体已在库但场景/资产走 Isaac Sim"
+        "status": "partial",
+        "target": "src/cloud_robotics_sim/runtime registry 新 task 族（efe_labutopia）",
+        "note": "科学实验室层级基准（franka 本体+化学实验台）。P0（2026-11-26）：输入镜像 100%（9 任务×2 模式 + chemistry_lab lab_001/lab_003 USD + lab_015 楼壳，无 token）。P1a：USD→MJCF 世界管线——提取器 tools/labutopia_usd.py（.usdvenv，逐 body 记录 MeshCollisionAPI 近似与 per-mesh CollisionAPI 标志）+ 构建器 packages/efe-import/.../legacy/labutopia_worlds.py（tools/ 为 shim）：静态件凸包/视觉专用随 USD、自由体 coacd 分解随 USD convexDecomposition（烧杯杯口保持凹陷，夹爪钩杯沿）、机构铰链/滑轨、Sektion 柜嫁接；质量 authored>density×volume>默认，MIN_MASS 1e-4。P1b/c：runtime EfeLabutopiaTask + labutopia_judge 8 条逐字规则 + 18 维位置+速度控制；臂 kp3000/kv200（PhysX 约束式驱动有效刚度拟合，FK 与 USD 逐点一致）、手指保持 USD 400/80、dt=1/60 substeps=4、冻结位姿 reset 钉臂。排障链：trimesh 5.2.0 creation.box 参数名 extents（静默忽略致 33 个 1m³ 幻影碰撞盒）；静态件碰撞标志（instrument 8 外壳板 Isaac 无 CollisionAPI，幻觉碰撞把按钮顶飞——press 修复）；Cabinet 为 S3 payload 离线 composed=identity，改本地 xform ops 组合（open_drawer/open_close 柜子从 11.5m 外就位）。oracle 门 6/9（pick/place/press/shake/heat_liquid/open_door），nop+冒烟全绿。已知保真度缺口（3/9）：pour/open_drawer/open_close 均为持续握持滑脱——Genesis 点接触+无扭转摩擦+软 solref 下，锥形瓶倾倒保持段/抽屉把手拉动中从指间旋转滑出（6 触点实测仍在 ~20 步内挤出）；kp1200 指尖会在抓取瞬间弹出锥形瓶（更差），臂 kp3000 刚性拉动 vs PhysX\"静硬载柔\"约束驱动不可兼得——判定为引擎接触模型差距，非判据/世界错误（AM-Bench 3/9 先例记录）"
       },
       "inventory": {
         "n_tasks": 9,
@@ -579,9 +579,9 @@
       },
       "project": {
         "tier": "T3",
-        "status": "planned",
-        "target": "待定（需先落地 T3 资产管线）",
-        "note": "规格 grounded 操作安全；franka 派生长指版本需改资产"
+        "status": "partial",
+        "target": "src/cloud_robotics_sim/runtime registry 新 task 族（efe_maniguard）",
+        "note": "规格 grounded 操作安全；franka 派生长指版本需改资产。Phase 0 spike（2026-11-26）：输入链路全通——ManiGuard-Bench（IDEAS-Lab-Northwestern/ManiGuard-Bench）与 franka-panda-longfinger（同 org，Apache-2.0）HF 均公开（gated=false），无需 token；60 个 EFE 任务目录已镜像入 .efe_stage/efe-git/tasks/maniguard（jsDelivr+GitHub API+hf-mirror 三路；scene 三件套与 HF 数据集逐字节同源）。instance.json 带对象位姿表+robot_q 冻结臂位+state_sha——状态恢复式移植（同 RoboLab，无需 oracle 反推）；6 家族×10 任务（cabinet/clutter/dusty/jar/lid/stack）。判据=instruction.md 精确成功句+diagnostics.jsonl 结构化 LTLf 安全约束（原子命题 jar_on_support/jar_closed/jar_dropped/jar_upright 需语义映射）；控制 7+1 关节 20Hz 直接位置控制。缺口=物体几何/尺寸（BEHAVIOR-1K 32GB 许可数据集；instance 仅类别+位姿），已决策走 spec 级原语路线（类别近似尺寸，unknowns 记录，保真度弱于全网格路线），许可获批后可升级。输入镜像 100%（2026-11-26）：60/60 instance.json+scene_ep1.json+diagnostics.jsonl 全部校验通过（privileged 布局为 environment/instance/，standard 为 environment/sim/instance/；jsDelivr@commit 与 hf-mirror 双路互补）；类别统计 64 类入 data/efe/compile/maniguard.categories.json；机器人资产已镜像 assets/maniguard/robots/（USDA 文本含 62 内嵌网格，9 关节）。P1（2026-11-26）已落地：机器人=USDA 解析烘焙 MJCF（.usdvenv，9 关节 46 碰撞网格，Genesis 直载 n_dofs=9）；世界=类别原语（64 类尺寸表 spec 级，动态物体按底部原点解释+支撑面吸附落座，stack_retrieve 除外；柜=壳板+托盘抽屉无重叠，罐=身+铰链盖）；判据=runtime/maniguard_judge（LTLf 三句型监视器 G/G!/U + 17 命题家族映射 + 6 家族严格目标保持 10 步）；30/30 编译并过 nop 门+引擎冒烟（compose/jar/cabinet 桥 3/3）。已知保真度：物体几何为类别近似（BEHAVIOR 尺寸未取）；reset 稳定化钉冻结位姿防原语跌落"
       },
       "inventory": {
         "n_tasks": 30,
@@ -610,7 +610,7 @@
         "tier": "T1",
         "status": "partial",
         "target": "src/cloud_robotics_sim/runtime registry 新 task 族",
-        "note": "Meta-World v3 全 50 环境固定实例；Sawyer MJCF 随 MetaWorld(MIT) 发布。本体门通过（Sawyer 单臂）。50/50 已编译并通过双层门（spec 保真级；判据句逐字转写自上游 instruction，目标语义取自上游 env .py 常量，代表点注明非冻结实例值；nop 门拦截 2 处 XML 位姿≠任务初始位姿并修正）；保真度说明：spec 级（非冻结实例位姿）；stick-push 夹持接触子句降级未建模；disassemble 行程值为预设待判据句核正；机构初始构型按 env reset 语义建模（door-close −90° 开门等）"
+        "note": "Meta-World v3 全 50 环境固定实例；Sawyer MJCF 随 MetaWorld(MIT) 发布。本体门通过（Sawyer 单臂）。50/50 已编译并通过双层门（spec 保真级；判据句逐字转写自上游 instruction，目标语义取自上游 env .py 常量，代表点注明非冻结实例值；nop 门拦截 2 处 XML 位姿≠任务初始位姿并修正），其中 49/50 编入套件清单；button-press-topdown 退回 pending——冻结初始态与 XML 声明位姿不符、判据句待核正（配置已生成未接线，见 docs/EFE_MWPLUS_BUTTON_PRESS_TOPDOWN_NOTES.md）；保真度说明：spec 级（非冻结实例位姿）；stick-push 夹持接触子句降级未建模；disassemble 行程值为预设待判据句核正；机构初始构型按 env reset 语义建模（door-close −90° 开门等）"
       },
       "inventory": {
         "n_tasks": 50,
@@ -639,9 +639,9 @@
       },
       "project": {
         "tier": "T1",
-        "status": "planned",
+        "status": "partial",
         "target": "src/cloud_robotics_sim/runtime registry 新 task 族",
-        "note": "导航+操作混合；RBY1 轮式双臂公开 URDF"
+        "note": "导航+操作混合；RBY1 轮式双臂公开 URDF。8/8 已编译（2026-11-23，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_molmo_{nop,smoke}.py；判据表 data/efe/compile/molmospaces.predicates.yaml）"
       },
       "inventory": {
         "n_tasks": 8,
@@ -739,9 +739,9 @@
       },
       "project": {
         "tier": "T2",
-        "status": "planned",
+        "status": "partial",
         "target": "plugins/envs/maniskill 扩展",
-        "note": "上游目录名 pandadyn（Panda Dynamic Scenes）；抛接/击打/搬运/交接动态物体，realtime 占多数"
+        "note": "上游目录名 pandadyn（Panda Dynamic Scenes）；抛接/击打/搬运/交接动态物体，realtime 占多数。25/25 已编译（2026-11-24，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_pandadyn_{nop,smoke}.py；判据表 data/efe/compile/pandadyn.predicates.yaml）"
       },
       "inventory": {
         "n_tasks": 25,
@@ -773,7 +773,7 @@
         "tier": "T1",
         "status": "partial",
         "target": "src/cloud_robotics_sim/runtime registry 新 task 族（efe_ra）",
-        "note": "39/106 已编译（2026-11-21，spec 级：interlocked-claws 12 + hedgehog-in-cage 8 + cast-keyhole 6 + horseshoe-ring 5 + slotted-post-ring 5 + cast-coil 8（装配判据： 金银件相对位姿 1mm/0.02rad + released 接触力阈值 + quiet + 桌面间隙，逐字移植 CastCoilTask.evaluate_state）；判据逐字移植 topogym GoalRegion.contains/system_side + quiet(1mm/s,0.02rad/s) + stable 0.5s 确认窗； 世界包=镜像抽取实例 scene.xml 直接导入（ALOHA/Panda-Robotiq，引擎冒烟 3/3）， 21403 文件 sha256 锁校验。70 pending：4 特例族判据待移植（fiber 顺序/buzz 遍历/ cast-coil 构型/lock 插入）+ 4 软体族无 Genesis 等价（blanket×2/rope/knot）+ IKEA 独立工具链 + orbits 软绳。注意：实例 success_rule 修订（placement_region_v3） 与 release commit 任务类（claws_separation_v1）存在漂移，目标角色按 bodies[0] 约定，逐族对账列入专项"
+        "note": "39→54/106 已编译（2026-11-21 三次提交：cast-coil 31→39、lock-picking →44、buzz-wire-3d 环遍历 →54，spec 级：interlocked-claws 12 + hedgehog-in-cage 8 + buzz-wire-3d 10 + cast-keyhole 6 + horseshoe-ring 5 + lock-picking 5 + cast-coil 8（装配判据：金银件相对位姿 1mm/0.02rad + released 接触力阈值 + quiet + 桌面间隙，逐字移植 CastCoilTask.evaluate_state）；判据逐字移植 topogym GoalRegion.contains/system_side + quiet(1mm/s,0.02rad/s) + stable 0.5s 确认窗（buzz 遍历=环上路径点顺序通过）；世界包=镜像抽取实例 scene.xml 直接导入（ALOHA/Panda-Robotiq，引擎冒烟 3/3），21403 文件 sha256 锁校验。52 pending：4 特例族判据待移植（fiber 顺序/cast-coil 构型/lock 插入等）+ 4 软体族无 Genesis 等价（blanket×2/rope/knot）+ IKEA 独立工具链 + orbits 软绳（slotted-post-ring 5 配置已生成未接线，待 nop 门）。注意：实例 success_rule 修订（placement_region_v3）与 release commit 任务类（claws_separation_v1）存在漂移，目标角色按 bodies[0] 约定，逐族对账列入专项"
       },
       "inventory": {
         "n_tasks": 106,
@@ -860,7 +860,7 @@
         "tier": "T1",
         "status": "partial",
         "target": "src/cloud_robotics_sim/runtime registry 新 task 族",
-        "note": "365 场景采 50；与 RoboCasa 共用资产管线。40/50 已编译（2026-11-18，spec 级；offline nop 门绿）；robocasa 1.0.1 改 reg_* 区域 geom（resolver 双轨）；计时器 washed>10/broiled≥10/scrubbed≥15 与 any/not 已移植；pending 10：9 个任务的物体/固件属死链 UT Box 归档（Lightwheel 系，HF/镜像均无源）、TurnOnToasterOven（realtime 动态）挂起；40 编译配置 spec+nop 双门已验，引擎层待死链资产"
+        "note": "365 场景采 50；与 RoboCasa 共用资产管线。49/50 已编译（2026-11-18 首批 40，2026-11-21 增至 49，spec 级；offline nop 门绿）；robocasa 1.0.1 改 reg_* 区域 geom（resolver 双轨）；计时器 washed>10/broiled≥10/scrubbed≥15 与 any/not 已移植；pending 1：TurnOnToasterOven（realtime 动态）挂起（此前 9 个死链 Lightwheel 系任务已补齐）；编译配置 spec+nop 双门已验"
       },
       "inventory": {
         "n_tasks": 50,
@@ -887,9 +887,9 @@
       },
       "project": {
         "tier": "T3",
-        "status": "planned",
+        "status": "partial",
         "target": "docs/ROBODOJO_P0_PLAN.md 已有 P0 计划",
-        "note": "ARX-X5 双臂已入库(silver)——本体资产就绪，差 Isaac Lab 场景迁移；项目已有完整对标文档"
+        "note": "ARX-X5 双臂已入库(silver)；Phase 1 纯刚体 40/54 + Phase 2b Dynamic 2/Articulation 7 = 49/54 已编译并过双层门（离线 nop + Genesis 引擎冒烟），Garment 2 / Fluid 3 待 Phase 3（Genesis 原生 cloth/MPM 实体路径）。世界=镜像资产组合（X5A URDF 与上游逐字节等价，HF 数据集 Apache-2.0 匿名 LFS pin 35efbc7d）；任务无关 clutter  distractor 拆分为独立实体走 xuvdb SDF 接触（无 CoACD），超大网格导出期体素重网格至 ≤2 万三角形。Phase 2a 判据桥接：上游 reward_manager/func_parser 逐字 vendor（runtime/robodojo_judge），tools/robodojo_checks.py 逐字执行 49 个 run_reward 生成序列化判据（含实例相关动态任务与支撑臂轨迹 pkl），运行时逐动作边界评估真实 robodojo_verdict。Phase 2b：Dynamic=mass-0 静态运动学盒；Articulation=USD 关节树→嵌套 MJCF+DriveAPI→position 执行器（弹簧按钮实测回弹）；臂 PD 保持=gravcomp+16 执行器（实测 ee 零漂移），夹爪冻结 0.044；interact=Franka 支撑臂烘焙+演示回放（固定轨迹+tic_tac_toe 反应式对手）。保真度：spec 级——质量/摩擦取冻结 layout（上限 0.5kg、≤0 兜底 0.05kg 同 rigid.py），惯量=bbox 盒；Room/Background 视觉跳过"
       },
       "inventory": {
         "n_tasks": 54,
@@ -952,9 +952,9 @@
       },
       "project": {
         "tier": "T3",
-        "status": "planned",
-        "target": "待定（需先落地 T3 资产管线）",
-        "note": "实验室任务通才策略分析；franka+robotiq 组件均在库/Menagerie"
+        "status": "partial",
+        "target": "src/cloud_robotics_sim/runtime registry 新 task 族（efe_robolab）",
+        "note": "实验室任务通才策略分析；franka+robotiq 组件均在库/Menagerie。Phase 0（2026-11-25）输入本地化：53 个 standard 实例目录镜像入 data/efe/upstream/tasks/robolab/（instance.json 携带冻结全状态：13 关节+各物体 root_pose/velocity+bounds），NVlabs/RoboLab 仓库经 codeload 镜像入 .efe_stage/robolab-git，判据=conditionals.py 40 个组合式谓词（经 WorldState 读位姿/AABB/质心/接触/关节），物体随仓库（object_catalog.json），LFS 资产经 media.githubusercontent.com 镜像。Phase 1（2026-11-25）：世界导出器落地——「冻结实例状态恢复」式（tools/robolab_worlds.py：桌面=bounds 静态命名刚体、物体=root_pose 自由体、凸包/质心/开顶平面组烘 meta）；机器人=franka_robotiq_2f_85_flattened.usd→18 link/13 可动关节 MJCF（tools/robolab_robot.py，8 个 <position> 执行器，reset 钉 ctrl 同 robodojo PD 保持）；53/53 编译并过 nop 门+引擎冒烟（9 个截断 LFS 物体断点续传补齐，3 个无匹配资产走 bbox 兜底；已知保真度项：Robotiq 左内连杆被动关节冻结态漂移 ~1.5rad，判据不受影响）。Phase 2（2026-11-25）：判据桥接落地（按 conditionals 语义重实现，非 vendor——深度耦合 isaaclab 无法直接 vendor）：tools/robolab_checks.py AST 提取 53 任务 success=DoneTerm 字面值→robolab.checks.json；runtime/robolab_judge/ RobolabWorldState（Genesis 标量 WorldState：位姿/OBB/质心/速度经 meta qpos 表，接触经后端 get_self_contacts 逐触点力）+14 谓词标量转写（容器=质心入凸包 hull_check vendored、on_top=支持力锥+足印、方向=机器人系 45° 锥+level、placed_in_order 首放步锁存）+RobolabJudge 逐步评估；EfeRobolabTask reset 建判官、step 发布 robolab_verdict_pass；25 离线单测+引擎冒烟（banana-in-bowl 翻 True、移出翻 False）"
       },
       "inventory": {
         "n_tasks": 53,
@@ -981,9 +981,9 @@
       },
       "project": {
         "tier": "T2",
-        "status": "planned",
+        "status": "partial",
         "target": "plugins/envs/maniskill 扩展",
-        "note": "毛笔字到油画复现，画笔/颜料可变形体；franka 已在库"
+        "note": "毛笔字到油画复现，画笔/颜料可变形体；franka 已在库。43/43 已编译（2026-11-23，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_robopaint_{nop,smoke}.py；判据表 data/efe/compile/robopaint.predicates.yaml）"
       },
       "inventory": {
         "n_tasks": 43,
@@ -1012,7 +1012,7 @@
         "tier": "T2",
         "status": "partial",
         "target": "src/cloud_robotics_sim/robotwin 扩展",
-        "note": "项目本体资产与 robotwin 插件直接来源；47 任务全量移植是 T2 第一批"
+        "note": "项目本体资产与 robotwin 插件直接来源；47 任务全量移植是 T2 第一批。47/47 已编译（2026-11-23，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_robotwin2_{nop,smoke}.py；判据表 data/efe/compile/robotwin-2.predicates.yaml）"
       },
       "inventory": {
         "n_tasks": 47,
@@ -1097,9 +1097,9 @@
       },
       "project": {
         "tier": "T3",
-        "status": "planned",
-        "target": "待定（需先落地 T3 资产管线）",
-        "note": "YAM 双臂；与 ABC Sim/安全考试共用 i2rt-yam 资产"
+        "status": "partial",
+        "target": "src/cloud_robotics_sim/runtime registry 新 task 族（efe_yamlab）",
+        "note": "YAM 双臂；与 ABC Sim/安全考试共用 i2rt-yam 资产。Phase 2（2026-11-25）判据桥接落地+两处世界缺陷修复：判据=runtime/yamlab_judge/ 按上游 manager update_stage_success（ARISE-Initiative/yamlab @ ec0455d）标量转写两族分阶段状态机（put_pot_on_cooktop=pick（双手抓+抬 5cm×8 步）→place（XY/Z/直立/释放×30 步）；hang_mug_on_tree=pick（左抓+抬×8）→handover（右抓左放×30）→hang（树位/高度/释放/Z 稳定锚×30），后段仅在前段锁存后计数）；grasp=上游 Gripper.is_grasping 语义（该臂双指各自净接触力范数≥0.1N，力读后缀 get_self_contacts）；resolver 嵌 yamlab.judge 块；EfeYamlabTask reset 建判官、step 发布 yamlab_verdict_pass。修复（引擎实测暴露）：①工作台 USD 无桌面网格——导出器补静态桌盒（顶面 0.7517）；②tools/yamlab_arm.py 网格局部化公式把 USD 行约定矩阵当列约定转置——改 p@M_mesh@inv(M_owner)（与 USD 原生 Transform 逐点一致），11 离线单测+引擎桥接（垫键点传送杯子→左抓注册、抬离→释放）。10/10 已编译并过 nop 门+引擎冒烟。已知缺口：世界暂无执行器（策略动作通路），为下一阶段事项"
       },
       "inventory": {
         "n_tasks": 10,
@@ -1794,9 +1794,9 @@
       "T0": 1
     },
     "by_status": {
-      "partial": 14,
-      "planned": 19,
-      "excluded": 2,
+      "partial": 29,
+      "excluded": 4,
+      "planned": 2,
       "ported": 1
     }
   },

@@ -202,3 +202,128 @@ box 卡入细齿谷（谷宽 4 cm）后 4 个接触法向 z 分量全为 0（两
 - 控制 `v*dt ≲ 板厚/2`（加 substeps，与 ReplicaCAD `sim_substeps=4` 一致）；
 - 薄板/窄棱场景不要用非凸 mesh 做碰撞体（凸分解、加厚，或改用凸 primitive 拼装）；
 - 避免让物体静止在凹谷/窄棱上（摩擦极限环抖动）。
+
+## AM-Bench 移植排障（2026-11-26，genesis-world 1.5.0）
+
+FA-Hexa（ambench hex_scorpion URDF）+ 全原语世界包移植中实测：
+
+- **URDF 惯性三角不等式**：上游 base_link `ixx=iyy=0.198, izz=0.46`
+  违反 `A+B>=C`，Genesis 编译直接拒绝（"use balanceinertia"）。
+  底座运动学钉住时惯性无行为语义，镜像期 isotropic 修正即可
+  （`tools/ambench_assets.py::_balance_base_inertia`）。
+- **Genesis freejoint qpos 四元组 = wxyz**（set/get 同序，
+  `.tmp/probe_quat.py` 实测）：与 MuJoCo 文档序不同，写冻结 qpos 时
+  四元组务必 `[w,x,y,z]`；`[0,0,0,1]` 会被读成 180° z 旋。
+- **URDF 参考 FK 与 Genesis legacy 解析器约定不一致**：同一组关节角，
+  自实现 URDF FK（axis/origin 复合）与引擎实际 tcp 在 x 向差可达
+  0.5 m（z 向一致）——推测轴符号/复合序差异，逐假设（翻转各轴符号
+  全组合）拟合仍残差 0.8 m。**对策**：运行时在零位姿用引擎自身
+  读数标定 6x4 雅可比（每关节 ±0.02 rad 扰动读 tcp），DLS 伺服
+  完全绕开约定问题（`EfeAmbenchTask._calibrate_jacobian`）。
+- **`float32` 关节位形存储**：set_qpos(0.45) 读回 0.44999999，
+  阈值判据需留 1e-6 余量，否则 `>=` 边界永不满足。
+- **世界实体缓冲就绪时序**：reset 稳定化阶段（composer 前 10 步）内
+  世界实体 get_qpos 可能返回空向量（bind 延后），逐步机构操作
+  （钉住/附着/判据自由体读取）需长度守卫，首个 backend step 后恢复。
+- **wrapped entity 能力差异**：`GenesisEntityBackend` 无 `get_link`/
+  `get_qvel`；判据读自由体走 qpos/qvel 切片（qvel 经原生实体
+  `get_dofs_velocity` 回退），静态体（socket/wall）直接读 meta 冻结位姿。
+
+## PhysX↔Genesis 保真桥接手册（2026-12-02，LabUtopia 收官整理）
+
+Isaac Sim/Lab 系套件（PhysX）迁 Genesis 的通用桥接知识。每条都有实测出处；
+新套件先查此表，避免重复交"首次发现税"。
+
+### 驱动刚度拟合（PhysX 约束式驱动 → Genesis 软约束 PD）
+
+- PhysX 关节驱动是约束式求解，**有效刚度远高于标称 kp**：同取 USD 标称
+  kp400/kv80 时 Genesis 静态下垂 joint2 约 0.1 rad、TCP 偏 4 cm，oracle 抓取
+  全落空。拟合值：臂 kp3000/kv200（FK 已与 NVIDIA franka.usd 逐点核对一致，
+  拟合只针对跟踪刚度）。
+- **手指不要随臂加硬**：夹持力"刚度×宽度误差"语义是 oracle 抓取的一部分，
+  保持 USD 标称 400/80。kp1200 实测在抓取瞬间把锥形瓶/烧杯挤出（锥面把
+  法向力转成排出分量），比 400 更差。
+- 代价与边界：线性 PD 无法复现 PhysX"静态硬、受载柔"的非线性——kp3000 的
+  臂拉动比 Isaac 暴力约一个量级，持续握持类任务（倾倒保持、抽屉/把手拉动）
+  因此系统性偏难；这是该类失败的背景条件，不是判据/世界错误。
+- `gravity_compensation` 挂在 material 上，而 `gs.morphs.URDF` 不收
+  `material=`（1.5.0 实测拒绝）——URDF 机器人**无法开重力补偿**；需要
+  "低 kp + 重力补偿"路线时只能换 MJCF 机器人。
+
+### 碰撞近似映射（USD MeshCollisionAPI → MJCF）
+
+按 USD 逐 mesh 忠实映射，不要一刀切：
+
+- `convexDecomposition` → coacd 分解。参数：threshold 0.05、max_hull 12、
+  `preprocess_resolution=25`（默认 50 会把薄壁玻璃器重网格化成 14 万三角形、
+  MCTS 跑死），先合并重复顶点（STL 逐面存顶点且非水密）。烧杯 3408 面约
+  2.5 min/个，结果按 `__col*.stl` 缓存。**单凸包会填平烧杯杯口**，夹爪无法
+  钩住杯沿、保持段沿斜面滑脱（shake 实测）——可抓取凹腔体必须分解。
+- `convexHull`/缺省 → 单凸包。
+- **无 `CollisionAPI` → 视觉专用**（contype=0），不是"默认碰撞"。Isaac 资产
+  大量外壳板（instrument 8 块、DryingBox 面板、lab_015 楼壳 698 网格、
+  lab_003 桌子 108/109 块）都是纯视觉；给它们碰撞会把按钮/烧杯顶飞（press
+  实测）。提取器需逐 mesh 记录该标志（`mesh_collides`）。
+- 薄板静态件（厚度 <1 mm）凸包退化：用薄盒近似。注意 trimesh 5.2.0
+  `creation.box(extents=...)`——`extent=` 被静默吞掉返回 1 m³ 单位盒
+  （曾造出 33 个幻影碰撞盒，顶 0.82 m 罩住工作区）。
+- 环境外壳（整栋楼/房间壳）即使 USD 有碰撞也列视觉专用，凸包化会填实
+  工作区（`_VISUAL_ONLY_STATICS`）。
+
+### 接触模型：已知引擎极限
+
+- Genesis 刚体接触=点接触+**无扭转摩擦**（geom friction 扭转分量 0.05→0.1
+  轨迹逐字节不变）+默认软 solref（约 20 ms 时间常数）；PhysX=多点流形+
+  扭转摩擦+约束刚性。
+- 失败模式：**持续握持在重力矩下旋转滑脱**。20 g 烧杯倾倒 124° 后保持段，
+  6 个触点仍在约 20 步内从指间旋出（turned 124°→160° 后跌落）；抽屉把手
+  拉动中滑脱（手达把手 1.2 cm 仍 moved=0）。静力学估算摩擦裕量充足但
+  接触微弹跳使摩擦间歇失效——软接触+刚性臂的组合固有。
+- 已证无效：指尖 kp↑（抓取瞬间弹出锥面物体）、扭转摩擦系数（不实现）、
+  质量钳制（与 authored 质量无关）、solref 0.004 硬化（仅多撑约 100 步）。
+- **分诊规则**：判据要求 >1 s 持续握持且负载有重力矩/拉动分量时，预期
+  引擎极限，早记录 partial（AM-Bench 3/9、LabUtopia 6/9 先例），不要在
+  增益/摩擦参数上消耗超过一轮对照实验。
+
+### USD 离线解析陷阱
+
+- **payload 引用离线不可解析**（omniverse-content-production S3）时
+  `ComputeLocalToWorldTransform` 退化为单位阵，但本地 xform ops 仍在——
+  用本地 ops 逐 op 组合（`_compose_local_ops`）；Cabinet 曾因此落在
+  11.5 m 外（delta 数学混了两种"authored"约定）。
+- Gf 矩阵行主序、平移在第 3 行；提取器统一转置为列向量约定，手写读取时
+  极易拿错（`m[3][:3]` vs `m[:3,3]`）。
+- 刚性子树下的孤儿网格（heat_device 的 plat、按钮底座的 Cube、DryingBox
+  的 panel）不随 body 走，要逐 prim 补静态件，否则按钮悬空跌落。
+- 摆放写自由关节时：Genesis freejoint qpos=**质心（CoM）位姿**，
+  `get_links_pos`=body 原点（xpos），两者差 `R@com_body`；写 prim 原点
+  必须加 CoM 偏移，否则物体弹飞。
+- URDF fixed 连杆被合并（panda_hand/link8 并入 panda_link7）：判据 bbox
+  需补 merged body 条目；TCP=link7+0.2104（0.107 link8+0.1034 tool_center）。
+- `gs.init` 每进程一次；slow 测试一进程一套件、多 load_task 共进程可行
+  （后端逐个 destroy）。
+
+### oracle 失败分诊流程（按序排查，每层都有实测签名）
+
+1. **尽早跑 oracle 门**（世界糙也要跑），先把失败分类：系统性 bug vs
+   引擎极限；后者直接记录，不进入参数试验。
+2. 逐 family 探针：回放 oracle 行，每 N 步打印 tcp/物体位姿/规则值
+   （`.tmp/probe_labutopia_replay.py` 模式）。
+3. 按序定位：摆放位姿 → 碰撞几何（幻影/缺失/近似错误）→ 控制跟踪
+   （TCP vs FK）→ 接触保持（`entity.get_contacts()` dump 触点/法向）→
+   判据语义（与上游逐字核对）。
+4. 签名速查：**settle 期弹飞**=穿透弹出（碰撞重叠）；**缓慢旋出/滑脱**=
+   接触保持极限；**从未到达**=控制/摆放；**到达但 verdict 不变**=判据语义
+   或阈值（含 float32 存储余量，见 AM-Bench 节）。
+5. pytest `-q` 会捕获 print（失败才回吐）；管道 `| tail` 的退出码是 tail
+   的——判结果看退出码要用 `${PIPESTATUS[0]}` 或直接写日志文件。Genesis
+   在 Windows 关闭时的 logging error 是噪声，不是测试失败。
+
+### 工具链陷阱
+
+- coacd 前必须合并重复顶点；薄壁非流形网格在 res 50 下病态耗时。
+- 大资产在 E: 盘（junction 透明）；`.usdvenv`（usd-core）被清理后需重建：
+  `uv venv .usdvenv && uv pip install -p .usdvenv/Scripts/python.exe usd-core trimesh scipy`。
+- 并行会话可能重构目录（tools→packages/efe-import）：动手前先
+  `git status`+确认文件真实位置；shim 文件（如 tools/labutopia_worlds.py）
+  只是入口，真身在 packages。

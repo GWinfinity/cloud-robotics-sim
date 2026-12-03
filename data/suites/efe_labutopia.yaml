@@ -1,0 +1,13 @@
+# EFE labutopia 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-labutopia
+tasks:
+  - ../../configs/tasks/efe/labutopia/labutopia-heat-liquid-i00.yaml
+  - ../../configs/tasks/efe/labutopia/labutopia-open-close-i00.yaml
+  - ../../configs/tasks/efe/labutopia/labutopia-open-door-i00.yaml
+  - ../../configs/tasks/efe/labutopia/labutopia-open-drawer-i00.yaml
+  - ../../configs/tasks/efe/labutopia/labutopia-pick-i00.yaml
+  - ../../configs/tasks/efe/labutopia/labutopia-place-i00.yaml
+  - ../../configs/tasks/efe/labutopia/labutopia-pour-i00.yaml
+  - ../../configs/tasks/efe/labutopia/labutopia-press-i00.yaml
+  - ../../configs/tasks/efe/labutopia/labutopia-shake-i00.yaml

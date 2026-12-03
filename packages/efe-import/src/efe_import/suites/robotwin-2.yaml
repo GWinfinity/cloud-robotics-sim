@@ -1,0 +1,14 @@
+# Suite policy only; task facts live in data/efe/compile/<suite>.yaml.
+schema: efe.suite/v1
+suite: robotwin-2
+source_adapter: robotwin2
+resolver: efe_import.resolvers.robotwin2_resolver:resolve_suite
+world_exporter: robotwin2_worlds
+world_strategy: dump_stack
+archetype: controller
+judge_mode: native
+robot_mode: baked
+fidelity: spec
+expected_tasks: 47
+notes: Policy only; task facts live in data/efe/compile.
+overrides: {}

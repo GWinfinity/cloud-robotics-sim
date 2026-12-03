@@ -21,6 +21,6 @@ efe:
   core: 23
 project:
   tier: T1
-  status: planned
+  status: partial
   target: plugins/manipulation/dexterous_gnn_qp 扩展为完整 env
-  note: SHARPA Wave 灵巧手翻书/开罐/搅咖啡/USB/折纸/汉堡；接触丰富，复用 dexterous_gnn_qp 的灵巧操作与 Menagerie leap_hand 设施。本体门通过（灵巧手），见 data/efe/embodiment_gate.json
+  note: SHARPA Wave 灵巧手翻书/开罐/搅咖啡/USB/折纸/汉堡；接触丰富，复用 dexterous_gnn_qp 的灵巧操作与 Menagerie leap_hand 设施。本体门通过（灵巧手），见 data/efe/embodiment_gate.json。29/29 已编译（2026-11-22，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_dexhand_{nop,smoke}.py；判据表 data/efe/compile/dexhand.predicates.yaml）

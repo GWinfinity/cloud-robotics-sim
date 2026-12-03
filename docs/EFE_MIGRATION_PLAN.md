@@ -78,6 +78,43 @@ data/efe/packs/*.manifest.json  # 锚：全文件 sha256 + tar 包 sha256（入�
 - CI 默认门（ci.yml）无资产照常 skip；`efe-assets.yml` 用 secret 拉包后
   nop 门变真门，引擎冒烟（slow）按需开关。
 
+### 3.2 独立导入项目 `efe-import`
+
+导入侧已收敛为 monorepo 内的独立项目 `packages/efe-import/`，拥有自己的
+`pyproject.toml`、`uv.lock` 与测试集。它只依赖 Python 标准库、numpy 和
+PyYAML；MuJoCo 辅助在 `worlds` extra，SAPIEN 与 USD/Isaac 分别在
+`sapien` / `isaac` extra，基础路径不导入任何仿真器。
+
+统一范式由四层契约和四类适配器组成：
+
+- `contract/`：`TaskIR`、`BundleManifest`、JSON Schema 与校验；
+- `suites/`：30 份只声明策略组合的 YAML（source/resolver/world/judge/robot）；
+- `adapters/`：sources、worlds、judges、robots 四个边界；
+- `render/runtime_v1.py`：IR/知识库到 schema-v1 配置的唯一渲染路径。
+
+主仓库的 `tools/compile_efe_suite.py` 与 `tools/*_worlds.py` 保留兼容
+shim，实现已迁入导入项目。`tools/*_resolver.py` 的 25 个包装已由 suite
+policy + adapter registry 取代，原文件删除。
+
+验收命令：
+
+```powershell
+.venv\Scripts\python.exe -m pytest packages/efe-import/tests -q
+uv run --project packages/efe-import efe-import check
+uv run --project packages/efe-import efe-import verify --golden
+uv run --project packages/efe-import efe-import verify --contract
+.venv\Scripts\python.exe tools\compile_efe_suite.py --suite metaworldplus --check
+.venv\Scripts\python.exe -m pytest tests/efe -m "not slow" -q
+.venv\Scripts\python.exe tools\build_efe_registry.py --check
+```
+
+当前 golden 覆盖 897 条任务配置与 30 个套件文件，重构前后要求逐字节
+一致。bundle 使用排序路径、无墙钟时间戳和规范 JSON 哈希；`verify
+--bundle` 可复算摘要。
+
+阶段 7（真正拆仓）保持“稳定后再做”：当前只验证独立 pyproject 与
+`uv run --project packages/efe-import` 边界；行为冻结后执行
+`git subtree split -P packages/efe-import`，不在本轮直接拆出仓库。
 ## 4. 分层迁移策略
 
 按**源后端 → Genesis 可行路径**分五层（记录在每条 `project.tier`）：
@@ -104,44 +141,71 @@ data/efe/packs/*.manifest.json  # 锚：全文件 sha256 + tar 包 sha256（入�
   1.4.6 无等效（自研 solver 插件或显式跳过）；RoboEngineer 的考点是
   sim-to-sim 隐藏动力学闭环，可移植公开半段；HumanCLAW 不在论文计数内。
 
+### 4.1 运行期原型层（Step 6）
+
+`src/cloud_robotics_sim/runtime/efe.py` 的任务实现已收敛到三个原型，套件类
+只声明差异，不再各自持有 `reset`/`step`：
+
+| 原型 | 负责 | 套件只需声明 |
+|---|---|---|
+| `EfePredicateTask` | 谓词 DSL 判分任务的步进计数 | `_reset_predicate` / `_after_step` |
+| `EfeFrozenStateTask` | 冻结世界态恢复 + nop 判定键发布 | `world`/`verdict_keys` 与 `_before_frozen_state`、`_after_frozen_state`、`_after_step`、`_step_reward`、`_prepare_qpos` |
+| `EfeControllerTask` | 冻结态之后恢复上游控制器/关节状态 | `_apply_controller_state` |
+
+生命周期固定为：reset 先跑 `_before_frozen_state`，再按
+`qpos_path`/`qvel_path` 恢复世界态（`_prepare_qpos` 可改 qpos），然后
+`_after_frozen_state`，最后把所有 `verdict_keys` 置 `False`；step 先发
+nop 判定键，再跑 `_after_step`（可写真判据并强制终止），最后由
+`_step_reward` 决定回报。这样 nop 必失败、缺资产时判定键也不会缺席。
+
+**这一步只保证行为接口与生命周期一致**；引擎级物理等价仍需各套件的
+资产镜像就绪后用 `-m slow` 逐套件跑 nop/oracle 冒烟，当前 CI 只能覆盖
+无资产的结构与钩子契约（`tests/efe/test_frozen_state_unit.py`）。
+
+2026-12-02 引擎级冒烟（`-m slow`，E 盘资产镜像就绪）：30 个套件冒烟文件中
+27 个一次通过；ESE 72/72 通过（`ese-f03-i02` 登记 `substeps=50` 后）、
+LiberoMax 64/64 通过（限定关节名按唯一后缀回落到裸名）、RoboDojo /
+RoboCasa / RoboTwin-2 等重套件均通过。剩余失败是 oracle 保真度缺口：
+AM-Bench 3/9、LabUtopia 3/9，见 `docs/efe/known-gaps.md`。
+
 ## 5. 套件全景（35+1）
 
 | 套件（上游目录） | 显示名 | 后端 | 本体类 | 机器人 | 任务/测试/核心 | 层 | 状态 |
 |---|---|---|---|---|---|---|---|
 | robowits | RoboWits | Genesis | 双臂 | marvin-bimanual | 15/30/6 | T0 | partial |
 | robotwin-2 | RoboTwin 2.0 | SAPIEN | 双臂 | aloha-agilex | 47/94/3 | T2 | partial |
-| metaworldplus | MetaWorld+ | MuJoCo | 单臂 | sawyer | 50/100/2 | T1 | planned |
+| metaworldplus | MetaWorld+ | MuJoCo | 单臂 | sawyer | 50/100/2 | T1 | partial |
 | libero-max | LIBERO-MAX | robosuite | 单臂 | franka-panda | 64/128/2 | T1 | planned |
-| vlabench | VLABench | dm_control | 单臂 | franka-panda | 36/72/2 | T1 | planned |
-| robopaint | RoboPaint | ManiSkill | 单臂 | franka-panda | 43/86/22 | T2 | planned |
-| kinder | KinDER | MuJoCo | 移动操作 | tidybot-plus-plus | 5/10/4 | T1 | planned |
+| vlabench | VLABench | dm_control | 单臂 | franka-panda | 36/72/2 | T1 | partial |
+| robopaint | RoboPaint | ManiSkill | 单臂 | franka-panda | 43/86/22 | T2 | partial |
+| kinder | KinDER | MuJoCo | 移动操作 | tidybot-plus-plus | 5/10/4 | T1 | partial |
 | roboarc | RoboARC | MuJoCo | 单臂/双臂 | aloha-2, franka-panda-bimanual, franka-robotiq-2f85 | 106/212/58 | T1 | planned |
-| dexhand | DexHandExam | MuJoCo | 灵巧手 | sharpa-wave×3 | 30/60/23 | T1 | planned |
-| dexjoco | DexJoCo | MuJoCo | 灵巧手 | franka-allegro×2 | 11/22/2 | T1 | planned |
-| dextoolbench | DexToolBench | MuJoCo | 灵巧手 | kuka-iiwa14-sharpa-ha4 | 21/42/20 | T1 | planned |
-| abc-sim | ABC Sim | MuJoCo | 双臂 | i2rt-yam-bimanual | 29/60/0 | T1 | planned |
-| yamlab | YAMLab | Isaac Lab | 双臂 | i2rt-yam-bimanual | 10/20/2 | T3 | planned |
-| embodied-safety-exam | Embodied Safety Exam | MuJoCo | 单臂/双臂/移动 | franka-robotiq, ur5e-robotiq, tidybot++, yam | 72/76/50 | T1 | planned |
-| autobio | AutoBio | MuJoCo | 单臂/双臂 | aloha-2, ur5e 组合 | 9/18/0 | T1 | planned |
-| molmospaces | MolmoSpaces | MuJoCo | 单臂/移动 | franka-robotiq, rainbow-rby1 | 8/16/2 | T1 | planned |
-| mujoco-playground | MuJoCo Playground | MuJoCo | 单臂/双臂/四足 | aloha-2, spot, franka, barkour, go1 | 13/27/7 | T1 | planned |
-| bigym2 | BiGym 2.0 | MuJoCo | 人形 | unitree-g1-dex1 | 13/39/10 | T1 | planned |
-| humanoidbench | HumanoidBench | MuJoCo | 人形 | unitree-h1, h1hand | 10/30/8 | T1 | planned |
-| robocasa-gr1 | RoboCasa-GR1 | robosuite | 人形 | fourier-gr1 | 24/48/1 | T1 | planned |
-| robocasa | RoboCasa | robosuite | 移动操作 | franka-panda-omron | 29/58/2 | T1 | planned |
-| robocasa365 | RoboCasa365 | robosuite | 移动操作 | franka-panda-omron | 50/101/5 | T1 | planned |
-| olympics-fun | Embodied Olympics - Fun | MuJoCo | 人形 | unitree-g1, h1-2 | 79/179/56 | T1 | planned |
+| dexhand | DexHandExam | MuJoCo | 灵巧手 | sharpa-wave×3 | 30/60/23 | T1 | partial |
+| dexjoco | DexJoCo | MuJoCo | 灵巧手 | franka-allegro×2 | 11/22/2 | T1 | partial |
+| dextoolbench | DexToolBench | MuJoCo | 灵巧手 | kuka-iiwa14-sharpa-ha4 | 21/42/20 | T1 | partial |
+| abc-sim | ABC Sim | MuJoCo | 双臂 | i2rt-yam-bimanual | 29/60/0 | T1 | partial |
+| yamlab | YAMLab | Isaac Lab | 双臂 | i2rt-yam-bimanual | 10/20/2 | T3 | partial |
+| embodied-safety-exam | Embodied Safety Exam | MuJoCo | 单臂/双臂/移动 | franka-robotiq, ur5e-robotiq, tidybot++, yam | 72/76/50 | T1 | partial |
+| autobio | AutoBio | MuJoCo | 单臂/双臂 | aloha-2, ur5e 组合 | 9/18/0 | T1 | partial |
+| molmospaces | MolmoSpaces | MuJoCo | 单臂/移动 | franka-robotiq, rainbow-rby1 | 8/16/2 | T1 | partial |
+| mujoco-playground | MuJoCo Playground | MuJoCo | 单臂/双臂/四足 | aloha-2, spot, franka, barkour, go1 | 13/27/7 | T1 | partial |
+| bigym2 | BiGym 2.0 | MuJoCo | 人形 | unitree-g1-dex1 | 13/39/10 | T1 | partial |
+| humanoidbench | HumanoidBench | MuJoCo | 人形 | unitree-h1, h1hand | 10/30/8 | T1 | partial |
+| robocasa-gr1 | RoboCasa-GR1 | robosuite | 人形 | fourier-gr1 | 24/48/1 | T1 | partial |
+| robocasa | RoboCasa | robosuite | 移动操作 | franka-panda-omron | 29/58/2 | T1 | partial |
+| robocasa365 | RoboCasa365 | robosuite | 移动操作 | franka-panda-omron | 50/101/5 | T1 | partial |
+| olympics-fun | Embodied Olympics - Fun | MuJoCo | 人形 | unitree-g1, h1-2 | 79/179/56 | T1 | partial |
 | olympics-match | Embodied Olympics - Match | MuJoCo | 单臂/人形/移动 | booster-t1, foosball-rods, franka, ssl-robot, g1 | 14/41/13 | T1 | partial |
-| pandadyn | RoboDynamicExam | ManiSkill | 单臂/双臂 | franka×2 | 25/69/10 | T2 | planned |
+| pandadyn | RoboDynamicExam | ManiSkill | 单臂/双臂 | franka×2 | 25/69/10 | T2 | partial |
 | roboengineer | RoboEngineer | MuJoCo+learned | 空中/车/人形/四足 | anycar, aero, neural-fly, g1, go2 | 30/30/15 | TX | planned |
 | embodiedswe | EmbodiedSWE | Isaac Lab | 单臂/双臂/人形 | franka, franka-bimanual, g1-dex3 | 24/48/12 | T3 | planned |
 | behavior-1k | BEHAVIOR-1K | OmniGibson | 移动操作 | r1pro | 100/200/71 | T3 | planned |
 | ispatialgym | iSpatialGym | OmniGibson | 移动操作 | r1pro | 12/24/8 | T3 | planned |
-| maniguard | ManiGuard | OmniGibson | 单臂 | franka-panda-longfinger | 30/60/7 | T3 | planned |
-| robodojo | RoboDojo | Isaac Lab | 双臂 | arx-x5-bimanual | 54/102/12 | T3 | planned |
-| robolab | RoboLab | Isaac Lab | 单臂 | franka-robotiq-2f85 | 53/106/6 | T3 | planned |
-| labutopia | LabUtopia | Isaac Sim | 单臂 | franka-panda | 9/18/0 | T3 | planned |
-| ambench | AM-Bench | Isaac Lab | 空中 | ambench-fahexa | 9/17/2 | T3 | planned |
+| maniguard | ManiGuard | OmniGibson | 单臂 | franka-panda-longfinger | 30/60/7 | T3 | partial |
+| robodojo | RoboDojo | Isaac Lab | 双臂 | arx-x5-bimanual | 54/102/12 | T3 | partial |
+| robolab | RoboLab | Isaac Lab | 单臂 | franka-robotiq-2f85 | 53/106/6 | T3 | partial |
+| labutopia | LabUtopia | Isaac Sim | 单臂 | franka-panda | 9/18/0 | T3 | partial |
+| ambench | AM-Bench | Isaac Lab | 空中 | ambench-fahexa | 9/17/2 | T3 | partial |
 | myosuite | MyoSuite | MuJoCo | 肌肉骨骼 | myo*×6 | 22/45/13 | TX | excluded |
 | humanclaw | HumanCLAW | humanclaw | 人形 | smplx-human | 55/110/— | TX | excluded（论文外） |
 
@@ -325,6 +389,46 @@ data/efe/packs/*.manifest.json  # 锚：全文件 sha256 + tar 包 sha256（入�
   冒烟显式阻塞断言（reset 必须以已记录签名失败），判据/管线/资产
   全部就位，解锁条件=引擎耦合修复（SAP 需 TetGen 可用的水密资产，
   或上游修 legacy 耦合）。钉住/吸附机构保留为基础设施。
+- **AM-Bench Phase 0/1/2（2026-11-26，T3 第三套件，9/9 编译、8/8 冒烟）**：
+  输入：EFE 镜像（ambench-files-0.6.0，Isaac 条款已过）+ ambench 上游
+  @60bf5b7（Apache-2.0，codeload 镜像）；instance.json 仅
+  env_id+seed+initial_sha（Isaac 冻结重置的哈希），布局由
+  `tools/ambench_layout.py` 从 oracle 参考行反推（按压/插入方向、
+  圆弧拟合阀心与铰链、网格求解门 yaw、夹爪过零检测取接触/释放点），
+  不可观测维度（按钮/插座缩放、墙偏航、青柠位置）取名义值并记录
+  unknowns；`tools/ambench_worlds.py` 以规格尺寸原语重建机制
+  （柱塞弹簧 1000/80、滑轨 ±0.5、阀无阻位、杠杆 ±45° 弹簧、门
+  Hinge 0..90°、柜滑门 0..0.6、插座框+封板、可断柠檬固持、果篮、
+  ndt 标记）；全量冻结 qpos 覆盖自由体（Genesis freejoint=wxyz，
+  probe 实测）。机器人=hexa_scorpion URDF 直导（base_link 惯性
+  三角不等式镜像期 isotropic 修正）；控制器=底座运动学钉住+倾斜
+  （对标上游 tilted-rotor 整机 IK 的 6th DOF）+ 臂 4 关节 DLS 伺服，
+  **雅可比在 reset 时用引擎自身读数标定**（6x7：臂 4+底座倾斜 3，
+  每关节 ±0.02 rad 扰动；绕开参考 FK 与 Genesis legacy 解析器约定差，
+  见 docs/troubleshooting.md）；判据=`runtime/ambench_judge` 逐步评估
+  （判据句逐字自 instruction.md；阀解绕角锚 reset；float32 阈值余量
+  1e-6；世界缓冲首步未就绪守卫）。**oracle 参考解回放 3/9**
+  （open_door 55 行、press_button 768、ndt 1228）；slider/valve/
+  lever/peg/cabinet/lemon 为接触富交互的跨控制器保真度缺口
+  （单步 DLS 位形选择偏离上游控制器 + 工具垫 0.14/0.19 标定不确定），
+  布局/判据/资产全部就位，解锁条件=伺服保真度迭代或逐家族接触策略。
+  ndt 的 NVIDIA 仓库不重建（判据只依赖 ee 位姿）。
+- **ManiGuard Phase 0/1（2026-11-26，T3 第四套件，30/30 编译、3/3 冒烟）**：
+  输入全公开（ManiGuard-Bench 与 franka-panda-longfinger 均 gated=false，
+  无需 token）；60 任务目录经 jsDelivr@commit + hf-mirror 双路镜像
+  （privileged 布局为 environment/instance/，standard 为
+  environment/sim/instance/）。instance.json 带对象位姿表+robot_q——
+  状态恢复式（同 RoboLab，无需 oracle 反推）。机器人=USDA 自解析烘焙
+  MJCF（.usdvenv，tools/maniguard_robot.py：9 关节、46 碰撞网格、
+  缺惯量由网格 bbox 合成）。世界=类别原语（tools/maniguard_worlds.py，
+  64 类尺寸表 spec 级；动态物体按底部原点解释+支撑面吸附落座
+  （stack_retrieve 堆叠除外）；柜=壳板+托盘抽屉（无静态重叠）、罐=
+  身+铰链盖）；BEHAVIOR-1K 几何缺口记录为 unknowns，许可获批可升级。
+  判据=runtime/maniguard_judge：LTLf 三句型监视器（G(p)/G(!p)/(p)U(q)，
+  17 命题按家族映射到接触/位姿/关节）+ 6 家族严格目标保持 10 控制步
+  （0.5s@20Hz）；reset 稳定化钉冻结位姿防原语跌落（钉住仅 step_count=0
+  阶段）。控制=9 关节位置直写（20Hz）。nop 门+引擎冒烟（compose/
+  jar/cabinet 桥）全绿；oracle 级验证待策略侧。
 - robolab Phase 0（2026-11-25）：T3 第二套件启动，全部输入本地化。53 个
   standard 实例目录镜像入 `data/efe/upstream/tasks/robolab/`（instance.json
   直接携带冻结全状态：机器人 13 关节 + 各物体 root_pose/velocity + bounds，

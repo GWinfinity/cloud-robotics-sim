@@ -470,7 +470,8 @@ class GenesisVectorizedEnv(VectorizedEnvironment):
 
         Returns:
             Tuple of (obs, reward, terminated, truncated, infos) with
-            ``(num_envs, ...)`` torch tensors.
+            ``(num_envs, ...)`` torch tensors. Each info dict contains the
+            corresponding environment's values from the task extras.
         """
         if not self._initialized:
             self.initialize()
@@ -486,7 +487,7 @@ class GenesisVectorizedEnv(VectorizedEnvironment):
                 f"{task.num_actions}), got {tuple(actions.shape)}"
             )
 
-        obs, rewards, terminated, truncated, _extras = task.step(actions)
+        obs, rewards, terminated, truncated, extras = task.step(actions)
         episode_length += 1
 
         expected = (self.num_envs,)
@@ -501,7 +502,10 @@ class GenesisVectorizedEnv(VectorizedEnvironment):
                     f"expected {expected}"
                 )
 
-        infos: list[dict[str, Any]] = [{} for _ in range(self.num_envs)]
+        infos: list[dict[str, Any]] = [
+            {key: value[i] for key, value in extras.items()}
+            for i in range(self.num_envs)
+        ]
         return obs, rewards, terminated, truncated, infos
 
     # ------------------------------------------------------------------

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "efe-import"
+version = "0.1.0"
+description = "Standalone import workflow for EFE/MuJoCo task ports"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "numpy>=2.0.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+    "black>=24.0.0",
+    "mypy>=1.9.0",
+]
+worlds = [
+    "mujoco>=3.3",
+    "scipy>=1.11",
+    "trimesh>=4.0",
+]
+sapien = ["sapien>=3.0.0b1"]
+isaac = ["usd-core>=24.8"]
+
+[project.scripts]
+efe-import = "efe_import.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["src/efe_import/adapters/worlds/legacy"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "SIM"]
+
+[tool.black]
+line-length = 120
+target-version = ["py312"]
+extend-exclude = "src/efe_import/adapters/worlds/legacy"

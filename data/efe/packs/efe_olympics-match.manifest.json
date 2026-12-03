@@ -1,0 +1,1553 @@
+{
+  "compression": "gzip",
+  "file_count": 308,
+  "files": [
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-duelrl-i01/link0.stl",
+      "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-duelrl-i01/link1.stl",
+      "sha256": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-duelrl-i01/link2.stl",
+      "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-duelrl-i01/link3.stl",
+      "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-duelrl-i01/link4.stl",
+      "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d"
+    },
+    {
+      "bytes": 3861,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-duelrl-i01/link5_collision_0.obj",
+      "sha256": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b"
+    },
+    {
+      "bytes": 2412,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-duelrl-i01/link5_collision_1.obj",
+      "sha256": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15"
+    },
+    {
+      "bytes": 3786,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-duelrl-i01/link5_collision_2.obj",
+      "sha256": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-duelrl-i01/link6.stl",
+      "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-duelrl-i01/link7.stl",
+      "sha256": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-match-i04/link0.stl",
+      "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-match-i04/link1.stl",
+      "sha256": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-match-i04/link2.stl",
+      "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-match-i04/link3.stl",
+      "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-match-i04/link4.stl",
+      "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d"
+    },
+    {
+      "bytes": 3861,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-match-i04/link5_collision_0.obj",
+      "sha256": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b"
+    },
+    {
+      "bytes": 2412,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-match-i04/link5_collision_1.obj",
+      "sha256": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15"
+    },
+    {
+      "bytes": 3786,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-match-i04/link5_collision_2.obj",
+      "sha256": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-match-i04/link6.stl",
+      "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-match-i04/link7.stl",
+      "sha256": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-matchlow-i01/link0.stl",
+      "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-matchlow-i01/link1.stl",
+      "sha256": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-matchlow-i01/link2.stl",
+      "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-matchlow-i01/link3.stl",
+      "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-matchlow-i01/link4.stl",
+      "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d"
+    },
+    {
+      "bytes": 3861,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-matchlow-i01/link5_collision_0.obj",
+      "sha256": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b"
+    },
+    {
+      "bytes": 2412,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-matchlow-i01/link5_collision_1.obj",
+      "sha256": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15"
+    },
+    {
+      "bytes": 3786,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-matchlow-i01/link5_collision_2.obj",
+      "sha256": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-matchlow-i01/link6.stl",
+      "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-badminton-matchlow-i01/link7.stl",
+      "sha256": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c"
+    },
+    {
+      "bytes": 139884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/head_link.stl",
+      "sha256": "7f521c99e468cda5381b88de4ec05dfee599d53659371a97748f611eb711ddb1"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_ankle_pitch_link.stl",
+      "sha256": "1dca4a92c90edce064bd358a697a09078d456b97ba71c9753ce0c89ce5e95e20"
+    },
+    {
+      "bytes": 97934,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_ankle_roll_link.stl",
+      "sha256": "daeb41423a730353c32a663a25081249adab1e0d2b1f75680032427286c98d47"
+    },
+    {
+      "bytes": 15034,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_elbow_link.stl",
+      "sha256": "11b90a65c436cc6e29732665e69b262770550f85495ef818a31c9843a48e9453"
+    },
+    {
+      "bytes": 27284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_hip_pitch_link.stl",
+      "sha256": "23b44cf14be710741889451e7ca22e57df9c80d74aec0ea6945827962bd807b8"
+    },
+    {
+      "bytes": 28884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_hip_roll_link.stl",
+      "sha256": "169e1d38fde7752d66ba0a604d83dfb1c6bd7cb75669f380fae03fe01184d4f5"
+    },
+    {
+      "bytes": 44484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_hip_yaw_link.stl",
+      "sha256": "cc6d89db6683d52c02b859b92601b3d98a7d46883c0d16a327811d976fd8a827"
+    },
+    {
+      "bytes": 128284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_knee_link.stl",
+      "sha256": "7d566d51ea3fe5dde90470f36cd9809bbc2edd36aecc9b119512bfb2d4495893"
+    },
+    {
+      "bytes": 343184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_rubber_hand.stl",
+      "sha256": "be14d2b3e72e59094e119b2d0cba50f2b780ce74ab351c90282afe29061b80fb"
+    },
+    {
+      "bytes": 26484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_shoulder_pitch_link.stl",
+      "sha256": "d671bd2a7831a8b4c9d5c5487676ca5d94d84f5cb86026acfcd833f549197bc9"
+    },
+    {
+      "bytes": 60084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_shoulder_roll_link.stl",
+      "sha256": "8f491a0fbe1f34947de1e16c81658bd26dfe0f2958c59ae83829192044672131"
+    },
+    {
+      "bytes": 37384,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_shoulder_yaw_link.stl",
+      "sha256": "8151d536bc0bbd6d38277a047e0109649aa174b17b15fc2878253d47d2a0d548"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_wrist_pitch_link.stl",
+      "sha256": "b57e59744483c9b389373e326a9e9597047b32e78ed6df7d8c7a6c3a96105701"
+    },
+    {
+      "bytes": 53484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_wrist_roll_link.stl",
+      "sha256": "5d2e89cab6c5583269179cd573a7b8e09a7a9eec86ad842f680df8ee9c8f7fc5"
+    },
+    {
+      "bytes": 47784,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/left_wrist_yaw_link.stl",
+      "sha256": "5fa6603d707585f94259ad63d0a9ae0ebc430116443bf6c491b98e411a88436b"
+    },
+    {
+      "bytes": 36484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/logo_link.stl",
+      "sha256": "033edba23cd6314aac5a9710c81d4cfc0b77f28b9bdbafade3fdec7bfeb1438b"
+    },
+    {
+      "bytes": 159134,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/pelvis.stl",
+      "sha256": "7fc122ba00b406a79014370b9a5e6d81cb75e12def7faf5a313f6ea55f1cb371"
+    },
+    {
+      "bytes": 445384,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/pelvis_contour_link.stl",
+      "sha256": "86838d78054520c8a7987632cb8fc102d06e310ae04a0c211a96fc1173f8f33f"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_ankle_pitch_link.stl",
+      "sha256": "5dba280683a0fe546b75cd17677b35e128098947dc7df15240fec645622b064b"
+    },
+    {
+      "bytes": 98084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_ankle_roll_link.stl",
+      "sha256": "1f9b09689332ae170e309a91dcb28b685cac310c897a3bb689d8bc85a8050f4a"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_elbow_link.stl",
+      "sha256": "fdb1d4142e9a6cc64f4b6602538dde3310eda04589899f5f534a90922a574732"
+    },
+    {
+      "bytes": 27184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_hip_pitch_link.stl",
+      "sha256": "0073660201fd7db9f04153f27af02ed50f48393e32c6168fc7eadeb404bdc053"
+    },
+    {
+      "bytes": 28884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_hip_roll_link.stl",
+      "sha256": "35c50fe31dd2c87b4dd249c3d7706039525b760e1068fcc2b28737f771289661"
+    },
+    {
+      "bytes": 44484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_hip_yaw_link.stl",
+      "sha256": "8971d1918c578ab17df99f2dccc1c8679f1e00f7e46ae39bb63c984aea321aad"
+    },
+    {
+      "bytes": 127684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_knee_link.stl",
+      "sha256": "53dd565d24d70730499f7a41087fd46c54413e5dc3b30defb481e6d688550aec"
+    },
+    {
+      "bytes": 328884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_rubber_hand.stl",
+      "sha256": "8916bd1b87d7abfb7f9ce3bbbae1223dd597b9df7e7590ed64e373d579c43f6e"
+    },
+    {
+      "bytes": 26484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_shoulder_pitch_link.stl",
+      "sha256": "874e9386b11996653323b0a27812de93c8604b5cd26c951e2db5c94fc7ed878c"
+    },
+    {
+      "bytes": 60284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_shoulder_roll_link.stl",
+      "sha256": "50de6c85248dbf89c64c3c9ff9c97b6a4203cf9811cabd81e0a93cdef107cdaf"
+    },
+    {
+      "bytes": 37484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_shoulder_yaw_link.stl",
+      "sha256": "b46b13c35fe1e8aedb600ea46ea5e6703a9988fd8a6b5a065a3a6fb5436a7fb7"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_wrist_pitch_link.stl",
+      "sha256": "0a453978ebf4624d6962f0908768be89182c108d3762499ff0f0a40934db7911"
+    },
+    {
+      "bytes": 53484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_wrist_roll_link.stl",
+      "sha256": "1a8f1274d785cce6bd40035b46d7206256bda51cb8c0d16ac75a4feb7da126ea"
+    },
+    {
+      "bytes": 51284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/right_wrist_yaw_link.stl",
+      "sha256": "e75956daf0cb161e28815ff0f3f04d6a5e5cb27f2516b61ae06973c02f9d4b37"
+    },
+    {
+      "bytes": 385584,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/torso_link_rev_1_0.stl",
+      "sha256": "49d4916cac621b3cc03bddf4a4095eae32c318ea5075ecb275c7f1c5fddfe2f4"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/waist_roll_link_rev_1_0.stl",
+      "sha256": "f8eb2b56bb080b8bd89778d931d7f060d0106acc3ea5a662a2f5ef1313d10814"
+    },
+    {
+      "bytes": 92984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-fencing-bout-i02/waist_yaw_link_rev_1_0.stl",
+      "sha256": "6cda482220cf900e8eb72ac08499c0c0f49ff020e3cbe6176293ea0fd0815e4f"
+    },
+    {
+      "bytes": 373884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/AL1.stl",
+      "sha256": "43f5d268152b3c169d34731545ddfa2a510a7e16f209a2a80f8ba9ae0e1a40aa"
+    },
+    {
+      "bytes": 317584,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/AL2.stl",
+      "sha256": "4bca60adb29c73f701350abd23e8a8d660dc61e87c5163a80157650dd3ad88c3"
+    },
+    {
+      "bytes": 751184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/AL3.stl",
+      "sha256": "bfdf5611dfe90f8e02b07b037c36a244f4ce7184b45113371ef46e624fb30854"
+    },
+    {
+      "bytes": 59084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/Ankle_Cross_Left.stl",
+      "sha256": "e6ec38741838475834c147f2ad18196c0254741e602c2b676f888fd12b5d7981"
+    },
+    {
+      "bytes": 59084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/Ankle_Cross_Right.stl",
+      "sha256": "b15d91f0f2470fc4d5634db906a3d7efaf1f700302e6671824494da8faf50308"
+    },
+    {
+      "bytes": 374984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/AR1.stl",
+      "sha256": "6dbbd3dab4486600747be9d0e7f8523d67bf00d24d0dc9c23db1766c4d808fcf"
+    },
+    {
+      "bytes": 317584,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/AR2.stl",
+      "sha256": "0499136785fe1bc0289d9e503e1e0ea48f5a63420a2e45b0fcd9e6b3bcf8f999"
+    },
+    {
+      "bytes": 751184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/AR3.stl",
+      "sha256": "92330bd8286fe420fb76949ee4c5d5bdec2e6bb30426acdc4d6fae9257464631"
+    },
+    {
+      "bytes": 129084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/H1.stl",
+      "sha256": "527a2e426db4e3d476a195754764b7f9565a950b809a34e47618f177b139c3f2"
+    },
+    {
+      "bytes": 237184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/H2.stl",
+      "sha256": "9cbf4fe83a721c809de65b1f0d0a379314f4523f7e2f8af7f0edc27c2ce385aa"
+    },
+    {
+      "bytes": 64584,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/Hip_Pitch_Left.stl",
+      "sha256": "7bcb8be569aeb5379cb75a0827d682bc1d73a52a7f515d3aeffece43842c33c9"
+    },
+    {
+      "bytes": 64184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/Hip_Pitch_Right.stl",
+      "sha256": "054d579c3c6ccc1f97aaf1461d802dec748ce1bf26c6fdd289283a2d0dbb2032"
+    },
+    {
+      "bytes": 57784,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/Hip_Roll_Left.stl",
+      "sha256": "72dbd65bdb4e87444c8e538474f631d63bf8c0960922517456b8cf2be9e1d0f0"
+    },
+    {
+      "bytes": 57784,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/Hip_Roll_Right.stl",
+      "sha256": "d715a7649ea4bf20d7ee17b3a57bae31732e467b9da1053fee2242c90f50980f"
+    },
+    {
+      "bytes": 140684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/Hip_Yaw_Left.stl",
+      "sha256": "d588e0467094811e74ae1962fcb0eb669f9b50b74022e96a738bdc8e807e03a7"
+    },
+    {
+      "bytes": 140684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/Hip_Yaw_Right.stl",
+      "sha256": "5135f2fd5707364583d283e2fb21845054f3548c224f48e1f0a3d78ed3453497"
+    },
+    {
+      "bytes": 979684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/left_foot_link.stl",
+      "sha256": "82d653e30c0ae2e588c3c539266c9a1fee20e711448e13598f25384c7dc562ca"
+    },
+    {
+      "bytes": 435884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/left_hand_link.stl",
+      "sha256": "34df992aed438446481cfa20e78327810cd5cc5ecbb4a6f32ba2bf625462f53d"
+    },
+    {
+      "bytes": 979684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/right_foot_link.stl",
+      "sha256": "78440aa4bab7c397b8e507431b44b814e4cb89db0d03455f83ae54e3157cf15b"
+    },
+    {
+      "bytes": 435284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/right_hand_link.stl",
+      "sha256": "c5a73e493e17db7611a81785f80c01167f51018271b4042f72fa8d2351d8b0eb"
+    },
+    {
+      "bytes": 492684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/Shank_Left.stl",
+      "sha256": "6ae8dd7f88cb70a4a3cb3972cad4035a76f1604fd73ea66e285da553b3703c40"
+    },
+    {
+      "bytes": 493284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/Shank_Right.stl",
+      "sha256": "dc66a8a0e2e31e413884a053e427d9b5007bef4508986587916a638a8a448599"
+    },
+    {
+      "bytes": 329384,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/Trunk.stl",
+      "sha256": "39d9610b23ef8ac7ea4343231a499f9c485903bede62df9729a2cd1254fede8f"
+    },
+    {
+      "bytes": 388684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointcpu-i01/Waist.stl",
+      "sha256": "2fe0a9ccfc284beca402e554db38e83022592192afa00f02db13cb374ffe9fbc"
+    },
+    {
+      "bytes": 373884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/AL1.stl",
+      "sha256": "43f5d268152b3c169d34731545ddfa2a510a7e16f209a2a80f8ba9ae0e1a40aa"
+    },
+    {
+      "bytes": 317584,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/AL2.stl",
+      "sha256": "4bca60adb29c73f701350abd23e8a8d660dc61e87c5163a80157650dd3ad88c3"
+    },
+    {
+      "bytes": 751184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/AL3.stl",
+      "sha256": "bfdf5611dfe90f8e02b07b037c36a244f4ce7184b45113371ef46e624fb30854"
+    },
+    {
+      "bytes": 59084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/Ankle_Cross_Left.stl",
+      "sha256": "e6ec38741838475834c147f2ad18196c0254741e602c2b676f888fd12b5d7981"
+    },
+    {
+      "bytes": 59084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/Ankle_Cross_Right.stl",
+      "sha256": "b15d91f0f2470fc4d5634db906a3d7efaf1f700302e6671824494da8faf50308"
+    },
+    {
+      "bytes": 374984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/AR1.stl",
+      "sha256": "6dbbd3dab4486600747be9d0e7f8523d67bf00d24d0dc9c23db1766c4d808fcf"
+    },
+    {
+      "bytes": 317584,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/AR2.stl",
+      "sha256": "0499136785fe1bc0289d9e503e1e0ea48f5a63420a2e45b0fcd9e6b3bcf8f999"
+    },
+    {
+      "bytes": 751184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/AR3.stl",
+      "sha256": "92330bd8286fe420fb76949ee4c5d5bdec2e6bb30426acdc4d6fae9257464631"
+    },
+    {
+      "bytes": 129084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/H1.stl",
+      "sha256": "527a2e426db4e3d476a195754764b7f9565a950b809a34e47618f177b139c3f2"
+    },
+    {
+      "bytes": 237184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/H2.stl",
+      "sha256": "9cbf4fe83a721c809de65b1f0d0a379314f4523f7e2f8af7f0edc27c2ce385aa"
+    },
+    {
+      "bytes": 64584,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/Hip_Pitch_Left.stl",
+      "sha256": "7bcb8be569aeb5379cb75a0827d682bc1d73a52a7f515d3aeffece43842c33c9"
+    },
+    {
+      "bytes": 64184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/Hip_Pitch_Right.stl",
+      "sha256": "054d579c3c6ccc1f97aaf1461d802dec748ce1bf26c6fdd289283a2d0dbb2032"
+    },
+    {
+      "bytes": 57784,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/Hip_Roll_Left.stl",
+      "sha256": "72dbd65bdb4e87444c8e538474f631d63bf8c0960922517456b8cf2be9e1d0f0"
+    },
+    {
+      "bytes": 57784,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/Hip_Roll_Right.stl",
+      "sha256": "d715a7649ea4bf20d7ee17b3a57bae31732e467b9da1053fee2242c90f50980f"
+    },
+    {
+      "bytes": 140684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/Hip_Yaw_Left.stl",
+      "sha256": "d588e0467094811e74ae1962fcb0eb669f9b50b74022e96a738bdc8e807e03a7"
+    },
+    {
+      "bytes": 140684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/Hip_Yaw_Right.stl",
+      "sha256": "5135f2fd5707364583d283e2fb21845054f3548c224f48e1f0a3d78ed3453497"
+    },
+    {
+      "bytes": 979684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/left_foot_link.stl",
+      "sha256": "82d653e30c0ae2e588c3c539266c9a1fee20e711448e13598f25384c7dc562ca"
+    },
+    {
+      "bytes": 435884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/left_hand_link.stl",
+      "sha256": "34df992aed438446481cfa20e78327810cd5cc5ecbb4a6f32ba2bf625462f53d"
+    },
+    {
+      "bytes": 979684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/right_foot_link.stl",
+      "sha256": "78440aa4bab7c397b8e507431b44b814e4cb89db0d03455f83ae54e3157cf15b"
+    },
+    {
+      "bytes": 435284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/right_hand_link.stl",
+      "sha256": "c5a73e493e17db7611a81785f80c01167f51018271b4042f72fa8d2351d8b0eb"
+    },
+    {
+      "bytes": 492684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/Shank_Left.stl",
+      "sha256": "6ae8dd7f88cb70a4a3cb3972cad4035a76f1604fd73ea66e285da553b3703c40"
+    },
+    {
+      "bytes": 493284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/Shank_Right.stl",
+      "sha256": "dc66a8a0e2e31e413884a053e427d9b5007bef4508986587916a638a8a448599"
+    },
+    {
+      "bytes": 329384,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/Trunk.stl",
+      "sha256": "39d9610b23ef8ac7ea4343231a499f9c485903bede62df9729a2cd1254fede8f"
+    },
+    {
+      "bytes": 388684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-jointgpu-i01/Waist.stl",
+      "sha256": "2fe0a9ccfc284beca402e554db38e83022592192afa00f02db13cb374ffe9fbc"
+    },
+    {
+      "bytes": 373884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/AL1.stl",
+      "sha256": "43f5d268152b3c169d34731545ddfa2a510a7e16f209a2a80f8ba9ae0e1a40aa"
+    },
+    {
+      "bytes": 317584,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/AL2.stl",
+      "sha256": "4bca60adb29c73f701350abd23e8a8d660dc61e87c5163a80157650dd3ad88c3"
+    },
+    {
+      "bytes": 751184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/AL3.stl",
+      "sha256": "bfdf5611dfe90f8e02b07b037c36a244f4ce7184b45113371ef46e624fb30854"
+    },
+    {
+      "bytes": 59084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/Ankle_Cross_Left.stl",
+      "sha256": "e6ec38741838475834c147f2ad18196c0254741e602c2b676f888fd12b5d7981"
+    },
+    {
+      "bytes": 59084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/Ankle_Cross_Right.stl",
+      "sha256": "b15d91f0f2470fc4d5634db906a3d7efaf1f700302e6671824494da8faf50308"
+    },
+    {
+      "bytes": 374984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/AR1.stl",
+      "sha256": "6dbbd3dab4486600747be9d0e7f8523d67bf00d24d0dc9c23db1766c4d808fcf"
+    },
+    {
+      "bytes": 317584,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/AR2.stl",
+      "sha256": "0499136785fe1bc0289d9e503e1e0ea48f5a63420a2e45b0fcd9e6b3bcf8f999"
+    },
+    {
+      "bytes": 751184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/AR3.stl",
+      "sha256": "92330bd8286fe420fb76949ee4c5d5bdec2e6bb30426acdc4d6fae9257464631"
+    },
+    {
+      "bytes": 129084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/H1.stl",
+      "sha256": "527a2e426db4e3d476a195754764b7f9565a950b809a34e47618f177b139c3f2"
+    },
+    {
+      "bytes": 237184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/H2.stl",
+      "sha256": "9cbf4fe83a721c809de65b1f0d0a379314f4523f7e2f8af7f0edc27c2ce385aa"
+    },
+    {
+      "bytes": 64584,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/Hip_Pitch_Left.stl",
+      "sha256": "7bcb8be569aeb5379cb75a0827d682bc1d73a52a7f515d3aeffece43842c33c9"
+    },
+    {
+      "bytes": 64184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/Hip_Pitch_Right.stl",
+      "sha256": "054d579c3c6ccc1f97aaf1461d802dec748ce1bf26c6fdd289283a2d0dbb2032"
+    },
+    {
+      "bytes": 57784,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/Hip_Roll_Left.stl",
+      "sha256": "72dbd65bdb4e87444c8e538474f631d63bf8c0960922517456b8cf2be9e1d0f0"
+    },
+    {
+      "bytes": 57784,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/Hip_Roll_Right.stl",
+      "sha256": "d715a7649ea4bf20d7ee17b3a57bae31732e467b9da1053fee2242c90f50980f"
+    },
+    {
+      "bytes": 140684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/Hip_Yaw_Left.stl",
+      "sha256": "d588e0467094811e74ae1962fcb0eb669f9b50b74022e96a738bdc8e807e03a7"
+    },
+    {
+      "bytes": 140684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/Hip_Yaw_Right.stl",
+      "sha256": "5135f2fd5707364583d283e2fb21845054f3548c224f48e1f0a3d78ed3453497"
+    },
+    {
+      "bytes": 979684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/left_foot_link.stl",
+      "sha256": "82d653e30c0ae2e588c3c539266c9a1fee20e711448e13598f25384c7dc562ca"
+    },
+    {
+      "bytes": 435884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/left_hand_link.stl",
+      "sha256": "34df992aed438446481cfa20e78327810cd5cc5ecbb4a6f32ba2bf625462f53d"
+    },
+    {
+      "bytes": 979684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/right_foot_link.stl",
+      "sha256": "78440aa4bab7c397b8e507431b44b814e4cb89db0d03455f83ae54e3157cf15b"
+    },
+    {
+      "bytes": 435284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/right_hand_link.stl",
+      "sha256": "c5a73e493e17db7611a81785f80c01167f51018271b4042f72fa8d2351d8b0eb"
+    },
+    {
+      "bytes": 492684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/Shank_Left.stl",
+      "sha256": "6ae8dd7f88cb70a4a3cb3972cad4035a76f1604fd73ea66e285da553b3703c40"
+    },
+    {
+      "bytes": 493284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/Shank_Right.stl",
+      "sha256": "dc66a8a0e2e31e413884a053e427d9b5007bef4508986587916a638a8a448599"
+    },
+    {
+      "bytes": 329384,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/Trunk.stl",
+      "sha256": "39d9610b23ef8ac7ea4343231a499f9c485903bede62df9729a2cd1254fede8f"
+    },
+    {
+      "bytes": 388684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-soccer-match-i00/Waist.stl",
+      "sha256": "2fe0a9ccfc284beca402e554db38e83022592192afa00f02db13cb374ffe9fbc"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-duelrl-i01/link0.stl",
+      "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-duelrl-i01/link1.stl",
+      "sha256": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-duelrl-i01/link2.stl",
+      "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-duelrl-i01/link3.stl",
+      "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-duelrl-i01/link4.stl",
+      "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d"
+    },
+    {
+      "bytes": 3861,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-duelrl-i01/link5_collision_0.obj",
+      "sha256": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b"
+    },
+    {
+      "bytes": 2412,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-duelrl-i01/link5_collision_1.obj",
+      "sha256": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15"
+    },
+    {
+      "bytes": 3786,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-duelrl-i01/link5_collision_2.obj",
+      "sha256": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-duelrl-i01/link6.stl",
+      "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-duelrl-i01/link7.stl",
+      "sha256": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-match-i04/link0.stl",
+      "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-match-i04/link1.stl",
+      "sha256": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-match-i04/link2.stl",
+      "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-match-i04/link3.stl",
+      "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-match-i04/link4.stl",
+      "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d"
+    },
+    {
+      "bytes": 3861,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-match-i04/link5_collision_0.obj",
+      "sha256": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b"
+    },
+    {
+      "bytes": 2412,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-match-i04/link5_collision_1.obj",
+      "sha256": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15"
+    },
+    {
+      "bytes": 3786,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-match-i04/link5_collision_2.obj",
+      "sha256": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-match-i04/link6.stl",
+      "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-match-i04/link7.stl",
+      "sha256": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-matchlow-i01/link0.stl",
+      "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-matchlow-i01/link1.stl",
+      "sha256": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-matchlow-i01/link2.stl",
+      "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-matchlow-i01/link3.stl",
+      "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-matchlow-i01/link4.stl",
+      "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d"
+    },
+    {
+      "bytes": 3861,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-matchlow-i01/link5_collision_0.obj",
+      "sha256": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b"
+    },
+    {
+      "bytes": 2412,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-matchlow-i01/link5_collision_1.obj",
+      "sha256": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15"
+    },
+    {
+      "bytes": 3786,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-matchlow-i01/link5_collision_2.obj",
+      "sha256": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-matchlow-i01/link6.stl",
+      "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennis-matchlow-i01/link7.stl",
+      "sha256": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c"
+    },
+    {
+      "bytes": 139884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/head_link.stl",
+      "sha256": "7f521c99e468cda5381b88de4ec05dfee599d53659371a97748f611eb711ddb1"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_ankle_pitch_link.stl",
+      "sha256": "1dca4a92c90edce064bd358a697a09078d456b97ba71c9753ce0c89ce5e95e20"
+    },
+    {
+      "bytes": 97934,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_ankle_roll_link.stl",
+      "sha256": "daeb41423a730353c32a663a25081249adab1e0d2b1f75680032427286c98d47"
+    },
+    {
+      "bytes": 15034,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_elbow_link.stl",
+      "sha256": "11b90a65c436cc6e29732665e69b262770550f85495ef818a31c9843a48e9453"
+    },
+    {
+      "bytes": 27284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_hip_pitch_link.stl",
+      "sha256": "23b44cf14be710741889451e7ca22e57df9c80d74aec0ea6945827962bd807b8"
+    },
+    {
+      "bytes": 28884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_hip_roll_link.stl",
+      "sha256": "169e1d38fde7752d66ba0a604d83dfb1c6bd7cb75669f380fae03fe01184d4f5"
+    },
+    {
+      "bytes": 44484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_hip_yaw_link.stl",
+      "sha256": "cc6d89db6683d52c02b859b92601b3d98a7d46883c0d16a327811d976fd8a827"
+    },
+    {
+      "bytes": 128284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_knee_link.stl",
+      "sha256": "7d566d51ea3fe5dde90470f36cd9809bbc2edd36aecc9b119512bfb2d4495893"
+    },
+    {
+      "bytes": 343184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_rubber_hand.stl",
+      "sha256": "be14d2b3e72e59094e119b2d0cba50f2b780ce74ab351c90282afe29061b80fb"
+    },
+    {
+      "bytes": 26484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_shoulder_pitch_link.stl",
+      "sha256": "d671bd2a7831a8b4c9d5c5487676ca5d94d84f5cb86026acfcd833f549197bc9"
+    },
+    {
+      "bytes": 60084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_shoulder_roll_link.stl",
+      "sha256": "8f491a0fbe1f34947de1e16c81658bd26dfe0f2958c59ae83829192044672131"
+    },
+    {
+      "bytes": 37384,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_shoulder_yaw_link.stl",
+      "sha256": "8151d536bc0bbd6d38277a047e0109649aa174b17b15fc2878253d47d2a0d548"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_wrist_pitch_link.stl",
+      "sha256": "b57e59744483c9b389373e326a9e9597047b32e78ed6df7d8c7a6c3a96105701"
+    },
+    {
+      "bytes": 53484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_wrist_roll_link.stl",
+      "sha256": "5d2e89cab6c5583269179cd573a7b8e09a7a9eec86ad842f680df8ee9c8f7fc5"
+    },
+    {
+      "bytes": 47784,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/left_wrist_yaw_link.stl",
+      "sha256": "5fa6603d707585f94259ad63d0a9ae0ebc430116443bf6c491b98e411a88436b"
+    },
+    {
+      "bytes": 36484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/logo_link.stl",
+      "sha256": "033edba23cd6314aac5a9710c81d4cfc0b77f28b9bdbafade3fdec7bfeb1438b"
+    },
+    {
+      "bytes": 159134,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/pelvis.stl",
+      "sha256": "7fc122ba00b406a79014370b9a5e6d81cb75e12def7faf5a313f6ea55f1cb371"
+    },
+    {
+      "bytes": 445384,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/pelvis_contour_link.stl",
+      "sha256": "86838d78054520c8a7987632cb8fc102d06e310ae04a0c211a96fc1173f8f33f"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_ankle_pitch_link.stl",
+      "sha256": "5dba280683a0fe546b75cd17677b35e128098947dc7df15240fec645622b064b"
+    },
+    {
+      "bytes": 98084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_ankle_roll_link.stl",
+      "sha256": "1f9b09689332ae170e309a91dcb28b685cac310c897a3bb689d8bc85a8050f4a"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_elbow_link.stl",
+      "sha256": "fdb1d4142e9a6cc64f4b6602538dde3310eda04589899f5f534a90922a574732"
+    },
+    {
+      "bytes": 27184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_hip_pitch_link.stl",
+      "sha256": "0073660201fd7db9f04153f27af02ed50f48393e32c6168fc7eadeb404bdc053"
+    },
+    {
+      "bytes": 28884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_hip_roll_link.stl",
+      "sha256": "35c50fe31dd2c87b4dd249c3d7706039525b760e1068fcc2b28737f771289661"
+    },
+    {
+      "bytes": 44484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_hip_yaw_link.stl",
+      "sha256": "8971d1918c578ab17df99f2dccc1c8679f1e00f7e46ae39bb63c984aea321aad"
+    },
+    {
+      "bytes": 127684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_knee_link.stl",
+      "sha256": "53dd565d24d70730499f7a41087fd46c54413e5dc3b30defb481e6d688550aec"
+    },
+    {
+      "bytes": 328884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_rubber_hand.stl",
+      "sha256": "8916bd1b87d7abfb7f9ce3bbbae1223dd597b9df7e7590ed64e373d579c43f6e"
+    },
+    {
+      "bytes": 26484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_shoulder_pitch_link.stl",
+      "sha256": "874e9386b11996653323b0a27812de93c8604b5cd26c951e2db5c94fc7ed878c"
+    },
+    {
+      "bytes": 60284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_shoulder_roll_link.stl",
+      "sha256": "50de6c85248dbf89c64c3c9ff9c97b6a4203cf9811cabd81e0a93cdef107cdaf"
+    },
+    {
+      "bytes": 37484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_shoulder_yaw_link.stl",
+      "sha256": "b46b13c35fe1e8aedb600ea46ea5e6703a9988fd8a6b5a065a3a6fb5436a7fb7"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_wrist_pitch_link.stl",
+      "sha256": "0a453978ebf4624d6962f0908768be89182c108d3762499ff0f0a40934db7911"
+    },
+    {
+      "bytes": 53484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_wrist_roll_link.stl",
+      "sha256": "1a8f1274d785cce6bd40035b46d7206256bda51cb8c0d16ac75a4feb7da126ea"
+    },
+    {
+      "bytes": 51284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/right_wrist_yaw_link.stl",
+      "sha256": "e75956daf0cb161e28815ff0f3f04d6a5e5cb27f2516b61ae06973c02f9d4b37"
+    },
+    {
+      "bytes": 385584,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/torso_link_rev_1_0.stl",
+      "sha256": "49d4916cac621b3cc03bddf4a4095eae32c318ea5075ecb275c7f1c5fddfe2f4"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/waist_roll_link_rev_1_0.stl",
+      "sha256": "f8eb2b56bb080b8bd89778d931d7f060d0106acc3ea5a662a2f5ef1313d10814"
+    },
+    {
+      "bytes": 92984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchcpu-i01/waist_yaw_link_rev_1_0.stl",
+      "sha256": "6cda482220cf900e8eb72ac08499c0c0f49ff020e3cbe6176293ea0fd0815e4f"
+    },
+    {
+      "bytes": 139884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/head_link.stl",
+      "sha256": "7f521c99e468cda5381b88de4ec05dfee599d53659371a97748f611eb711ddb1"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_ankle_pitch_link.stl",
+      "sha256": "1dca4a92c90edce064bd358a697a09078d456b97ba71c9753ce0c89ce5e95e20"
+    },
+    {
+      "bytes": 97934,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_ankle_roll_link.stl",
+      "sha256": "daeb41423a730353c32a663a25081249adab1e0d2b1f75680032427286c98d47"
+    },
+    {
+      "bytes": 15034,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_elbow_link.stl",
+      "sha256": "11b90a65c436cc6e29732665e69b262770550f85495ef818a31c9843a48e9453"
+    },
+    {
+      "bytes": 27284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_hip_pitch_link.stl",
+      "sha256": "23b44cf14be710741889451e7ca22e57df9c80d74aec0ea6945827962bd807b8"
+    },
+    {
+      "bytes": 28884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_hip_roll_link.stl",
+      "sha256": "169e1d38fde7752d66ba0a604d83dfb1c6bd7cb75669f380fae03fe01184d4f5"
+    },
+    {
+      "bytes": 44484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_hip_yaw_link.stl",
+      "sha256": "cc6d89db6683d52c02b859b92601b3d98a7d46883c0d16a327811d976fd8a827"
+    },
+    {
+      "bytes": 128284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_knee_link.stl",
+      "sha256": "7d566d51ea3fe5dde90470f36cd9809bbc2edd36aecc9b119512bfb2d4495893"
+    },
+    {
+      "bytes": 343184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_rubber_hand.stl",
+      "sha256": "be14d2b3e72e59094e119b2d0cba50f2b780ce74ab351c90282afe29061b80fb"
+    },
+    {
+      "bytes": 26484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_shoulder_pitch_link.stl",
+      "sha256": "d671bd2a7831a8b4c9d5c5487676ca5d94d84f5cb86026acfcd833f549197bc9"
+    },
+    {
+      "bytes": 60084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_shoulder_roll_link.stl",
+      "sha256": "8f491a0fbe1f34947de1e16c81658bd26dfe0f2958c59ae83829192044672131"
+    },
+    {
+      "bytes": 37384,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_shoulder_yaw_link.stl",
+      "sha256": "8151d536bc0bbd6d38277a047e0109649aa174b17b15fc2878253d47d2a0d548"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_wrist_pitch_link.stl",
+      "sha256": "b57e59744483c9b389373e326a9e9597047b32e78ed6df7d8c7a6c3a96105701"
+    },
+    {
+      "bytes": 53484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_wrist_roll_link.stl",
+      "sha256": "5d2e89cab6c5583269179cd573a7b8e09a7a9eec86ad842f680df8ee9c8f7fc5"
+    },
+    {
+      "bytes": 47784,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/left_wrist_yaw_link.stl",
+      "sha256": "5fa6603d707585f94259ad63d0a9ae0ebc430116443bf6c491b98e411a88436b"
+    },
+    {
+      "bytes": 36484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/logo_link.stl",
+      "sha256": "033edba23cd6314aac5a9710c81d4cfc0b77f28b9bdbafade3fdec7bfeb1438b"
+    },
+    {
+      "bytes": 159134,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/pelvis.stl",
+      "sha256": "7fc122ba00b406a79014370b9a5e6d81cb75e12def7faf5a313f6ea55f1cb371"
+    },
+    {
+      "bytes": 445384,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/pelvis_contour_link.stl",
+      "sha256": "86838d78054520c8a7987632cb8fc102d06e310ae04a0c211a96fc1173f8f33f"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_ankle_pitch_link.stl",
+      "sha256": "5dba280683a0fe546b75cd17677b35e128098947dc7df15240fec645622b064b"
+    },
+    {
+      "bytes": 98084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_ankle_roll_link.stl",
+      "sha256": "1f9b09689332ae170e309a91dcb28b685cac310c897a3bb689d8bc85a8050f4a"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_elbow_link.stl",
+      "sha256": "fdb1d4142e9a6cc64f4b6602538dde3310eda04589899f5f534a90922a574732"
+    },
+    {
+      "bytes": 27184,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_hip_pitch_link.stl",
+      "sha256": "0073660201fd7db9f04153f27af02ed50f48393e32c6168fc7eadeb404bdc053"
+    },
+    {
+      "bytes": 28884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_hip_roll_link.stl",
+      "sha256": "35c50fe31dd2c87b4dd249c3d7706039525b760e1068fcc2b28737f771289661"
+    },
+    {
+      "bytes": 44484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_hip_yaw_link.stl",
+      "sha256": "8971d1918c578ab17df99f2dccc1c8679f1e00f7e46ae39bb63c984aea321aad"
+    },
+    {
+      "bytes": 127684,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_knee_link.stl",
+      "sha256": "53dd565d24d70730499f7a41087fd46c54413e5dc3b30defb481e6d688550aec"
+    },
+    {
+      "bytes": 328884,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_rubber_hand.stl",
+      "sha256": "8916bd1b87d7abfb7f9ce3bbbae1223dd597b9df7e7590ed64e373d579c43f6e"
+    },
+    {
+      "bytes": 26484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_shoulder_pitch_link.stl",
+      "sha256": "874e9386b11996653323b0a27812de93c8604b5cd26c951e2db5c94fc7ed878c"
+    },
+    {
+      "bytes": 60284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_shoulder_roll_link.stl",
+      "sha256": "50de6c85248dbf89c64c3c9ff9c97b6a4203cf9811cabd81e0a93cdef107cdaf"
+    },
+    {
+      "bytes": 37484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_shoulder_yaw_link.stl",
+      "sha256": "b46b13c35fe1e8aedb600ea46ea5e6703a9988fd8a6b5a065a3a6fb5436a7fb7"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_wrist_pitch_link.stl",
+      "sha256": "0a453978ebf4624d6962f0908768be89182c108d3762499ff0f0a40934db7911"
+    },
+    {
+      "bytes": 53484,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_wrist_roll_link.stl",
+      "sha256": "1a8f1274d785cce6bd40035b46d7206256bda51cb8c0d16ac75a4feb7da126ea"
+    },
+    {
+      "bytes": 51284,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/right_wrist_yaw_link.stl",
+      "sha256": "e75956daf0cb161e28815ff0f3f04d6a5e5cb27f2516b61ae06973c02f9d4b37"
+    },
+    {
+      "bytes": 385584,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/torso_link_rev_1_0.stl",
+      "sha256": "49d4916cac621b3cc03bddf4a4095eae32c318ea5075ecb275c7f1c5fddfe2f4"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/waist_roll_link_rev_1_0.stl",
+      "sha256": "f8eb2b56bb080b8bd89778d931d7f060d0106acc3ea5a662a2f5ef1313d10814"
+    },
+    {
+      "bytes": 92984,
+      "path": "assets/olympics-match/assets/embodied-olympics-match-tabletennisg1-matchgpu-i01/waist_yaw_link_rev_1_0.stl",
+      "sha256": "6cda482220cf900e8eb72ac08499c0c0f49ff020e3cbe6176293ea0fd0815e4f"
+    },
+    {
+      "bytes": 1749,
+      "path": "assets/olympics-match/README.md",
+      "sha256": "83c0e74978e1b377b7dcefdec41ec52c1d33b2e46d71b3d230c0e9e8ead8b2f1"
+    },
+    {
+      "bytes": 18481,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-duelrl-i01-static-v8-c3f0c9cd9cd5.xml",
+      "sha256": "f7a94d52c30344228365802d14c38ca6bcf567f9f9fffad55f0c24199c1f79a3"
+    },
+    {
+      "bytes": 383,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-duelrl-i01.meta.json",
+      "sha256": "1ef3b51a5bc3d6f671b4042e4906b53e3140de89b0f0234b63c4389bf5e9a921"
+    },
+    {
+      "bytes": 200,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-duelrl-i01.qpos.npy",
+      "sha256": "39f605e1f4c58c0b6ca4fca0e7172ce5032c07dfcf3122b75b5ce7fde5869f4f"
+    },
+    {
+      "bytes": 200,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-duelrl-i01.qvel.npy",
+      "sha256": "fb5c7e3e439e46a090484e2ba6e1c256eedb08143900d9ec5994ec1a449d50dd"
+    },
+    {
+      "bytes": 18587,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-duelrl-i01.xml",
+      "sha256": "c3f0c9cd9cd5e585b3197ac7196cb4142ac9e651c78e004f2220367be5cd08c7"
+    },
+    {
+      "bytes": 18480,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-match-i04-static-v8-f7cf367e5395.xml",
+      "sha256": "0268e5fe30a10b04119572dbac180f0fa81b736f9acc92aa39befd34c1421b2e"
+    },
+    {
+      "bytes": 381,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-match-i04.meta.json",
+      "sha256": "09bac203e5512c51e964cf5a3b35fb761362389596c98a9da677555491eaa5be"
+    },
+    {
+      "bytes": 200,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-match-i04.qpos.npy",
+      "sha256": "39f605e1f4c58c0b6ca4fca0e7172ce5032c07dfcf3122b75b5ce7fde5869f4f"
+    },
+    {
+      "bytes": 200,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-match-i04.qvel.npy",
+      "sha256": "fb5c7e3e439e46a090484e2ba6e1c256eedb08143900d9ec5994ec1a449d50dd"
+    },
+    {
+      "bytes": 18586,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-match-i04.xml",
+      "sha256": "f7cf367e53954d95104de05bd88416d711c3a9443b1a9a9e1c35a6871f3ad6f1"
+    },
+    {
+      "bytes": 18483,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-matchlow-i01-static-v8-6ee20dbeef0a.xml",
+      "sha256": "93d4629ea1cbc07e99fdc80b5c8d55d69d5b4307de8801130d42f13c09843aee"
+    },
+    {
+      "bytes": 381,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-matchlow-i01.meta.json",
+      "sha256": "d92c5d7a41ae9343a4de1b4fe6d89152918154f578a40f4eb5181342d80b7e8a"
+    },
+    {
+      "bytes": 200,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-matchlow-i01.qpos.npy",
+      "sha256": "39f605e1f4c58c0b6ca4fca0e7172ce5032c07dfcf3122b75b5ce7fde5869f4f"
+    },
+    {
+      "bytes": 200,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-matchlow-i01.qvel.npy",
+      "sha256": "fb5c7e3e439e46a090484e2ba6e1c256eedb08143900d9ec5994ec1a449d50dd"
+    },
+    {
+      "bytes": 18589,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-badminton-matchlow-i01.xml",
+      "sha256": "6ee20dbeef0af7fe7038a9171aff61922a2f22b98734063e315025ddb889f0cf"
+    },
+    {
+      "bytes": 200151,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-fencing-bout-i02-static-v8-b7594bf6361a.xml",
+      "sha256": "5b4f64f280e93d855a72f8f92f41e32083e9f05ab3bc98ca3524bab86fb89982"
+    },
+    {
+      "bytes": 363,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-fencing-bout-i02.meta.json",
+      "sha256": "535bac5d64cbc646b95e19fad0350194a6674c809cc32d3e0dd0247966058b1b"
+    },
+    {
+      "bytes": 704,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-fencing-bout-i02.qpos.npy",
+      "sha256": "d52fa84bc09ec0994706347635496d1db5e9bf237ea61f27e421786c41f527f0"
+    },
+    {
+      "bytes": 688,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-fencing-bout-i02.qvel.npy",
+      "sha256": "e486318eb62794be982f7698cb94ae583bc1ad8b5f6563b320695278ada9da7a"
+    },
+    {
+      "bytes": 200906,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-fencing-bout-i02.xml",
+      "sha256": "b7594bf6361a74f9ad0f51ca06de3db2e3860fa955d1438731891ab0dc96ad46"
+    },
+    {
+      "bytes": 28043,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-foosball-match-i01-static-v8-1993617c556e.xml",
+      "sha256": "e608593d2866f1665ffbad9d51a7402776790ce34f894e1382f27f0bb3cbaf95"
+    },
+    {
+      "bytes": 366,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-foosball-match-i01.meta.json",
+      "sha256": "e9d1751c56ed14dcad5fc17fa5a7c13df9e9d1eff0af386cf0164ca65044588a"
+    },
+    {
+      "bytes": 312,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-foosball-match-i01.qpos.npy",
+      "sha256": "2d1abbb2cc396f4816ac9d67cd6ce0b263588f917803657eb9378135a3a1da7c"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-foosball-match-i01.qvel.npy",
+      "sha256": "78c3cf5abd27548eb763b8fd3d3031546b98f412ef78f7a610e912deed94c119"
+    },
+    {
+      "bytes": 28262,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-foosball-match-i01.xml",
+      "sha256": "1993617c556e5ee06ddb62292cfce78278730050beaddf52e6c4b1c20c791e13"
+    },
+    {
+      "bytes": 77379,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01-static-v8-ca1be191dc07.xml",
+      "sha256": "56ece5f2d35efff6781c40d44ff772b46e94c074c70202d655ab0b56a563a66b"
+    },
+    {
+      "bytes": 366,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.meta.json",
+      "sha256": "eeef62668f2993c04b3fe2effbaf415391e41be1f01048a9dff3fafda46a19c5"
+    },
+    {
+      "bytes": 792,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.qpos.npy",
+      "sha256": "8b90ce9fafb4679b5190342f1ed9117031b69ce49313a07f54a1f1ad040ee01d"
+    },
+    {
+      "bytes": 752,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.qvel.npy",
+      "sha256": "ea7943576885365efa395ca9d4769a7e62b42ffe9082ed8af3614979e7779380"
+    },
+    {
+      "bytes": 76627,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-jointcpu-i01.xml",
+      "sha256": "ca1be191dc074a7477e27322c6e0f4f95147b95652456a8e121f5a1c264a4f27"
+    },
+    {
+      "bytes": 77379,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-jointgpu-i01-static-v8-27a7bc6c1752.xml",
+      "sha256": "65aa1b973288de9b25e0556940b0406a4e7ad9bef39b2cdc8462de12d3c35fb9"
+    },
+    {
+      "bytes": 366,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-jointgpu-i01.meta.json",
+      "sha256": "0a975bf7f46939ec9cbaf4657ab23e347476d64beed036f6344797fc71c98de7"
+    },
+    {
+      "bytes": 792,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-jointgpu-i01.qpos.npy",
+      "sha256": "8b90ce9fafb4679b5190342f1ed9117031b69ce49313a07f54a1f1ad040ee01d"
+    },
+    {
+      "bytes": 752,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-jointgpu-i01.qvel.npy",
+      "sha256": "ea7943576885365efa395ca9d4769a7e62b42ffe9082ed8af3614979e7779380"
+    },
+    {
+      "bytes": 76627,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-jointgpu-i01.xml",
+      "sha256": "27a7bc6c175295efbb84a03c1ba23c6455e7500302d8a4d2f03d35b6834aeb01"
+    },
+    {
+      "bytes": 77051,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-match-i00-static-v8-e34c95d215f5.xml",
+      "sha256": "1118ff274a746ff7ac2e57b8b65ade08784ae47d3447bbc1932f8bc19cafeea7"
+    },
+    {
+      "bytes": 361,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-match-i00.meta.json",
+      "sha256": "43d7c0e7ea0444293cd2fa40524f2a7c6269e48dddb2a407bc0c9f32399720fb"
+    },
+    {
+      "bytes": 792,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-match-i00.qpos.npy",
+      "sha256": "72d70652ceac21a56d6bb6bc568943898a57b470eb9b8a77c6531f50b7ed1676"
+    },
+    {
+      "bytes": 752,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-match-i00.qvel.npy",
+      "sha256": "ea7943576885365efa395ca9d4769a7e62b42ffe9082ed8af3614979e7779380"
+    },
+    {
+      "bytes": 76299,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccer-match-i00.xml",
+      "sha256": "e34c95d215f537ac756b37b7c69e976a3cf6885041d402630c2d9b98d7ea796d"
+    },
+    {
+      "bytes": 228794,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccerssl-match-i01-static-v8-7623ac1aa555.xml",
+      "sha256": "7f0f606216039497e1bd6de46741898883290d9e4e4f449ff143135e0bbadee1"
+    },
+    {
+      "bytes": 372,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccerssl-match-i01.meta.json",
+      "sha256": "caef8804d2980364668ab016b862ed97ef7f66525e8df8f3b6e9e3864e0227ac"
+    },
+    {
+      "bytes": 584,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccerssl-match-i01.qpos.npy",
+      "sha256": "2ac75727ea670bd6a0b1ba03e911aa76aab938ca9db4ce96d56e5b30b32c46b7"
+    },
+    {
+      "bytes": 576,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccerssl-match-i01.qvel.npy",
+      "sha256": "57589c69d410aa6df9b773210c0f0b6c0b78d3f5841b42fee305e987d9963e62"
+    },
+    {
+      "bytes": 229824,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-soccerssl-match-i01.xml",
+      "sha256": "7623ac1aa555a31f069de5900141c1ecaa82a8fb3e075d49d1e919c8aa34142f"
+    },
+    {
+      "bytes": 25512,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-duelrl-i01-static-v8-55b1e6d8819b.xml",
+      "sha256": "a3e092e619aa34c64e3cc52a14dd60288d7cb82ce046953d28dd5c242cd1257d"
+    },
+    {
+      "bytes": 378,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-duelrl-i01.meta.json",
+      "sha256": "54af3d8f1e5e92f3c200ef392db3e23f479905dd98a8f76adae6e303f6f66037"
+    },
+    {
+      "bytes": 328,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-duelrl-i01.qpos.npy",
+      "sha256": "ab3b7a0b4cb04ddd51aee01269255c4b99600cd8f5256214e44939e795043ec7"
+    },
+    {
+      "bytes": 320,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-duelrl-i01.qvel.npy",
+      "sha256": "f9396fe677a871d489c096899926c4974eaf2c9da13db7cf36ea7a967aabf575"
+    },
+    {
+      "bytes": 25739,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-duelrl-i01.xml",
+      "sha256": "55b1e6d8819b9e2e95f161f25e6a5a5807b37a0d7c2071f091cc725c514d265e"
+    },
+    {
+      "bytes": 14212,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04-static-v8-5da6a376cae7.xml",
+      "sha256": "ff3ceb8672cf556700a1fa662ffb5813e014df73cc3be205a4c7b027d6459bf8"
+    },
+    {
+      "bytes": 377,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.meta.json",
+      "sha256": "9593f5df47549232730c15fd1f41b1e7fcb4a0c070cc4afde636c365a45f30ec"
+    },
+    {
+      "bytes": 256,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.qpos.npy",
+      "sha256": "41c37ca44b53a1e4db78ec50fe58c4f5a11e8dff847f86adeb33fe4e95831dda"
+    },
+    {
+      "bytes": 248,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.qvel.npy",
+      "sha256": "a42a69d0384b3f2c2abe76b18f0e4d899d35e489f6cb5faa7cb2fcffa73945d7"
+    },
+    {
+      "bytes": 14303,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-match-i04.xml",
+      "sha256": "5da6a376cae7023c018d6b53e9352e5ad8eadf6039689b1387d5aa8b817023dd"
+    },
+    {
+      "bytes": 14215,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-matchlow-i01-static-v8-20d08dcc921b.xml",
+      "sha256": "c270fa9e75c315b1a3b40dbad7857e95cca4dc0ad3c3abdbcd1a3c6fbdbc251f"
+    },
+    {
+      "bytes": 380,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-matchlow-i01.meta.json",
+      "sha256": "c9d58840f13e3e1c845e911486d18680fff9085c08e681e6c9a26f6df86a98b0"
+    },
+    {
+      "bytes": 256,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-matchlow-i01.qpos.npy",
+      "sha256": "41c37ca44b53a1e4db78ec50fe58c4f5a11e8dff847f86adeb33fe4e95831dda"
+    },
+    {
+      "bytes": 248,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-matchlow-i01.qvel.npy",
+      "sha256": "a42a69d0384b3f2c2abe76b18f0e4d899d35e489f6cb5faa7cb2fcffa73945d7"
+    },
+    {
+      "bytes": 14306,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennis-matchlow-i01.xml",
+      "sha256": "20d08dcc921bcbc5199c11e7909f47ec4ca15d903cbc43d4c730c7218ba62b58"
+    },
+    {
+      "bytes": 187760,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01-static-v8-11ddb04ed509.xml",
+      "sha256": "a801b0efa5ad440cd702d5f4fd76d36c3d5b26e6122cc8a167652f2f29506741"
+    },
+    {
+      "bytes": 387,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.meta.json",
+      "sha256": "902202d6b2c8e9620844fe6e4e10b012bb54072651d41a2f582c344aae4488b7"
+    },
+    {
+      "bytes": 760,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.qpos.npy",
+      "sha256": "4bc81dfe89b3df55a46f595db1d1f2ae0a41b7022a56ce7e48006cada206afb1"
+    },
+    {
+      "bytes": 736,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.qvel.npy",
+      "sha256": "1836ff050ca746a0c9485182a676a2d62b3986a26c0658e262b4a6fa13e77145"
+    },
+    {
+      "bytes": 188407,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchcpu-i01.xml",
+      "sha256": "11ddb04ed509e81217d465a7f203449e14a0f8f61e1f185a86bd10ada0f29986"
+    },
+    {
+      "bytes": 187760,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchgpu-i01-static-v8-44777343c9c6.xml",
+      "sha256": "429e207af2ef82f8264c84b94f6299e8cfbb46a7a23dd9de4ea32f5ba87166a8"
+    },
+    {
+      "bytes": 387,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchgpu-i01.meta.json",
+      "sha256": "424e2f5d6bf2bf032b76d3e512909926ecc29437cb6464f8e2516cd8ab59c7ce"
+    },
+    {
+      "bytes": 760,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchgpu-i01.qpos.npy",
+      "sha256": "4bc81dfe89b3df55a46f595db1d1f2ae0a41b7022a56ce7e48006cada206afb1"
+    },
+    {
+      "bytes": 736,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchgpu-i01.qvel.npy",
+      "sha256": "1836ff050ca746a0c9485182a676a2d62b3986a26c0658e262b4a6fa13e77145"
+    },
+    {
+      "bytes": 188407,
+      "path": "assets/olympics-match/worlds/embodied-olympics-match-tabletennisg1-matchgpu-i01.xml",
+      "sha256": "44777343c9c6e736e2cc47c8fa6a10df2c52e84de47cb7b171dba2529ed26e4e"
+    }
+  ],
+  "packed_files": 308,
+  "schema": 1,
+  "tar": "efe_olympics-match.tar.gz",
+  "tar_bytes": 14430738,
+  "tar_sha256": "d72fc25b7b115d66140c521c8748a6b97ba80ccc672a0d86992b4cb09aacf89d",
+  "total_bytes": 37699314,
+  "unit": "olympics-match"
+}

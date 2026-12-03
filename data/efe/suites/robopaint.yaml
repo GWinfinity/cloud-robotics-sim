@@ -19,6 +19,6 @@ efe:
   core: 22
 project:
   tier: T2
-  status: planned
+  status: partial
   target: plugins/envs/maniskill 扩展
-  note: 毛笔字到油画复现，画笔/颜料可变形体；franka 已在库
+  note: 毛笔字到油画复现，画笔/颜料可变形体；franka 已在库。43/43 已编译（2026-11-23，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_robopaint_{nop,smoke}.py；判据表 data/efe/compile/robopaint.predicates.yaml）

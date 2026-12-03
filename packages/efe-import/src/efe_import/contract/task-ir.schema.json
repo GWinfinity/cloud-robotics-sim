@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://efe.dev/schemas/task-ir.schema.json",
+  "title": "EFE TaskIR",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "suite",
+    "source",
+    "fidelity",
+    "world",
+    "robot",
+    "task",
+    "judge",
+    "assets",
+    "provenance",
+    "extra"
+  ],
+  "properties": {
+    "schema": {"const": "efe.task/v1"},
+    "id": {"type": "string", "pattern": "^[^/]+/[^/]+$"},
+    "suite": {"type": "string", "minLength": 1},
+    "source": {"type": "object"},
+    "fidelity": {"enum": ["spec", "structural", "frozen"]},
+    "world": {
+      "type": "object",
+      "required": ["strategy"],
+      "properties": {
+        "strategy": {"enum": ["freeze_mjcf", "dump_stack", "reconstruct", "tabletop", "unknown"]},
+        "mjcf": {"type": ["string", "null"]},
+        "qpos": {"type": ["string", "null"]},
+        "qvel": {"type": ["string", "null"]},
+        "meta": {"type": ["string", "null"]},
+        "settle_steps": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "robot": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": {"enum": ["embedded", "external", "baked", "unknown"]},
+        "name": {"type": ["string", "null"]},
+        "kwargs": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "task": {
+      "type": "object",
+      "required": ["archetype", "type", "horizon"],
+      "properties": {
+        "archetype": {"enum": ["predicate", "frozen_state", "controller"]},
+        "type": {"type": "string", "minLength": 1},
+        "scene": {"type": ["string", "null"]},
+        "horizon": {"type": "integer", "minimum": 1},
+        "reset": {"type": "object"},
+        "event": {}
+      },
+      "additionalProperties": true
+    },
+    "judge": {
+      "type": "object",
+      "required": ["mode", "spec"],
+      "properties": {
+        "mode": {"enum": ["dsl", "native", "vendor", "subprocess"]},
+        "spec": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "assets": {"type": "array", "items": {"type": "object"}},
+    "provenance": {"type": "object"},
+    "extra": {"type": "object"}
+  },
+  "additionalProperties": false
+}

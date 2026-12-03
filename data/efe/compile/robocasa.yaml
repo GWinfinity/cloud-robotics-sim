@@ -5,12 +5,8 @@ robot: franka_panda_omron
 scene: efe_world
 source:
   suite: robocasa
-pending_tasks:
-- robocasa-pnp-counter-to-sink-i00
-- robocasa-pre-soak-pan-i00
-pending_reasons:
-  robocasa-pnp-counter-to-sink-i00: 夹具 'sink_left_group' 无 int 站点也无 reg 区域（2026-11-21 专查：该水槽变体 1_bin_wide_top_handle 上游 model.xml 本身无 int 站点，冻结 XML 亦无 reg_* geom；上游任务类未镜像（robocasa-src 缺 tasks/），inside 口径无法核验，resolver 拒绝正确，保持 pending）
-  robocasa-pre-soak-pan-i00: 夹具 'sink_main_group' 无 int 站点也无 reg 区域（2026-11-21 专查：同 pnp-counter-to-sink，水槽变体上游无 int 站点且冻结 XML 无 reg_* geom；上游任务类未镜像，inside 口径无法核验，保持 pending）
+pending_tasks: []
+pending_reasons: {}
 tasks:
   robocasa-arrange-vegetables-i00:
     family: robocasa/ArrangeVegetables
@@ -793,6 +789,63 @@ tasks:
       - 0.0
       - 0.0
       static: true
+  robocasa-pnp-counter-to-sink-i00:
+    family: robocasa/PnPCounterToSink
+    goal: pick the apple from the counter and place it in the sink
+    robot: franka_panda_omron
+    scene: efe_world
+    task_type: efe_robocasa
+    world:
+      mjcf_path: assets/robocasa/robocasa/worlds/robocasa-pnp-counter-to-sink-i00.xml
+      qpos_path: assets/robocasa/robocasa/worlds/robocasa-pnp-counter-to-sink-i00.qpos.npy
+      qvel_path: assets/robocasa/robocasa/worlds/robocasa-pnp-counter-to-sink-i00.qvel.npy
+      meta_path: assets/robocasa/robocasa/worlds/robocasa-pnp-counter-to-sink-i00.meta.json
+      extra_sites: {}
+      qpos_overrides: {}
+    appliances: []
+    timers: []
+    success:
+      type: all
+      params:
+        conditions:
+        - type: rc_inside
+          params:
+            object: obj_main
+            fixture: sink_left_group_main
+            regions:
+            - center:
+              - 0.0
+              - -0.0275
+              - -0.088324
+              halfsize:
+              - 0.291176
+              - 0.215147
+              - 0.070206
+            tolerance: 0.0
+        - type: rc_gripper_far
+          params:
+            target: obj_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 判据逐字转写上游 PnPCounterToSink._check_success；instance_sha=78be1948abbf
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robocasa/robocasa/worlds/robocasa-pnp-counter-to-sink-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
   robocasa-pnp-counter-to-stove-i00:
     family: robocasa/PnPCounterToStove
     goal: pick the potato from the plate and place it in the pan
@@ -989,6 +1042,139 @@ tasks:
     - name: world
       shape_type: mjcf
       mjcf_path: assets/robocasa/robocasa/worlds/robocasa-pnp-stove-to-counter-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+  robocasa-pre-soak-pan-i00:
+    family: robocasa/PreSoakPan
+    goal: Pick the pan and sponge and place them into the sink. Then turn on the water.
+    robot: franka_panda_omron
+    scene: efe_world
+    task_type: efe_robocasa
+    world:
+      mjcf_path: assets/robocasa/robocasa/worlds/robocasa-pre-soak-pan-i00.xml
+      qpos_path: assets/robocasa/robocasa/worlds/robocasa-pre-soak-pan-i00.qpos.npy
+      qvel_path: assets/robocasa/robocasa/worlds/robocasa-pre-soak-pan-i00.qvel.npy
+      meta_path: assets/robocasa/robocasa/worlds/robocasa-pre-soak-pan-i00.meta.json
+      extra_sites: {}
+      qpos_overrides: {}
+    appliances: []
+    timers: []
+    success:
+      type: all
+      params:
+        conditions:
+        - type: rc_joint_state
+          params:
+            joint: sink_main_group_handle_joint
+            mode: mod2pi
+            min: 0.4
+            max: 3.141592653589793
+        - type: rc_inside
+          params:
+            object: obj1_main
+            fixture: sink_main_group_main
+            regions:
+            - center:
+              - 0.0
+              - -0.0275
+              - -0.088324
+              halfsize:
+              - 0.291176
+              - 0.215147
+              - 0.070206
+            object_bbox:
+            - - -0.064775
+              - -0.190493
+              - -0.016597
+            - - 0.064257
+              - -0.190493
+              - -0.016597
+            - - -0.064775
+              - 0.065068
+              - -0.016597
+            - - -0.064775
+              - -0.190493
+              - 0.015727
+            - - 0.064257
+              - 0.065068
+              - 0.015727
+            - - -0.064775
+              - 0.065068
+              - 0.015727
+            - - 0.064257
+              - -0.190493
+              - 0.015727
+            - - 0.064257
+              - 0.065068
+              - -0.016597
+            tolerance: 0.05
+        - type: rc_inside
+          params:
+            object: obj2_main
+            fixture: sink_main_group_main
+            regions:
+            - center:
+              - 0.0
+              - -0.0275
+              - -0.088324
+              halfsize:
+              - 0.291176
+              - 0.215147
+              - 0.070206
+            object_bbox:
+            - - -0.033264
+              - -0.047048
+              - -0.013824
+            - - 0.033263
+              - -0.047048
+              - -0.013824
+            - - -0.033264
+              - 0.0471
+              - -0.013824
+            - - -0.033264
+              - -0.047048
+              - 0.013824
+            - - 0.033263
+              - 0.0471
+              - 0.013824
+            - - -0.033264
+              - 0.0471
+              - 0.013824
+            - - 0.033263
+              - -0.047048
+              - 0.013824
+            - - 0.033263
+              - 0.0471
+              - -0.013824
+            tolerance: 0.05
+        - type: rc_gripper_far
+          params:
+            target: obj1_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+        - type: rc_gripper_far
+          params:
+            target: obj2_main
+            sites:
+            - gripper0_right_grip_site
+            threshold: 0.25
+    max_episode_steps: 9000
+    efe:
+      fidelity: spec
+      notes: 判据逐字转写上游 PreSoakPan._check_success；instance_sha=d4f029590af2
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/robocasa/robocasa/worlds/robocasa-pre-soak-pan-i00.xml
       position:
       - 0.0
       - 0.0

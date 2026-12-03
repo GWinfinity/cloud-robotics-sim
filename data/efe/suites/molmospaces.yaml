@@ -21,6 +21,6 @@ efe:
   core: 2
 project:
   tier: T1
-  status: planned
+  status: partial
   target: src/cloud_robotics_sim/runtime registry 新 task 族
-  note: 导航+操作混合；RBY1 轮式双臂公开 URDF
+  note: 导航+操作混合；RBY1 轮式双臂公开 URDF。8/8 已编译（2026-11-23，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_molmo_{nop,smoke}.py；判据表 data/efe/compile/molmospaces.predicates.yaml）

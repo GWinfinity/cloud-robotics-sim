@@ -21,6 +21,6 @@ efe:
   core: 10
 project:
   tier: T2
-  status: planned
+  status: partial
   target: plugins/envs/maniskill 扩展
-  note: 上游目录名 pandadyn（Panda Dynamic Scenes）；抛接/击打/搬运/交接动态物体，realtime 占多数
+  note: 上游目录名 pandadyn（Panda Dynamic Scenes）；抛接/击打/搬运/交接动态物体，realtime 占多数。25/25 已编译（2026-11-24，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_pandadyn_{nop,smoke}.py；判据表 data/efe/compile/pandadyn.predicates.yaml）

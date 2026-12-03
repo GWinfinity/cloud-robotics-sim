@@ -1,0 +1,58 @@
+# Pivot mutation: the container is pinned to the table (pouring is blocked);
+# a long spoon is provided to scoop the cube out through the narrow opening.
+version: 2
+id: retrieve_cube_pivot1
+family_id: retrieve_cube
+instruction: Retrieve the cube from the narrow-opening container and place it on the green area.
+category: geometry
+difficulty: 3
+mutation:
+  parent: retrieve_cube
+  type: pivot
+  rationale: pin the container so pouring is impossible; spoon enables scooping
+objects:
+  - name: cube
+    role: target
+    shape_type: box
+    size: [0.04, 0.04, 0.04]
+    position: [0.5, 0.0, 0.2]
+    material: rigid
+  - name: container
+    role: container
+    shape_type: box
+    size: [0.12, 0.12, 0.18]
+    position: [0.5, 0.0, 0.09]
+    material: rigid
+    static: true
+    attributes:
+      opening_size: [0.05, 0.05]
+      blocked_by: pivot
+  - name: goal_area
+    role: goal_region
+    shape_type: box
+    size: [0.15, 0.15, 0.01]
+    position: [0.7, 0.2, 0.005]
+    material: rigid
+  - name: spoon_long
+    role: tool
+    shape_type: box
+    size: [0.02, 0.02, 0.30]
+    position: [0.4, -0.3, 0.05]
+    material: rigid
+    attributes:
+      affordances: [graspable, insertable]
+success:
+  type: distance_threshold
+  params:
+    object: cube
+    target_position: [0.7, 0.2, 0.05]
+    threshold: 0.05
+solutions:
+  - lift the container and pour the cube out onto the green area
+blocked_solutions:
+  - pinned container to the table
+enabled_solutions:
+  - use spoon_long
+evaluation:
+  seeds: [0, 1, 2]
+  episodes_per_seed: 1

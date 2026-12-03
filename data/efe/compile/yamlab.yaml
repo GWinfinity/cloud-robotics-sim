@@ -1,0 +1,605 @@
+# 编译知识库（生成物）：--resolve 从判据表+上游模型生成；人工修正会被下次 --resolve 覆盖，
+# 持久标注请改 .predicates.yaml。
+suite: yamlab
+robot: yamlab_baked
+scene: efe_world
+source:
+  benchmark: YAMLab (ARISE-Initiative/yamlab @ ec0455d, MIT)
+  repo: mll-lab-nu/embodied-first-exam (tasks/yamlab)
+  ref: efe:yamlab-0.6.0 (Isaac Lab 0.54.3 / Isaac Sim 5.1)
+  simulator: isaaclab
+  robot: dual I2RT YAM arms with parallel grippers (world-baked)
+  note: 世界=公开 USD 资产组合（无 sim 镜像依赖）；判据=分阶段成功检查（Phase 2 桥接），Phase 1 编译到 nop 门 + 引擎冒烟
+pending_tasks: []
+pending_reasons: {}
+tasks:
+  yamlab-hang-mug-on-tree-i10:
+    family: hang_mug_on_tree
+    goal: Pick up the mug with the left arm, hand it over to the right arm (the right
+      gripper takes it and the left one lets go wh
+    robot: yamlab_baked
+    scene: efe_world
+    task_type: efe_yamlab
+    world:
+      mjcf_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i10.xml
+      qpos_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i10.qpos.npy
+      qvel_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i10.qvel.npy
+      meta_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i10.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i10.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    yamlab:
+      task: hang_mug_on_tree
+      yamlab_env: HangMugOnTree-v0
+      stages: &id001
+      - pick
+      - handover
+      - hang
+      expected_state_sha: 70790879bed91fef
+      nq_world: 30
+      table_top_z: 0.7517
+      judge:
+        version: 1
+        task: hang_mug_on_tree
+        stages: *id001
+        success_params:
+          table_z: 0.7517
+          mug_height: 0.07673
+          mug_rest_z: 0.79507
+          pick_lift_m: 0.05
+          pick_steps: 8
+          handover_lift_m: 0.05
+          handover_steps: 30
+          hang_xy_tol_m: 0.11404
+          hang_min_z: 0.84007
+          hang_z_stability_m: 0.03
+          hang_steps: 30
+    success:
+      type: yamlab_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=公开资产组合（YAM 双臂+工作站+对象，task=hang_mug_on_tree，exact PhysX 质量惯量，对象质量=凸包×1000kg/m3）；位姿=冻结实例几何；判据=YAMLab
+        分阶段成功检查（随 Phase 2 桥接）
+    simulation_overrides: {}
+  yamlab-hang-mug-on-tree-i13:
+    family: hang_mug_on_tree
+    goal: Pick up the mug with the left arm, hand it over to the right arm (the right
+      gripper takes it and the left one lets go wh
+    robot: yamlab_baked
+    scene: efe_world
+    task_type: efe_yamlab
+    world:
+      mjcf_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i13.xml
+      qpos_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i13.qpos.npy
+      qvel_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i13.qvel.npy
+      meta_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i13.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i13.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    yamlab:
+      task: hang_mug_on_tree
+      yamlab_env: HangMugOnTree-v0
+      stages: &id002
+      - pick
+      - handover
+      - hang
+      expected_state_sha: 335a4c84b27038ac
+      nq_world: 30
+      table_top_z: 0.7517
+      judge:
+        version: 1
+        task: hang_mug_on_tree
+        stages: *id002
+        success_params:
+          table_z: 0.7517
+          mug_height: 0.07312
+          mug_rest_z: 0.79326
+          pick_lift_m: 0.05
+          pick_steps: 8
+          handover_lift_m: 0.05
+          handover_steps: 30
+          hang_xy_tol_m: 0.13459
+          hang_min_z: 0.83826
+          hang_z_stability_m: 0.03
+          hang_steps: 30
+    success:
+      type: yamlab_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=公开资产组合（YAM 双臂+工作站+对象，task=hang_mug_on_tree，exact PhysX 质量惯量，对象质量=凸包×1000kg/m3）；位姿=冻结实例几何；判据=YAMLab
+        分阶段成功检查（随 Phase 2 桥接）
+    simulation_overrides: {}
+  yamlab-hang-mug-on-tree-i15:
+    family: hang_mug_on_tree
+    goal: Pick up the mug with the left arm, hand it over to the right arm (the right
+      gripper takes it and the left one lets go wh
+    robot: yamlab_baked
+    scene: efe_world
+    task_type: efe_yamlab
+    world:
+      mjcf_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i15.xml
+      qpos_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i15.qpos.npy
+      qvel_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i15.qvel.npy
+      meta_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i15.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i15.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    yamlab:
+      task: hang_mug_on_tree
+      yamlab_env: HangMugOnTree-v0
+      stages: &id003
+      - pick
+      - handover
+      - hang
+      expected_state_sha: 89ac80f43899ecb8
+      nq_world: 30
+      table_top_z: 0.7517
+      judge:
+        version: 1
+        task: hang_mug_on_tree
+        stages: *id003
+        success_params:
+          table_z: 0.7517
+          mug_height: 0.0951
+          mug_rest_z: 0.80425
+          pick_lift_m: 0.05
+          pick_steps: 8
+          handover_lift_m: 0.05
+          handover_steps: 30
+          hang_xy_tol_m: 0.11462
+          hang_min_z: 0.84925
+          hang_z_stability_m: 0.03
+          hang_steps: 30
+    success:
+      type: yamlab_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=公开资产组合（YAM 双臂+工作站+对象，task=hang_mug_on_tree，exact PhysX 质量惯量，对象质量=凸包×1000kg/m3）；位姿=冻结实例几何；判据=YAMLab
+        分阶段成功检查（随 Phase 2 桥接）
+    simulation_overrides: {}
+  yamlab-hang-mug-on-tree-i20:
+    family: hang_mug_on_tree
+    goal: Pick up the mug with the left arm, hand it over to the right arm (the right
+      gripper takes it and the left one lets go wh
+    robot: yamlab_baked
+    scene: efe_world
+    task_type: efe_yamlab
+    world:
+      mjcf_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i20.xml
+      qpos_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i20.qpos.npy
+      qvel_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i20.qvel.npy
+      meta_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i20.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i20.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    yamlab:
+      task: hang_mug_on_tree
+      yamlab_env: HangMugOnTree-v0
+      stages: &id004
+      - pick
+      - handover
+      - hang
+      expected_state_sha: daaa6b77d07dd594
+      nq_world: 30
+      table_top_z: 0.7517
+      judge:
+        version: 1
+        task: hang_mug_on_tree
+        stages: *id004
+        success_params:
+          table_z: 0.7517
+          mug_height: 0.10063
+          mug_rest_z: 0.80701
+          pick_lift_m: 0.05
+          pick_steps: 8
+          handover_lift_m: 0.05
+          handover_steps: 30
+          hang_xy_tol_m: 0.13844
+          hang_min_z: 0.85201
+          hang_z_stability_m: 0.03
+          hang_steps: 30
+    success:
+      type: yamlab_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=公开资产组合（YAM 双臂+工作站+对象，task=hang_mug_on_tree，exact PhysX 质量惯量，对象质量=凸包×1000kg/m3）；位姿=冻结实例几何；判据=YAMLab
+        分阶段成功检查（随 Phase 2 桥接）
+    simulation_overrides: {}
+  yamlab-hang-mug-on-tree-i21:
+    family: hang_mug_on_tree
+    goal: Pick up the mug with the left arm, hand it over to the right arm (the right
+      gripper takes it and the left one lets go wh
+    robot: yamlab_baked
+    scene: efe_world
+    task_type: efe_yamlab
+    world:
+      mjcf_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i21.xml
+      qpos_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i21.qpos.npy
+      qvel_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i21.qvel.npy
+      meta_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i21.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/yamlab/worlds/yamlab-hang-mug-on-tree-i21.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    yamlab:
+      task: hang_mug_on_tree
+      yamlab_env: HangMugOnTree-v0
+      stages: &id005
+      - pick
+      - handover
+      - hang
+      expected_state_sha: d1c3ce8b8df12c7a
+      nq_world: 30
+      table_top_z: 0.7517
+      judge:
+        version: 1
+        task: hang_mug_on_tree
+        stages: *id005
+        success_params:
+          table_z: 0.7517
+          mug_height: 0.08456
+          mug_rest_z: 0.79898
+          pick_lift_m: 0.05
+          pick_steps: 8
+          handover_lift_m: 0.05
+          handover_steps: 30
+          hang_xy_tol_m: 0.13132
+          hang_min_z: 0.84398
+          hang_z_stability_m: 0.03
+          hang_steps: 30
+    success:
+      type: yamlab_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=公开资产组合（YAM 双臂+工作站+对象，task=hang_mug_on_tree，exact PhysX 质量惯量，对象质量=凸包×1000kg/m3）；位姿=冻结实例几何；判据=YAMLab
+        分阶段成功检查（随 Phase 2 桥接）
+    simulation_overrides: {}
+  yamlab-put-pot-on-cooktop-i00:
+    family: put_pot_on_cooktop
+    goal: Pick up the pot with both arms (both grippers grasping it) and put it down
+      on the cooktop, upright, then release it with
+    robot: yamlab_baked
+    scene: efe_world
+    task_type: efe_yamlab
+    world:
+      mjcf_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i00.xml
+      qpos_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i00.qpos.npy
+      qvel_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i00.qvel.npy
+      meta_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i00.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    yamlab:
+      task: put_pot_on_cooktop
+      yamlab_env: PutPotOnCooktop-v0
+      stages: &id006
+      - pick
+      - place
+      expected_state_sha: 9f938b2967e8bf41
+      nq_world: 30
+      table_top_z: 0.7517
+      judge:
+        version: 1
+        task: put_pot_on_cooktop
+        stages: *id006
+        success_params:
+          table_z: 0.7517
+          pot_height: 0.13838
+          cooktop_height: 0.06735
+          pot_rest_z: 0.82589
+          pick_lift_m: 0.05
+          pick_steps: 8
+          place_xy_tol_m: 0.23357
+          place_z_tol_m: 0.02
+          upright_tol_rad: 0.2
+          place_steps: 30
+    success:
+      type: yamlab_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=公开资产组合（YAM 双臂+工作站+对象，task=put_pot_on_cooktop，exact PhysX 质量惯量，对象质量=凸包×1000kg/m3）；位姿=冻结实例几何；判据=YAMLab
+        分阶段成功检查（随 Phase 2 桥接）
+    simulation_overrides: {}
+  yamlab-put-pot-on-cooktop-i03:
+    family: put_pot_on_cooktop
+    goal: Pick up the pot with both arms (both grippers grasping it) and put it down
+      on the cooktop, upright, then release it with
+    robot: yamlab_baked
+    scene: efe_world
+    task_type: efe_yamlab
+    world:
+      mjcf_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i03.xml
+      qpos_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i03.qpos.npy
+      qvel_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i03.qvel.npy
+      meta_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i03.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i03.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    yamlab:
+      task: put_pot_on_cooktop
+      yamlab_env: PutPotOnCooktop-v0
+      stages: &id007
+      - pick
+      - place
+      expected_state_sha: 13059b979b5a28f3
+      nq_world: 30
+      table_top_z: 0.7517
+      judge:
+        version: 1
+        task: put_pot_on_cooktop
+        stages: *id007
+        success_params:
+          table_z: 0.7517
+          pot_height: 0.20151
+          cooktop_height: 0.05409
+          pot_rest_z: 0.85745
+          pick_lift_m: 0.05
+          pick_steps: 8
+          place_xy_tol_m: 0.22995
+          place_z_tol_m: 0.02
+          upright_tol_rad: 0.2
+          place_steps: 30
+    success:
+      type: yamlab_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=公开资产组合（YAM 双臂+工作站+对象，task=put_pot_on_cooktop，exact PhysX 质量惯量，对象质量=凸包×1000kg/m3）；位姿=冻结实例几何；判据=YAMLab
+        分阶段成功检查（随 Phase 2 桥接）
+    simulation_overrides: {}
+  yamlab-put-pot-on-cooktop-i04:
+    family: put_pot_on_cooktop
+    goal: Pick up the pot with both arms (both grippers grasping it) and put it down
+      on the cooktop, upright, then release it with
+    robot: yamlab_baked
+    scene: efe_world
+    task_type: efe_yamlab
+    world:
+      mjcf_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i04.xml
+      qpos_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i04.qpos.npy
+      qvel_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i04.qvel.npy
+      meta_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i04.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i04.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    yamlab:
+      task: put_pot_on_cooktop
+      yamlab_env: PutPotOnCooktop-v0
+      stages: &id008
+      - pick
+      - place
+      expected_state_sha: 829f71b9a0006991
+      nq_world: 30
+      table_top_z: 0.7517
+      judge:
+        version: 1
+        task: put_pot_on_cooktop
+        stages: *id008
+        success_params:
+          table_z: 0.7517
+          pot_height: 0.12532
+          cooktop_height: 0.05641
+          pot_rest_z: 0.81936
+          pick_lift_m: 0.05
+          pick_steps: 8
+          place_xy_tol_m: 0.20721
+          place_z_tol_m: 0.02
+          upright_tol_rad: 0.2
+          place_steps: 30
+    success:
+      type: yamlab_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=公开资产组合（YAM 双臂+工作站+对象，task=put_pot_on_cooktop，exact PhysX 质量惯量，对象质量=凸包×1000kg/m3）；位姿=冻结实例几何；判据=YAMLab
+        分阶段成功检查（随 Phase 2 桥接）
+    simulation_overrides: {}
+  yamlab-put-pot-on-cooktop-i07:
+    family: put_pot_on_cooktop
+    goal: Pick up the pot with both arms (both grippers grasping it) and put it down
+      on the cooktop, upright, then release it with
+    robot: yamlab_baked
+    scene: efe_world
+    task_type: efe_yamlab
+    world:
+      mjcf_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i07.xml
+      qpos_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i07.qpos.npy
+      qvel_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i07.qvel.npy
+      meta_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i07.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i07.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    yamlab:
+      task: put_pot_on_cooktop
+      yamlab_env: PutPotOnCooktop-v0
+      stages: &id009
+      - pick
+      - place
+      expected_state_sha: 215a5ff17300762f
+      nq_world: 30
+      table_top_z: 0.7517
+      judge:
+        version: 1
+        task: put_pot_on_cooktop
+        stages: *id009
+        success_params:
+          table_z: 0.7517
+          pot_height: 0.14697
+          cooktop_height: 0.05988
+          pot_rest_z: 0.83019
+          pick_lift_m: 0.05
+          pick_steps: 8
+          place_xy_tol_m: 0.20891
+          place_z_tol_m: 0.02
+          upright_tol_rad: 0.2
+          place_steps: 30
+    success:
+      type: yamlab_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=公开资产组合（YAM 双臂+工作站+对象，task=put_pot_on_cooktop，exact PhysX 质量惯量，对象质量=凸包×1000kg/m3）；位姿=冻结实例几何；判据=YAMLab
+        分阶段成功检查（随 Phase 2 桥接）
+    simulation_overrides: {}
+  yamlab-put-pot-on-cooktop-i08:
+    family: put_pot_on_cooktop
+    goal: Pick up the pot with both arms (both grippers grasping it) and put it down
+      on the cooktop, upright, then release it with
+    robot: yamlab_baked
+    scene: efe_world
+    task_type: efe_yamlab
+    world:
+      mjcf_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i08.xml
+      qpos_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i08.qpos.npy
+      qvel_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i08.qvel.npy
+      meta_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i08.meta.json
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/yamlab/worlds/yamlab-put-pot-on-cooktop-i08.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    yamlab:
+      task: put_pot_on_cooktop
+      yamlab_env: PutPotOnCooktop-v0
+      stages: &id010
+      - pick
+      - place
+      expected_state_sha: f7f9c08fccb6ef9f
+      nq_world: 30
+      table_top_z: 0.7517
+      judge:
+        version: 1
+        task: put_pot_on_cooktop
+        stages: *id010
+        success_params:
+          table_z: 0.7517
+          pot_height: 0.16399
+          cooktop_height: 0.06482
+          pot_rest_z: 0.8387
+          pick_lift_m: 0.05
+          pick_steps: 8
+          place_xy_tol_m: 0.21564
+          place_z_tol_m: 0.02
+          upright_tol_rad: 0.2
+          place_steps: 30
+    success:
+      type: yamlab_verdict
+    max_episode_steps: 1000
+    efe:
+      fidelity: spec
+      notes: 世界=公开资产组合（YAM 双臂+工作站+对象，task=put_pot_on_cooktop，exact PhysX 质量惯量，对象质量=凸包×1000kg/m3）；位姿=冻结实例几何；判据=YAMLab
+        分阶段成功检查（随 Phase 2 桥接）
+    simulation_overrides: {}

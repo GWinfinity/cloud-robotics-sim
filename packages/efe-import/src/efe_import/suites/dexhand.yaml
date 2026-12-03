@@ -1,0 +1,14 @@
+# Suite policy only; task facts live in data/efe/compile/<suite>.yaml.
+schema: efe.suite/v1
+suite: dexhand
+source_adapter: dexhand
+resolver: efe_import.resolvers.dexhand_resolver:resolve_suite
+world_exporter: dexhand_worlds
+world_strategy: freeze_mjcf
+archetype: frozen_state
+judge_mode: native
+robot_mode: embedded
+fidelity: spec
+expected_tasks: 29
+notes: Policy only; task facts live in data/efe/compile.
+overrides: {}

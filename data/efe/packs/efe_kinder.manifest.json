@@ -1,0 +1,598 @@
+{
+  "compression": "gzip",
+  "file_count": 117,
+  "files": [
+    {
+      "bytes": 229684,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/arm_plate.stl",
+      "sha256": "f6fcc42d318979575c4738fc4bb1bfc75911021f07a5889563bef6c88d95bebd"
+    },
+    {
+      "bytes": 1712484,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/base.stl",
+      "sha256": "1c7b9f2bd92d705fc4e897c94e905973a3c05f406845e942229433deb7041453"
+    },
+    {
+      "bytes": 183884,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/base_link.stl",
+      "sha256": "3e38517e653d58f4160cfdcee34c9dea983d8b3ecb8f2c147444f58235335260"
+    },
+    {
+      "bytes": 61584,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/body.stl",
+      "sha256": "05ca61f9e13a5fbf43ddf7eefb34d2e494916da4bef6cec6dc37297e6bf028f2"
+    },
+    {
+      "bytes": 1164084,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/bracelet_with_vision_link.stl",
+      "sha256": "8bb05e420a88532b4eee3948a0047fb8e7f341c3e5cc971d54e97e2aaffcf878"
+    },
+    {
+      "bytes": 89084,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/coupler.stl",
+      "sha256": "d5ee95e62f8415bf5b6e503c831a958f5fc1990bf9b2865329ec38a28932727c"
+    },
+    {
+      "bytes": 67084,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/driver.stl",
+      "sha256": "bbd6e868b1778bead60d2516c7ede581d7ad4e431744b1828757d6ea5129c112"
+    },
+    {
+      "bytes": 110484,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/follower.stl",
+      "sha256": "633793332c081641ce200df27a40643cc293b29956e3cb5cb29cb811c33ef1c7"
+    },
+    {
+      "bytes": 456284,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/forearm_link.stl",
+      "sha256": "a00d96d2c7ec37e9fe4c5fb6d3fa2b4386dfd48fea5ac25632f4cb83b3505105"
+    },
+    {
+      "bytes": 514184,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/half_arm_1_link.stl",
+      "sha256": "8df461a71780d8e2d09104a507584424279d85173adf14867e359f7e58b3bba7"
+    },
+    {
+      "bytes": 489184,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/half_arm_2_link.stl",
+      "sha256": "8a9f38de21648804b3ab7076ec73726031f2ade7c95eb2541d070553e025407b"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/pad.stl",
+      "sha256": "4af1fa8d9bb285abecbf5dfc88e74cb30f059a7a074c2030dc35e9ee4316019d"
+    },
+    {
+      "bytes": 476984,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/shoulder_link.stl",
+      "sha256": "a98e232e5197f09e9cd520e7a450c21bcec74bc49e2a19ce7cf86c5dc25f2e18"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/silicone_pad.stl",
+      "sha256": "ca20c0fa61e6d3ce7b04bed25360e048e31dfd88ace04187aa6d9e8f4ca3fd0f"
+    },
+    {
+      "bytes": 546484,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/spherical_wrist_1_link.stl",
+      "sha256": "0b97a5e3b2de535344f8e8d4176d77f0cdb3455b235f35430fa0413208856e66"
+    },
+    {
+      "bytes": 516984,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/spherical_wrist_2_link.stl",
+      "sha256": "12271fb7d0ee78fb5642424cf5078be20f0476061e74203db964b674031ce879"
+    },
+    {
+      "bytes": 84884,
+      "path": "assets/kinder/assets/kinder-constrained-cupboard-i00/spring_link.stl",
+      "sha256": "4fb74a8a0d76c0e471cf19fd48bc676fd5b19123798e7a39eb6aa56869354283"
+    },
+    {
+      "bytes": 40224,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/11gfdgdg.png",
+      "sha256": "a217db377a928dee0aaaa4c0978218886c859a4edfcb8b7286cd578d4ddbc7e8"
+    },
+    {
+      "bytes": 229684,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/arm_plate.stl",
+      "sha256": "f6fcc42d318979575c4738fc4bb1bfc75911021f07a5889563bef6c88d95bebd"
+    },
+    {
+      "bytes": 1712484,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/base.stl",
+      "sha256": "1c7b9f2bd92d705fc4e897c94e905973a3c05f406845e942229433deb7041453"
+    },
+    {
+      "bytes": 183884,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/base_link.stl",
+      "sha256": "3e38517e653d58f4160cfdcee34c9dea983d8b3ecb8f2c147444f58235335260"
+    },
+    {
+      "bytes": 61584,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/body.stl",
+      "sha256": "05ca61f9e13a5fbf43ddf7eefb34d2e494916da4bef6cec6dc37297e6bf028f2"
+    },
+    {
+      "bytes": 1164084,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/bracelet_with_vision_link.stl",
+      "sha256": "8bb05e420a88532b4eee3948a0047fb8e7f341c3e5cc971d54e97e2aaffcf878"
+    },
+    {
+      "bytes": 89084,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/coupler.stl",
+      "sha256": "d5ee95e62f8415bf5b6e503c831a958f5fc1990bf9b2865329ec38a28932727c"
+    },
+    {
+      "bytes": 67084,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/driver.stl",
+      "sha256": "bbd6e868b1778bead60d2516c7ede581d7ad4e431744b1828757d6ea5129c112"
+    },
+    {
+      "bytes": 110484,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/follower.stl",
+      "sha256": "633793332c081641ce200df27a40643cc293b29956e3cb5cb29cb811c33ef1c7"
+    },
+    {
+      "bytes": 456284,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/forearm_link.stl",
+      "sha256": "a00d96d2c7ec37e9fe4c5fb6d3fa2b4386dfd48fea5ac25632f4cb83b3505105"
+    },
+    {
+      "bytes": 119546,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/frl_apartment_chair_01.obj",
+      "sha256": "a8f75cf12aaf4a08fc1e9924986aefe44865236fbbd6ba97a0f6fd2423bbabea"
+    },
+    {
+      "bytes": 46139,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/frl_apartment_chair_04.obj",
+      "sha256": "b38e12470c8ba5623be8dd31c7d46d5703204f086782ff605c2fc21fbd7e7703"
+    },
+    {
+      "bytes": 95480,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/frl_apartment_chair_05.obj",
+      "sha256": "b788a0c870de493e89f4e79d5c1e9c3e3ef13ca814bf71f1fefa9c01fdf903e7"
+    },
+    {
+      "bytes": 514184,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/half_arm_1_link.stl",
+      "sha256": "8df461a71780d8e2d09104a507584424279d85173adf14867e359f7e58b3bba7"
+    },
+    {
+      "bytes": 489184,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/half_arm_2_link.stl",
+      "sha256": "8a9f38de21648804b3ab7076ec73726031f2ade7c95eb2541d070553e025407b"
+    },
+    {
+      "bytes": 93380,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/Image_0.png",
+      "sha256": "941d9c4fed32788c61b914cd6a4f233c3afdeb212f85ca85a7b5f217e5db1eb1"
+    },
+    {
+      "bytes": 554815,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/Material_419.png",
+      "sha256": "399104340cacb42dadf85a90edf78de335996c12e92693019a6de8192d089c6a"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/pad.stl",
+      "sha256": "4af1fa8d9bb285abecbf5dfc88e74cb30f059a7a074c2030dc35e9ee4316019d"
+    },
+    {
+      "bytes": 476984,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/shoulder_link.stl",
+      "sha256": "a98e232e5197f09e9cd520e7a450c21bcec74bc49e2a19ce7cf86c5dc25f2e18"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/silicone_pad.stl",
+      "sha256": "ca20c0fa61e6d3ce7b04bed25360e048e31dfd88ace04187aa6d9e8f4ca3fd0f"
+    },
+    {
+      "bytes": 546484,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/spherical_wrist_1_link.stl",
+      "sha256": "0b97a5e3b2de535344f8e8d4176d77f0cdb3455b235f35430fa0413208856e66"
+    },
+    {
+      "bytes": 516984,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/spherical_wrist_2_link.stl",
+      "sha256": "12271fb7d0ee78fb5642424cf5078be20f0476061e74203db964b674031ce879"
+    },
+    {
+      "bytes": 84884,
+      "path": "assets/kinder/assets/kinder-dynamo-i00/spring_link.stl",
+      "sha256": "4fb74a8a0d76c0e471cf19fd48bc676fd5b19123798e7a39eb6aa56869354283"
+    },
+    {
+      "bytes": 229684,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/arm_plate.stl",
+      "sha256": "f6fcc42d318979575c4738fc4bb1bfc75911021f07a5889563bef6c88d95bebd"
+    },
+    {
+      "bytes": 1712484,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/base.stl",
+      "sha256": "1c7b9f2bd92d705fc4e897c94e905973a3c05f406845e942229433deb7041453"
+    },
+    {
+      "bytes": 183884,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/base_link.stl",
+      "sha256": "3e38517e653d58f4160cfdcee34c9dea983d8b3ecb8f2c147444f58235335260"
+    },
+    {
+      "bytes": 61584,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/body.stl",
+      "sha256": "05ca61f9e13a5fbf43ddf7eefb34d2e494916da4bef6cec6dc37297e6bf028f2"
+    },
+    {
+      "bytes": 1164084,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/bracelet_with_vision_link.stl",
+      "sha256": "8bb05e420a88532b4eee3948a0047fb8e7f341c3e5cc971d54e97e2aaffcf878"
+    },
+    {
+      "bytes": 89084,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/coupler.stl",
+      "sha256": "d5ee95e62f8415bf5b6e503c831a958f5fc1990bf9b2865329ec38a28932727c"
+    },
+    {
+      "bytes": 67084,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/driver.stl",
+      "sha256": "bbd6e868b1778bead60d2516c7ede581d7ad4e431744b1828757d6ea5129c112"
+    },
+    {
+      "bytes": 110484,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/follower.stl",
+      "sha256": "633793332c081641ce200df27a40643cc293b29956e3cb5cb29cb811c33ef1c7"
+    },
+    {
+      "bytes": 456284,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/forearm_link.stl",
+      "sha256": "a00d96d2c7ec37e9fe4c5fb6d3fa2b4386dfd48fea5ac25632f4cb83b3505105"
+    },
+    {
+      "bytes": 514184,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/half_arm_1_link.stl",
+      "sha256": "8df461a71780d8e2d09104a507584424279d85173adf14867e359f7e58b3bba7"
+    },
+    {
+      "bytes": 489184,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/half_arm_2_link.stl",
+      "sha256": "8a9f38de21648804b3ab7076ec73726031f2ade7c95eb2541d070553e025407b"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/pad.stl",
+      "sha256": "4af1fa8d9bb285abecbf5dfc88e74cb30f059a7a074c2030dc35e9ee4316019d"
+    },
+    {
+      "bytes": 476984,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/shoulder_link.stl",
+      "sha256": "a98e232e5197f09e9cd520e7a450c21bcec74bc49e2a19ce7cf86c5dc25f2e18"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/silicone_pad.stl",
+      "sha256": "ca20c0fa61e6d3ce7b04bed25360e048e31dfd88ace04187aa6d9e8f4ca3fd0f"
+    },
+    {
+      "bytes": 546484,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/spherical_wrist_1_link.stl",
+      "sha256": "0b97a5e3b2de535344f8e8d4176d77f0cdb3455b235f35430fa0413208856e66"
+    },
+    {
+      "bytes": 516984,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/spherical_wrist_2_link.stl",
+      "sha256": "12271fb7d0ee78fb5642424cf5078be20f0476061e74203db964b674031ce879"
+    },
+    {
+      "bytes": 84884,
+      "path": "assets/kinder/assets/kinder-scoop-pour-i01/spring_link.stl",
+      "sha256": "4fb74a8a0d76c0e471cf19fd48bc676fd5b19123798e7a39eb6aa56869354283"
+    },
+    {
+      "bytes": 229684,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/arm_plate.stl",
+      "sha256": "f6fcc42d318979575c4738fc4bb1bfc75911021f07a5889563bef6c88d95bebd"
+    },
+    {
+      "bytes": 1712484,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/base.stl",
+      "sha256": "1c7b9f2bd92d705fc4e897c94e905973a3c05f406845e942229433deb7041453"
+    },
+    {
+      "bytes": 183884,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/base_link.stl",
+      "sha256": "3e38517e653d58f4160cfdcee34c9dea983d8b3ecb8f2c147444f58235335260"
+    },
+    {
+      "bytes": 61584,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/body.stl",
+      "sha256": "05ca61f9e13a5fbf43ddf7eefb34d2e494916da4bef6cec6dc37297e6bf028f2"
+    },
+    {
+      "bytes": 1164084,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/bracelet_with_vision_link.stl",
+      "sha256": "8bb05e420a88532b4eee3948a0047fb8e7f341c3e5cc971d54e97e2aaffcf878"
+    },
+    {
+      "bytes": 89084,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/coupler.stl",
+      "sha256": "d5ee95e62f8415bf5b6e503c831a958f5fc1990bf9b2865329ec38a28932727c"
+    },
+    {
+      "bytes": 67084,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/driver.stl",
+      "sha256": "bbd6e868b1778bead60d2516c7ede581d7ad4e431744b1828757d6ea5129c112"
+    },
+    {
+      "bytes": 110484,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/follower.stl",
+      "sha256": "633793332c081641ce200df27a40643cc293b29956e3cb5cb29cb811c33ef1c7"
+    },
+    {
+      "bytes": 456284,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/forearm_link.stl",
+      "sha256": "a00d96d2c7ec37e9fe4c5fb6d3fa2b4386dfd48fea5ac25632f4cb83b3505105"
+    },
+    {
+      "bytes": 514184,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/half_arm_1_link.stl",
+      "sha256": "8df461a71780d8e2d09104a507584424279d85173adf14867e359f7e58b3bba7"
+    },
+    {
+      "bytes": 489184,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/half_arm_2_link.stl",
+      "sha256": "8a9f38de21648804b3ab7076ec73726031f2ade7c95eb2541d070553e025407b"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/pad.stl",
+      "sha256": "4af1fa8d9bb285abecbf5dfc88e74cb30f059a7a074c2030dc35e9ee4316019d"
+    },
+    {
+      "bytes": 476984,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/shoulder_link.stl",
+      "sha256": "a98e232e5197f09e9cd520e7a450c21bcec74bc49e2a19ce7cf86c5dc25f2e18"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/silicone_pad.stl",
+      "sha256": "ca20c0fa61e6d3ce7b04bed25360e048e31dfd88ace04187aa6d9e8f4ca3fd0f"
+    },
+    {
+      "bytes": 546484,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/spherical_wrist_1_link.stl",
+      "sha256": "0b97a5e3b2de535344f8e8d4176d77f0cdb3455b235f35430fa0413208856e66"
+    },
+    {
+      "bytes": 516984,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/spherical_wrist_2_link.stl",
+      "sha256": "12271fb7d0ee78fb5642424cf5078be20f0476061e74203db964b674031ce879"
+    },
+    {
+      "bytes": 84884,
+      "path": "assets/kinder/assets/kinder-sweep-into-drawer-i00/spring_link.stl",
+      "sha256": "4fb74a8a0d76c0e471cf19fd48bc676fd5b19123798e7a39eb6aa56869354283"
+    },
+    {
+      "bytes": 229684,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/arm_plate.stl",
+      "sha256": "f6fcc42d318979575c4738fc4bb1bfc75911021f07a5889563bef6c88d95bebd"
+    },
+    {
+      "bytes": 1712484,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/base.stl",
+      "sha256": "1c7b9f2bd92d705fc4e897c94e905973a3c05f406845e942229433deb7041453"
+    },
+    {
+      "bytes": 183884,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/base_link.stl",
+      "sha256": "3e38517e653d58f4160cfdcee34c9dea983d8b3ecb8f2c147444f58235335260"
+    },
+    {
+      "bytes": 61584,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/body.stl",
+      "sha256": "05ca61f9e13a5fbf43ddf7eefb34d2e494916da4bef6cec6dc37297e6bf028f2"
+    },
+    {
+      "bytes": 1164084,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/bracelet_with_vision_link.stl",
+      "sha256": "8bb05e420a88532b4eee3948a0047fb8e7f341c3e5cc971d54e97e2aaffcf878"
+    },
+    {
+      "bytes": 89084,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/coupler.stl",
+      "sha256": "d5ee95e62f8415bf5b6e503c831a958f5fc1990bf9b2865329ec38a28932727c"
+    },
+    {
+      "bytes": 67084,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/driver.stl",
+      "sha256": "bbd6e868b1778bead60d2516c7ede581d7ad4e431744b1828757d6ea5129c112"
+    },
+    {
+      "bytes": 110484,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/follower.stl",
+      "sha256": "633793332c081641ce200df27a40643cc293b29956e3cb5cb29cb811c33ef1c7"
+    },
+    {
+      "bytes": 456284,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/forearm_link.stl",
+      "sha256": "a00d96d2c7ec37e9fe4c5fb6d3fa2b4386dfd48fea5ac25632f4cb83b3505105"
+    },
+    {
+      "bytes": 514184,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/half_arm_1_link.stl",
+      "sha256": "8df461a71780d8e2d09104a507584424279d85173adf14867e359f7e58b3bba7"
+    },
+    {
+      "bytes": 489184,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/half_arm_2_link.stl",
+      "sha256": "8a9f38de21648804b3ab7076ec73726031f2ade7c95eb2541d070553e025407b"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/pad.stl",
+      "sha256": "4af1fa8d9bb285abecbf5dfc88e74cb30f059a7a074c2030dc35e9ee4316019d"
+    },
+    {
+      "bytes": 476984,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/shoulder_link.stl",
+      "sha256": "a98e232e5197f09e9cd520e7a450c21bcec74bc49e2a19ce7cf86c5dc25f2e18"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/silicone_pad.stl",
+      "sha256": "ca20c0fa61e6d3ce7b04bed25360e048e31dfd88ace04187aa6d9e8f4ca3fd0f"
+    },
+    {
+      "bytes": 546484,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/spherical_wrist_1_link.stl",
+      "sha256": "0b97a5e3b2de535344f8e8d4176d77f0cdb3455b235f35430fa0413208856e66"
+    },
+    {
+      "bytes": 516984,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/spherical_wrist_2_link.stl",
+      "sha256": "12271fb7d0ee78fb5642424cf5078be20f0476061e74203db964b674031ce879"
+    },
+    {
+      "bytes": 84884,
+      "path": "assets/kinder/assets/kinder-sweep-simple-i01/spring_link.stl",
+      "sha256": "4fb74a8a0d76c0e471cf19fd48bc676fd5b19123798e7a39eb6aa56869354283"
+    },
+    {
+      "bytes": 1666,
+      "path": "assets/kinder/README.md",
+      "sha256": "9dbac5bbba783622863cb7096708c334236f9b9cb88e6638d796ba57035629b5"
+    },
+    {
+      "bytes": 32787,
+      "path": "assets/kinder/worlds/kinder-constrained-cupboard-i00-static-v8-b9a1a425d846.xml",
+      "sha256": "e34d2a81e80a6a13e5de985a6e4a64db44a3d328bf7375e7fc9c3deb4d77ca62"
+    },
+    {
+      "bytes": 424,
+      "path": "assets/kinder/worlds/kinder-constrained-cupboard-i00.meta.json",
+      "sha256": "791d5f6e8601ca975c3b55f2332207a5e401489c705c0bc80b8a2cf7def52003"
+    },
+    {
+      "bytes": 608,
+      "path": "assets/kinder/worlds/kinder-constrained-cupboard-i00.qpos.npy",
+      "sha256": "7cc319341cb346cdd3425f2bbef857138cb3b32b105ef962d0652fad9e7e1126"
+    },
+    {
+      "bytes": 560,
+      "path": "assets/kinder/worlds/kinder-constrained-cupboard-i00.qvel.npy",
+      "sha256": "dde01171484c304bde04f0bcb4f931ad0e673a21f3629b2d82c5f28d7160da16"
+    },
+    {
+      "bytes": 32953,
+      "path": "assets/kinder/worlds/kinder-constrained-cupboard-i00.xml",
+      "sha256": "b9a1a425d8460cea88221406f99bc35234c5e21a438956b5ce153bd76926bbd3"
+    },
+    {
+      "bytes": 23097,
+      "path": "assets/kinder/worlds/kinder-dynamo-i00-static-v8-5c08479eb0e7.xml",
+      "sha256": "022410137445431461bc254c716e91632ac680a2b776d0e437a53c52ff408dc0"
+    },
+    {
+      "bytes": 397,
+      "path": "assets/kinder/worlds/kinder-dynamo-i00.meta.json",
+      "sha256": "74f95a66265acd8096b41c6ec8feec55ec372a2d4d2eb25fb7413f64c0991159"
+    },
+    {
+      "bytes": 440,
+      "path": "assets/kinder/worlds/kinder-dynamo-i00.qpos.npy",
+      "sha256": "80e0c92185036983e03548134eec85bfe9ca16df630101733959b8aa2ef0b1eb"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/kinder/worlds/kinder-dynamo-i00.qvel.npy",
+      "sha256": "1d1915df4a2a968dc3b109de0bac70336aa60506b1496e78b42a153135a9eac7"
+    },
+    {
+      "bytes": 23115,
+      "path": "assets/kinder/worlds/kinder-dynamo-i00.xml",
+      "sha256": "5c08479eb0e7b6fdf965bb0c35fe7d4ce9a4c0cdefe7bca15a65bdc462a5cc16"
+    },
+    {
+      "bytes": 57879,
+      "path": "assets/kinder/worlds/kinder-scoop-pour-i01-static-v8-73c8373c4f3b.xml",
+      "sha256": "c7670cc784b861cd40babd88028570ef31b2eeda3908085b4e029b9f69bd831c"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/kinder/worlds/kinder-scoop-pour-i01.meta.json",
+      "sha256": "a74567b6d27404800848d16b22d021cb39d5a90370a735abbddd7d30b02b540d"
+    },
+    {
+      "bytes": 3320,
+      "path": "assets/kinder/worlds/kinder-scoop-pour-i01.qpos.npy",
+      "sha256": "038fd45d34f8b00592ea4be2de6949cc53893abe5316a4f4532e4c20a7ac5423"
+    },
+    {
+      "bytes": 2896,
+      "path": "assets/kinder/worlds/kinder-scoop-pour-i01.qvel.npy",
+      "sha256": "04a42a6e3c03a9c80c3c5301c0563f633eaba852bcad91cdc639371dbf05f338"
+    },
+    {
+      "bytes": 58361,
+      "path": "assets/kinder/worlds/kinder-scoop-pour-i01.xml",
+      "sha256": "73c8373c4f3b3becd115748bf66ef12824a06f29b77fb4d62064e2e67368956f"
+    },
+    {
+      "bytes": 48262,
+      "path": "assets/kinder/worlds/kinder-sweep-into-drawer-i00-static-v8-6a008578b914.xml",
+      "sha256": "ec2d51e8428637e41569444e5474ec318a36dd84bb1d86f0efbb70132d40cbc8"
+    },
+    {
+      "bytes": 417,
+      "path": "assets/kinder/worlds/kinder-sweep-into-drawer-i00.meta.json",
+      "sha256": "0191208a2df544e408534c3b2b2f9a91cba317177dd3f87e7172ebde64f84809"
+    },
+    {
+      "bytes": 688,
+      "path": "assets/kinder/worlds/kinder-sweep-into-drawer-i00.qpos.npy",
+      "sha256": "7b58cf1b6ebdc4550b66859ed9d0c79eee8ddcd80abfc8ab0dd5ed5c7428a78c"
+    },
+    {
+      "bytes": 640,
+      "path": "assets/kinder/worlds/kinder-sweep-into-drawer-i00.qvel.npy",
+      "sha256": "a5bdf319c12540f1c8a2ec8439c1c71c041f050b6607ed85d62bae373280897d"
+    },
+    {
+      "bytes": 48542,
+      "path": "assets/kinder/worlds/kinder-sweep-into-drawer-i00.xml",
+      "sha256": "6a008578b9145af671a1ff4ef28f23e611c09521d0982d1563c68af49e6a4f13"
+    },
+    {
+      "bytes": 55616,
+      "path": "assets/kinder/worlds/kinder-sweep-simple-i01-static-v8-1bc3c5a86afb.xml",
+      "sha256": "ec6b43ec468373ef05fc840a69b775a32158c43b2c6c1ab6a6ecd870f7ac672c"
+    },
+    {
+      "bytes": 468,
+      "path": "assets/kinder/worlds/kinder-sweep-simple-i01.meta.json",
+      "sha256": "692b511a62e4a99ce4b83dcddc17a80f330d6ce7a4af2091e1ef06a9d5aeb716"
+    },
+    {
+      "bytes": 3208,
+      "path": "assets/kinder/worlds/kinder-sweep-simple-i01.qpos.npy",
+      "sha256": "69b917aa2c6bd68438e3d42f2b5fef0027d12e004f1f4f845aecfa4861d33ad8"
+    },
+    {
+      "bytes": 2800,
+      "path": "assets/kinder/worlds/kinder-sweep-simple-i01.qvel.npy",
+      "sha256": "3f050f4d462fbd5f7498cd89d707a34c98587bca75d1a523d1a1fc7e8ac5704f"
+    },
+    {
+      "bytes": 56077,
+      "path": "assets/kinder/worlds/kinder-sweep-simple-i01.xml",
+      "sha256": "1bc3c5a86afba073ceb7b8c0c17c158385b224c9041ca52cef518d17c6c36e7e"
+    }
+  ],
+  "packed_files": 117,
+  "schema": 1,
+  "tar": "efe_kinder.tar.gz",
+  "tar_bytes": 12838283,
+  "tar_sha256": "58eb45db5d4177af675e8fc42b242157b5be9ec5fc449bb4e8985c0edf7f00c5",
+  "total_bytes": 35073269,
+  "unit": "kinder"
+}

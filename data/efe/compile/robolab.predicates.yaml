@@ -1,0 +1,32 @@
+# RoboLab 判据表。判据的唯一事实来源为 RoboLab 任务类的 success termination
+# （robolab/tasks/benchmark/<task>.py 的 `success = DoneTerm(func=谓词,
+# params={...})`，NVlabs/RoboLab @ main，Apache-2.0）+ 组合式谓词库
+# robolab/core/task/conditionals.py（40 个原子谓词，按语义族）：
+#   包含/支撑：object_in_container（开顶容器，container 局部 AABB + 顶向开口
+#     冗余，require_contact_with/require_gripper_detached/require_stationary）、
+#     object_on_top/on_bottom/on_center/below_top（支撑面接触力+质心足迹）、
+#     object_enclosed/inside/outside_of、object_count_in_container/on_surface
+#   空间关系：object_left_of/right_of/in_front_of/behind/next_to/between/
+#     center_of/above/above_bottom/at、objects_in_line
+#   抓取/状态：object_grabbed/picked_up/dropped、object_upright、
+#     objects_stationary、wrong_object_grabbed、gripper_hit_table
+#   复合：pick_and_place/pick_and_place_grouped/pick_and_place_on_surface
+#     （子任务打分，verdict 取 success termination 项）
+# 谓词经 robolab/core/world/world_state.py 的 WorldState 接口读场景（物体
+# 位姿/AABB/质心/接触力/关节状态）；判据运行时桥接见 EfeRobolabTask
+# docstring（Phase 2：vendored conditionals + Genesis 版 WorldState shim，
+# 接触经后端 get_self_contacts）。
+# 世界由 tools/robolab_worlds.py 从冻结实例状态组合（DROID Franka+Robotiq
+# 整机 USD 与 RoboLab 逐字节等价；物体 USD 随仓库 Apache-2.0 匿名 LFS
+# 镜像）；instance.json 的 initial_state 直接携带冻结全状态（机器人 13 关节
+# + 各物体 root_pose/velocity）。
+source:
+  benchmark: RoboLab (NVlabs/RoboLab, Apache-2.0)
+  repo: mll-lab-nu/embodied-first-exam (tasks/robolab)
+  ref: efe:robolab-files-0.5.2 (Isaac Lab 2.3.2 / Isaac Sim 5.1)
+  simulator: isaaclab
+  robot: DROID Franka Panda + Robotiq 2F-85 (world-baked)
+  note: 世界=冻结实例状态恢复（initial_state 全状态转储，无需 sim 镜像）；
+    判据=任务类 success termination（conditionals 谓词），Phase 1 编译到
+    nop 门 + 引擎冒烟，Phase 2 桥接运行时谓词
+envs: {}

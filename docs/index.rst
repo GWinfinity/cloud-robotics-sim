@@ -18,6 +18,7 @@ designed for scalable reinforcement learning and imitation learning research.
    architecture/core
    architecture/runtime
    architecture/learning
+   EFE Migration <efe/README>
    api/core
 
 Indices and tables

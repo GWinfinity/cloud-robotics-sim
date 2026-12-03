@@ -49,7 +49,7 @@ class FakeTask(VecTask):
             torch.zeros(n, device=device),
             torch.zeros(n, dtype=torch.bool, device=device),
             torch.zeros(n, dtype=torch.bool, device=device),
-            {},
+            {"success": torch.ones(n, dtype=torch.bool, device=device)},
         )
 
 
@@ -317,6 +317,7 @@ class TestGenesisVectorizedEnv:
         assert terminated.shape == (4,)
         assert truncated.shape == (4,)
         assert len(infos) == 4
+        assert all(bool(info["success"]) for info in infos)
         assert torch.equal(env.episode_length, torch.ones(4, dtype=torch.long))
         # numpy actions are converted to float32 tensors on the device
         assert task.step_calls[-1].dtype == torch.float32

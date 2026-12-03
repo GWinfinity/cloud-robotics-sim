@@ -6,7 +6,7 @@ version: 1
 task:
   name: embodiedswe-cutting-dice-franka-osc-i00
   type: efe_embodiedswe
-  robot: franka_panda
+  robot: franka_panda_osc
   scene: efe_world
   max_episode_steps: 20000
   world:
@@ -286,6 +286,17 @@ task:
       scene_class: DiceFoodScene
       scene_mirrored: true
 
+robot:
+  base_position:
+  - 0.0
+  - -0.5799999833106995
+  - 0.8579999804496765
+  base_orientation:
+  - 0.7071067690849304
+  - 0.0
+  - 0.0
+  - 0.7071067690849304
+
 assets:
   task_relevant:
   - name: world
@@ -301,6 +312,9 @@ assets:
     - 0.0
     - 0.0
 
+success:
+  type: embodiedswe_verdict
+
 evaluation:
   seeds: [0]
   episodes_per_seed: 1
@@ -308,3 +322,5 @@ evaluation:
 simulation:
   headless: true
   device: cpu
+  dt: 0.004166666666666667
+  substeps: 1

@@ -19,6 +19,6 @@ efe:
   core: 6
 project:
   tier: T3
-  status: planned
-  target: 待定（需先落地 T3 资产管线）
-  note: 实验室任务通才策略分析；franka+robotiq 组件均在库/Menagerie
+  status: partial
+  target: src/cloud_robotics_sim/runtime registry 新 task 族（efe_robolab）
+  note: 实验室任务通才策略分析；franka+robotiq 组件均在库/Menagerie。Phase 0（2026-11-25）输入本地化：53 个 standard 实例目录镜像入 data/efe/upstream/tasks/robolab/（instance.json 携带冻结全状态：13 关节+各物体 root_pose/velocity+bounds），NVlabs/RoboLab 仓库经 codeload 镜像入 .efe_stage/robolab-git，判据=conditionals.py 40 个组合式谓词（经 WorldState 读位姿/AABB/质心/接触/关节），物体随仓库（object_catalog.json），LFS 资产经 media.githubusercontent.com 镜像。Phase 1（2026-11-25）：世界导出器落地——「冻结实例状态恢复」式（tools/robolab_worlds.py：桌面=bounds 静态命名刚体、物体=root_pose 自由体、凸包/质心/开顶平面组烘 meta）；机器人=franka_robotiq_2f_85_flattened.usd→18 link/13 可动关节 MJCF（tools/robolab_robot.py，8 个 <position> 执行器，reset 钉 ctrl 同 robodojo PD 保持）；53/53 编译并过 nop 门+引擎冒烟（9 个截断 LFS 物体断点续传补齐，3 个无匹配资产走 bbox 兜底；已知保真度项：Robotiq 左内连杆被动关节冻结态漂移 ~1.5rad，判据不受影响）。Phase 2（2026-11-25）：判据桥接落地（按 conditionals 语义重实现，非 vendor——深度耦合 isaaclab 无法直接 vendor）：tools/robolab_checks.py AST 提取 53 任务 success=DoneTerm 字面值→robolab.checks.json；runtime/robolab_judge/ RobolabWorldState（Genesis 标量 WorldState：位姿/OBB/质心/速度经 meta qpos 表，接触经后端 get_self_contacts 逐触点力）+14 谓词标量转写（容器=质心入凸包 hull_check vendored、on_top=支持力锥+足印、方向=机器人系 45° 锥+level、placed_in_order 首放步锁存）+RobolabJudge 逐步评估；EfeRobolabTask reset 建判官、step 发布 robolab_verdict_pass；25 离线单测+引擎冒烟（banana-in-bowl 翻 True、移出翻 False）

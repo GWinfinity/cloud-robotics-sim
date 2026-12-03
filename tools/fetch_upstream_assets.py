@@ -19,7 +19,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path("D:/githbi/genesis-cloud-sim")
+ROOT = Path(__file__).resolve().parents[1]
 DEADLINE = time.time() + 40 * 60
 
 MW_REPO = "Farama-Foundation/Metaworld"
@@ -27,7 +27,22 @@ MW_REF = "59fc34d7768af9785e4688c3e1db671424f4a6c3"
 KG_REPO = "Princeton-Robot-Planning-and-Learning/kindergarden"
 KG_REF = "5b2dbac"
 EFE_REPO = "mll-lab-nu/embodied-first-exam"
-SUITES = ["metaworldplus", "libero-max", "vlabench", "robopaint", "kinder"]
+SUITES = [
+    "metaworldplus",
+    "libero-max",
+    "vlabench",
+    "robopaint",
+    "kinder",
+    # The seven in-scope suites of the five-embodiment batch. MyoSuite is
+    # permanently excluded and deliberately not mirrored for porting.
+    "roboarc",
+    "embodied-olympics-fun",
+    "embodied-safety-exam",
+    "dexhand",
+    "bigym2",
+    "humanoidbench",
+    "mujoco-playground",
+]
 
 
 def get(url: str, dest: Path | None = None, tries: int = 8) -> bool:
@@ -77,7 +92,11 @@ def raw(repo: str, ref: str, path: str, dest: Path) -> str:
     """Fetch one upstream file into the repo-local mirror when missing."""
     if dest.is_file() and dest.stat().st_size > 0:
         return "have"
-    ok = get(f"https://raw.githubusercontent.com/{repo}/{ref}/{path}", dest)
+    urls = [
+        f"https://raw.githubusercontent.com/{repo}/{ref}/{path}",
+        f"https://cdn.jsdelivr.net/gh/{repo}@{ref}/{path}",
+    ]
+    ok = any(get(url, dest) for url in urls)
     return "ok" if ok else f"MISS {path}"
 
 

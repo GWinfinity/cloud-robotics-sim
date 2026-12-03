@@ -19,6 +19,6 @@ efe:
   core: 7
 project:
   tier: T3
-  status: planned
-  target: 待定（需先落地 T3 资产管线）
-  note: 规格 grounded 操作安全；franka 派生长指版本需改资产
+  status: partial
+  target: src/cloud_robotics_sim/runtime registry 新 task 族（efe_maniguard）
+  note: 规格 grounded 操作安全；franka 派生长指版本需改资产。Phase 0 spike（2026-11-26）：输入链路全通——ManiGuard-Bench（IDEAS-Lab-Northwestern/ManiGuard-Bench）与 franka-panda-longfinger（同 org，Apache-2.0）HF 均公开（gated=false），无需 token；60 个 EFE 任务目录已镜像入 .efe_stage/efe-git/tasks/maniguard（jsDelivr+GitHub API+hf-mirror 三路；scene 三件套与 HF 数据集逐字节同源）。instance.json 带对象位姿表+robot_q 冻结臂位+state_sha——状态恢复式移植（同 RoboLab，无需 oracle 反推）；6 家族×10 任务（cabinet/clutter/dusty/jar/lid/stack）。判据=instruction.md 精确成功句+diagnostics.jsonl 结构化 LTLf 安全约束（原子命题 jar_on_support/jar_closed/jar_dropped/jar_upright 需语义映射）；控制 7+1 关节 20Hz 直接位置控制。缺口=物体几何/尺寸（BEHAVIOR-1K 32GB 许可数据集；instance 仅类别+位姿），已决策走 spec 级原语路线（类别近似尺寸，unknowns 记录，保真度弱于全网格路线），许可获批后可升级。输入镜像 100%（2026-11-26）：60/60 instance.json+scene_ep1.json+diagnostics.jsonl 全部校验通过（privileged 布局为 environment/instance/，standard 为 environment/sim/instance/；jsDelivr@commit 与 hf-mirror 双路互补）；类别统计 64 类入 data/efe/compile/maniguard.categories.json；机器人资产已镜像 assets/maniguard/robots/（USDA 文本含 62 内嵌网格，9 关节）。P1（2026-11-26）已落地：机器人=USDA 解析烘焙 MJCF（.usdvenv，9 关节 46 碰撞网格，Genesis 直载 n_dofs=9）；世界=类别原语（64 类尺寸表 spec 级，动态物体按底部原点解释+支撑面吸附落座，stack_retrieve 除外；柜=壳板+托盘抽屉无重叠，罐=身+铰链盖）；判据=runtime/maniguard_judge（LTLf 三句型监视器 G/G!/U + 17 命题家族映射 + 6 家族严格目标保持 10 步）；30/30 编译并过 nop 门+引擎冒烟（compose/jar/cabinet 桥 3/3）。已知保真度：物体几何为类别近似（BEHAVIOR 尺寸未取）；reset 稳定化钉冻结位姿防原语跌落

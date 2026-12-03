@@ -1,0 +1,29 @@
+# EFE pandadyn 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-pandadyn
+tasks:
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d01-reciprocal-cup-relay-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d02-strike-catch-merge-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d03-cooperative-puck-course-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d04-shared-tray-transport-discharge-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d05-moving-ramp-relay-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d06-moving-bank-relay-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d07-spring-gate-switchyard-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d08-pendulum-energy-relay-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d09-lever-launch-catch-reload-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d10-moving-grasp-handover-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d11-moving-fixture-unlock-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d12-reciprocal-sliding-transfer-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-d13-supported-cube-flip-relay-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-s01-cup-route-delivery-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-s02-plate-catch-transport-release-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-s03-clear-gate-hockey-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-s04-impact-release-relay-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-s05-sliding-receive-align-deliver-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-s06-cube-flip-route-recover-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-s07-conveyor-load-brake-unload-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-s08-load-switch-recover-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-s09-toss-recatch-delivery-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-s10-swinging-load-transit-dock-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-s11-cylinder-rescue-route-deliver-i00.yaml
+  - ../../configs/tasks/efe/pandadyn/pandadyn-s12-moving-bridge-puck-relay-i00.yaml

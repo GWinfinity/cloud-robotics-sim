@@ -1,0 +1,238 @@
+# Inertial parameters for assets_genesis/embodiments/franka-panda/panda.urdf.
+#
+# Provenance (2026-11-17):
+# - masses: pybullet_data franka_panda/panda.urdf (bulletphysics/bullet3,
+#   Apache-2.0), downloaded and verified against this URDF's link set.
+# - inertia tensors + centers of mass: computed from the bundled
+#   franka_description collision meshes (trimesh mass_properties), scaled to
+#   the reference masses. Link volumes imply 450-1150 kg/m^3 effective
+#   densities (finger solid-shell outlier), physically plausible.
+# - camera_base / camera: authored estimates (visual-only D435 mounts on
+#   fixed joints).
+# - link0 is the fixed base (policy-exempt); panda_link8 has no geometry.
+#
+# Applied via tools/inject_urdf_inertial.py. A different canonical mass set
+# (franka_ros) circulates in the ecosystem with very different per-link
+# values; it was NOT verifiable from this network at authoring time. If
+# manufacturer parameters are obtained, regenerate this file and re-apply.
+version: 1
+match: franka-panda/panda.urdf
+links:
+  panda_link1:
+    mass: 2.7
+    origin:
+      xyz:
+      - 1.1e-05
+      - -0.031266
+      - -0.069373
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    inertia:
+      ixx: 0.01599122
+      ixy: 3.9e-07
+      ixz: 1.04e-06
+      iyy: 0.0138505
+      iyz: 0.00312141
+      izz: 0.00646151
+  panda_link2:
+    mass: 2.73
+    origin:
+      xyz:
+      - -1.3e-05
+      - -0.070322
+      - 0.031178
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    inertia:
+      ixx: 0.01636968
+      ixy: -1.85e-06
+      ixz: -6.4e-07
+      iyy: 0.00653791
+      iyz: -0.00317665
+      izz: 0.01420508
+  panda_link3:
+    mass: 2.04
+    origin:
+      xyz:
+      - 0.044348
+      - 0.024928
+      - -0.03813
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    inertia:
+      ixx: 0.00648992
+      ixy: -0.00126365
+      ixz: -0.00215919
+      iyy: 0.00782924
+      iyz: -0.00116659
+      izz: 0.00656038
+  panda_link4:
+    mass: 2.08
+    origin:
+      xyz:
+      - -0.03855
+      - 0.039526
+      - 0.024716
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    inertia:
+      ixx: 0.00676626
+      ixy: 0.00224394
+      ixz: -0.00128788
+      iyy: 0.00669698
+      iyz: 0.0012132
+      izz: 0.00813538
+  panda_link5:
+    mass: 3.0
+    origin:
+      xyz:
+      - -6.4e-05
+      - 0.038412
+      - -0.10997
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    inertia:
+      ixx: 0.02618147
+      ixy: -8.14e-06
+      ixz: -3.494e-05
+      iyy: 0.0238026
+      iyz: -0.005147
+      izz: 0.00678282
+  panda_link6:
+    mass: 1.3
+    origin:
+      xyz:
+      - 0.051002
+      - 0.006933
+      - 0.006169
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    inertia:
+      ixx: 0.00210033
+      ixy: -0.0001477
+      ixz: 0.00026663
+      iyy: 0.00320755
+      iyz: 2.641e-05
+      izz: 0.00390825
+  panda_link7:
+    mass: 0.2
+    origin:
+      xyz:
+      - 0.010361
+      - 0.01036
+      - 0.079108
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    inertia:
+      ixx: 0.00019383
+      ixy: -5.929e-05
+      ixz: -6.49e-06
+      iyy: 0.00019369
+      iyz: -6.51e-06
+      izz: 0.00030509
+  panda_hand:
+    mass: 0.81
+    origin:
+      xyz:
+      - -3.0e-06
+      - -0.000615
+      - 0.02393
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    inertia:
+      ixx: 0.00274876
+      ixy: -4.8e-07
+      ixz: 1.1e-07
+      iyy: 0.00055258
+      iyz: -4.986e-05
+      izz: 0.00248731
+  panda_leftfinger:
+    mass: 0.1
+    origin:
+      xyz:
+      - -2.4e-05
+      - 0.011958
+      - 0.023782
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    inertia:
+      ixx: 2.604e-05
+      ixy: -2.0e-08
+      ixz: 3.0e-08
+      iyy: 2.487e-05
+      iyz: 3.12e-06
+      izz: 7.64e-06
+  panda_rightfinger:
+    mass: 0.1
+    origin:
+      xyz:
+      - -2.4e-05
+      - 0.011958
+      - 0.023782
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    inertia:
+      ixx: 2.604e-05
+      ixy: -2.0e-08
+      ixz: 3.0e-08
+      iyy: 2.487e-05
+      iyz: 3.12e-06
+      izz: 7.64e-06
+  camera_base:
+    mass: 0.01
+    origin:
+      xyz:
+      - 0.0
+      - 0.0
+      - 0.0
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    inertia:
+      ixx: 1.0e-05
+      ixy: 0.0
+      ixz: 0.0
+      iyy: 1.0e-05
+      iyz: 0.0
+      izz: 1.0e-05
+    note: authored estimate; visual-only D435 mount on a fixed joint
+  camera:
+    mass: 0.01
+    origin:
+      xyz:
+      - 0.0
+      - 0.0
+      - 0.0
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    inertia:
+      ixx: 1.0e-05
+      ixy: 0.0
+      ixz: 0.0
+      iyy: 1.0e-05
+      iyz: 0.0
+      izz: 1.0e-05
+    note: authored estimate; visual-only D435 mount on a fixed joint

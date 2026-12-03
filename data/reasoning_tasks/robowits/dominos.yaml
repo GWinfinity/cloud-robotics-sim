@@ -1,0 +1,70 @@
+# Ported seed — RoboWits 06 "Dominos" (MIT, UMass-Embodied-AGI/RoboWits).
+# Original: bimanual tabletop, Genesis 1.3.1.
+# Port: single-arm franka on empty_room. The standing dominos form a collision
+# chain between the red block and the green target area.
+version: 2
+id: dominos
+instruction: Push the red block onto the green target area.
+category: geometry
+difficulty: 2
+objects:
+  - name: red_block
+    role: target
+    shape_type: box
+    size: [0.02, 0.05, 0.09]
+    position: [0.40, 0.0, 0.045]
+    material: rigid
+  - name: domino_1
+    role: obstacle
+    shape_type: box
+    size: [0.02, 0.05, 0.09]
+    position: [0.72, 0.0, 0.045]
+    material: rigid
+  - name: domino_2
+    role: obstacle
+    shape_type: box
+    size: [0.02, 0.05, 0.09]
+    position: [0.78, 0.0, 0.045]
+    material: rigid
+  - name: domino_3
+    role: obstacle
+    shape_type: box
+    size: [0.02, 0.05, 0.09]
+    position: [0.84, 0.0, 0.045]
+    material: rigid
+  - name: domino_4
+    role: obstacle
+    shape_type: box
+    size: [0.02, 0.05, 0.09]
+    position: [0.90, 0.0, 0.045]
+    material: rigid
+  - name: target_area
+    role: goal_region
+    shape_type: box
+    size: [0.06, 0.10, 0.002]
+    position: [0.96, 0.0, 0.001]
+    material: rigid
+    static: true
+success:
+  type: distance_threshold
+  params:
+    # Original predicate: red block 2D-convex-hull overlap with the target area
+    # >= 30%. Center-in-area is the config-level proxy (area is 6x10 cm).
+    object: red_block
+    target_position: [0.96, 0.0, 0.046]
+    threshold: 0.05
+    failure_stage: place_fail
+solutions:
+  - push the red block through the dominos so it ends on the green target area
+provenance:
+  source: robowits/06-dominos-v0
+  source_license: MIT (UMass-Embodied-AGI/RoboWits)
+  ported: "2026-11-17"
+  coordinate_map: z' = z - 0.76 (RoboWits table surface -> empty_room ground)
+  metric_note: >
+    v1 block checks the red block center is on the target; the original checks
+    >=30% 2D hull overlap and that nothing relevant left the table. Regenerate
+    the overlap predicate in the reviewed family metric.
+evaluation:
+  seeds: [0, 1, 2]
+  episodes_per_seed: 1

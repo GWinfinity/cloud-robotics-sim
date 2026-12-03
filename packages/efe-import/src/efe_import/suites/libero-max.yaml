@@ -1,0 +1,14 @@
+# Suite policy only; task facts live in data/efe/compile/<suite>.yaml.
+schema: efe.suite/v1
+suite: libero-max
+source_adapter: resolve_liberomax
+resolver: efe_import.compile:resolve_liberomax
+world_exporter: tabletop
+world_strategy: tabletop
+archetype: predicate
+judge_mode: dsl
+robot_mode: external
+fidelity: spec
+expected_tasks: 64
+notes: Policy only; task facts live in data/efe/compile.
+overrides: {}

@@ -57,6 +57,10 @@ KINDS = (
     "car",
     "musculoskeletal",
 )
+#: Robot-level kinds extend the suite kinds with non-embodiment mechanisms
+#: (e.g. the foosball rod assembly). Every robots.yaml entry must declare at
+#: least one kind so the five-embodiment gate can classify it.
+ROBOT_KINDS = (*KINDS, "mechanism")
 ROBOT_SOURCES = (
     "have",
     "compose",
@@ -191,6 +195,14 @@ def build_registry(data_dir: Path) -> tuple[dict[str, Any], list[str]]:
     for robot in robots:
         if robot.get("source") not in ROBOT_SOURCES:
             raise ValueError(f"robots.yaml: {robot['robot']}: unknown source")
+        kinds = robot.get("kinds") or ([robot["kind"]] if robot.get("kind") else [])
+        if not kinds:
+            raise ValueError(f"robots.yaml: {robot['robot']}: missing kinds")
+        for kind in kinds:
+            if kind not in ROBOT_KINDS:
+                raise ValueError(
+                    f"robots.yaml: {robot['robot']}: unknown kind {kind!r}"
+                )
 
     suites = load_suite_records(suites_dir)
     attach_inventory(suites, tasks_dir)

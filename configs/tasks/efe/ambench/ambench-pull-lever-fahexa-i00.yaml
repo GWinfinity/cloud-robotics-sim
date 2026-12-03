@@ -1,0 +1,75 @@
+# EFE 迁移编译物（ambench）；由 tools/compile_efe_suite.py 生成，--check 门禁。
+# family: pull_lever | goal: PullLever
+# fidelity: spec | notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：墙 x/y ±0.2、俯仰 ±5°；杠杆 y/z ±0.3）；机器人=FA-Hexa URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+version: 1
+
+task:
+  name: ambench-pull-lever-fahexa-i00
+  type: efe_ambench
+  robot: fahexa
+  scene: efe_world
+  max_episode_steps: 2399
+  world:
+    mjcf_path: assets/ambench/worlds/ambench-pull-lever-fahexa-i00.xml
+    qpos_path: assets/ambench/worlds/ambench-pull-lever-fahexa-i00.qpos.npy
+    meta_path: assets/ambench/worlds/ambench-pull-lever-fahexa-i00.meta.json
+  ambench:
+    task: pull_lever
+    control_hz: 120
+    action_dim: 8
+    qpos_names:
+    - lever_joint
+    joints:
+      lever_joint: 0
+    objects:
+      lever:
+        pos:
+        - 2.02326425075531
+        - -0.24165868759155273
+        - 1.1781178712844849
+    arm_init:
+      arm_link4_roll_joint: 1.5707963
+    judge:
+      type: joint_threshold
+      joint: lever_joint
+      op: '>'
+      value: 0.698132
+    unknowns:
+    - "\u76EE\u6807\u884C\u2260\u5B9E\u9645\u4F4D\u59FF\uFF08\u4E0A\u6E38\u6574\u673A\u63A7\
+      \u5236\u5668\u8DDF\u8E2A\uFF09\uFF0C\u6446\u89D2\u4E0D\u53EF\u7531\u8F68\u8FF9\u76F4\
+      \u63A5\u6D4B\u91CF"
+    - "\u5899\u504F\u822A/\u4FEF\u4EF0\u53D6 0\uFF08\u22645\xB0\uFF09"
+
+robot:
+  urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+  base_position:
+  - 0.0
+  - 0.0
+  - 1.0
+
+assets:
+  task_relevant:
+  - name: world
+    shape_type: mjcf
+    mjcf_path: assets/ambench/worlds/ambench-pull-lever-fahexa-i00.xml
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    static: true
+
+success:
+  type: ambench_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

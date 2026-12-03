@@ -15,7 +15,10 @@ into a Genesis-loadable tree without polluting the source assets:
    - reports links missing ``<inertial>`` blocks;
    - rewrites resolvable ROS ``package://`` mesh URIs to relative paths
      (RoboTwin piper ships ``package://piper_description/meshes/...`` with
-     meshes at ``piper/meshes/...``), reporting the rest as missing.
+     meshes at ``piper/meshes/...``), reporting the rest as missing;
+   - applies reviewed inertial patch files from ``data/embodiments/*.yaml``
+     (``match`` field → URDF relpath) so re-conversion never loses a
+     Menagerie-gold fix (tools/inject_urdf_inertial.py).
 3. Optionally runs a Genesis load smoke test per URDF (``--smoke-test``).
 4. Writes ``conversion_report.json`` summarizing every asset.
 
@@ -39,6 +42,20 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
+
+import yaml
+
+# Repo-root bootstrap so `python tools/convert_assets.py` resolves the tools
+# package the same way the test suite does.
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from tools.inject_urdf_inertial import inject_inertial_tree, load_params  # noqa: E402
+
+#: Default directory of reviewed inertial patch files
+#: (``data/embodiments/*.yaml``, each carrying a ``match`` field).
+DEFAULT_PATCH_DIR = Path("data") / "embodiments"
 
 
 def parse_urdf(path: str | Path) -> ET.ElementTree:
@@ -162,11 +179,30 @@ def _resolve_mesh(
     return (urdf_dir / filename).resolve()
 
 
+def load_inertial_patches(patch_dir: Path) -> dict[str, Path]:
+    """Index reviewed inertial patch files by their ``match`` target.
+
+    Every ``*.yaml`` in ``patch_dir`` may declare ``match``: the posix path
+    of a URDF relative to the conversion output root (e.g.
+    ``franka-panda/panda.urdf``). Files without ``match`` are ignored.
+    """
+    patches: dict[str, Path] = {}
+    if not patch_dir.is_dir():
+        return patches
+    for path in sorted(patch_dir.glob("*.yaml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        if isinstance(data, dict) and data.get("match"):
+            patches[str(data["match"])] = path
+    return patches
+
+
 def convert_urdf(
     src_path: Path,
     dst_path: Path,
     src_root: Path,
     index: dict[str, Path] | None = None,
+    inertial_params: dict[str, dict[str, Any]] | None = None,
+    inertial_source: str | None = None,
 ) -> dict[str, Any]:
     """Convert one URDF file and return its report entry."""
     if index is None:
@@ -174,6 +210,13 @@ def convert_urdf(
     tree = parse_urdf(src_path)
     mimic_map = expand_mimic_joints(tree)
     fixed_base = check_fixed_base(tree)
+
+    # Apply a reviewed inertial patch (if this URDF has one) before checking
+    # coverage, so the report reflects the shipped file — a patch that does
+    # not cover every non-exempt link aborts the conversion loudly.
+    if inertial_params is not None:
+        inject_inertial_tree(tree.getroot(), inertial_params)
+
     missing_inertial = find_missing_inertial(tree)
 
     # Rewrite resolvable package:// mesh URIs to relative paths so Genesis
@@ -206,6 +249,7 @@ def convert_urdf(
         "package_uri_rewrites": package_rewrites,
         "missing_inertial": missing_inertial,
         "missing_meshes": missing_meshes,
+        "inertial_source": inertial_source,
         "load_ok": None,
         "error": None,
     }
@@ -370,8 +414,14 @@ def convert_assets(
     out_dir: str | Path,
     *,
     smoke_test: bool = False,
+    patch_dir: str | Path | None = None,
 ) -> dict[str, Any]:
     """Convert an asset tree and write ``conversion_report.json``.
+
+    ``patch_dir`` holds reviewed inertial patch files (``*.yaml`` with a
+    ``match`` field, see :func:`load_inertial_patches`); matched URDFs get
+    their ``<inertial>`` blocks injected during conversion so re-runs never
+    lose a fix.
 
     Returns the report dict (also persisted under ``out_dir``).
     """
@@ -379,6 +429,8 @@ def convert_assets(
     out_dir = Path(out_dir).resolve()
     if not src_dir.is_dir():
         raise FileNotFoundError(f"Source asset directory not found: {src_dir}")
+
+    patches = load_inertial_patches(Path(patch_dir)) if patch_dir else {}
 
     # 1. Mirror the full tree (meshes, annotations, configs) verbatim.
     if out_dir.exists():
@@ -390,7 +442,15 @@ def convert_assets(
     assets: list[dict[str, Any]] = []
     for dst_urdf in sorted(out_dir.rglob("*.urdf")):
         rel = dst_urdf.relative_to(out_dir)
-        entry = convert_urdf(src_dir / rel, dst_urdf, src_dir, index)
+        patch = patches.get(rel.as_posix())
+        entry = convert_urdf(
+            src_dir / rel,
+            dst_urdf,
+            src_dir,
+            index,
+            inertial_params=load_params(patch) if patch else None,
+            inertial_source=patch.name if patch else None,
+        )
         entry["urdf"] = str(rel)
         assets.append(entry)
 
@@ -439,6 +499,13 @@ def main(argv: list[str] | None = None) -> int:
         help="In --mesh-smoke mode, only sample visual meshes of the first N "
         "classes (default: all; visual GLBs are slow to parse)",
     )
+    parser.add_argument(
+        "--patch-dir",
+        default=str(DEFAULT_PATCH_DIR),
+        help="Directory of reviewed inertial patch files (*.yaml with a "
+        "'match' field), applied during conversion (default: %(default)s; "
+        "pass an empty string to disable)",
+    )
     args = parser.parse_args(argv)
 
     if args.mesh_smoke:
@@ -458,7 +525,12 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  FAILED: {a['mesh']}: {a['error']}")
         return 0 if n_ok == report["n_assets"] else 1
 
-    report = convert_assets(args.src_dir, args.out_dir, smoke_test=args.smoke_test)
+    report = convert_assets(
+        args.src_dir,
+        args.out_dir,
+        smoke_test=args.smoke_test,
+        patch_dir=args.patch_dir or None,
+    )
     n_mimic = sum(1 for a in report["assets"] if a["mimic_map"])
     n_missing_mesh = sum(1 for a in report["assets"] if a["missing_meshes"])
     print(f"Converted {report['n_assets']} URDF asset(s) -> {report['out_dir']}")

@@ -19,6 +19,6 @@ efe:
   core: 0
 project:
   tier: T3
-  status: planned
-  target: 待定（需先落地 T3 资产管线）
-  note: 科学实验室层级基准，franka 本体已在库但场景/资产走 Isaac Sim
+  status: partial
+  target: src/cloud_robotics_sim/runtime registry 新 task 族（efe_labutopia）
+  note: 科学实验室层级基准（franka 本体+化学实验台）。P0（2026-11-26）：输入镜像 100%（9 任务×2 模式 + chemistry_lab lab_001/lab_003 USD + lab_015 楼壳，无 token）。P1a：USD→MJCF 世界管线——提取器 tools/labutopia_usd.py（.usdvenv，逐 body 记录 MeshCollisionAPI 近似与 per-mesh CollisionAPI 标志）+ 构建器 packages/efe-import/.../legacy/labutopia_worlds.py（tools/ 为 shim）：静态件凸包/视觉专用随 USD、自由体 coacd 分解随 USD convexDecomposition（烧杯杯口保持凹陷，夹爪钩杯沿）、机构铰链/滑轨、Sektion 柜嫁接；质量 authored>density×volume>默认，MIN_MASS 1e-4。P1b/c：runtime EfeLabutopiaTask + labutopia_judge 8 条逐字规则 + 18 维位置+速度控制；臂 kp3000/kv200（PhysX 约束式驱动有效刚度拟合，FK 与 USD 逐点一致）、手指保持 USD 400/80、dt=1/60 substeps=4、冻结位姿 reset 钉臂。排障链：trimesh 5.2.0 creation.box 参数名 extents（静默忽略致 33 个 1m³ 幻影碰撞盒）；静态件碰撞标志（instrument 8 外壳板 Isaac 无 CollisionAPI，幻觉碰撞把按钮顶飞——press 修复）；Cabinet 为 S3 payload 离线 composed=identity，改本地 xform ops 组合（open_drawer/open_close 柜子从 11.5m 外就位）。oracle 门 6/9（pick/place/press/shake/heat_liquid/open_door），nop+冒烟全绿。已知保真度缺口（3/9）：pour/open_drawer/open_close 均为持续握持滑脱——Genesis 点接触+无扭转摩擦+软 solref 下，锥形瓶倾倒保持段/抽屉把手拉动中从指间旋转滑出（6 触点实测仍在 ~20 步内挤出）；kp1200 指尖会在抓取瞬间弹出锥形瓶（更差），臂 kp3000 刚性拉动 vs PhysX"静硬载柔"约束驱动不可兼得——判定为引擎接触模型差距，非判据/世界错误（AM-Bench 3/9 先例记录）

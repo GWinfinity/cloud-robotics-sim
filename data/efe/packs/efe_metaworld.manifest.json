@@ -1,0 +1,2238 @@
+{
+  "compression": "gzip",
+  "file_count": 445,
+  "files": [
+    {
+      "bytes": 26667,
+      "path": "assets/metaworld/__init__.py",
+      "sha256": "8613586a1f5236a8c10079809d6ea94a2c2e597fcdb1fbd6241468419dba22d7"
+    },
+    {
+      "bytes": 536,
+      "path": "assets/metaworld/asset_path_utils.py",
+      "sha256": "468d7b663a380c86c1671e30458179dab03bd29ee7509ef67d1f0d7b4f1b698a"
+    },
+    {
+      "bytes": 14158,
+      "path": "assets/metaworld/env_dict.py",
+      "sha256": "f9e6380a04d5c5c64f4d2e595a591692ec2a92af2613bb2ddd10d1567e61edf6"
+    },
+    {
+      "bytes": 5135,
+      "path": "assets/metaworld/envs/__init__.py",
+      "sha256": "d1d5b8729a7e78b00d6b445c5a7cc1f799d5cb063a68428668767f7cf8fbe87e"
+    },
+    {
+      "bytes": 303,
+      "path": "assets/metaworld/envs/assets/objects/assembly_peg.xml",
+      "sha256": "aa8bf174113f41e391bbad3440df2997d479967eeb928fa01a8cb65f9ecf3391"
+    },
+    {
+      "bytes": 1756,
+      "path": "assets/metaworld/envs/assets/objects/assets/assembly_peg.xml",
+      "sha256": "f04de68f4fabab149f50269f1e35bce78ee70622a9fc62f00b76a1626dd786e5"
+    },
+    {
+      "bytes": 1481,
+      "path": "assets/metaworld/envs/assets/objects/assets/assembly_peg_dependencies.xml",
+      "sha256": "9f43c6b21b8521afc928d77a5a16ad8d2c84a3b55e5190ae7da80b523b56e28b"
+    },
+    {
+      "bytes": 315,
+      "path": "assets/metaworld/envs/assets/objects/assets/basketball.xml",
+      "sha256": "3c7ed28a5b6d7b438f1e35c6f8719380ee19ff34954b7e65e76a7c13f1a562c3"
+    },
+    {
+      "bytes": 2136,
+      "path": "assets/metaworld/envs/assets/objects/assets/basketball_dependencies.xml",
+      "sha256": "09821e30cc3b52e28813ce698b24cb3621cc37122391010ad5138e8c070f2061"
+    },
+    {
+      "bytes": 2082,
+      "path": "assets/metaworld/envs/assets/objects/assets/basketballhoop.xml",
+      "sha256": "30af8ef8ac325b6186f811bfb9a6add6784e061559ee21389d82a4545609385a"
+    },
+    {
+      "bytes": 1340,
+      "path": "assets/metaworld/envs/assets/objects/assets/bin_dependencies.xml",
+      "sha256": "6e2a345f9bcb8ffb3adb91c22beda5b3ebaef369683b86a23fa6aff3d7b48e98"
+    },
+    {
+      "bytes": 625,
+      "path": "assets/metaworld/envs/assets/objects/assets/binA.xml",
+      "sha256": "670d75f286a3891ea282ca81b98ad07ae4d44f6a2f0d535e5d7e2c87f120c869"
+    },
+    {
+      "bytes": 626,
+      "path": "assets/metaworld/envs/assets/objects/assets/binB.xml",
+      "sha256": "abe74d99def71bd3eede96a41afd5d1d6bb151f45f70afffe16631e8798c5954"
+    },
+    {
+      "bytes": 247,
+      "path": "assets/metaworld/envs/assets/objects/assets/block.xml",
+      "sha256": "5cc0951f2d369384d3867a9274e52a6f50bceca3d329661deb5db58f6e8884cd"
+    },
+    {
+      "bytes": 252,
+      "path": "assets/metaworld/envs/assets/objects/assets/block_cyl.xml",
+      "sha256": "7ef52c6dd257e5e75b81a6a211a6872e4d2c367cb78fa0d84ec326be114c6bb4"
+    },
+    {
+      "bytes": 1062,
+      "path": "assets/metaworld/envs/assets/objects/assets/block_dependencies.xml",
+      "sha256": "4115b14b3bc123c1db90714482309f7bb7c4e441d6c94159240af103388f2c16"
+    },
+    {
+      "bytes": 627,
+      "path": "assets/metaworld/envs/assets/objects/assets/box.xml",
+      "sha256": "ac1e676e2d6ed2a52b7158c2ddc9500833939f7275be3cc20caff7c1bfd3f0e8"
+    },
+    {
+      "bytes": 1708,
+      "path": "assets/metaworld/envs/assets/objects/assets/box_dependencies.xml",
+      "sha256": "49e9a98fa431418b60492826f1e0ddd7cb131126beac2030ba2a83866991c4f4"
+    },
+    {
+      "bytes": 1102,
+      "path": "assets/metaworld/envs/assets/objects/assets/boxtop.xml",
+      "sha256": "b98121c75c59f9d5146c312d9b3ee89e623c5410efb65cac10acb7a37dabbcb1"
+    },
+    {
+      "bytes": 1510,
+      "path": "assets/metaworld/envs/assets/objects/assets/buttonbox.xml",
+      "sha256": "ed1ec83088b17e4e317eeb2ca0b08321b5b6605118106f1304bdae975bf50e06"
+    },
+    {
+      "bytes": 1723,
+      "path": "assets/metaworld/envs/assets/objects/assets/buttonbox_dependencies.xml",
+      "sha256": "b487587f378568e384027f819ae7cb10147a7665bdee19995a2956e843e4a5b8"
+    },
+    {
+      "bytes": 868,
+      "path": "assets/metaworld/envs/assets/objects/assets/club.xml",
+      "sha256": "43be0f2a85771d93a078509b2657ce89563914d4f5d1dee9748c224a11302746"
+    },
+    {
+      "bytes": 1328,
+      "path": "assets/metaworld/envs/assets/objects/assets/club_dependencies.xml",
+      "sha256": "6b1572533a80d4b1953e36a444f70fba2ec6a7ff61f9c3392d7bc4413daa3a41"
+    },
+    {
+      "bytes": 1959,
+      "path": "assets/metaworld/envs/assets/objects/assets/coffeemachine.xml",
+      "sha256": "749045db62055326b24ae3e4069e9fd9a232fb254ca471f538c735df1dc616e8"
+    },
+    {
+      "bytes": 1931,
+      "path": "assets/metaworld/envs/assets/objects/assets/coffeemachine_dependencies.xml",
+      "sha256": "78bf2c2454d5be76f2f753d164fbd38c3389e96a4daa23e57317e00a3be3dd51"
+    },
+    {
+      "bytes": 562,
+      "path": "assets/metaworld/envs/assets/objects/assets/dial.xml",
+      "sha256": "4647d5b24a30ab851e44247c03f8dbf1c8f276b450c544086b8c038af66b1ac1"
+    },
+    {
+      "bytes": 1243,
+      "path": "assets/metaworld/envs/assets/objects/assets/dial_dependencies.xml",
+      "sha256": "9967f29d44b69434e561199d646667225d954dcea725f4963d5b248b3410b638"
+    },
+    {
+      "bytes": 1689,
+      "path": "assets/metaworld/envs/assets/objects/assets/doorlock_dependencies.xml",
+      "sha256": "ddf0e3e2cfb31cc35e8a38065257568e22d51c266a6571cd916118566cb9e419"
+    },
+    {
+      "bytes": 2224,
+      "path": "assets/metaworld/envs/assets/objects/assets/doorlockA.xml",
+      "sha256": "15846a8f2cbf3cfec59707a96a510308b8f7c4fb311c9e499710e77dc29ee459"
+    },
+    {
+      "bytes": 1623,
+      "path": "assets/metaworld/envs/assets/objects/assets/doorlockB.xml",
+      "sha256": "ffac727994bd3ecc56fbc42062264e4b494246dc8b5cdba32a9af974a0a5ce04"
+    },
+    {
+      "bytes": 1988,
+      "path": "assets/metaworld/envs/assets/objects/assets/drawer.xml",
+      "sha256": "420e0ffe5017384cbada6f4619ca3376feb596c02e4dc2bb539cbc1929b457d0"
+    },
+    {
+      "bytes": 1371,
+      "path": "assets/metaworld/envs/assets/objects/assets/drawer_dependencies.xml",
+      "sha256": "eb9e0218a9e55197b7434386b79d6fe2dad1d311e7d4a5c1c14d6abc591fdaf1"
+    },
+    {
+      "bytes": 1377,
+      "path": "assets/metaworld/envs/assets/objects/assets/faucet.xml",
+      "sha256": "cb34a1d2e25e0b047d15c02995044081730fb22e6045679d96bc7c09d6582b05"
+    },
+    {
+      "bytes": 1474,
+      "path": "assets/metaworld/envs/assets/objects/assets/faucet_dependencies.xml",
+      "sha256": "22d74342ae94f8e3e43f7f78478b7078ebb5f5b6e164a0026540a251e329dd17"
+    },
+    {
+      "bytes": 1409,
+      "path": "assets/metaworld/envs/assets/objects/assets/hammer.xml",
+      "sha256": "4a39894bdf92937ded5c3d051b2898b26e1a2aeebf1d16d713d93f35dfb8bcf5"
+    },
+    {
+      "bytes": 1514,
+      "path": "assets/metaworld/envs/assets/objects/assets/hammer_dependencies.xml",
+      "sha256": "8bbe559bfb5a89d1c19fccbf2bbdc39e04a5f412d7708c336bdf2b8b3ef2d5a6"
+    },
+    {
+      "bytes": 905,
+      "path": "assets/metaworld/envs/assets/objects/assets/hammerblock.xml",
+      "sha256": "cfddcc21cea199af349faff281ecb2a0559f9cea64130449427ec40dc3f05472"
+    },
+    {
+      "bytes": 1467,
+      "path": "assets/metaworld/envs/assets/objects/assets/handle_press.xml",
+      "sha256": "bd1a73b4c6e0f87be5fe6d390f788120b5109b425404affa30cd2ff489e05219"
+    },
+    {
+      "bytes": 2096,
+      "path": "assets/metaworld/envs/assets/objects/assets/handle_press_dependencies.xml",
+      "sha256": "4d6742e9f33ee5c37837176e0d0ae2c28d1e724e69ad0c6ffddb09638991aae3"
+    },
+    {
+      "bytes": 905,
+      "path": "assets/metaworld/envs/assets/objects/assets/laptop.xml",
+      "sha256": "acb6b43f8296b1624018fe980944e7d0f18a4ad6244cc0f9b4ab43f9375ac73b"
+    },
+    {
+      "bytes": 1623,
+      "path": "assets/metaworld/envs/assets/objects/assets/laptop_dependencies.xml",
+      "sha256": "a7b50985aa1a87b762c97c7cee5fe343473d8a0653152b6d7aaf7fb23a7c679c"
+    },
+    {
+      "bytes": 1429,
+      "path": "assets/metaworld/envs/assets/objects/assets/lever.xml",
+      "sha256": "acea2b9fd30aa17df250f281c37b9901cf0f5af9c0a02dce49d9d09a5af7665b"
+    },
+    {
+      "bytes": 1653,
+      "path": "assets/metaworld/envs/assets/objects/assets/lever_dependencies.xml",
+      "sha256": "95ac33e7230fa77d76652d9817d52d2a40873eb809179338494c32b8ed2f3a5c"
+    },
+    {
+      "bytes": 521,
+      "path": "assets/metaworld/envs/assets/objects/assets/mug.xml",
+      "sha256": "e62563b699db15fec4a0dea628ac7c507110d0556e6a13a8e6d38f2bbbd90931"
+    },
+    {
+      "bytes": 236,
+      "path": "assets/metaworld/envs/assets/objects/assets/objA.xml",
+      "sha256": "ca3cb56d924d72833a443a258b3ba1cf0f421e0845bb759e706209141038f7a5"
+    },
+    {
+      "bytes": 1358,
+      "path": "assets/metaworld/envs/assets/objects/assets/peg_block.xml",
+      "sha256": "acf516862e4aff9e9643aa65fd4be190099772f07377829a271bcf6b2394346b"
+    },
+    {
+      "bytes": 1305,
+      "path": "assets/metaworld/envs/assets/objects/assets/peg_block_dependencies.xml",
+      "sha256": "b3dacd7677c75273062dfcfe693fd1096794335ce0d105d0aab3a8514a5444c9"
+    },
+    {
+      "bytes": 687,
+      "path": "assets/metaworld/envs/assets/objects/assets/peg_insert.xml",
+      "sha256": "0a9f65662b0a713cd508655f424dda7120eaf878ccdea160bdcc6119de2ce62a"
+    },
+    {
+      "bytes": 1007,
+      "path": "assets/metaworld/envs/assets/objects/assets/peg_insert_dependencies.xml",
+      "sha256": "8ad02f7b8e303b074abbe9d34ceda88c607e12fe9c38cabb6cce09e091e77dc6"
+    },
+    {
+      "bytes": 1473,
+      "path": "assets/metaworld/envs/assets/objects/assets/plug.xml",
+      "sha256": "e6b882233af1082796b2a1ebe5ea50c0a9f1b447baa1bc7687c1dce029ff1892"
+    },
+    {
+      "bytes": 1696,
+      "path": "assets/metaworld/envs/assets/objects/assets/plug_dependencies.xml",
+      "sha256": "01f760a31abeac4a87835369e30509623ae66029f77c5009d94472e19a7fecf0"
+    },
+    {
+      "bytes": 737,
+      "path": "assets/metaworld/envs/assets/objects/assets/plug_wall.xml",
+      "sha256": "74eebe6312f7c6182cfd77e4fd255ed895aae93ce3544140baf87fe8543c94e7"
+    },
+    {
+      "bytes": 1721,
+      "path": "assets/metaworld/envs/assets/objects/assets/plug_wall_dependencies.xml",
+      "sha256": "024a6f9d16638f9a4f8269dfa4a495ca6100fb602161b108db6d9fc641ed5a9f"
+    },
+    {
+      "bytes": 457,
+      "path": "assets/metaworld/envs/assets/objects/assets/puck.xml",
+      "sha256": "089e38994443adfb8ce916a8ddbb62bc4392215d60deb716fcdaa91967c31937"
+    },
+    {
+      "bytes": 1165,
+      "path": "assets/metaworld/envs/assets/objects/assets/puck_goal.xml",
+      "sha256": "e2e5e72e98d582013fa210cd17fa8f9debf125894487aeb9f36f1b107a8cb090"
+    },
+    {
+      "bytes": 1628,
+      "path": "assets/metaworld/envs/assets/objects/assets/puck_goal_dependencies.xml",
+      "sha256": "27ee85f8c86953b60b2ffb93e9b4cd0917ee2e4b6104665d40bfe4d5d977df83"
+    },
+    {
+      "bytes": 897,
+      "path": "assets/metaworld/envs/assets/objects/assets/shelf.xml",
+      "sha256": "b3c1fbcf9e3b29e47fc6260c88a33d8130f7f67e8492f848553579af5c35ba58"
+    },
+    {
+      "bytes": 1453,
+      "path": "assets/metaworld/envs/assets/objects/assets/shelf_dependencies.xml",
+      "sha256": "fc8ebb51564387a35e4fcad3550e27aea5e6866669b99ee84ec812b75f22da63"
+    },
+    {
+      "bytes": 989,
+      "path": "assets/metaworld/envs/assets/objects/assets/shelfb.xml",
+      "sha256": "48ef23b157c0a9ca739e2868b337acdbd9d92597bf967ce942ee9a1c8deca49d"
+    },
+    {
+      "bytes": 1338,
+      "path": "assets/metaworld/envs/assets/objects/assets/shelfb_dependencies.xml",
+      "sha256": "f2a28f61aed8bb0f046a71f02fd53e4ffda6c538545a78ccf86f6e661702d0ca"
+    },
+    {
+      "bytes": 302,
+      "path": "assets/metaworld/envs/assets/objects/assets/soccer_ball.xml",
+      "sha256": "e90b58a5220e471ed6a8b53e03b6d6a58d7674e13cbb2371f51b1fd185163f90"
+    },
+    {
+      "bytes": 1780,
+      "path": "assets/metaworld/envs/assets/objects/assets/soccer_dependencies.xml",
+      "sha256": "1d1ef8a77fc8371641595542d30b6d3a577b061668bdbb58ebd46f90f864b24c"
+    },
+    {
+      "bytes": 525,
+      "path": "assets/metaworld/envs/assets/objects/assets/soccer_goal.xml",
+      "sha256": "d69322a385a2d66340acb90103b4b5bde4d23f25b692a7b1538d3a8cdf1dc3d0"
+    },
+    {
+      "bytes": 307,
+      "path": "assets/metaworld/envs/assets/objects/assets/stick.xml",
+      "sha256": "d986820f2616c2fa008940d7235d3f1dd9e31ec3751b62c7b213d6caf51a3bf3"
+    },
+    {
+      "bytes": 883,
+      "path": "assets/metaworld/envs/assets/objects/assets/stick_dependencies.xml",
+      "sha256": "7309fd3fd41917ea9532a48a7e43a35f54c77e59b5068720911f0602d74d0577"
+    },
+    {
+      "bytes": 247,
+      "path": "assets/metaworld/envs/assets/objects/assets/table.xml",
+      "sha256": "16d69afa67142ad6288d304205837dd2169d6824b16cabce6e276c9aae387e5e"
+    },
+    {
+      "bytes": 1214,
+      "path": "assets/metaworld/envs/assets/objects/assets/table_dependencies.xml",
+      "sha256": "61de0e171b49b57306c687c494230ac0cf4c71346b55b15dc5ed6b58d18c65f5"
+    },
+    {
+      "bytes": 247,
+      "path": "assets/metaworld/envs/assets/objects/assets/table_hole.xml",
+      "sha256": "16d69afa67142ad6288d304205837dd2169d6824b16cabce6e276c9aae387e5e"
+    },
+    {
+      "bytes": 1292,
+      "path": "assets/metaworld/envs/assets/objects/assets/thermos.xml",
+      "sha256": "8cf6ac0788191221221794d8b6e48eec4960a5ba2323bd55644a24474f55364d"
+    },
+    {
+      "bytes": 1758,
+      "path": "assets/metaworld/envs/assets/objects/assets/thermos_dependencies.xml",
+      "sha256": "653080a85d83d56a5e6203ddad43af99fcc7955e640b99a6bcb42e31b2032525"
+    },
+    {
+      "bytes": 253,
+      "path": "assets/metaworld/envs/assets/objects/assets/wall.xml",
+      "sha256": "0485503e87141c7dca2f10032805a3d2cf414c55c94773261870ef1461f83d3e"
+    },
+    {
+      "bytes": 908,
+      "path": "assets/metaworld/envs/assets/objects/assets/wall_dependencies.xml",
+      "sha256": "dc05b539d25c0e45f886278c2f8ab0b88905bce54e4993fafd45e905dfe8ef9b"
+    },
+    {
+      "bytes": 3446,
+      "path": "assets/metaworld/envs/assets/objects/assets/window.xml",
+      "sha256": "3fe9ea4c86909b7b7b729bf122f5ab7b482992692a34ccf6d125a87748d0be5f"
+    },
+    {
+      "bytes": 2366,
+      "path": "assets/metaworld/envs/assets/objects/assets/window_dependencies.xml",
+      "sha256": "453b7e1b2ac32aa91fa68f811a4e3d07bcadb4c9cd9b752203f7251431acfb88"
+    },
+    {
+      "bytes": 3575,
+      "path": "assets/metaworld/envs/assets/objects/assets/window_horiz.xml",
+      "sha256": "cbf65e1444541e818396bb7e8735ba363b3cefc4f2ca347c720a3e0c44f1d377"
+    },
+    {
+      "bytes": 19656,
+      "path": "assets/metaworld/envs/assets/objects/assets/xyz_base.xml",
+      "sha256": "2d960c8a9d4280c0416fb662362364cffe7f3d01bedef19f5a47d1d26a1967d2"
+    },
+    {
+      "bytes": 1638,
+      "path": "assets/metaworld/envs/assets/objects/assets/xyz_base_dependencies.xml",
+      "sha256": "fc0390cbad9c0e70dc7c0003d445649a7c2543a8649d72d8a90a4ba3555cc89c"
+    },
+    {
+      "bytes": 223,
+      "path": "assets/metaworld/envs/assets/objects/basketball.xml",
+      "sha256": "9bcc9da5dadc4cd5ba87f11b33dac53c1f6130e69cdc58d095b82c26d038633a"
+    },
+    {
+      "bytes": 227,
+      "path": "assets/metaworld/envs/assets/objects/basketballhoop.xml",
+      "sha256": "795d4a495c37014393b3b0d53d622284cbc89655e0f1dc2958a1198aba3005ef"
+    },
+    {
+      "bytes": 203,
+      "path": "assets/metaworld/envs/assets/objects/binA.xml",
+      "sha256": "167a5d84509e9a9426effb6b01d755ca8a0988bcedcf40704ac54b7a792d5b7c"
+    },
+    {
+      "bytes": 203,
+      "path": "assets/metaworld/envs/assets/objects/binB.xml",
+      "sha256": "139dc274c3833f859d3d2a6387849fd1edd5a13c9cca7627df5635394b1d09c6"
+    },
+    {
+      "bytes": 282,
+      "path": "assets/metaworld/envs/assets/objects/block.xml",
+      "sha256": "8f95d832d4a1e55b4e98a01dce95130ea16b050132cccec2108af430f11dbe91"
+    },
+    {
+      "bytes": 290,
+      "path": "assets/metaworld/envs/assets/objects/block_cyl.xml",
+      "sha256": "e58e5a3151afce428950689912f34fa97f60a4076fe17920de8604c6be821aef"
+    },
+    {
+      "bytes": 369,
+      "path": "assets/metaworld/envs/assets/objects/box.xml",
+      "sha256": "9f4fc4e9192b58a02785a3541688f267ad26fc6f3344d4e01097f0ca74e2a72f"
+    },
+    {
+      "bytes": 262,
+      "path": "assets/metaworld/envs/assets/objects/buttonbox.xml",
+      "sha256": "ff1a77d9c9f989c73cbab71917c4aff7ca8681daeeef32c3bdaa3b40761a4eb3"
+    },
+    {
+      "bytes": 281,
+      "path": "assets/metaworld/envs/assets/objects/club.xml",
+      "sha256": "66de6ccbc8ed98d9aad79889422fe24871125d695b3064074d274bf3bd4bf6ee"
+    },
+    {
+      "bytes": 232,
+      "path": "assets/metaworld/envs/assets/objects/coffeemachine.xml",
+      "sha256": "faffd9fc61e93ad25acc586f3ad5f05371e7d263745ccfe15d4e22f32089ff5b"
+    },
+    {
+      "bytes": 254,
+      "path": "assets/metaworld/envs/assets/objects/dial.xml",
+      "sha256": "e98db5d07b8f42fb828028066226f78e3de5e4d08fd87a72b297c46293c14993"
+    },
+    {
+      "bytes": 261,
+      "path": "assets/metaworld/envs/assets/objects/doorlockA.xml",
+      "sha256": "e657fc7209a4e043b8bfb8d2404c44239f74ccd9d0588e9a9cad731526847061"
+    },
+    {
+      "bytes": 261,
+      "path": "assets/metaworld/envs/assets/objects/doorlockB.xml",
+      "sha256": "3a36aedbce6caa4507829521ccdcde18321e98ee1ae7cc9aaafbcab3d60bff8f"
+    },
+    {
+      "bytes": 211,
+      "path": "assets/metaworld/envs/assets/objects/drawer.xml",
+      "sha256": "15fa4a651eaba9db6940c3ad5fd609b91fd32f07e83bbd64386f29c257de4b6f"
+    },
+    {
+      "bytes": 260,
+      "path": "assets/metaworld/envs/assets/objects/faucet.xml",
+      "sha256": "811ab80f7784941c74a247df87dde5aa245cba6c64d6723aa99f65a3b5c622ca"
+    },
+    {
+      "bytes": 285,
+      "path": "assets/metaworld/envs/assets/objects/hammer.xml",
+      "sha256": "5642e226ce11a09f8e109fcc217e02c58412cbbc0d0344e77f5feb75edf8c933"
+    },
+    {
+      "bytes": 221,
+      "path": "assets/metaworld/envs/assets/objects/hammerblock.xml",
+      "sha256": "7cd1db9294e5043b70601aef12d0a9d47284f1f7e2a83acbb5c13efcfa07d5c4"
+    },
+    {
+      "bytes": 278,
+      "path": "assets/metaworld/envs/assets/objects/handle_press.xml",
+      "sha256": "0d5a1a7709ecec473d70664e7edba723e5f8845e1f909f0cc5bec7da968f0618"
+    },
+    {
+      "bytes": 260,
+      "path": "assets/metaworld/envs/assets/objects/laptop.xml",
+      "sha256": "9ee445fa0c59ba022f054ceef67bda3451f4ead6e0bef4efb6607589f5c5d211"
+    },
+    {
+      "bytes": 257,
+      "path": "assets/metaworld/envs/assets/objects/lever.xml",
+      "sha256": "46bc1cfb1c5ae94fa79199cca86d388827c762decaffaab88c59a33453895a3a"
+    },
+    {
+      "bytes": 9484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/assembly_peg/assembly_peg_handle.stl",
+      "sha256": "09f5b206f7297befbcfcf1d11af65c7356ee7a3cabdac58a6d30620bf15147dc"
+    },
+    {
+      "bytes": 57684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/assembly_peg/assembly_peg_ring.stl",
+      "sha256": "a7276ac8d9f3beda333c92cb09f18827a318dd913c0bfbb655b35fe1000790c7"
+    },
+    {
+      "bytes": 6484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/assembly_peg/assembly_peg_rod.stl",
+      "sha256": "cd2251e9df79d0d7b4e0d07cfde661667c8ddcb1e91d20eed2db3b5b2da5fe04"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/basketball/backboard.stl",
+      "sha256": "10720178b1b320c0a87f36d03bb6e5c2747c46a6a8d1a5a35adb430541668ecf"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/basketball/backboardsquareinner.stl",
+      "sha256": "0067326e0da9daf2a604afd9f81eb9cec755d993017dbd08e8452cf4fc148655"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/basketball/backboardsquareouter.stl",
+      "sha256": "1c5cce1182016d0c918c09156089c3b2b346cf4120ef507b8287a9e4996270ab"
+    },
+    {
+      "bytes": 25684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/basketball/basketballinner.stl",
+      "sha256": "1c46e77532c13de9f403782e189b3b412d95ce1b349fc00a2f105247956e3a02"
+    },
+    {
+      "bytes": 86884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/basketball/basketballouter.stl",
+      "sha256": "af8afe401bbe50544248a9dc7d1036b46d34f9580ce3c1341e3e9b5b39272582"
+    },
+    {
+      "bytes": 58884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/basketball/hoop.stl",
+      "sha256": "d3bdf7995ebe90847d417bbc7cc258946bf8428996c41dbb70029854223ffe13"
+    },
+    {
+      "bytes": 16084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/basketball/pole.stl",
+      "sha256": "27b5ee0650abc01088c4851f848a38920ab9d6585b995f65cfa5bfdd5f197144"
+    },
+    {
+      "bytes": 5484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/bin/bin.stl",
+      "sha256": "e0621f68e40b81998d264c65ebc66c02e63468cbf8dd9a30b760d189581bc503"
+    },
+    {
+      "bytes": 5484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/block/block.stl",
+      "sha256": "6516e49e6b640bd763b9711f9e028a1c36d8236e911c0bbd9f5c368e84346b22"
+    },
+    {
+      "bytes": 35084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/box/boxhandle.stl",
+      "sha256": "af18cd13e4a9415ec1420bdedc589060f9eff662809e01e6d7a72f035f15c671"
+    },
+    {
+      "bytes": 5484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/box/boxtop.stl",
+      "sha256": "c63922af871f717502943af731c392daf8d1f734e783a97389c77c445536260c"
+    },
+    {
+      "bytes": 3084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/buttonbox/button.stl",
+      "sha256": "6e0e7be872e114c481638881e8afadbe1c40d0d3cae9c4bd9e8fca6fcb58d7b6"
+    },
+    {
+      "bytes": 9684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/buttonbox/buttonring.stl",
+      "sha256": "ffe37724fc49443ff5ff3465955365ac7da236d5878885e893abde251e40f72f"
+    },
+    {
+      "bytes": 6384,
+      "path": "assets/metaworld/envs/assets/objects/meshes/buttonbox/stopbot.stl",
+      "sha256": "1138a14c536572739ea82883dacea804b4b2ec65988dea745a9d37b5646e725e"
+    },
+    {
+      "bytes": 19284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/buttonbox/stopbutton.stl",
+      "sha256": "4aa06aabb28827a3b4b1f26c856337ff0145b18a131abe0d032aef32af3cc65b"
+    },
+    {
+      "bytes": 19284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/buttonbox/stopbuttonrim.stl",
+      "sha256": "e4ada0b3b4c29861a2f01a18889acfcc74163720474170ce1b62485c9957c286"
+    },
+    {
+      "bytes": 3284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/buttonbox/stopbuttonrod.stl",
+      "sha256": "658379479da3cd1449d1d7d547ac75f6b6b6485f1bd84b0443952302c02962f6"
+    },
+    {
+      "bytes": 3984,
+      "path": "assets/metaworld/envs/assets/objects/meshes/buttonbox/stoptop.stl",
+      "sha256": "03290b090ec1026caac8f7c25d02cbad9cd6eb7be44e322174338d657239e2bc"
+    },
+    {
+      "bytes": 2084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/coffeemachine/body1.stl",
+      "sha256": "087f48a54b8733370e7b40c1300950dcf3a41b54778c6f0263048fd2ab4918ee"
+    },
+    {
+      "bytes": 2084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/coffeemachine/body2.stl",
+      "sha256": "602e28ac59649c94af7888aa2c10e7d91aa0349dcdd3d3c03efe00ca15828c38"
+    },
+    {
+      "bytes": 2084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/coffeemachine/bodypiece1.stl",
+      "sha256": "96cb42223b221a8accba770325f803604516b0572a163fd806503fcb6f3f4862"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/coffeemachine/bodypiece2.stl",
+      "sha256": "9b81a3c285f233d211255ccd3f2da23704726bee83c24a39522b7f7027ed2710"
+    },
+    {
+      "bytes": 2084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/coffeemachine/bodypiece3.stl",
+      "sha256": "80237c66f574207253d7909906ce3473cdc8a9d21f563c49a4ffa9823ac244fb"
+    },
+    {
+      "bytes": 3084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/coffeemachine/button.stl",
+      "sha256": "6e0e7be872e114c481638881e8afadbe1c40d0d3cae9c4bd9e8fca6fcb58d7b6"
+    },
+    {
+      "bytes": 9684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/coffeemachine/buttonring.stl",
+      "sha256": "ffe37724fc49443ff5ff3465955365ac7da236d5878885e893abde251e40f72f"
+    },
+    {
+      "bytes": 18284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/coffeemachine/cup.stl",
+      "sha256": "655e647f5bfe53204a4cdc7252a002a1b98a93f30e2773316e94589c57c16050"
+    },
+    {
+      "bytes": 31684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/coffeemachine/handle.stl",
+      "sha256": "8ee1fe1d7d389894dacb726b9723f233e76b44305ee3cdbf72dc773a130c5c55"
+    },
+    {
+      "bytes": 19284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/coffeemachine/mug.stl",
+      "sha256": "db93fab5a0b648b6cdd6f0f680f70cc51b107d0b5c270f865fb922c87764884b"
+    },
+    {
+      "bytes": 11284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/coffeemachine/spout.stl",
+      "sha256": "104c113452264a8a4c26e48403b079b7fe3a2b5dbf15b5cf3148297f0a0da8e1"
+    },
+    {
+      "bytes": 3284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/coffeemachine/spoutconnect.stl",
+      "sha256": "3ffac9247204ff29bb968b2aedb246dec357475a1692caa017b92af949ff8d97"
+    },
+    {
+      "bytes": 9684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/dial/dial.stl",
+      "sha256": "0c3d929e7433fd0dd7f2da579f51fd9f6fb264a9124adcf2f42436ce068a3891"
+    },
+    {
+      "bytes": 1584,
+      "path": "assets/metaworld/envs/assets/objects/meshes/dial/dialhead.stl",
+      "sha256": "d4096d90df7a56febb551bca27d639b5c7a925cf6f16330675ccc8b3411fcaf3"
+    },
+    {
+      "bytes": 2284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/doorlock/door.stl",
+      "sha256": "95aa50bf44494e7492b516dde9c6db23eb6deb7a6f71ef729180d03edb26c5bf"
+    },
+    {
+      "bytes": 44884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/doorlock/door_handle.stl",
+      "sha256": "10a9f30f6f2a0fd1b8b2fdf45e55e77dfe74f341d496bdd88bae4a53bb5e6543"
+    },
+    {
+      "bytes": 31684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/doorlock/handle.stl",
+      "sha256": "4bccf34b4a18a113879b427329c5c5748d4835e87f41a7a0fc3cf0dc37c83d9a"
+    },
+    {
+      "bytes": 12884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/doorlock/handle_base.stl",
+      "sha256": "6f5e1b5b40e0bddf9665155c239774c1e7aade36f132d9708c36e493cc5a7add"
+    },
+    {
+      "bytes": 5084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/doorlock/lock.stl",
+      "sha256": "596b7feac1c715873a839c7aaa7aba2aca6d3ade46f267b1ccce6f409649a982"
+    },
+    {
+      "bytes": 12884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/doorlock/lock_base.stl",
+      "sha256": "1a9449227bc3aca402c5275502a951fc73a6ae69cad1f23bf6ed13a31b74e8c1"
+    },
+    {
+      "bytes": 5484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/doorlock/safe.stl",
+      "sha256": "5f3de085684fe5d80032adc223a6ddadadc0ab982b7726b23ace768097442d78"
+    },
+    {
+      "bytes": 4684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/drawer/drawer.stl",
+      "sha256": "f0daf114a1906faef106737c0fc6b51722c70ccaf277f88e1a2e89136162e593"
+    },
+    {
+      "bytes": 5484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/drawer/drawercase.stl",
+      "sha256": "c5df53a728afd63feb684bf408e89d6f379982cc94589f9534af14769b3a331d"
+    },
+    {
+      "bytes": 36884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/drawer/drawerhandle.stl",
+      "sha256": "5c9b0e1af0eac443b219cf29883ed857cd1b41f7f867ed481e841a309bb84563"
+    },
+    {
+      "bytes": 28884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/faucet/faucetbase.stl",
+      "sha256": "cccf433788270ab5ed81db42101977ad4a4300e24f7b1a2996e82310807e32a4"
+    },
+    {
+      "bytes": 6484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/faucet/faucethandle1.stl",
+      "sha256": "d65a3d25b4e79eaa6c3e64429c06576f3a2ef9b668dbcaf11c00198532e7cc85"
+    },
+    {
+      "bytes": 12884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/faucet/faucethead.stl",
+      "sha256": "427946e8dab7b913d804a40ed0af98a6be381e6f963a15cd8132d5400ed67acb"
+    },
+    {
+      "bytes": 3384,
+      "path": "assets/metaworld/envs/assets/objects/meshes/golf_club/club_handle.stl",
+      "sha256": "00256fe83a503e707ddc962192b9e2ae0477f60d40fb6e0bac427bce596f4a2d"
+    },
+    {
+      "bytes": 20684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/golf_club/club_head.stl",
+      "sha256": "870328039cc0823c1120a2b04a628a77852249d805e48840458d6dfd6f9d9be2"
+    },
+    {
+      "bytes": 5984,
+      "path": "assets/metaworld/envs/assets/objects/meshes/golf_club/club_tape.stl",
+      "sha256": "9aa6bc658bc06a5e7388a034ddd019a79f531a5cf34f4c18db5ab7e7cdffd658"
+    },
+    {
+      "bytes": 5484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/hammer/hammerblock.stl",
+      "sha256": "8709a9e9cef68240221f45c9f1b9af4f9d68f7e9f449f1ee10898c2e6e43699c"
+    },
+    {
+      "bytes": 6484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/hammer/hammerhandle.stl",
+      "sha256": "b39e3f55933309f399061877a8a7831c5cda302c16d6da1efd5f68fb602e6685"
+    },
+    {
+      "bytes": 51284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/hammer/hammerhead.stl",
+      "sha256": "c611daca6495edec84204fe9660d29556a2d92249dac085e2c2ba4d84cb291f2"
+    },
+    {
+      "bytes": 19284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/hammer/nail.stl",
+      "sha256": "cee82c1164c946e6b673a4d43a08d3f45c84f892299d544388af495e6e5c6f12"
+    },
+    {
+      "bytes": 125084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/handle_press/handle_press_base.stl",
+      "sha256": "cab38dae74095e7cf3543eaf3d2f189c0e0a4f6d9a66939ac0b50dc4662b7f78"
+    },
+    {
+      "bytes": 2284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/handle_press/handle_press_col1.stl",
+      "sha256": "0c74611e7fd43c7f5224117f6e8d4d2f1f45a2ee289a898615e0c12e39669b2a"
+    },
+    {
+      "bytes": 2284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/handle_press/handle_press_col2.stl",
+      "sha256": "0c74611e7fd43c7f5224117f6e8d4d2f1f45a2ee289a898615e0c12e39669b2a"
+    },
+    {
+      "bytes": 1284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/handle_press/handle_press_col3.stl",
+      "sha256": "c2f02043eb255b593581ffe1543ca77c98d94ea505e37ad2ff9b5db9295c1f4e"
+    },
+    {
+      "bytes": 57684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/handle_press/handle_press_grip.stl",
+      "sha256": "80f29cae4f4bb3ef0916fd8945ac3859b15b89afd6552e5a931a24305d93b708"
+    },
+    {
+      "bytes": 2284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/handle_press/handle_press_lever.stl",
+      "sha256": "9c5ee94d03b9038f9cd25770db920e34c437307d56bb4a1ba6461b65e7627084"
+    },
+    {
+      "bytes": 8484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/handle_press/handle_press_trim.stl",
+      "sha256": "6e11dbe755ffb6ef1044098937e286817fb1cce11cee0f19af2f0435975493fe"
+    },
+    {
+      "bytes": 16684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/laptop/laptop_base.stl",
+      "sha256": "11406014b4267902271c6507b721a2eed39ae021d596b8bbe054980b2526588e"
+    },
+    {
+      "bytes": 6484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/laptop/laptop_hinge.stl",
+      "sha256": "a0dd338a94c1b95b5eb6d45f92838231e5d410c0ea9b64fa21df8c88f031944e"
+    },
+    {
+      "bytes": 22484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/laptop/laptop_keys.stl",
+      "sha256": "dd58d0c015dadb81f9caf751fa28eafa9ea9ab4423b1d2c368eb0d5af6b26309"
+    },
+    {
+      "bytes": 984,
+      "path": "assets/metaworld/envs/assets/objects/meshes/laptop/laptop_screen.stl",
+      "sha256": "40b661fdbb10459486bcfac535d7349b23a9d8e2bbac70d1ab0d61e29926890d"
+    },
+    {
+      "bytes": 10984,
+      "path": "assets/metaworld/envs/assets/objects/meshes/laptop/laptop_top.stl",
+      "sha256": "3f74e6b28598bf1679a0541b0bef1def7cf45f9865b53f67f1feb407c1471699"
+    },
+    {
+      "bytes": 11284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/lever/lever_axis.stl",
+      "sha256": "b76dbca604614efb76f60a52d91b22729be520ced054e57c646ef05fec0936af"
+    },
+    {
+      "bytes": 28584,
+      "path": "assets/metaworld/envs/assets/objects/meshes/lever/lever_base.stl",
+      "sha256": "e4df4a8c39f3bf4cffd7da67ef6077a03285d9d214412dd9c0905bb6493654f1"
+    },
+    {
+      "bytes": 48084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/lever/lever_handle.stl",
+      "sha256": "d221acd57530cfbbbffab2c89a5ee3e1dfbe25e620a3045a3fa2d030efd353de"
+    },
+    {
+      "bytes": 6484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/lever/lever_rod.stl",
+      "sha256": "c45e042d34f9ecc319a4710fc79e79f6b45583d2a69fe59c31a48408acb64f54"
+    },
+    {
+      "bytes": 19284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/lever/lever_rodbase.stl",
+      "sha256": "9b651f00529dd8d7c4a051f40a7aaaaddb4f43c5e348a97e5048830e26bd6d15"
+    },
+    {
+      "bytes": 3284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/peg_block/block_inner.stl",
+      "sha256": "be68ce180d11630a667a5f37f4dffcc3feebe4217d4bb3912c813b6d9ca3ec66"
+    },
+    {
+      "bytes": 6284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/peg_block/block_outer.stl",
+      "sha256": "748b9e197e6521914f18d1f6383a36f211136b3f33f2ad2a8c11b9f921c2cf86"
+    },
+    {
+      "bytes": 4484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/plug/plug.stl",
+      "sha256": "1bf05ef66cac1a8852f4901f3d7cf4d700569f2771166ebc44a5f0a9332dcb8f"
+    },
+    {
+      "bytes": 22484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/plug/plug_head.stl",
+      "sha256": "f211fd1660a84ba6bf1c5fb6296038dec83a04bd001b8481121fee1f365a4415"
+    },
+    {
+      "bytes": 6984,
+      "path": "assets/metaworld/envs/assets/objects/meshes/plug/plug_plastic.stl",
+      "sha256": "2a677277bed4f240c85c92faac898e74d787fef2f48cad035dbb9c5f510c6170"
+    },
+    {
+      "bytes": 6484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/plug/plug_wall.stl",
+      "sha256": "9227b9758dc61a1beeca9a8543a4debafe3b84822b1a3f0aebffc7a958d4af40"
+    },
+    {
+      "bytes": 95684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/puck/goal_net.stl",
+      "sha256": "d4c30c618e86ff5f72f5c91cf83df7a821ee8c0d02bc33ed91815cc1143fa6da"
+    },
+    {
+      "bytes": 144084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/puck/goal_rim.stl",
+      "sha256": "816785a5fd651b52c879a99cac086bd579501233bffe35ffccd534e44b80bfb0"
+    },
+    {
+      "bytes": 2284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/puck/net1_col.stl",
+      "sha256": "5c8742fa12c420c7f884e9daf620f07e256c4c257cb29cfd2a657380c1819652"
+    },
+    {
+      "bytes": 1684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/puck/net2_col.stl",
+      "sha256": "6ab3b6005de9485fdf539a27ecfdf80344fdeae61d39f941f2ef049ccdb97609"
+    },
+    {
+      "bytes": 2284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/puck/net3_col.stl",
+      "sha256": "31aa54e2266b670f004cb5c8369669575a07d88f4faf08b8132ce7219ca40394"
+    },
+    {
+      "bytes": 1684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/puck/net4_col.stl",
+      "sha256": "9533a59484812891e8e181de402ff315584d88825e479df30635ad0865096add"
+    },
+    {
+      "bytes": 19284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/puck/puck.stl",
+      "sha256": "b503d48608fc80f6dd5304129c4da467b314faf1003399c80cb3ce15fbca2b95"
+    },
+    {
+      "bytes": 11484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/shelf/shelf.stl",
+      "sha256": "d828847fa459032f6a5e433b3b7d171fa174451064ddc520be2d89170d67e9f9"
+    },
+    {
+      "bytes": 13684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/shelf/shelf_supports.stl",
+      "sha256": "3bf7694e01737ffce8bf9daeb93f1bd17538ac4578c573f7fe187f95cf3343ce"
+    },
+    {
+      "bytes": 2284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/shelfb/shelf_0.stl",
+      "sha256": "9911d1f745093acabcf746bafef8d834c32d0c14f7ea7c94e46ec0521a335a9a"
+    },
+    {
+      "bytes": 2284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/shelfb/shelf_1.stl",
+      "sha256": "8e2afccc833c18d05af917a09f4b83ff605c363fbad4bb63cd787c97c5c7b8e8"
+    },
+    {
+      "bytes": 10884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/shelfb/shelf_frame.stl",
+      "sha256": "8c13292db336e5930fd9b85619bf45e6937dbc3af4d77436917da6d991c6c68e"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/soccer/goal_col1.stl",
+      "sha256": "9e842b687020d6c47b8e67b8ab6f7cb1cf30f798f82e1ff44426e14120f65650"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/soccer/goal_col2.stl",
+      "sha256": "6b4cbe71791933792e8f809f03d8a12fce57fa6cfd777aa715870e17c39711cf"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/soccer/goal_col3.stl",
+      "sha256": "676446705ec2c5eadda59f94122fe80aa286f0ab1fb508ab256b191eb2a7b0c4"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/soccer/goal_col4.stl",
+      "sha256": "d711c3d658be0046926e2b4aacacd81cc0c1c494ddcd445c12a67d9991d1a6c6"
+    },
+    {
+      "bytes": 15684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/soccer/soccer_black.stl",
+      "sha256": "74a829ac8321d34dd45af117c4af08a819bbc98ccd449e29179184347c69f3ef"
+    },
+    {
+      "bytes": 204884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/soccer/soccer_frame.stl",
+      "sha256": "92605f718095dc566c20c4a9dd762af7c2cffedc31317e5d1f01ae71cfc8bbaf"
+    },
+    {
+      "bytes": 30484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/soccer/soccer_net.stl",
+      "sha256": "7fb45424cb7f39e3b94ae3f76b96c1124333dc60fd6ab9d6e32173fc2996c039"
+    },
+    {
+      "bytes": 7084,
+      "path": "assets/metaworld/envs/assets/objects/meshes/soccer/soccer_white.stl",
+      "sha256": "16d1fd3fcb14c517b2aaecd3750e7d89abc35efa6cd113f215a8f85350c1afa9"
+    },
+    {
+      "bytes": 5484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/stick/stick.stl",
+      "sha256": "342aba0844a85199da850ee3c94dbdc690cbe3e08eed1cf3aa32f2eb523da578"
+    },
+    {
+      "bytes": 1684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/table/table_hole.stl",
+      "sha256": "8a2b2d650bf709239fe99b16546e16341a9e1ef5eab9cc3f78bbbe9fe88b77a5"
+    },
+    {
+      "bytes": 3484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/table/table_hole2.stl",
+      "sha256": "26ebd77661287842a3865e57256c17a9ee6de924ff47f8777483ed0295bd1b15"
+    },
+    {
+      "bytes": 15484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/table/tablebody.stl",
+      "sha256": "fd29fb25de28b6c1d110d838cd90ac3395fd2954e9168aae18834d2dafa7f84c"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/table/tabletop.stl",
+      "sha256": "b32a6fdf003e834c8b75d9e1d2dbc580d0afec6c79c34d77326ac4016a952b5d"
+    },
+    {
+      "bytes": 6484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/thermos/therm_base.stl",
+      "sha256": "aadca0ec9731d58e5dfce6dd884e86b60a75c36b3bf5e9397a1ce3cbd7172288"
+    },
+    {
+      "bytes": 12884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/thermos/therm_body.stl",
+      "sha256": "daa37351ab25b00ae5952aa4da3e526eaa29ae333ee0761fa0446381d9dc5f3d"
+    },
+    {
+      "bytes": 17684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/thermos/therm_cap.stl",
+      "sha256": "401e07048006abd6592ff8657d3b50f13c494d81e5e6bef23976907412d2ac3f"
+    },
+    {
+      "bytes": 15884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/thermos/therm_handle.stl",
+      "sha256": "2fcb5458c8422050d41d86ca7e0124d9b817367806fd772b43355ee191333e1d"
+    },
+    {
+      "bytes": 19284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/thermos/therm_trim.stl",
+      "sha256": "44686a812f9cda154bde6f934c8f99f624ff5f97e7779f306fe3fe4e57e0e252"
+    },
+    {
+      "bytes": 2284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/window/window_base.stl",
+      "sha256": "710a07781ad107d0d34ac84461ddcbaf2011177b47e45088cff6f9383aab79f1"
+    },
+    {
+      "bytes": 6484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/window/window_frame.stl",
+      "sha256": "e895814914e70a5e5acab5aaab8d519bb1882487f48285c4b696a198a38810e8"
+    },
+    {
+      "bytes": 2284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/window/window_h_base.stl",
+      "sha256": "88f7cf4f7fcc54106e07572da71d4f92c8248f21d00bdcc52df2834e76ef5bd1"
+    },
+    {
+      "bytes": 6484,
+      "path": "assets/metaworld/envs/assets/objects/meshes/window/window_h_frame.stl",
+      "sha256": "38f13ea160357b04c128cd5e1d6569743daceedde74766579ea368522d69784e"
+    },
+    {
+      "bytes": 7684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/window/windowa_frame.stl",
+      "sha256": "d27c58927e1ee58b9fdafbb550b5351d7c85f1d75e663d8c36f2786d536bd001"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/window/windowa_glass.stl",
+      "sha256": "9a45b186cf24db33025d394a6944f3a4de0bc148ab39ab9a4482eeb11a3d93fd"
+    },
+    {
+      "bytes": 7684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/window/windowa_h_frame.stl",
+      "sha256": "fa7ebc69793a2937c59be02f0431dd3d1f6cb3ca634c8a46fd72195973c7a0c4"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/window/windowa_h_glass.stl",
+      "sha256": "c4de54e996abf80e9b77e108a168936e389f906c8000275cb2dc9949985dc0d2"
+    },
+    {
+      "bytes": 8284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/window/windowb_frame.stl",
+      "sha256": "386c218c5fa3ee2b433e4debf6933ab697ba3ec88de4a3745ed34907a89c0aea"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/window/windowb_glass.stl",
+      "sha256": "40dbe651264556eb4c85f0616351fc94308bf4a44f5c52e88896f855dcd5bf66"
+    },
+    {
+      "bytes": 8284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/window/windowb_h_frame.stl",
+      "sha256": "d8af150ba902822f5d7dd6403df9b5bdbd3cda4a8500a93754e62f40aa1b3c6a"
+    },
+    {
+      "bytes": 684,
+      "path": "assets/metaworld/envs/assets/objects/meshes/window/windowb_h_glass.stl",
+      "sha256": "eb4d078f4102767450801631f1285755992946b714b2b70caa7c272a17e2ef97"
+    },
+    {
+      "bytes": 264934,
+      "path": "assets/metaworld/envs/assets/objects/meshes/xyz_base/base.stl",
+      "sha256": "97b3997a278b7d7be42142f49f435a4a0d7856736b943bfb3590dc43210055f6"
+    },
+    {
+      "bytes": 618984,
+      "path": "assets/metaworld/envs/assets/objects/meshes/xyz_base/eGripperBase.stl",
+      "sha256": "3112ecc88a650b57a3f20dfcafb28d41cc88639b6e8ac85f3cb8739605a2da39"
+    },
+    {
+      "bytes": 276234,
+      "path": "assets/metaworld/envs/assets/objects/meshes/xyz_base/head.stl",
+      "sha256": "e2d5dd7e7988417897c1b3c2b366ad9dc53e0c096e0a4db810f5b6f08e1385a9"
+    },
+    {
+      "bytes": 675584,
+      "path": "assets/metaworld/envs/assets/objects/meshes/xyz_base/l0.stl",
+      "sha256": "6f4a7f56bcf4cbfbb72414acd61956ccb8db88ca5ec4074ff626a44cf41a18c1"
+    },
+    {
+      "bytes": 511884,
+      "path": "assets/metaworld/envs/assets/objects/meshes/xyz_base/l1.stl",
+      "sha256": "f6d8ba089c3da8a4a40e176a13928e3a39cfffa2fdc83311ac2f6b59035ab6d0"
+    },
+    {
+      "bytes": 133734,
+      "path": "assets/metaworld/envs/assets/objects/meshes/xyz_base/l2.stl",
+      "sha256": "4a0d2ccf5668f737409d0e7fc2578b9e24660298d09787852494a7adae8c58b1"
+    },
+    {
+      "bytes": 160034,
+      "path": "assets/metaworld/envs/assets/objects/meshes/xyz_base/l3.stl",
+      "sha256": "9faa1f689135fcda53c50b18f9a5c55bc718bb30790395a20821e96b87a174d0"
+    },
+    {
+      "bytes": 208284,
+      "path": "assets/metaworld/envs/assets/objects/meshes/xyz_base/l4.stl",
+      "sha256": "a9f7032958ae8feef741a4a073f59f3cf9f8f491d93505d0bc9047269cb2e1f2"
+    },
+    {
+      "bytes": 176534,
+      "path": "assets/metaworld/envs/assets/objects/meshes/xyz_base/l5.stl",
+      "sha256": "5078849cf3e1ae7790a6014e1ecb51eda84b44d2d91206783bb0b1fd1740e9ff"
+    },
+    {
+      "bytes": 183034,
+      "path": "assets/metaworld/envs/assets/objects/meshes/xyz_base/l6.stl",
+      "sha256": "e55c25b435b2e038f21542cb9315745656fe248cfc1d388364acd7e73e4a28e9"
+    },
+    {
+      "bytes": 118634,
+      "path": "assets/metaworld/envs/assets/objects/meshes/xyz_base/pedestal.stl",
+      "sha256": "eee21a0809f502dbc8253dfabc8403171159ee3c51543fd96e0fb30f3ed4ac4e"
+    },
+    {
+      "bytes": 285,
+      "path": "assets/metaworld/envs/assets/objects/mug.xml",
+      "sha256": "29eae4484131712a4a9ac5dd9ae11b5801cc827f466dbf5e5a477bb8c3a5ca25"
+    },
+    {
+      "bytes": 203,
+      "path": "assets/metaworld/envs/assets/objects/objA.xml",
+      "sha256": "edcb068c1379c8fbf0f7b17d8d9ae3bfe3921f74c2ef74037a00fd25bce87c43"
+    },
+    {
+      "bytes": 294,
+      "path": "assets/metaworld/envs/assets/objects/peg_block.xml",
+      "sha256": "d9fc6948fecb09a42835010be4c91e712118ae116e296e61a83931bd4d00b050"
+    },
+    {
+      "bytes": 297,
+      "path": "assets/metaworld/envs/assets/objects/peg_insert.xml",
+      "sha256": "61c003547b8d2cf4b86d76cbb997776051a2934159eae09868bf91b77a499297"
+    },
+    {
+      "bytes": 279,
+      "path": "assets/metaworld/envs/assets/objects/plug.xml",
+      "sha256": "edba4f0a8b785d8fb5e0e2a536c184d85d3e4f3c57429b9d1cef60d8c8051a4b"
+    },
+    {
+      "bytes": 265,
+      "path": "assets/metaworld/envs/assets/objects/plug_wall.xml",
+      "sha256": "bf4ab839a1b158009e1481a9a3e90e66b2dd6d9c7e4fde5d54c547f60ce9d7b3"
+    },
+    {
+      "bytes": 259,
+      "path": "assets/metaworld/envs/assets/objects/puck.xml",
+      "sha256": "204a7a5a5358c0bb158d6d1c4b2a5309cf5e631d8fb3d433a8f65dd68bc30b57"
+    },
+    {
+      "bytes": 269,
+      "path": "assets/metaworld/envs/assets/objects/puck_goal.xml",
+      "sha256": "f9c5d0a6b20778cd302ba2db4b5ba281ff8600187b92d18e0324a79ccd1b2297"
+    },
+    {
+      "bytes": 262,
+      "path": "assets/metaworld/envs/assets/objects/shelf.xml",
+      "sha256": "b08deb434317070dcdca9ea74593f0ca650431c91e14792a571314fa7e25b1c3"
+    },
+    {
+      "bytes": 260,
+      "path": "assets/metaworld/envs/assets/objects/shelfb.xml",
+      "sha256": "c0b42f556dd1f47c2b402568379b05240836b821157600ff82c6fc1a6b223ff0"
+    },
+    {
+      "bytes": 284,
+      "path": "assets/metaworld/envs/assets/objects/soccer_ball.xml",
+      "sha256": "58cb0f5d25c927c4f85718caafe8aa8f5e08b2f3d1710fb1ba3cdc0235eb4982"
+    },
+    {
+      "bytes": 221,
+      "path": "assets/metaworld/envs/assets/objects/soccer_goal.xml",
+      "sha256": "90ec2ad0dedfe3aaec123ff785c03cbabbaf670afa911d630450c7ad6c49f32e"
+    },
+    {
+      "bytes": 282,
+      "path": "assets/metaworld/envs/assets/objects/sphere.xml",
+      "sha256": "8f95d832d4a1e55b4e98a01dce95130ea16b050132cccec2108af430f11dbe91"
+    },
+    {
+      "bytes": 282,
+      "path": "assets/metaworld/envs/assets/objects/stick.xml",
+      "sha256": "3917f6c149ff11f20a03ddcc36dbdc08b8d96ff6221102a303876e629949e42d"
+    },
+    {
+      "bytes": 163,
+      "path": "assets/metaworld/envs/assets/objects/table.xml",
+      "sha256": "d10c6eaced5d68f1ec02568e64d48e72c9a5691dd72af171dae2c3ce739259ce"
+    },
+    {
+      "bytes": 173,
+      "path": "assets/metaworld/envs/assets/objects/table_hole.xml",
+      "sha256": "04f8f3d9e76378d1b1fad502bed8993343a5a4b55d2c3ecae4d8cbe762081183"
+    },
+    {
+      "bytes": 254,
+      "path": "assets/metaworld/envs/assets/objects/thermos.xml",
+      "sha256": "ada3b058ba2f67a26ba7ab0f8bb00ad408db589eeb152b03a82a88547c91df8d"
+    },
+    {
+      "bytes": 205,
+      "path": "assets/metaworld/envs/assets/objects/wall.xml",
+      "sha256": "b56bdfbeea9466b154e439b168fb26b48d6ebf4ac0f42a4027b1119c0026b6eb"
+    },
+    {
+      "bytes": 260,
+      "path": "assets/metaworld/envs/assets/objects/window.xml",
+      "sha256": "68bce84a8e386f5937a400f106764dd37e16f9d0ee523c84aa3d6106c28e388f"
+    },
+    {
+      "bytes": 275,
+      "path": "assets/metaworld/envs/assets/objects/window_horiz.xml",
+      "sha256": "451e7392223f43f6e891ae4803d99192026c80b8400f188128157b88a72c0f6c"
+    },
+    {
+      "bytes": 170,
+      "path": "assets/metaworld/envs/assets/objects/xyz_base.xml",
+      "sha256": "abe31ad45937d1e1805fd4b7d96231146f4cdf516e64a7b9c33317a0b46d1474"
+    },
+    {
+      "bytes": 1226,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_assembly_peg.xml",
+      "sha256": "7c6595b9a3a67d59b31ca8090c1f05f6197853806a43d637ce9395c912448ff3"
+    },
+    {
+      "bytes": 1006,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_basketball.xml",
+      "sha256": "ae84c76e7becf9359207d1abbf615d9deac35aa562f295365233e31006bbc9f3"
+    },
+    {
+      "bytes": 989,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_bin_picking.xml",
+      "sha256": "eecdb431e54d023ad7dfc145c8f8e51525879ef092d8b49aaf2497eefec99154"
+    },
+    {
+      "bytes": 963,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_box.xml",
+      "sha256": "51d306400a22c8e4a55e21ddff1ac55192862380d63f63b66d4610c03547c8b2"
+    },
+    {
+      "bytes": 868,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_button_press.xml",
+      "sha256": "d2916582394f2231d0109b5513c1a03a8110891a1c20e742fbf18f361e297914"
+    },
+    {
+      "bytes": 885,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_button_press_topdown.xml",
+      "sha256": "40a5fd5df87fc759259ac166906795288b33a3529f14f11812d8b75fe346f958"
+    },
+    {
+      "bytes": 1060,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_button_press_topdown_wall.xml",
+      "sha256": "7c5eb31f62ff1535ee290fb744b31e7c9f91d069818f6398d621e28cd1e490aa"
+    },
+    {
+      "bytes": 1042,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_button_press_wall.xml",
+      "sha256": "ab408b203bb053ebd13242a4a4feeedfee0c31e19c7c2267536c88832288854a"
+    },
+    {
+      "bytes": 994,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_coffee.xml",
+      "sha256": "f40f49c4325ac7f0baed8db50fbf36088c0b7af58b60525c79c62528beec6bf1"
+    },
+    {
+      "bytes": 874,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_dial.xml",
+      "sha256": "2726a9dfadb075ea555c6520a1d07368e5e14e827f2ac9673cb4379c465f872e"
+    },
+    {
+      "bytes": 853,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_door_lock.xml",
+      "sha256": "95d7a072c629731e18c93f892fdcbcfd6bd8d371648355d23364f45ef612692c"
+    },
+    {
+      "bytes": 757,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_door_pull.xml",
+      "sha256": "f14cdb95f214dc13959351585b8a41b77f8876b112405d05f3e927ecac74513a"
+    },
+    {
+      "bytes": 808,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_drawer.xml",
+      "sha256": "2a2f29aa47ab399e16fe69c5428d2e14777842baf3e27b68a5b28884d1e14d59"
+    },
+    {
+      "bytes": 1834,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_faucet.xml",
+      "sha256": "2f682da06ee714d5ec4d3f4f8b948f9f3af2e9030c0cf0f282929c25e582213c"
+    },
+    {
+      "bytes": 1030,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_hammer.xml",
+      "sha256": "6859b228be52aaa5d124dcc57271324ad62495f11d947c18cb1378290d03f754"
+    },
+    {
+      "bytes": 880,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_handle_press.xml",
+      "sha256": "e670579e26ad77ee9b6e1e6da3243c0ebfdeee48e521f0650f7191aaa2b68c19"
+    },
+    {
+      "bytes": 898,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_handle_press_sideways.xml",
+      "sha256": "8e659d77a85de0e4fb649a447a31971f0fd16d4058cbdf772898f6ac83d1a15e"
+    },
+    {
+      "bytes": 707,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_laptop.xml",
+      "sha256": "b2574aea0a2cb358fb2be0af3b12f3a2c84325c82c66d7445352763b191e059f"
+    },
+    {
+      "bytes": 856,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_lever_pull.xml",
+      "sha256": "5e6674cbb5fd0206bc446e832753e7074fcc09e4418e2616a8d40de720d0c8fa"
+    },
+    {
+      "bytes": 1463,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_peg_insertion_side.xml",
+      "sha256": "a001c569cf11268ddad29a026ed3b1d00c81262139c5f0b9835f2c92a6d1434b"
+    },
+    {
+      "bytes": 1335,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_peg_unplug_side.xml",
+      "sha256": "8414ab81404f3e62293d311941bd284b9379e23c2365c17e24717dcc5355bad2"
+    },
+    {
+      "bytes": 998,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_pick_and_place.xml",
+      "sha256": "5cae473bd6e540cab6d4199392c82dd21f5aed3dda8014d6a6e21a6406e9d69f"
+    },
+    {
+      "bytes": 2445,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_pick_out_of_hole.xml",
+      "sha256": "deae0a2eb0a569061f41ea799cdb967789c34a28c91a2153d274711ef1df523d"
+    },
+    {
+      "bytes": 1430,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_pick_place_v3.xml",
+      "sha256": "aa58548b2b1dab4a29ad466abb2b840159244816b5df1030657feb06202f19ed"
+    },
+    {
+      "bytes": 1461,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_pick_place_wall_v3.xml",
+      "sha256": "2297248460e449b79cc6ec78771ac1a65b35eee080eb74425443b196ea378688"
+    },
+    {
+      "bytes": 944,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_plate_slide.xml",
+      "sha256": "b10eee9d67eebbda7c60b0bad94aa0d1155e552d377fae2830c290e953b20a29"
+    },
+    {
+      "bytes": 960,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_plate_slide_sideway.xml",
+      "sha256": "c39523bbcb2471fe86a83a65e8a4ecaefe426bb11e14564e567153ad0c59e1ed"
+    },
+    {
+      "bytes": 1156,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_push_back_v3.xml",
+      "sha256": "8823cd8e9aaad5d1eaf7b8c6f24d38e4d384b6793248e44d969b256e84889125"
+    },
+    {
+      "bytes": 1431,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_push_v3.xml",
+      "sha256": "8c4bf7169be4f3c666811930aa13682e755b43a8e6e8186265a0a8e9815ae502"
+    },
+    {
+      "bytes": 1462,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_push_wall_v3.xml",
+      "sha256": "4bfbfb10d880c039d9ca65c7bdf5108090df199f3d3707a103e7ac1f15f81ff8"
+    },
+    {
+      "bytes": 1086,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_reach_push_pick_and_place.xml",
+      "sha256": "29d65445aefbe0f7ec67582ab4d5d39e368a6e71240dd072d1def78465645b14"
+    },
+    {
+      "bytes": 1336,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_reach_push_pick_and_place_wall.xml",
+      "sha256": "aeabda4d457e0ec95bd65afc7623deae0e6cc06d67a54cbfad50aea4522f7bbc"
+    },
+    {
+      "bytes": 1196,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_reach_v3.xml",
+      "sha256": "bc0427293317164af71c82e9fd41a5fa568c3185a97d92da8e57e4e39254361c"
+    },
+    {
+      "bytes": 1451,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_reach_wall_v3.xml",
+      "sha256": "1281cf59d414a24522f7333f995dc4e712c3059538d9ab6434938da294710ecb"
+    },
+    {
+      "bytes": 1196,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_shelf_placing.xml",
+      "sha256": "c85635572aa247d7974cb5600b8eb3af0fca1b54a2245d3adbac0be3546e6a6a"
+    },
+    {
+      "bytes": 970,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_shelf_removing.xml",
+      "sha256": "e43cb8d2a3c87061eba18da6cdd0038f9a623e3cdc94c460ce0dc909401093e5"
+    },
+    {
+      "bytes": 953,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_soccer.xml",
+      "sha256": "8de4c5dbe46a1aa6679974483ba22f4a5e135f2e5ae610a36a35a098d3b8620f"
+    },
+    {
+      "bytes": 1000,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_stick_obj.xml",
+      "sha256": "54dc71d0ce1b18807f6d6e2b2114051f17631e0348e6f92daaf8d881ae1a0d6e"
+    },
+    {
+      "bytes": 1018,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_sweep_tool.xml",
+      "sha256": "8d021d54e733b92ec7dcf1eaac3f4526c16f29572c0f2c98b019e09dfe6cc109"
+    },
+    {
+      "bytes": 953,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_sweep_v3.xml",
+      "sha256": "17176a34c0f7d42ac18637586c2bc2fbb46fb413141dc6755490749592734ee6"
+    },
+    {
+      "bytes": 1150,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_table_with_hole.xml",
+      "sha256": "560cecbda997ef71d15beafd592a8dd3149c1e513175cc27e5a2cfc4660b3cbf"
+    },
+    {
+      "bytes": 632,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_table_with_hole_no_puck.xml",
+      "sha256": "0c6803a1cbbc90d57c59d575064edd1acaf2ea2137187051ff1ff611c275ee1f"
+    },
+    {
+      "bytes": 796,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_window.xml",
+      "sha256": "adefa12186dc3403d707c96a433bc276550ddef8846a817f05c6536dd83109a9"
+    },
+    {
+      "bytes": 807,
+      "path": "assets/metaworld/envs/assets/sawyer_xyz/sawyer_window_horizontal.xml",
+      "sha256": "b5f6e85b3a73d2418c75fd16a4cf8d760f9fb05f2b6d66117fb1d3e967f24035"
+    },
+    {
+      "bytes": 3259,
+      "path": "assets/metaworld/envs/assets/scene/basic_scene.xml",
+      "sha256": "dd9f2b3d9b6dc54d5957767d13625979251c5ded117d748322c7274c3dce7aea"
+    },
+    {
+      "bytes": 3335,
+      "path": "assets/metaworld/envs/assets/scene/basic_scene_b.xml",
+      "sha256": "0c306cbc2c85245c8e12d26b0b20acac15674cee42eae8867f0bc89c112a2a1a"
+    },
+    {
+      "bytes": 3632,
+      "path": "assets/metaworld/envs/assets/scene/basic_scene_c.xml",
+      "sha256": "0bbb5b1a955bf6063d0597324eec624a290262dfe8deb384de8e1e47e246eafa"
+    },
+    {
+      "bytes": 2573629,
+      "path": "assets/metaworld/envs/assets/scene/textures/fabricPattern.png",
+      "sha256": "613ddb3c44ff87b84478bd33bf677b782f462dd4f091024a3696839e97799837"
+    },
+    {
+      "bytes": 244360,
+      "path": "assets/metaworld/envs/assets/scene/textures/fabricPattern.png.part",
+      "sha256": "060930b9611b29e45aed0292f13bccd502fe2aacfe2252dded318c2e45e17500"
+    },
+    {
+      "bytes": 2365421,
+      "path": "assets/metaworld/envs/assets/scene/textures/fabricPlain.png",
+      "sha256": "ddae274b145592aeb3153251d4f041e8f59be4f8427edf66bd4b5f5589f2159e"
+    },
+    {
+      "bytes": 1243776,
+      "path": "assets/metaworld/envs/assets/scene/textures/fabricPlain.png.part",
+      "sha256": "6b843ebeb2b9d133cc7be0e35c9f401580ecc7893938413156ed4b8ef8ac1a51"
+    },
+    {
+      "bytes": 371003,
+      "path": "assets/metaworld/envs/assets/scene/textures/height1.png",
+      "sha256": "a8ecc993693e7462de335f50221c30284dfd552c01cbdcecb478f94daaa27302"
+    },
+    {
+      "bytes": 1736613,
+      "path": "assets/metaworld/envs/assets/scene/textures/metal.png",
+      "sha256": "9886dcad81c8dcbf7854ffd5368d6d56420dad66cc09cedd7c229ed7db9af8ef"
+    },
+    {
+      "bytes": 172418,
+      "path": "assets/metaworld/envs/assets/scene/textures/metal1.png",
+      "sha256": "ce631659f0d76a36ab5655cbc60f40f8e5dd1b888070a0cc941a87c15f43a158"
+    },
+    {
+      "bytes": 289555,
+      "path": "assets/metaworld/envs/assets/scene/textures/plaster.png",
+      "sha256": "f65e8903a71bdc633fa03b1dbc97bf37df901f2293d089b48d20f7168201160e"
+    },
+    {
+      "bytes": 865150,
+      "path": "assets/metaworld/envs/assets/scene/textures/white_marble_tile.png",
+      "sha256": "d054514d195d5d3d967d6570a3c9ea9478bbd192bd80aa742b91cec0253f1f11"
+    },
+    {
+      "bytes": 1379128,
+      "path": "assets/metaworld/envs/assets/scene/textures/white_marble_tile2.png",
+      "sha256": "fc7acf625b5ec4fa4a5bc92f61e719d33ae16652a18956682923dc3b34038b84"
+    },
+    {
+      "bytes": 3916571,
+      "path": "assets/metaworld/envs/assets/scene/textures/wood.png",
+      "sha256": "cbcf5e8f7f191393ab6ff7a17866d4bb999bc8b0337a8b27496aca03556cafcf"
+    },
+    {
+      "bytes": 360448,
+      "path": "assets/metaworld/envs/assets/scene/textures/wood.png.part",
+      "sha256": "44a7bce54caed6c01c8f88afbe365e00e1b23f3ded191f9df9af27ea65a686e9"
+    },
+    {
+      "bytes": 443585,
+      "path": "assets/metaworld/envs/assets/scene/textures/wood2.png",
+      "sha256": "d569bab595958c9c10457c3268df979a20f5d3688c4f36564613fb36828cd438"
+    },
+    {
+      "bytes": 388374,
+      "path": "assets/metaworld/envs/assets/textures/brick1.png",
+      "sha256": "f2a104b1526325e6b893bf47508fa11a428d6b742cf87d965c71cd3962e91679"
+    },
+    {
+      "bytes": 740234,
+      "path": "assets/metaworld/envs/assets/textures/darkwood.png",
+      "sha256": "29286115b5656864d48e48b34f3afba0f0148a9cd491d5553b1a299dd7b16177"
+    },
+    {
+      "bytes": 234180,
+      "path": "assets/metaworld/envs/assets/textures/floor1.png",
+      "sha256": "ebcea7a4e017c95374eb37c56c9683d8bc58bfd2dae8f8cb05342d10047322f7"
+    },
+    {
+      "bytes": 1044587,
+      "path": "assets/metaworld/envs/assets/textures/floor2.png",
+      "sha256": "cba4a03701e18f2e211a7de1e22a4489095769cfa6a5cd7edacbff682f54cbef"
+    },
+    {
+      "bytes": 617772,
+      "path": "assets/metaworld/envs/assets/textures/granite.png",
+      "sha256": "481dcf2ee1ae8621f398f82242cdfedbd70bef3ec23ae4805d9fcc2f29b87adb"
+    },
+    {
+      "bytes": 381251,
+      "path": "assets/metaworld/envs/assets/textures/light_wood.png",
+      "sha256": "7b1ed1f0874e3bb3b3ab3b47082aa0206c7fb7b0faa9665994d8be6fcb7915e1"
+    },
+    {
+      "bytes": 333966,
+      "path": "assets/metaworld/envs/assets/textures/light_wood_v2.png",
+      "sha256": "0c733b337f611a87f577860d7dcb5d8af158fc4cdb4c957459b3fd48f397f48f"
+    },
+    {
+      "bytes": 3202,
+      "path": "assets/metaworld/envs/assets/textures/light_wood_v3.jpeg",
+      "sha256": "71c07527043b233131a7361cef5d4d795c554726429b303b3f0fee28f8409ba8"
+    },
+    {
+      "bytes": 3495816,
+      "path": "assets/metaworld/envs/assets/textures/light_wood_v3.png",
+      "sha256": "3070946ee0d46724a213e959ddd3a741be79a15498c222a585e3c12e31f40633"
+    },
+    {
+      "bytes": 851027,
+      "path": "assets/metaworld/envs/assets/textures/light_wood_v3.png.part",
+      "sha256": "647a05ff96c178178d917e1fa4beb575345e42a6751ca84cd7114a002dda9ebc"
+    },
+    {
+      "bytes": 72184,
+      "path": "assets/metaworld/envs/assets/textures/marble.png",
+      "sha256": "7bf4e0df6f91136673e2eaa39824ddc629b22d538ea35edc7ea5b658cf5b480c"
+    },
+    {
+      "bytes": 196878,
+      "path": "assets/metaworld/envs/assets/textures/metal.png",
+      "sha256": "93784216a66b52be9c8ccc3732e50f511815291e32f34f97bd139ed7229061fa"
+    },
+    {
+      "bytes": 289552,
+      "path": "assets/metaworld/envs/assets/textures/metal1.png",
+      "sha256": "0d25fa8affbb0f579220f0cdad6ee74f875495822ee79bb5afd23d73671f6363"
+    },
+    {
+      "bytes": 228486,
+      "path": "assets/metaworld/envs/assets/textures/metal2.png",
+      "sha256": "70bf8f1c02841b802bcdabd734c8190f39e45cb3b4f916ddcad22335a26d5c12"
+    },
+    {
+      "bytes": 395110,
+      "path": "assets/metaworld/envs/assets/textures/navy_blue.png",
+      "sha256": "6eea86c663e4040903af49262db534c4287c8ac3e7d8e92b04784b258fe2d6fd"
+    },
+    {
+      "bytes": 237069,
+      "path": "assets/metaworld/envs/assets/textures/plaster1.png",
+      "sha256": "9fed448abd5696fdc5f58caac48d6aa887da519becabf12be673d9906e8d8bae"
+    },
+    {
+      "bytes": 4564767,
+      "path": "assets/metaworld/envs/assets/textures/real_door.png",
+      "sha256": "f73aed3f198da0dc329812e74c6ea9e5ab22e92a30d4ffd0da40e5b8f9128284"
+    },
+    {
+      "bytes": 2616128,
+      "path": "assets/metaworld/envs/assets/textures/real_door.png.part",
+      "sha256": "11780617f5cb7e977ffde7e0259ba8b1fd491f1b75170bb56fe1881aa56cb21f"
+    },
+    {
+      "bytes": 29578,
+      "path": "assets/metaworld/envs/assets/textures/tennis.png",
+      "sha256": "32162c9081c72bf0482079256d37b923d22b04fdb37f69ebf9db2562f25f7ce8"
+    },
+    {
+      "bytes": 308541,
+      "path": "assets/metaworld/envs/assets/textures/wood.png",
+      "sha256": "21c989466dc70c1dff695ebab24dbe603f15703463d6284a780b10c0c36bd7b0"
+    },
+    {
+      "bytes": 4672099,
+      "path": "assets/metaworld/envs/assets/textures/wood1.png",
+      "sha256": "a39fbea7e52f7988753424d135bbf36e696087bd267cc362cfbbd6725eb36dbe"
+    },
+    {
+      "bytes": 1775552,
+      "path": "assets/metaworld/envs/assets/textures/wood1.png.part",
+      "sha256": "39f47a922700c4647eaa517ac9bbdfea18bb9aed691066e83046d6c9adc3cffe"
+    },
+    {
+      "bytes": 381795,
+      "path": "assets/metaworld/envs/assets/textures/wood2.png",
+      "sha256": "3cf37d37eee85a147ee91ae58c70901d97d4278847b8adf3c1cc8dfbabb667c7"
+    },
+    {
+      "bytes": 416654,
+      "path": "assets/metaworld/envs/assets/textures/wood3.png",
+      "sha256": "86ab7a2724e9afe0feb691ca2bfccce5fa0503ab73d98e6f344030c8d56c8803"
+    },
+    {
+      "bytes": 305951,
+      "path": "assets/metaworld/envs/assets/textures/wood4.png",
+      "sha256": "d9bfe4a726e3b4593de67731b899be3a5c5695d66661e4ea6768a021fdcdc4f1"
+    },
+    {
+      "bytes": 789951,
+      "path": "assets/metaworld/envs/assets/textures/wood_light.png",
+      "sha256": "4f63c073091048f150b7f466abdc665924df8b8cc3236782c6943699070d0325"
+    },
+    {
+      "bytes": 12098,
+      "path": "assets/metaworld/envs/sawyer_assembly_peg_v3.py",
+      "sha256": "df2be328f466f8eb21181c3109ab399a612a11117acd1a9628728726aa9380ea"
+    },
+    {
+      "bytes": 9498,
+      "path": "assets/metaworld/envs/sawyer_basketball_v3.py",
+      "sha256": "d2f5f2e6db82f6b44f7a7332d53bd0f164417fbf781994164b027205b2a74f51"
+    },
+    {
+      "bytes": 11723,
+      "path": "assets/metaworld/envs/sawyer_bin_picking_v3.py",
+      "sha256": "9b9597f23549e54e7c2b7e9907614f85e3ed6d885986f4bda51198752ef5080c"
+    },
+    {
+      "bytes": 10643,
+      "path": "assets/metaworld/envs/sawyer_box_close_v3.py",
+      "sha256": "58f1df9d7785842c2983a0e62b6ccf05e6ef30b9801c7002ce63294381660b95"
+    },
+    {
+      "bytes": 6284,
+      "path": "assets/metaworld/envs/sawyer_button_press_topdown_v3.py",
+      "sha256": "5f6f7f06c0d6d121c0621d189e94eed0d4f826f551ab7663ba4033f82856bfe9"
+    },
+    {
+      "bytes": 6443,
+      "path": "assets/metaworld/envs/sawyer_button_press_topdown_wall_v3.py",
+      "sha256": "7a74d46bb6aa41a6197d1d285914a524835d54950965ae4e496a69806700b754"
+    },
+    {
+      "bytes": 6237,
+      "path": "assets/metaworld/envs/sawyer_button_press_v3.py",
+      "sha256": "abbffc71a46f672c87f16ced35902adb53339b6e749b682f8188e7012b4551f0"
+    },
+    {
+      "bytes": 6348,
+      "path": "assets/metaworld/envs/sawyer_button_press_wall_v3.py",
+      "sha256": "e852eb1d7c1c9e768f30702a6e5731ffdef2dbeb6a2febddf0089a420c09fb8d"
+    },
+    {
+      "bytes": 6619,
+      "path": "assets/metaworld/envs/sawyer_coffee_button_v3.py",
+      "sha256": "39d09968ad2b5214c6bf12d0dd5e6b845a6a3dba9d00425aa052b50b09b7307b"
+    },
+    {
+      "bytes": 7955,
+      "path": "assets/metaworld/envs/sawyer_coffee_pull_v3.py",
+      "sha256": "659db38bd4193d078c461f5352a4b668209abeebd7cf3f1581b00c992abb287f"
+    },
+    {
+      "bytes": 7616,
+      "path": "assets/metaworld/envs/sawyer_coffee_push_v3.py",
+      "sha256": "9dc16aa4a87334fd24c5a30c6b64284733dbf2a0f2dc7ad577c6fa3dae449ed3"
+    },
+    {
+      "bytes": 6981,
+      "path": "assets/metaworld/envs/sawyer_dial_turn_v3.py",
+      "sha256": "a71096976277c6049d709a3ab7a94c60f50b93f22df27d1960e0d6bfb7f1b2f8"
+    },
+    {
+      "bytes": 11051,
+      "path": "assets/metaworld/envs/sawyer_disassemble_peg_v3.py",
+      "sha256": "b10419279d1549f1f06e9d66c64e4bc36444fc190408113533fb7867e67efb68"
+    },
+    {
+      "bytes": 6593,
+      "path": "assets/metaworld/envs/sawyer_door_close_v3.py",
+      "sha256": "8c5ba04a64420138546b93b44c20a5bedaf9e01ed27ece0c1dcc2d08f4fd0ec7"
+    },
+    {
+      "bytes": 6345,
+      "path": "assets/metaworld/envs/sawyer_door_lock_v3.py",
+      "sha256": "59b59c0bced340b6a2f0b174e361205ad36e689aafd2935741bc2833a56a6eb9"
+    },
+    {
+      "bytes": 6783,
+      "path": "assets/metaworld/envs/sawyer_door_unlock_v3.py",
+      "sha256": "6a88dbfeb43b6b5cb93ca40af8eb2a5ffd7a954b63ecbafe367090924fb925a8"
+    },
+    {
+      "bytes": 8104,
+      "path": "assets/metaworld/envs/sawyer_door_v3.py",
+      "sha256": "8169e20d95a476d789c2fab312dc1cf403c27fe5d97fb4350f3d62c483d628c9"
+    },
+    {
+      "bytes": 6721,
+      "path": "assets/metaworld/envs/sawyer_drawer_close_v3.py",
+      "sha256": "5219b0c3f87fd8432d996444b37a61fab21f78c30fc48f9b7879160d8cc25eca"
+    },
+    {
+      "bytes": 6565,
+      "path": "assets/metaworld/envs/sawyer_drawer_open_v3.py",
+      "sha256": "412196bd16b1e0990d7d4c03e21608fdb654de40976347a05adae12d418f5aa1"
+    },
+    {
+      "bytes": 6792,
+      "path": "assets/metaworld/envs/sawyer_faucet_close_v3.py",
+      "sha256": "4fcf62fe4db3d654f54d98b5759e89fdbc22a0632ba1333367d18e7dc3d59851"
+    },
+    {
+      "bytes": 6788,
+      "path": "assets/metaworld/envs/sawyer_faucet_open_v3.py",
+      "sha256": "5f02231753193f309ede356c4ea28b63d78d3c7715a72f1af9a89baaa2802779"
+    },
+    {
+      "bytes": 10154,
+      "path": "assets/metaworld/envs/sawyer_hammer_v3.py",
+      "sha256": "5e1e2629347fd563811c06936bc6e2f5e1b08e3bbe88f1c8b3843f5fd30c0966"
+    },
+    {
+      "bytes": 6993,
+      "path": "assets/metaworld/envs/sawyer_hand_insert_v3.py",
+      "sha256": "662011bd6c3aa5c525aeade959c494da7517ce2305357b557e7536ac5aac57ad"
+    },
+    {
+      "bytes": 6915,
+      "path": "assets/metaworld/envs/sawyer_handle_press_side_v3.py",
+      "sha256": "0a03ed4082b7a6c815bc645b7287f9292a4884cbca5958c0ec1fcc4ec5f80ded"
+    },
+    {
+      "bytes": 6363,
+      "path": "assets/metaworld/envs/sawyer_handle_press_v3.py",
+      "sha256": "e48ad43f7c04c2c9edf9f86b20b2c980d377c1ba62bbe9b317f2b3e70eb70a0c"
+    },
+    {
+      "bytes": 6743,
+      "path": "assets/metaworld/envs/sawyer_handle_pull_side_v3.py",
+      "sha256": "d9c0f2acae722b8a0a52427b6bde340d8775a75444f2056edf5b5fb7134f12af"
+    },
+    {
+      "bytes": 6431,
+      "path": "assets/metaworld/envs/sawyer_handle_pull_v3.py",
+      "sha256": "c13951979c7e388ff96e88d654a63ce5398e6af6d0bf9063439db016b972aae4"
+    },
+    {
+      "bytes": 8383,
+      "path": "assets/metaworld/envs/sawyer_lever_pull_v3.py",
+      "sha256": "d64f532c228915e1b4ba71646bbc19d364ab1982440ee4ecf3797eec7568408a"
+    },
+    {
+      "bytes": 11900,
+      "path": "assets/metaworld/envs/sawyer_peg_insertion_side_v3.py",
+      "sha256": "27aae3fc1adb894493f649655d3515b71d2b1819c988513cadabf8d29ebbabf0"
+    },
+    {
+      "bytes": 7468,
+      "path": "assets/metaworld/envs/sawyer_peg_unplug_side_v3.py",
+      "sha256": "3f9a9458d9db0c2aadd41252d7ecd3ee85701518e10edee47956613239f2880f"
+    },
+    {
+      "bytes": 9514,
+      "path": "assets/metaworld/envs/sawyer_pick_out_of_hole_v3.py",
+      "sha256": "18c7e6324136eb214439d24468f8a3ae6a70f0e3f4a55da7a3512be8668a270e"
+    },
+    {
+      "bytes": 13236,
+      "path": "assets/metaworld/envs/sawyer_pick_place_v3.py",
+      "sha256": "1504b7b5bbfae3719d65bd965d841eedc7ff0c5f755e8c9f3c96a353f5806779"
+    },
+    {
+      "bytes": 11448,
+      "path": "assets/metaworld/envs/sawyer_pick_place_wall_v3.py",
+      "sha256": "723a32b049557b6daf3bd44c65527f185a4ff4ef2ed216bd06887516efdfe10e"
+    },
+    {
+      "bytes": 7615,
+      "path": "assets/metaworld/envs/sawyer_plate_slide_back_side_v3.py",
+      "sha256": "0d97002beb1da9e71ce89649451c29fb116dbc75909c3aba5c58135c2c4cbd48"
+    },
+    {
+      "bytes": 6568,
+      "path": "assets/metaworld/envs/sawyer_plate_slide_back_v3.py",
+      "sha256": "f714599f364b8527d0e1ee06d2a1ff68d2f72674f1bf1113fd01e1debf1a94a3"
+    },
+    {
+      "bytes": 6711,
+      "path": "assets/metaworld/envs/sawyer_plate_slide_side_v3.py",
+      "sha256": "e52faf60f2f6c3f0aebd32595160eb393286849e445599b749cfe04e7ca7ff15"
+    },
+    {
+      "bytes": 6616,
+      "path": "assets/metaworld/envs/sawyer_plate_slide_v3.py",
+      "sha256": "b389d95bddbd4651ef23f23a838fbab4370f25c4907a2721cc0d8fbfb818299d"
+    },
+    {
+      "bytes": 11717,
+      "path": "assets/metaworld/envs/sawyer_push_back_v3.py",
+      "sha256": "0ba069e9e19c1d937402b4eaaf18ccf80a90e661b5a3a310e1203c18667effb4"
+    },
+    {
+      "bytes": 8563,
+      "path": "assets/metaworld/envs/sawyer_push_v3.py",
+      "sha256": "17aa389f1e77f2edce2122260ed4df28a6870f152986b4c3cfebf958068b81c4"
+    },
+    {
+      "bytes": 9351,
+      "path": "assets/metaworld/envs/sawyer_push_wall_v3.py",
+      "sha256": "e914e8919ea4394fd07b6b2254c84aaf96ba3e2ee068531831e9e70c197b0570"
+    },
+    {
+      "bytes": 6608,
+      "path": "assets/metaworld/envs/sawyer_reach_v3.py",
+      "sha256": "6403bb039f0627c376be11f2157ff48b8747154024effd8c16f19904762c7c47"
+    },
+    {
+      "bytes": 6497,
+      "path": "assets/metaworld/envs/sawyer_reach_wall_v3.py",
+      "sha256": "2540167409ccaf93c0a01f3333d96e50ddfdf90721b30c23e09e6c4bc2c2a279"
+    },
+    {
+      "bytes": 10345,
+      "path": "assets/metaworld/envs/sawyer_shelf_place_v3.py",
+      "sha256": "9034af494a0fbfbf542ae8bb3321fdcfebaa0d8eff3065d94d2ffe77f76d2729"
+    },
+    {
+      "bytes": 10648,
+      "path": "assets/metaworld/envs/sawyer_soccer_v3.py",
+      "sha256": "7d38f1919021aa0a3ead2ade333e3e5540140bdddf93500c7f645fee57c43829"
+    },
+    {
+      "bytes": 12862,
+      "path": "assets/metaworld/envs/sawyer_stick_pull_v3.py",
+      "sha256": "9d58336e8b444c8f98e1d8571308159e865d39acdc2ef7e371f96a7ff315af9f"
+    },
+    {
+      "bytes": 15521,
+      "path": "assets/metaworld/envs/sawyer_stick_push_v3.py",
+      "sha256": "043621a7e9c6cc31630e8d76d76bb7675f5c1f85527d26fbf34a985f54ac4bd2"
+    },
+    {
+      "bytes": 10568,
+      "path": "assets/metaworld/envs/sawyer_sweep_into_goal_v3.py",
+      "sha256": "94d96423ca04604d8802b8943aa37bbb2cdab1e33af0e3bdf5c2d2ceea133937"
+    },
+    {
+      "bytes": 10769,
+      "path": "assets/metaworld/envs/sawyer_sweep_v3.py",
+      "sha256": "540b406ac829668904a05f9bcd0d2f9f8cdf76267d688bbe4499837a75ecbdd6"
+    },
+    {
+      "bytes": 6900,
+      "path": "assets/metaworld/envs/sawyer_window_close_v3.py",
+      "sha256": "c1efdd9e936f3ea421a6f581100eeba6b516f0e75546a5bc4dfccaf14f149fe3"
+    },
+    {
+      "bytes": 6655,
+      "path": "assets/metaworld/envs/sawyer_window_open_v3.py",
+      "sha256": "efdf8cd4a1a83ffbc8b5d25cb4324666de23713226b0c577ee73fa59b11609a9"
+    },
+    {
+      "bytes": 5603,
+      "path": "assets/metaworld/evaluation.py",
+      "sha256": "6c3fcaf4e814229e3b0b67085ccd311b85517ff9e26c8b7bd9fc3abe8fa8b5ad"
+    },
+    {
+      "bytes": 8784,
+      "path": "assets/metaworld/policies/__init__.py",
+      "sha256": "8a8241e777c588faa940952a35b930282b5ab9b037fd5e9b15c61245099692f8"
+    },
+    {
+      "bytes": 1204,
+      "path": "assets/metaworld/policies/action.py",
+      "sha256": "0d4bf73b0505bf4e4e95e683bd0371111db7a5e25b1e255db9be9fdde606058e"
+    },
+    {
+      "bytes": 2344,
+      "path": "assets/metaworld/policies/policy.py",
+      "sha256": "bf07b7d6511a2973c125993e7d598ab2d9705fd21588d42b5c9e449e2580c208"
+    },
+    {
+      "bytes": 2663,
+      "path": "assets/metaworld/policies/sawyer_assembly_v3_policy.py",
+      "sha256": "b982ef752f38723c7be3dad7a8fffac8c1349afb70acb9d7646003e0b4cef5fc"
+    },
+    {
+      "bytes": 2114,
+      "path": "assets/metaworld/policies/sawyer_basketball_v3_policy.py",
+      "sha256": "9fe9dd9e12225d172f115b8fa70739297f213ad186a5f344317cdc2c954f9598"
+    },
+    {
+      "bytes": 2507,
+      "path": "assets/metaworld/policies/sawyer_bin_picking_v3_policy.py",
+      "sha256": "cb71b6e075538de7a03c41b5e3dad755b3ea743f30c46fb3b3b4d24c9f5d3aa4"
+    },
+    {
+      "bytes": 2391,
+      "path": "assets/metaworld/policies/sawyer_box_close_v3_policy.py",
+      "sha256": "20f4a23336630eca958045223b9eafca75689e6701be6c13717a7d325ad6f931"
+    },
+    {
+      "bytes": 1286,
+      "path": "assets/metaworld/policies/sawyer_button_press_topdown_v3_policy.py",
+      "sha256": "965fefd5c8ffbb5b8d4098d08b36a2e31725bd1b200e2a9907ca05854252d361"
+    },
+    {
+      "bytes": 1321,
+      "path": "assets/metaworld/policies/sawyer_button_press_topdown_wall_v3_policy.py",
+      "sha256": "95a6ebb11724c29dd19e1a9a93953372e27ed1b3a9c7bac46e3a190691d9243b"
+    },
+    {
+      "bytes": 1792,
+      "path": "assets/metaworld/policies/sawyer_button_press_v3_policy.py",
+      "sha256": "00a1fb01dbaa60330fd170dfd423222f0029451fe28f92f7684fac7eb0e03802"
+    },
+    {
+      "bytes": 1972,
+      "path": "assets/metaworld/policies/sawyer_button_press_wall_v3_policy.py",
+      "sha256": "dc3fe6d53c708469d2a457f4c6202f851d8e862f85f1eb06541bcd47f76ba8c2"
+    },
+    {
+      "bytes": 1358,
+      "path": "assets/metaworld/policies/sawyer_coffee_button_v3_policy.py",
+      "sha256": "35ee8e0fb28f2bbb793ec8c0d92d2e8db88453b4e6cb8c5deca1ab9e99d39b30"
+    },
+    {
+      "bytes": 1822,
+      "path": "assets/metaworld/policies/sawyer_coffee_pull_v3_policy.py",
+      "sha256": "6fb3cdf1294f840b5dbcfe944934a1d08aeda6fe9699cc1fb97ff5d3c12ff6a3"
+    },
+    {
+      "bytes": 1916,
+      "path": "assets/metaworld/policies/sawyer_coffee_push_v3_policy.py",
+      "sha256": "6ba96ce91108f02d972f751a907bac5f3191dcd9c406bc4cb4adbcecf397a413"
+    },
+    {
+      "bytes": 1382,
+      "path": "assets/metaworld/policies/sawyer_dial_turn_v3_policy.py",
+      "sha256": "bd4ac56488eee81bd60d7aab48c578ba30c1050212e357cf104a3b2f7cbf9806"
+    },
+    {
+      "bytes": 2118,
+      "path": "assets/metaworld/policies/sawyer_disassemble_v3_policy.py",
+      "sha256": "f7e8ba12e8eaa2877509f4e74b88c4d07126ac984fc068421dd6ef33ff66ceea"
+    },
+    {
+      "bytes": 1970,
+      "path": "assets/metaworld/policies/sawyer_door_close_v3_policy.py",
+      "sha256": "6e2711ed4f301be31cfda8116012eed2b9aaba68302a689837d1874f5f6ee6bd"
+    },
+    {
+      "bytes": 1499,
+      "path": "assets/metaworld/policies/sawyer_door_lock_v3_policy.py",
+      "sha256": "17abcb86932d2a3d470f53d8b80238e9fa2690fe743b42ba27a0ad69a190b477"
+    },
+    {
+      "bytes": 1574,
+      "path": "assets/metaworld/policies/sawyer_door_open_v3_policy.py",
+      "sha256": "46a3a82e8dee1a6c47fb763b0bd9463b63066e5746fd3db95f7d3baaac14fcfa"
+    },
+    {
+      "bytes": 1394,
+      "path": "assets/metaworld/policies/sawyer_door_unlock_v3_policy.py",
+      "sha256": "cec15f0ef3d8b7229d83aa7795318833f3ee4e0a5b45de90683ac3f8a2aaf034"
+    },
+    {
+      "bytes": 1803,
+      "path": "assets/metaworld/policies/sawyer_drawer_close_v3_policy.py",
+      "sha256": "053f867a3eca10d6dc18587c9db38ac6fa825eda83559ab6299365d885372c2a"
+    },
+    {
+      "bytes": 1767,
+      "path": "assets/metaworld/policies/sawyer_drawer_open_v3_policy.py",
+      "sha256": "e12efa18f12a6d84afc75f217b336592e155912e58fefdd4b6f241f94f61470b"
+    },
+    {
+      "bytes": 1427,
+      "path": "assets/metaworld/policies/sawyer_faucet_close_v3_policy.py",
+      "sha256": "aa4c5aed6b8ce19df325124042005f9053cd4af5e75be63cd50fbefd0f1fb080"
+    },
+    {
+      "bytes": 1425,
+      "path": "assets/metaworld/policies/sawyer_faucet_open_v3_policy.py",
+      "sha256": "f6c908740a96f06db0931eaab7afdc0f2a120bd197f1dcb57f23a23cbe331873"
+    },
+    {
+      "bytes": 2417,
+      "path": "assets/metaworld/policies/sawyer_hammer_v3_policy.py",
+      "sha256": "6fc99c5363084f95f7089e14afb8586495401547416d6b58b063e9a3d823aefd"
+    },
+    {
+      "bytes": 2173,
+      "path": "assets/metaworld/policies/sawyer_hand_insert_v3_policy.py",
+      "sha256": "b13d7fa0a704a16b2efa43fbe842757847dea258d73dbed25f965fd5d33b36f5"
+    },
+    {
+      "bytes": 1308,
+      "path": "assets/metaworld/policies/sawyer_handle_press_side_v3_policy.py",
+      "sha256": "c1cb402557fe4fc54bf5750182dc15d5c5d4bcfcff47f7d570aa140e134a12f7"
+    },
+    {
+      "bytes": 1335,
+      "path": "assets/metaworld/policies/sawyer_handle_press_v3_policy.py",
+      "sha256": "78080e7923d5b3959400d331aa31d47861dabd78f03d4151995ff0210ff85062"
+    },
+    {
+      "bytes": 1726,
+      "path": "assets/metaworld/policies/sawyer_handle_pull_side_v3_policy.py",
+      "sha256": "57a89955244cf7ac4b33d1d1f9fe0b5394058475e3404fe3c6a1c5ce07584bdd"
+    },
+    {
+      "bytes": 1465,
+      "path": "assets/metaworld/policies/sawyer_handle_pull_v3_policy.py",
+      "sha256": "8039dd06ec8af1eaa42c241630e24868644b42e2b49643b540f5999b228507f3"
+    },
+    {
+      "bytes": 1411,
+      "path": "assets/metaworld/policies/sawyer_lever_pull_v3_policy.py",
+      "sha256": "c769a03bf678d4e6a36c2c3f1df69a6b5e561eddb2faa3d9e0ec15fd3f74c1dd"
+    },
+    {
+      "bytes": 2158,
+      "path": "assets/metaworld/policies/sawyer_peg_insertion_side_v3_policy.py",
+      "sha256": "0d917c48a0c79eda3b011d7f3124847939d92f0ec14b9164b3142a3b7a170bd8"
+    },
+    {
+      "bytes": 1833,
+      "path": "assets/metaworld/policies/sawyer_peg_unplug_side_v3_policy.py",
+      "sha256": "920097c4d2f660face27ad94a2ee73fee3e068f4a077d6110d6a3767947952cf"
+    },
+    {
+      "bytes": 2321,
+      "path": "assets/metaworld/policies/sawyer_pick_out_of_hole_v3_policy.py",
+      "sha256": "9dec0f56d859cbc80481b61d1f769c68618d217df692cc10141daa507d138631"
+    },
+    {
+      "bytes": 2263,
+      "path": "assets/metaworld/policies/sawyer_pick_place_v3_policy.py",
+      "sha256": "3d64ddf57c5cf6ddcee28945005bbbe040964d7dd1ec8b68cfe55175ad5acfbc"
+    },
+    {
+      "bytes": 2947,
+      "path": "assets/metaworld/policies/sawyer_pick_place_wall_v3_policy.py",
+      "sha256": "aa61923e3b52e8a7aa397d5cc84538c44d6f172bc2316e0c3ba86ae13275f114"
+    },
+    {
+      "bytes": 1420,
+      "path": "assets/metaworld/policies/sawyer_plate_slide_back_side_v3_policy.py",
+      "sha256": "e03ed4d4e2b33db3c480dd9af6bb50795022d9346270a1d61b0081568f9b91c7"
+    },
+    {
+      "bytes": 1594,
+      "path": "assets/metaworld/policies/sawyer_plate_slide_back_v3_policy.py",
+      "sha256": "7bf9c9515ce88230bb2af1c3d7de57713c7bf4b0d690103ec0788e013287d997"
+    },
+    {
+      "bytes": 1645,
+      "path": "assets/metaworld/policies/sawyer_plate_slide_side_v3_policy.py",
+      "sha256": "0c8d220c4fc0e27e65c462bbf526475ea7849235460d90801aff2bc27d8e6930"
+    },
+    {
+      "bytes": 1529,
+      "path": "assets/metaworld/policies/sawyer_plate_slide_v3_policy.py",
+      "sha256": "ee51971e7c398cc398802af986772a22c81be86821f935b09d64f7b584eabfc7"
+    },
+    {
+      "bytes": 2081,
+      "path": "assets/metaworld/policies/sawyer_push_back_v3_policy.py",
+      "sha256": "073d717ce10703819f9452a8a564f973fb646156fa9e325a24927f09fa496cad"
+    },
+    {
+      "bytes": 2124,
+      "path": "assets/metaworld/policies/sawyer_push_v3_policy.py",
+      "sha256": "921d7380bc04fce1834cf025fde0bdf4aa625fcf5ffbd93c7c5a85eb40e4cf53"
+    },
+    {
+      "bytes": 2483,
+      "path": "assets/metaworld/policies/sawyer_push_wall_v3_policy.py",
+      "sha256": "12f2e5629e5670d78719e835595bd5e2f8734d893995f8bbdb70c87d7919d484"
+    },
+    {
+      "bytes": 903,
+      "path": "assets/metaworld/policies/sawyer_reach_v3_policy.py",
+      "sha256": "8c70876789e42c68a016104cde5e9cba466210b25db7b9c821631ed1a9ab290f"
+    },
+    {
+      "bytes": 1423,
+      "path": "assets/metaworld/policies/sawyer_reach_wall_v3_policy.py",
+      "sha256": "2579e0fcb12e431eea016b155fe53f17c4f82ac208639ee993e9d777b4d0c1d0"
+    },
+    {
+      "bytes": 2344,
+      "path": "assets/metaworld/policies/sawyer_shelf_place_v3_policy.py",
+      "sha256": "503f7ecb4d1eabab405b504275b3d4a0dc0384cecd425b4a9f379186e409ac4a"
+    },
+    {
+      "bytes": 1845,
+      "path": "assets/metaworld/policies/sawyer_soccer_v3_policy.py",
+      "sha256": "1fdf5470db4e5b45e949f4b7261dec51a8d5f33657bb94e3181773ef723c8717"
+    },
+    {
+      "bytes": 2418,
+      "path": "assets/metaworld/policies/sawyer_stick_pull_v3_policy.py",
+      "sha256": "01e6f9b0b6d7fefa12dc02275423ce32965b762e3ff260004fd10aba704348b5"
+    },
+    {
+      "bytes": 2384,
+      "path": "assets/metaworld/policies/sawyer_stick_push_v3_policy.py",
+      "sha256": "39da669cdd597d4ec350d9608d43e56316ac39d5c7347acafe80b86ca127bea8"
+    },
+    {
+      "bytes": 1824,
+      "path": "assets/metaworld/policies/sawyer_sweep_into_v3_policy.py",
+      "sha256": "4dbd4777bd56c730edc19c987bd35176ca56d9d571882eb7c7a5466f43a13954"
+    },
+    {
+      "bytes": 1927,
+      "path": "assets/metaworld/policies/sawyer_sweep_v3_policy.py",
+      "sha256": "1f716ce56739a569c377097b15a4ca16083b35023fe340e26deb08c387d39a18"
+    },
+    {
+      "bytes": 1414,
+      "path": "assets/metaworld/policies/sawyer_window_close_v3_policy.py",
+      "sha256": "b24fc31835c5fc867c4557980761739c3fbcd87518c003e515481d8b3bca0e1e"
+    },
+    {
+      "bytes": 1416,
+      "path": "assets/metaworld/policies/sawyer_window_open_v3_policy.py",
+      "sha256": "326da81d5aa275eb6999aad5f3e30dfa091ee79f40e659ced1118c2944e97a29"
+    },
+    {
+      "bytes": 32464,
+      "path": "assets/metaworld/sawyer_xyz_env.py",
+      "sha256": "4282580b80befc557f67d25acffffec737ad0dae2c440601be76fc09139f351d"
+    },
+    {
+      "bytes": 1203,
+      "path": "assets/metaworld/types.py",
+      "sha256": "fd96e6d9cb6e85f79787b758b117217c21576d200c0b2655242295ec83f07af5"
+    },
+    {
+      "bytes": 0,
+      "path": "assets/metaworld/utils/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8361,
+      "path": "assets/metaworld/utils/reward_utils.py",
+      "sha256": "46478c0139f923f0d090c8e2324b45375cac02ee74a258ca35de597d8ad1f3bb"
+    },
+    {
+      "bytes": 17772,
+      "path": "assets/metaworld/utils/rotation.py",
+      "sha256": "f10aa59307eeb42d053bbd8a9e03db8ed16dc9baf0888842001f6f4151720ce7"
+    },
+    {
+      "bytes": 11916,
+      "path": "assets/metaworld/wrappers.py",
+      "sha256": "43d9e436dfb4826c11f8afcfe2ba5642f67212996dfe48dd869b352094f5d89c"
+    }
+  ],
+  "packed_files": 445,
+  "schema": 1,
+  "tar": "efe_metaworld.tar.gz",
+  "tar_bytes": 43536114,
+  "tar_sha256": "070b9a9052a6619c9f8310553b2656d5b4b2317c07687527c90e517ebdf79efd",
+  "total_bytes": 47451788,
+  "unit": "metaworld"
+}

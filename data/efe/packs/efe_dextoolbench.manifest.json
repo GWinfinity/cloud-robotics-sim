@@ -1,0 +1,2193 @@
+{
+  "compression": "gzip",
+  "file_count": 436,
+  "files": [
+    {
+      "bytes": 57944,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/band.obj",
+      "sha256": "0761de8845d82199bc8654203bca17aee378ef4f51ca581dc9e6423e3391d62a"
+    },
+    {
+      "bytes": 18357,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/kuka.obj",
+      "sha256": "62782e0964c78cdaf700922daa63cee3339b29caa5b0e708add869d96a1111f5"
+    },
+    {
+      "bytes": 653017,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/link_0.obj",
+      "sha256": "3055301b3e5502dd291737d0925db04577c91ed026646f264b708d1d9ca8e292"
+    },
+    {
+      "bytes": 683129,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/link_1.obj",
+      "sha256": "3ea9a4b40f711fd75eea09a8bc49255fc4db0e2227e6faa898a2355a3fa5d750"
+    },
+    {
+      "bytes": 519138,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/link_2_grey.obj",
+      "sha256": "40b1314ceb96d7aeaaeddd1749f78395689f4e5ef21bb832af5840ce69e2d7e3"
+    },
+    {
+      "bytes": 253660,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/link_2_orange.obj",
+      "sha256": "0b7d130f46901ee05033a56d3ac9467fd86d6549e4a17197cf9eca2473b8e023"
+    },
+    {
+      "bytes": 610074,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/link_3.obj",
+      "sha256": "fefd48e785ca92400aa3e4d5740f5d08bd3aee2b42b853736230ded38adf29bf"
+    },
+    {
+      "bytes": 504706,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/link_4_grey.obj",
+      "sha256": "8da7dd000c71882c08435b202f1826a7cb665a7f5e7f78435226ebc43ddb143f"
+    },
+    {
+      "bytes": 219948,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/link_4_orange.obj",
+      "sha256": "ad3e9f870c81fd748dd9b80eacbf0f34049c0410f97ac308aadfd5ec2c2618df"
+    },
+    {
+      "bytes": 296395,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/link_5.obj",
+      "sha256": "d8510fe3e61dcbee3538d6032ea36c64658795d6eefcf6c5fc9d7b88da3a8418"
+    },
+    {
+      "bytes": 396135,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/link_6_grey.obj",
+      "sha256": "52f1962816e593fe9995928ad7eb0f731d65de75b4d78e299968c34e9cd5b2f2"
+    },
+    {
+      "bytes": 159565,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/link_6_orange.obj",
+      "sha256": "253f488536b0075da49f89ff3d039a31cbf0ed580ac32c1599a82557c27e9285"
+    },
+    {
+      "bytes": 791487,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/assets/link_7.obj",
+      "sha256": "6e568eefe06fa289825dc4fa79e33a064cf1a8d645e9506efa7ff1ab7ed5205b"
+    },
+    {
+      "bytes": 155,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/CHANGELOG.md",
+      "sha256": "391806a738aabeb6b46db4a3db2226d34e15988aaa13d945d39e16ff1fb6253c"
+    },
+    {
+      "bytes": 8946,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/iiwa14.xml",
+      "sha256": "eaef412e738c3297b509260a218a47f89cce3341b662ecd5e169b1e6181eacd1"
+    },
+    {
+      "bytes": 2135973,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/iiwa_14.png",
+      "sha256": "a5807fe5b9788ef49f0a9901a58d93f179d603c2fac24bc68d0a955495de51db"
+    },
+    {
+      "bytes": 1728,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/LICENSE",
+      "sha256": "f06da8d12b1caeb41799af8cd86eb91e09878ec7496ed77a5883bcf193a0382e"
+    },
+    {
+      "bytes": 1782,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/README.md",
+      "sha256": "11ceebf9b67ef88bfe7ff00b46374e7fce5684a340875630563e06f576cb5827"
+    },
+    {
+      "bytes": 893,
+      "path": "assets/dextoolbench/menagerie/kuka_iiwa_14/scene.xml",
+      "sha256": "aaed553755bbf8d565ec4934931fbd47271cf0724cf70655bfc97ca0ab509752"
+    },
+    {
+      "bytes": 620692,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush.obj",
+      "sha256": "1ed446b4c24240233c47d7edc193bb9be33c8aba561be54bc252eeb0016a901d"
+    },
+    {
+      "bytes": 726,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush.urdf",
+      "sha256": "7b860b152795f9535faceb270402cebd6379cf170fc6b1022cb570e8fc9251f1"
+    },
+    {
+      "bytes": 377225,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/blue_brush.obj",
+      "sha256": "7efd83ffa4f1e170a5a2556f4e98326432652d57791f1ca7a89f383df9c99fd0"
+    },
+    {
+      "bytes": 9358,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_0.obj",
+      "sha256": "6491867d41d0d7a020b845cd0351f652545a1d40ec7968ae48c9a22f96aae353"
+    },
+    {
+      "bytes": 95149,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_1.obj",
+      "sha256": "acd10a172520809db4082c5ff326176f1dfbdf3d041e70d6d056131859d09572"
+    },
+    {
+      "bytes": 10022,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_10.obj",
+      "sha256": "d5e0c90b4f9dec1ee9cbe873e9fdfba4daf3327bfa94771acaff727a31c44d53"
+    },
+    {
+      "bytes": 13071,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_11.obj",
+      "sha256": "52f4332b50d148fe891fe9bc4a96472c30ebfd3a0c5379200fd2ea2b080dceaf"
+    },
+    {
+      "bytes": 5286,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_12.obj",
+      "sha256": "6de84c0ad6cd53450d80b75cfff30699bc270dd8e478a52282cdd6c60f913d6b"
+    },
+    {
+      "bytes": 6354,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_13.obj",
+      "sha256": "4451f912262715fe578036f7680d657f8849760a7091af8fc21768f776acec95"
+    },
+    {
+      "bytes": 4327,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_14.obj",
+      "sha256": "8b0be9b9b8d991e1ccde1f9f4aadda4c15075a6279a65014a97aacc5274c37d0"
+    },
+    {
+      "bytes": 9273,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_15.obj",
+      "sha256": "a160f4fa316c6616910ea7ee1dd0052156338a78eaec5823fd7f99d0eca1efb0"
+    },
+    {
+      "bytes": 9443,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_16.obj",
+      "sha256": "e206638ae343f5f30f84324f570dfa5251fb75b7934d9205572f98b43209bf59"
+    },
+    {
+      "bytes": 8687,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_17.obj",
+      "sha256": "629eb50c1a2c72f6423ea5d19c8682a252ee71b393c0dbf259f8284b51f24a55"
+    },
+    {
+      "bytes": 9975,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_18.obj",
+      "sha256": "48785e637243807e3174e884cce2ec4a56f770ddec5c269c65a3d092bc2e21cf"
+    },
+    {
+      "bytes": 6056,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_19.obj",
+      "sha256": "3927731ae8726b426d2e23e2b13850851564ec5a03f06e662f70c1609164cdd5"
+    },
+    {
+      "bytes": 13014,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_2.obj",
+      "sha256": "c72357f6721878ae1aed50d59b825eefa274b91fcf6e6626894e9856cbd8950f"
+    },
+    {
+      "bytes": 7249,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_20.obj",
+      "sha256": "5ea78e25715d5c4f38dbe282ed1fb8f729167ec7d75be87377c494f1056edf19"
+    },
+    {
+      "bytes": 59668,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_3.obj",
+      "sha256": "32e0dac3971d0e6001ce36a3ad88f06b53f980f59819d0ff1de59c1fea5ed46c"
+    },
+    {
+      "bytes": 11120,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_4.obj",
+      "sha256": "ca5ad10bced4aa90854a4b2ddf1f6f39872ed29eec58245aea483ca25a39089b"
+    },
+    {
+      "bytes": 20500,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_5.obj",
+      "sha256": "cc113b96a9711a9a132ba2b7db6dbfd10f27dd31b8ef636756cc05d289781d9e"
+    },
+    {
+      "bytes": 22280,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_6.obj",
+      "sha256": "b34fffc57ff78b8da01064ea794767564b566e72351f76943652d6888389fec3"
+    },
+    {
+      "bytes": 8950,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_7.obj",
+      "sha256": "426afb4b57432029c29e486ab4e74962d59612aeb35bffe26c6b08d5cc823f8c"
+    },
+    {
+      "bytes": 8561,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_8.obj",
+      "sha256": "9b408c9a012960874fce3a5b621ead2ebad03b84da98f6741ba752878548e8a5"
+    },
+    {
+      "bytes": 11233,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_collision/decomp_9.obj",
+      "sha256": "e9a4f3122456fd6a0989a9a31f4c6fae60ce29315a8a9113dc9cc7f8b9567dd3"
+    },
+    {
+      "bytes": 4564,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/blue_brush_decomposed.urdf",
+      "sha256": "4fdc8f1a0497350815dfc679c5da2df4d8d9abc8acc89b950e04be1f660d26ac"
+    },
+    {
+      "bytes": 205,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/material.mtl",
+      "sha256": "872198b234c4813efc6979cae5705664da79ababcd18878c4a8d1373f96c1623"
+    },
+    {
+      "bytes": 1162944,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/blue_brush/material_0.png",
+      "sha256": "c0752acd726c0a285d3fbc11843b79ad6a11ba4e43f3207f4bc86df690bde60c"
+    },
+    {
+      "bytes": 205,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/material.mtl",
+      "sha256": "872198b234c4813efc6979cae5705664da79ababcd18878c4a8d1373f96c1623"
+    },
+    {
+      "bytes": 980028,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/material_0.png",
+      "sha256": "9f864f008d93815b23cc2c0b9ffc2f5e9a24907fef42f931f1b799bbed1f4e42"
+    },
+    {
+      "bytes": 1174719,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush.obj",
+      "sha256": "17c1e03ca9b28c4eaf43f520a9b68a260d33505780ffe1e29919e0239bdb8abe"
+    },
+    {
+      "bytes": 707,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush.urdf",
+      "sha256": "7f9837215876ffe5c00a6c7bc5e739fbd736bc80edb388a228206a94824edfc6"
+    },
+    {
+      "bytes": 19415,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_0.obj",
+      "sha256": "53d5da8d3554f839b4575c15873d4f173b27d6001a787cd3705cf240103d58b4"
+    },
+    {
+      "bytes": 81650,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_1.obj",
+      "sha256": "8317698786ce0d55d94ada06f0158d4565bae8c5391696ef4acdd632cc6db568"
+    },
+    {
+      "bytes": 17316,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_10.obj",
+      "sha256": "ee1c290abb0429a59807038107849334e4a477bfac6f35b762e832c094d10231"
+    },
+    {
+      "bytes": 5687,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_11.obj",
+      "sha256": "887cacc3d79e652e4024d61802fdfbad4a1d4fe30fac12b5f213c66e8d6a4c6d"
+    },
+    {
+      "bytes": 3822,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_12.obj",
+      "sha256": "43fa22a0f855ef193175dd662d19faf7eb253f7e307f7666a1a8d49e88d5b2d7"
+    },
+    {
+      "bytes": 5412,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_13.obj",
+      "sha256": "2005dabecdcec2331e40c2fbcec861a3da1ff6163ae87d33b54b3e7120923988"
+    },
+    {
+      "bytes": 6398,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_14.obj",
+      "sha256": "483e61c1a9dd092bfc61ed2f01df9af691ff8baded401440066b2487896fc908"
+    },
+    {
+      "bytes": 5470,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_15.obj",
+      "sha256": "5833877c041ce35f61a6ad87a612b518a448eb5ce91f564bfd3ea509869da28e"
+    },
+    {
+      "bytes": 5630,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_16.obj",
+      "sha256": "71b797c371350001fd2e3a611dd0c366fcf237f8ff37c7e9cc52c690ff71fc7a"
+    },
+    {
+      "bytes": 4505,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_17.obj",
+      "sha256": "e92171fac945ea81cc0c96a9b846f6f9c4c9484e1ac2bd6e4bbf770c7fcbb8dc"
+    },
+    {
+      "bytes": 6679,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_18.obj",
+      "sha256": "8d9388d784e5a01f198b3e3b61eb232d4c9edcb556640f9e030c96504ca472cc"
+    },
+    {
+      "bytes": 7448,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_19.obj",
+      "sha256": "6a2420d137d252dd6370b02186b9fbd44ca83592fa13c4f63f9813b6b596dd5e"
+    },
+    {
+      "bytes": 12806,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_2.obj",
+      "sha256": "17fcfb43041857b0ddd52a65e4e466ef8195b3a192402680776b40f592425b48"
+    },
+    {
+      "bytes": 5341,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_20.obj",
+      "sha256": "e65b41aff17ec4e8108b0373b5865b8fba0d0b34e5b222b9c31324782a036b34"
+    },
+    {
+      "bytes": 4298,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_21.obj",
+      "sha256": "4644fa0ec77755622ca7d8411757a710a74b97b9de1b285db300f73c8b517f30"
+    },
+    {
+      "bytes": 4110,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_22.obj",
+      "sha256": "d3edead7e2c10366c696a5fa2376a6e74121d0e53a83921cb083fa967698f506"
+    },
+    {
+      "bytes": 3953,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_23.obj",
+      "sha256": "242341fa5c300e0da6c8f36e9cb8f41c0e01ae4beb0e16d6de6473a414fdd70b"
+    },
+    {
+      "bytes": 4327,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_24.obj",
+      "sha256": "7a0ab50e7de3c962dc5fa5ca1582c8faac206c9ae3700dbdbf4d217e35df937f"
+    },
+    {
+      "bytes": 3588,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_25.obj",
+      "sha256": "0fbe6c111b01d81d4a9ec18c5f05752234f3af84997eb3a453f3c4d11a0174ab"
+    },
+    {
+      "bytes": 3879,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_26.obj",
+      "sha256": "9afec2bb5c3a3a624c2d74e6cb533cbff1f5f8c831e7d2d7580caa881644b1c0"
+    },
+    {
+      "bytes": 22078,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_27.obj",
+      "sha256": "a42c4a0dac200ef6677a76e0a729ea9fbdcab99ab1f42fcfe39e1e3c60290492"
+    },
+    {
+      "bytes": 21191,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_28.obj",
+      "sha256": "e4e78d4246ed411ff52138a1bce05f03e22b17c847bd6a8231dbd179b7759c86"
+    },
+    {
+      "bytes": 19055,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_29.obj",
+      "sha256": "da877ec29fb6015b97fe6c92b21083cd92172ad4c61f21d843f0db34149e5076"
+    },
+    {
+      "bytes": 4699,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_3.obj",
+      "sha256": "dd5ba136d43ed1184f904462690a6182f2372680748295a6b9b43c9241f521dc"
+    },
+    {
+      "bytes": 7175,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_30.obj",
+      "sha256": "e4d5f77a793908547efc1227212899e05caae56caabd32b997f01c566b230eb4"
+    },
+    {
+      "bytes": 7106,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_31.obj",
+      "sha256": "0ea5ac82c52c89588ccc90e995893ddbd306bedddfeedc3f3fbcc05f709dd78b"
+    },
+    {
+      "bytes": 7344,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_32.obj",
+      "sha256": "37d18c0fe3ad7d643d4fc95c00830750215a621aac14b12d9507edb43b2fc516"
+    },
+    {
+      "bytes": 3376,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_33.obj",
+      "sha256": "f66d3c31a3f82d13678e4b409dda733846bdd6208af871f3d0034d3f958c9004"
+    },
+    {
+      "bytes": 4670,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_34.obj",
+      "sha256": "bb315f2e9f0b38007a9756b91d27e8d8effd6899bf12ae29cb0bd626391e78e2"
+    },
+    {
+      "bytes": 5318,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_35.obj",
+      "sha256": "79112f8a46bd77fadcbf73cd56148bf8a1a8b35d0b46521ed232b52341c3cd34"
+    },
+    {
+      "bytes": 4381,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_36.obj",
+      "sha256": "179c672197e9b7b33de086008a02e40bf3a3ff74e69bff3739770e0802a57210"
+    },
+    {
+      "bytes": 8567,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_37.obj",
+      "sha256": "682da9e790b5de002847e44b4374153e2045e68150bf8865cf8c82655bdd4d6d"
+    },
+    {
+      "bytes": 6429,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_38.obj",
+      "sha256": "f9a163346fd75c4a8220de3a6cbdc58c03409a6a42e6e538b98c2f4f8d629ea6"
+    },
+    {
+      "bytes": 5102,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_39.obj",
+      "sha256": "6ccd57573c34d0e0fec6c42cff4eeb5f2417f3931f376e6ecb08b19b9cbb3b88"
+    },
+    {
+      "bytes": 7652,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_4.obj",
+      "sha256": "65ed1bcc82745bc79e03e5cd7ea4a4c9426789abe8c994928df50253d4effc2e"
+    },
+    {
+      "bytes": 5775,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_40.obj",
+      "sha256": "a5d796a5de757722526bb465cfa861eadd8d740503511130fcb72da134cda567"
+    },
+    {
+      "bytes": 4396,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_41.obj",
+      "sha256": "212cd003b12d8564e807f5209c3c3a4a2a8a368f292742099ad0c1903139d0f2"
+    },
+    {
+      "bytes": 4430,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_42.obj",
+      "sha256": "a294d33b0279e25c307c6759e173dcb521d935178a6dd39f21d50c5e3921e7a7"
+    },
+    {
+      "bytes": 5086,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_43.obj",
+      "sha256": "1ec2228c42b24296775420dfc499c76ab38e93052dd6a49c86a24d1add86df8f"
+    },
+    {
+      "bytes": 5552,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_44.obj",
+      "sha256": "bc620ba2b06d8e700a738121426cbfa772211383059f8dde511354100d14dbfc"
+    },
+    {
+      "bytes": 2269,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_45.obj",
+      "sha256": "0a9efadaf9091758354593a45e11513ed285b8551697e2a501a1e1d5a173b20e"
+    },
+    {
+      "bytes": 6301,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_46.obj",
+      "sha256": "0e8a75f26c560511995291e69582c8faec331430a2d93b1f3b8bb3877ab287ce"
+    },
+    {
+      "bytes": 4236,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_47.obj",
+      "sha256": "908df286760daf3aeeddd8ad7177cc9bc4e25b7f2ff7b51afaf00eea79aa25d8"
+    },
+    {
+      "bytes": 4819,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_48.obj",
+      "sha256": "dd1fefa8906998d9d3fc4a86e3d45656da3012a5f3111b976629cb6f9773bfde"
+    },
+    {
+      "bytes": 6606,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_49.obj",
+      "sha256": "7e2c7ab9cb3e089ab6541bc813156f7080517efdfbb4da2a063a305608fe8986"
+    },
+    {
+      "bytes": 8121,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_5.obj",
+      "sha256": "6a27378cdc61da6f15114b8419c9ae4041cc359d979e00ad2276b4ff0b7c6eb8"
+    },
+    {
+      "bytes": 7735,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_50.obj",
+      "sha256": "7649b81b704eec6fc7fb1f4602decf9c2b87c69bd15ae2a90480cb627401dc43"
+    },
+    {
+      "bytes": 7350,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_51.obj",
+      "sha256": "8cfd7583ae0774dacf47cf4621e0a84c734ab36b8042f8709f8475450d2e24d2"
+    },
+    {
+      "bytes": 3838,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_52.obj",
+      "sha256": "fc9cc9846543cb3aa1288841b79af232ea824aa71f59fdc7334341b3e31f2208"
+    },
+    {
+      "bytes": 7247,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_53.obj",
+      "sha256": "5c0fee7cea83d659acb6ae9a8842f1b8a222392d9499741459af170cda612823"
+    },
+    {
+      "bytes": 6964,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_54.obj",
+      "sha256": "a9ec847c144abe33c72f5fb0775b82e0d112c3cc8c2b73a72b38dfd3cfdca8a3"
+    },
+    {
+      "bytes": 4323,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_55.obj",
+      "sha256": "60da4b5fee2c050c31901f2843ae7036c476f00e6f6f7a6d85db9349882f841b"
+    },
+    {
+      "bytes": 4909,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_56.obj",
+      "sha256": "06071a5d8709f32c3e1f9aaaf7bac3c2d9fc95d9e32ecbbbebade8809bc1d3e2"
+    },
+    {
+      "bytes": 3555,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_57.obj",
+      "sha256": "f8e39dd95bc3da58d1e2beea93b927a14be7678b88e0696d985a412bd1f645b8"
+    },
+    {
+      "bytes": 3277,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_58.obj",
+      "sha256": "24cbdd6ab9e8a6846ccd923675cb1eb2fe1bbabd0795fb6299dadd9a05798101"
+    },
+    {
+      "bytes": 5910,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_59.obj",
+      "sha256": "dee87119924961124b4ab42121445e6b576eaddd10cd5efcb8d0ee622dc17f6d"
+    },
+    {
+      "bytes": 7268,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_6.obj",
+      "sha256": "ce7cfbc672b84698bca315483d6a8d4920c4875229394cf3e95a15cf517f7b84"
+    },
+    {
+      "bytes": 6742,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_60.obj",
+      "sha256": "91791363318e580c5fa8b383a8e63d8fa0496a9b813130cbd7dcade2994c24ac"
+    },
+    {
+      "bytes": 5158,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_61.obj",
+      "sha256": "069b74721514144d38f8df9fe73db917de9a0995d19537949182e9ac8ae9c55e"
+    },
+    {
+      "bytes": 3982,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_62.obj",
+      "sha256": "da699b047cc640778b68ba430ebd74f110595a107195e872920d42c19c68ecbe"
+    },
+    {
+      "bytes": 5787,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_7.obj",
+      "sha256": "cbbaa4251c04bca3b292d6e1d531fc5b1803e55b22864b29cefc6e11796e7103"
+    },
+    {
+      "bytes": 11100,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_8.obj",
+      "sha256": "d8640aff4f948312c0f91225c649b3a84375692180140c33c6130b589cf6311b"
+    },
+    {
+      "bytes": 6151,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/decomp_9.obj",
+      "sha256": "10b6744e953b01fe0eb5adc611da9de7e7f660ac34e2ea0ceb5be6be044fb2f2"
+    },
+    {
+      "bytes": 556263,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_collision/red_brush.obj",
+      "sha256": "95bda8cf891bf41374b6a1067f5c66fbd164f6b3170ec742885ed8d72ec1672a"
+    },
+    {
+      "bytes": 12561,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/brush/red_brush/red_brush_decomposed.urdf",
+      "sha256": "bc5867706153c2fbfd2c9a3e519c64399635a90a8a2aa5ef6cbe5307afed0519"
+    },
+    {
+      "bytes": 235409,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/dextoolbench_objects_sidebar.png",
+      "sha256": "9333f879913a9018f4de6330ae57cc0564abb585934bc6a0a544462b3b5087b0"
+    },
+    {
+      "bytes": 655,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/brush/blue_brush/sweep_forward.urdf",
+      "sha256": "6b4d1bfd07d421eafea7d92e47f24e1c11c2bc3aa7c05ff656dc224926463c73"
+    },
+    {
+      "bytes": 653,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/brush/blue_brush/sweep_right.urdf",
+      "sha256": "53f0c19f53a4667c86e323bcd5f8f0f1560da5cf58edddba486e28ba849e7c85"
+    },
+    {
+      "bytes": 654,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/brush/red_brush/sweep_forward.urdf",
+      "sha256": "9aac2abe0302b1496e9b5113b03e6314ed77cfc2aee32cefbd80a16c463df347"
+    },
+    {
+      "bytes": 652,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/brush/red_brush/sweep_right.urdf",
+      "sha256": "bbd32ff2e8acde99b9793442347434f40aaf4790357280a3f7fa94a19f986ca0"
+    },
+    {
+      "bytes": 1052,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/eraser/flat_eraser/wipe_c.urdf",
+      "sha256": "151e509aa31f8fdd128d34859a7a7738042e57e5c11c9303724f31425a85585d"
+    },
+    {
+      "bytes": 1056,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/eraser/flat_eraser/wipe_smile.urdf",
+      "sha256": "35546274e78924787b5d195ce18873dbcd0b356803be5bf9b0d6b440acce76c2"
+    },
+    {
+      "bytes": 1056,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/eraser/handle_eraser/wipe_c.urdf",
+      "sha256": "2e843e9dac52604e8f2afddff927d90fca5af5213196cf9ec12d851b728e81d3"
+    },
+    {
+      "bytes": 1060,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/eraser/handle_eraser/wipe_smile.urdf",
+      "sha256": "b338124ef3479bbba45f578affb121528103d905f2fd862178cefeba3d856545"
+    },
+    {
+      "bytes": 1054,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/hammer/claw_hammer/swing_down.urdf",
+      "sha256": "67412cef2aa736e66c98eac44852a7e543750dfa15baaedaf4a709bfd4f7098a"
+    },
+    {
+      "bytes": 1507,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/hammer/claw_hammer/swing_side.urdf",
+      "sha256": "9bc49ade1fdfa6cb4b4bed4ab48c490fc850dcf02137f637b5942770771a7f0d"
+    },
+    {
+      "bytes": 1056,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/hammer/mallet_hammer/swing_down.urdf",
+      "sha256": "93ba8537f5f1f2b674fd55dec3f8485ca4eb5092cd1d14d9ed444fddd36e1f82"
+    },
+    {
+      "bytes": 1509,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/hammer/mallet_hammer/swing_side.urdf",
+      "sha256": "1d212013de55e881527050378225a2526d6b1069d372e331c201b502be91c208"
+    },
+    {
+      "bytes": 1061,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/marker/sharpie_marker/draw_smile.urdf",
+      "sha256": "40626d781b7311f7e27a67e85d5c050d7673dd7448e2918e37f09e5f1436751d"
+    },
+    {
+      "bytes": 1058,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/marker/sharpie_marker/write_c.urdf",
+      "sha256": "e0243fe0b01f2d388757dd5da8805bf0baf16b2ddc9f75f0faf6dd7ea604d88c"
+    },
+    {
+      "bytes": 1061,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/marker/staples_marker/draw_smile.urdf",
+      "sha256": "36e0dffcf0817558260ef89c45c5addf507872b9a3ee299029d8516bee6ebe56"
+    },
+    {
+      "bytes": 1058,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/marker/staples_marker/write_c.urdf",
+      "sha256": "134b2475e13e662966fd334e25089878d2ad7469b4857e36f6ed4ccf6ad23c33"
+    },
+    {
+      "bytes": 663,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/screwdriver/long_screwdriver/spin_horizontal.urdf",
+      "sha256": "83a490fcc1b2f131d3574dee6ffa80c11838533138300ec46ecb30d8beb90fe5"
+    },
+    {
+      "bytes": 661,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/screwdriver/long_screwdriver/spin_vertical.urdf",
+      "sha256": "9e65eb2f8a56524cb9d38f3bf379f97fddeaee8935f481160c1690970bad5011"
+    },
+    {
+      "bytes": 664,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/screwdriver/short_screwdriver/spin_horizontal.urdf",
+      "sha256": "2297801dcd60cb87110bef9251eb1430fb40e121bb8fc23fd498600d4c42a69d"
+    },
+    {
+      "bytes": 662,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/screwdriver/short_screwdriver/spin_vertical.urdf",
+      "sha256": "92115bc26db04c146b5a720d81a3128f90fd963afadfba33aa31f14e7c548386"
+    },
+    {
+      "bytes": 636,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/spatula/flat_spatula/flip_over.urdf",
+      "sha256": "5189175b0a384e2fe43efbaa913886d6c753147bf70886b0245c27ec978ea8cf"
+    },
+    {
+      "bytes": 636,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/spatula/flat_spatula/serve_plate.urdf",
+      "sha256": "5189175b0a384e2fe43efbaa913886d6c753147bf70886b0245c27ec978ea8cf"
+    },
+    {
+      "bytes": 636,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/spatula/spoon_spatula/flip_over.urdf",
+      "sha256": "5189175b0a384e2fe43efbaa913886d6c753147bf70886b0245c27ec978ea8cf"
+    },
+    {
+      "bytes": 636,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/environments/spatula/spoon_spatula/serve_plate.urdf",
+      "sha256": "5189175b0a384e2fe43efbaa913886d6c753147bf70886b0245c27ec978ea8cf"
+    },
+    {
+      "bytes": 648584,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/flat_eraser/flat_eraser.obj",
+      "sha256": "b703ae70fdcb894512647edf10f0f839ecf45db8e28c537acfe8af7d8b78ea6d"
+    },
+    {
+      "bytes": 502,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/flat_eraser/flat_eraser.urdf",
+      "sha256": "5256e244620ac9c4446ade671dafb5a167cdb70c87f5445b5fdb4ad2055c3df3"
+    },
+    {
+      "bytes": 58438,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/flat_eraser/flat_eraser_collision/decomp_0.obj",
+      "sha256": "dd779e864e108b02e81bff5ef196433095d24cacbff8f23b8b3ac7347d97224d"
+    },
+    {
+      "bytes": 51112,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/flat_eraser/flat_eraser_collision/decomp_1.obj",
+      "sha256": "6312944ffccc7fdd5a36d09be660718145bb94dce60abb01a0118079a1697c19"
+    },
+    {
+      "bytes": 50046,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/flat_eraser/flat_eraser_collision/decomp_2.obj",
+      "sha256": "e876602615e38c62c6cab823c9fd843469a22d9c15a88ad6ba2992935cb1fe7b"
+    },
+    {
+      "bytes": 53922,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/flat_eraser/flat_eraser_collision/decomp_3.obj",
+      "sha256": "327db9ab40302fb6a039fa621dc7b5ecea07b70c930e78b37b6684abe2c70135"
+    },
+    {
+      "bytes": 222524,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/flat_eraser/flat_eraser_collision/flat_eraser.obj",
+      "sha256": "9838a0d4a402210c6b38124fec25ff585fa8188d6d484b0075978b72c23fe10a"
+    },
+    {
+      "bytes": 1316,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/flat_eraser/flat_eraser_decomposed.urdf",
+      "sha256": "05eab7dd2c2b0ec33ea03403bf8455e846b40da8f16f68b94df2b048ad42172a"
+    },
+    {
+      "bytes": 205,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/flat_eraser/material.mtl",
+      "sha256": "872198b234c4813efc6979cae5705664da79ababcd18878c4a8d1373f96c1623"
+    },
+    {
+      "bytes": 1060701,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/flat_eraser/material_0.png",
+      "sha256": "32aa007c5dad44ac611f38776345a0d9000da8a71f5b5bcef2678e0cfc7f5b98"
+    },
+    {
+      "bytes": 1637359,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser.obj",
+      "sha256": "d421fc9fb17f92ca03f636458ddb733636263309c59fe84e56cfad22f86445e4"
+    },
+    {
+      "bytes": 510,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser.urdf",
+      "sha256": "8dfecf5567ea484c4dd114b5fd230c47aa5bb985b6d8b29ba9ff2f8a9d43b178"
+    },
+    {
+      "bytes": 123543,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_0.obj",
+      "sha256": "c4e5f8096801c36fa751d4d09bf30725d3f792010caf911d602e64f3d1f55805"
+    },
+    {
+      "bytes": 99960,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_1.obj",
+      "sha256": "4622284c74a940f6168dc41f895bca58df70e51045b3bd3448754e90f6035341"
+    },
+    {
+      "bytes": 5619,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_10.obj",
+      "sha256": "7afef6b4d506fc39f4190dbb991ed0aca61e4d940d6ecd24734d582bf0364a27"
+    },
+    {
+      "bytes": 6323,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_11.obj",
+      "sha256": "5c60f5d317ad88ec401cf39f6ae06d0fddf5b28d5abc31dcb4abe1f185de1a73"
+    },
+    {
+      "bytes": 4636,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_12.obj",
+      "sha256": "76a42325c27912a9bc292594bb286cd8c7766037809e0aedf9dd031cd462c1d1"
+    },
+    {
+      "bytes": 5010,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_13.obj",
+      "sha256": "d513e290b3e1761127a71560c00152ca0556005edd7134edd14394de2054dfdf"
+    },
+    {
+      "bytes": 6050,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_14.obj",
+      "sha256": "12fccb72fde3d023aee380498a802ce403d43fa58f932f90fd005d604f1ecc4d"
+    },
+    {
+      "bytes": 6625,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_15.obj",
+      "sha256": "3b4319428a471ff03d285f5a0a2e81d1b6de831a8d0bc4a573f961bf34e0bdd9"
+    },
+    {
+      "bytes": 5249,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_16.obj",
+      "sha256": "a4da228f947de48dbf47b8b1606bfe9f8b2f114a655c5de5428f300c3ab876e8"
+    },
+    {
+      "bytes": 6175,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_17.obj",
+      "sha256": "0be9b86313aea21083558cfa444fadf78efa1d5570a30d97d9ef6b51e013ffc9"
+    },
+    {
+      "bytes": 7650,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_18.obj",
+      "sha256": "e7a61c7afb019e104ca8688ae41dec11a487c7ddb2659aa192570d6af39a1a6a"
+    },
+    {
+      "bytes": 4813,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_19.obj",
+      "sha256": "4b0cdcc0bff1de9915a4708d6c6e9312a2c1be5fbf1314529e93e518892dc767"
+    },
+    {
+      "bytes": 181128,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_2.obj",
+      "sha256": "096888ac76194b6494adaa5c4d7a6a3213dfa2bcf0e3bfa3527f6c18c259d9e7"
+    },
+    {
+      "bytes": 4731,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_20.obj",
+      "sha256": "f1a25556b7f0b195910793f853b6f0ec7584717550f9b86cbcbd5f9a4a9e76bc"
+    },
+    {
+      "bytes": 2903,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_21.obj",
+      "sha256": "0a474f86bc69037615be08234a2b7e7474ff3cfcaea20d550ff35c8ad54a7a5e"
+    },
+    {
+      "bytes": 7158,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_22.obj",
+      "sha256": "3252c6090abdab2c202efb2ac6665cf5a7a6a154424b29974fcb28bddde09db6"
+    },
+    {
+      "bytes": 7523,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_23.obj",
+      "sha256": "8e1bb948e920abb30052d35c103545a5d7cdbf24ae62240118810edaf8546422"
+    },
+    {
+      "bytes": 5837,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_24.obj",
+      "sha256": "75cc5baeda19b90ddf02d1838ebbea93ab58a108676497111ccee8e54c2afb63"
+    },
+    {
+      "bytes": 1816,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_25.obj",
+      "sha256": "55af0f93535767770f02f20b9168bf338c8014661de209e2f75ae1024d30776b"
+    },
+    {
+      "bytes": 5005,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_26.obj",
+      "sha256": "89ae59353670da3912773b306bd1a33216fc4e626e318dce72be6543bbc79145"
+    },
+    {
+      "bytes": 6042,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_27.obj",
+      "sha256": "061277fe96c1f3ba8555d1f8f20aca078d7fa6a526bcd123dfb72c69591664e4"
+    },
+    {
+      "bytes": 2214,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_28.obj",
+      "sha256": "be3bd256ec9f76d71ac9d198ca803fe08908180a0e82476e8ae6c3c1dc301e2a"
+    },
+    {
+      "bytes": 3445,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_29.obj",
+      "sha256": "cc0c6193ddcad574b135fd4165949eeff4e43764e663992b5562b34548ef4752"
+    },
+    {
+      "bytes": 10161,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_3.obj",
+      "sha256": "7509c320b22b70f14ed89f8dfc631b55dac9d9ed8f2991a32b4ab1725a1d5575"
+    },
+    {
+      "bytes": 3827,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_30.obj",
+      "sha256": "13d571dfdcd54140cf2d7fdf8caa7f56f1578bfd7ea6700b0957890c4f926c40"
+    },
+    {
+      "bytes": 4393,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_31.obj",
+      "sha256": "ebaed7b32433e8701c2b9413247c606ee9ebb9075b92cf4857796428b71498a8"
+    },
+    {
+      "bytes": 4123,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_32.obj",
+      "sha256": "4a09d5132ea1be08d72d84caebdae7cee7586e151377bde15b3db6955c882dd9"
+    },
+    {
+      "bytes": 3349,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_33.obj",
+      "sha256": "cf044ed1fe9ea32f3b23ac1150bb69f5046f128db32fe59fdbfee903f47fe5f6"
+    },
+    {
+      "bytes": 6474,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_34.obj",
+      "sha256": "fb3d8f475af6cac540de311fe81a90c0b0f5e1b42e1192bcde4294b6540de272"
+    },
+    {
+      "bytes": 5050,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_35.obj",
+      "sha256": "5741763cdd0f0d2b1c683e5dad369f16b70ec25f2ff23e22424ce51436331bd5"
+    },
+    {
+      "bytes": 3545,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_36.obj",
+      "sha256": "7f8261dd7b2549048bc1e1d160c6943f4698bd08820ed3fea0198323bfce87c5"
+    },
+    {
+      "bytes": 3725,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_37.obj",
+      "sha256": "f9ade656f1f7545ea87a209b586e03c114b119d8c95d3ddffea3ffce6708ed4d"
+    },
+    {
+      "bytes": 4011,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_38.obj",
+      "sha256": "6eac87297b09005231b1c93c8fa53e854e60cc33d38186d29ec89c2958918db6"
+    },
+    {
+      "bytes": 4906,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_39.obj",
+      "sha256": "71b70b3992c40e9f34b2a3ec913d69b47bd6c7902ae5239695ff9e98b393e74b"
+    },
+    {
+      "bytes": 36181,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_4.obj",
+      "sha256": "0b4374a0452eee966c60628da9190061c52790dbd96456d584af5e76cc4d149d"
+    },
+    {
+      "bytes": 5292,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_40.obj",
+      "sha256": "7a7ec9d2c8c35b1085b0135f4df822ae10b0c0e05ded4df5a9f97ccc2854f4ac"
+    },
+    {
+      "bytes": 7120,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_41.obj",
+      "sha256": "e637b2b1a5b28bb6f4a077e1a472812d6b79e5c97d14914749a6a6c7fda1d582"
+    },
+    {
+      "bytes": 6935,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_42.obj",
+      "sha256": "425dd1f8e6715dbf1372f467de3f2b07128b6bcf6f4a5d3233d31786da05d4e6"
+    },
+    {
+      "bytes": 6245,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_43.obj",
+      "sha256": "326499245556cb8d82d5e04ba806e5deaf99ff3fda7c7a1c58c8f530658f7d80"
+    },
+    {
+      "bytes": 2619,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_44.obj",
+      "sha256": "7edeba969cac16315c9aa2ca0a9641ad4f0ce93c839107b222283f8cbb79f486"
+    },
+    {
+      "bytes": 3954,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_45.obj",
+      "sha256": "990a3bcab142a329abe3261bd28f52b7ddb90f9a9fd19e0a435aff945a3cdf93"
+    },
+    {
+      "bytes": 6064,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_46.obj",
+      "sha256": "e2c98f438a196519fed88bfd2025ff22053b0b282466396235a95baffb81b812"
+    },
+    {
+      "bytes": 6366,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_47.obj",
+      "sha256": "da8c75718e2d9454cf3244dabbb6ac9893753f05ef3c6cd6e4c80c5e32ac5e35"
+    },
+    {
+      "bytes": 4626,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_48.obj",
+      "sha256": "0ccd55ecc2bd9ba4e5ff0bcfc656d96d4a0d1ea46b95f3b899d2baa175932709"
+    },
+    {
+      "bytes": 5688,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_49.obj",
+      "sha256": "83670839b7ff46c35d74c3a18c6eaf50e3a6874d1e02c45a476411d1c2bef043"
+    },
+    {
+      "bytes": 24789,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_5.obj",
+      "sha256": "42bd13bebb116a6978a1dbc08e11d81ae7239e059ae41819787a8b5e37d28752"
+    },
+    {
+      "bytes": 4761,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_50.obj",
+      "sha256": "e08f77a46a9310ccb0b66bf9ba22d50d90b98151a10b2aaac66867a2a3ed39e2"
+    },
+    {
+      "bytes": 5721,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_51.obj",
+      "sha256": "3f1ea0a55eb1849828c85968f01c57d8794a3c83a0b7bcc4e562eac3970164c3"
+    },
+    {
+      "bytes": 2327,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_52.obj",
+      "sha256": "d312d134b4f1c986975d42df0dd18e37526d52bf6e1c895f73ae5bdf31bd8954"
+    },
+    {
+      "bytes": 44093,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_6.obj",
+      "sha256": "955c7285f51cb9615f56b04b91184f5860310a6d6d76b84ab8daac6e7747415b"
+    },
+    {
+      "bytes": 40581,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_7.obj",
+      "sha256": "562d0b32d0d454ec2cd7f6d66805f54143203e45b3c4cce2532101520687fac8"
+    },
+    {
+      "bytes": 6583,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_8.obj",
+      "sha256": "502a6e1e971c43c8ff55a973259e34091ec6957b2d90b78fd9cd3efa18e2b647"
+    },
+    {
+      "bytes": 10522,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/decomp_9.obj",
+      "sha256": "498fd70de9d04d627b727db052794722949f7e25a03753b350c9b0919424c1e8"
+    },
+    {
+      "bytes": 851245,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_collision/handle_eraser.obj",
+      "sha256": "33faced1764b507bd5ae40bdb7b64750ec2b7907d3d0b55dc3a0a23687c1b4b7"
+    },
+    {
+      "bytes": 10879,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/handle_eraser_decomposed.urdf",
+      "sha256": "047a4d9e33b349ed8320efbc3a7d07eb3a73bd54f3920b47da2fd1954d83c79d"
+    },
+    {
+      "bytes": 205,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/material.mtl",
+      "sha256": "872198b234c4813efc6979cae5705664da79ababcd18878c4a8d1373f96c1623"
+    },
+    {
+      "bytes": 1283062,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/eraser/handle_eraser/material_0.png",
+      "sha256": "9c53adf323e86f2856078ea55e80d81755ad36d61b5429e29d9140cb4ccd56cd"
+    },
+    {
+      "bytes": 219714,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/claw_hammer/claw_hammer.obj",
+      "sha256": "15a577041ceadcb7ec55a88566df8d0e80627087d874a4868b4825c9d26b681f"
+    },
+    {
+      "bytes": 502,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/claw_hammer/claw_hammer.urdf",
+      "sha256": "cfd7b6a86b7a1c0df32ba5f2dae09d1ef382a5303bf794c6b6bc6bef7daa9053"
+    },
+    {
+      "bytes": 235846,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/claw_hammer/claw_hammer_collision/claw_hammer.obj",
+      "sha256": "112e421679dfb626f898671311ef8ef1a205bcca434d4690ce2f34ec4f8d4fa8"
+    },
+    {
+      "bytes": 61716,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/claw_hammer/claw_hammer_collision/decomp_0.obj",
+      "sha256": "8c220ab4fa8f36890b7a098e9ab5c9d279a1b7154e3803b57307f86717500c84"
+    },
+    {
+      "bytes": 28924,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/claw_hammer/claw_hammer_collision/decomp_1.obj",
+      "sha256": "0a1096c60f8679d749af29da41fb8b1d881a008b6803b8c5d254f6c345263313"
+    },
+    {
+      "bytes": 27165,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/claw_hammer/claw_hammer_collision/decomp_2.obj",
+      "sha256": "8a47e1bf4f2c8ca715123d131b80638992ea0f96bef7c0f919cdf33d1c310aa0"
+    },
+    {
+      "bytes": 42599,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/claw_hammer/claw_hammer_collision/decomp_3.obj",
+      "sha256": "ac9c61b629f81ea67d401bc390f9354323549eba28f8c7f1deddc6599da15431"
+    },
+    {
+      "bytes": 65014,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/claw_hammer/claw_hammer_collision/decomp_4.obj",
+      "sha256": "b3122f1914e664c88a65ed0b6163d8fc7aca7b94146b324a3a8229a99bb1bfbf"
+    },
+    {
+      "bytes": 1509,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/claw_hammer/claw_hammer_decomposed.urdf",
+      "sha256": "da2ed5ffcd5bf2772a43cb59264dade5e144767edcc28a5ed1b02608f911b897"
+    },
+    {
+      "bytes": 205,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/claw_hammer/material.mtl",
+      "sha256": "872198b234c4813efc6979cae5705664da79ababcd18878c4a8d1373f96c1623"
+    },
+    {
+      "bytes": 956813,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/claw_hammer/material_0.png",
+      "sha256": "1baa1339fecefc1dd4c2c03fbb86624075add594c44e18d1753fdc1faa96d7c6"
+    },
+    {
+      "bytes": 1166310,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/mallet_hammer/mallet_hammer.obj",
+      "sha256": "29fc5a6eccb5229fa1d280c743dccf5a140af48669e437fbb8ec8b2b8d48bad9"
+    },
+    {
+      "bytes": 907,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/mallet_hammer/mallet_hammer.urdf",
+      "sha256": "dc9fd95da7606240d9a28611db157e776e5961fe4db0f1e20105888495fea3e0"
+    },
+    {
+      "bytes": 95415,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/mallet_hammer/mallet_hammer_collision/decomp_0.obj",
+      "sha256": "6efa6c5329e86b8a8899efe2795ae7f5731d203d78e29f403142bf1cca1e66bd"
+    },
+    {
+      "bytes": 47535,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/mallet_hammer/mallet_hammer_collision/decomp_1.obj",
+      "sha256": "5bb7ed59eaff7fd9b596ff5dd19be9ea29abd44fe10cf6724c807ceb4fcdf93f"
+    },
+    {
+      "bytes": 146233,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/mallet_hammer/mallet_hammer_collision/mallet_hammer.obj",
+      "sha256": "7452340a3c3226a1bd88a6f213b2a39b4ef6db2c50297baa1fe8874e0c449869"
+    },
+    {
+      "bytes": 741,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/mallet_hammer/mallet_hammer_decomposed.urdf",
+      "sha256": "acae758ae0875551a3028e4eb2cbb87772daf72909c5c044b32185ddb62f4d84"
+    },
+    {
+      "bytes": 206,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/mallet_hammer/material.mtl",
+      "sha256": "f84502278245a99b4d58521aff4f1e88859a57fb2ea00ff43f619490b5963b3a"
+    },
+    {
+      "bytes": 641632,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/hammer/mallet_hammer/material_0.png",
+      "sha256": "b1f91a50f2e2eacc87b928ea6212ff21d94bca9324bf5764f243e995d2083d38"
+    },
+    {
+      "bytes": 205,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/sharpie_marker/material.mtl",
+      "sha256": "872198b234c4813efc6979cae5705664da79ababcd18878c4a8d1373f96c1623"
+    },
+    {
+      "bytes": 1058841,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/sharpie_marker/material_0.png",
+      "sha256": "180aaa0692a11282cfc2ebe73c440b7aecf549c4a270761c1fe4df9f6ad32fcd"
+    },
+    {
+      "bytes": 236991,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/sharpie_marker/sharpie_marker.obj",
+      "sha256": "e89573c4773c4207bb1ccadd8f04450dec7c110c186b1d2eba3391ce8f675461"
+    },
+    {
+      "bytes": 514,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/sharpie_marker/sharpie_marker.urdf",
+      "sha256": "34dbf97701df47078634c2fa639bf90ed755fef0f578944f4690e89e1da3c461"
+    },
+    {
+      "bytes": 99492,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/sharpie_marker/sharpie_marker_collision/decomp_0.obj",
+      "sha256": "1412aaedcfb092b1b05b786021f914c8be1be853f4fbffa1523fbb8a02b44497"
+    },
+    {
+      "bytes": 25528,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/sharpie_marker/sharpie_marker_collision/decomp_1.obj",
+      "sha256": "c68fc67f299ffa729d6ab6088588af3ffee8bf5ca24d60749dbea3a2886e1c1c"
+    },
+    {
+      "bytes": 170134,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/sharpie_marker/sharpie_marker_collision/decomp_2.obj",
+      "sha256": "df7dee925ed7f1882e14203ba47b65c7667c7b55d18dcfae07006da35c45f6fe"
+    },
+    {
+      "bytes": 304159,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/sharpie_marker/sharpie_marker_collision/sharpie_marker.obj",
+      "sha256": "35b61909508fe7e3ad8b27aa5df6bc33ee4f21364a8ecb7a7a00485837a36541"
+    },
+    {
+      "bytes": 1141,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/sharpie_marker/sharpie_marker_decomposed.urdf",
+      "sha256": "50585cd1ee10985fa7db2cb196bdcfeb62543b61dfbe4e7d597c44043ef9fa98"
+    },
+    {
+      "bytes": 205,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/staples_marker/material.mtl",
+      "sha256": "872198b234c4813efc6979cae5705664da79ababcd18878c4a8d1373f96c1623"
+    },
+    {
+      "bytes": 917365,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/staples_marker/material_0.png",
+      "sha256": "c977df3950ec75f4668327cdbc9d8d0196aa7c7982b8da776dc2fd2b459f3983"
+    },
+    {
+      "bytes": 266003,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/staples_marker/staples_marker.obj",
+      "sha256": "8cf17add2c714ba75ba89965438b016d46a4b7bd191cf22a8bee73097060cd92"
+    },
+    {
+      "bytes": 514,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/staples_marker/staples_marker.urdf",
+      "sha256": "7677e8a3f99678cdc4127381b41260760350bd7b42a3611678a9a8714f0fc271"
+    },
+    {
+      "bytes": 21777,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/staples_marker/staples_marker_collision/decomp_0.obj",
+      "sha256": "6db10609a07d01eae8b57d415bbc25f265dc33a5941287d6b456df18a5cb0ff1"
+    },
+    {
+      "bytes": 96695,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/staples_marker/staples_marker_collision/decomp_1.obj",
+      "sha256": "a30d09f7672a36a99ac9cbfa82db4cd03f1e1a9cbf8451ea141c235c4a936bf4"
+    },
+    {
+      "bytes": 31508,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/staples_marker/staples_marker_collision/decomp_2.obj",
+      "sha256": "2f7956cc1109d9f03f6cbfd0ab774ebff1109088ce6f46e5a07b874840ad601c"
+    },
+    {
+      "bytes": 154376,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/staples_marker/staples_marker_collision/staples_marker.obj",
+      "sha256": "2d64586adadc4f31c34bf73058b0cb9352f3b51b41dca96b5dd1caf4986197ab"
+    },
+    {
+      "bytes": 1145,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/marker/staples_marker/staples_marker_decomposed.urdf",
+      "sha256": "8ebe5613c61845323d19a324fd80e9f4edc7c2cf944aadc6babb97c655ff5002"
+    },
+    {
+      "bytes": 627806,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/long_screwdriver/long_screwdriver.obj",
+      "sha256": "1c59618c2def4911252e84f6b298a71c0984f5073491de4bcbdffc3492f562f7"
+    },
+    {
+      "bytes": 920,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/long_screwdriver/long_screwdriver.urdf",
+      "sha256": "ecf749cd02990c8d1a0df05320b0ac11442e46b0f6efe6155ac03bfa66872ea7"
+    },
+    {
+      "bytes": 7842,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/long_screwdriver/long_screwdriver_collision/decomp_0.obj",
+      "sha256": "6ea1a7a25c650e5f57d3b88a775595654b22f80b5656cff14dc3d40fa9d44e0a"
+    },
+    {
+      "bytes": 87934,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/long_screwdriver/long_screwdriver_collision/decomp_1.obj",
+      "sha256": "33a6ebc7c8b555e3fd39f8fcda2cb44ccd6c653108293f579ec4682c16bb8244"
+    },
+    {
+      "bytes": 96325,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/long_screwdriver/long_screwdriver_collision/long_screwdriver.obj",
+      "sha256": "36ac0f1e53756244de78da5285d0030b51a300bca942585a81b3d60c8e2b35d2"
+    },
+    {
+      "bytes": 757,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/long_screwdriver/long_screwdriver_decomposed.urdf",
+      "sha256": "e9d55800d1d2a6377cdc93e32aaeadb6e0f16765495d694d7ff7513083fffe8f"
+    },
+    {
+      "bytes": 229,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/long_screwdriver/material.mtl",
+      "sha256": "b109d86322ca1cae1dde5711530f5ebc657920032719852763f01bbd55b24505"
+    },
+    {
+      "bytes": 550631,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/long_screwdriver/old_material_0.png",
+      "sha256": "d17fb2a7e01c6d1ec9a0d2ab90138c0bf7f2118cbbc25847ab2b6b2acbc15b20"
+    },
+    {
+      "bytes": 614903,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/long_screwdriver/red_material_0.png",
+      "sha256": "1011b1f36316539b270725ac8c4d52126e2372ef744106efeeb7aeff412fd416"
+    },
+    {
+      "bytes": 432007,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/long_screwdriver/red_yellow_black_black_material_0.png",
+      "sha256": "6653cef2c230485af1cdbbd66cdae75ce4ce642cab081cf7933446fbbc518bee"
+    },
+    {
+      "bytes": 511867,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/long_screwdriver/red_yellow_black_material_0.png",
+      "sha256": "c97c9da90c45c157e2a6d64f1535f21013d01646f4d6435b32fba5a8285b340d"
+    },
+    {
+      "bytes": 563054,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/long_screwdriver/red_yellow_material_0.png",
+      "sha256": "063e66a28bfaee21e1a3d9577fcce7afe032e275b0ad7d78f32da70522c5c323"
+    },
+    {
+      "bytes": 205,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/short_screwdriver/material.mtl",
+      "sha256": "872198b234c4813efc6979cae5705664da79ababcd18878c4a8d1373f96c1623"
+    },
+    {
+      "bytes": 876556,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/short_screwdriver/material_0.png",
+      "sha256": "4bc947727f3e190c25813510e1a15448a3db05a45b1d4762e77a72c671f5c05f"
+    },
+    {
+      "bytes": 257992,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/short_screwdriver/short_screwdriver.obj",
+      "sha256": "02cc4bdf304babeef7feb03626cfb4b8f12c6bb1fdcb31b45a992534217c674e"
+    },
+    {
+      "bytes": 526,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/short_screwdriver/short_screwdriver.urdf",
+      "sha256": "c14225c8ae2c9e277e09c99004230cb534902d2bdc986988c9bfef886751f8c6"
+    },
+    {
+      "bytes": 10582,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/short_screwdriver/short_screwdriver_collision/decomp_0.obj",
+      "sha256": "55e9ed9c234a2e3f6777ef033cd4169886883325dcbe860283e2555906466628"
+    },
+    {
+      "bytes": 38621,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/short_screwdriver/short_screwdriver_collision/decomp_1.obj",
+      "sha256": "a1470f25f77edce42cf29a67b1ed4f432a6b3accc9cbaaa71632c32221685b8e"
+    },
+    {
+      "bytes": 281658,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/short_screwdriver/short_screwdriver_collision/decomp_2.obj",
+      "sha256": "e0accfd90d24852b35417cdcd5ae7ad384b86237c150af6956004db6e1598542"
+    },
+    {
+      "bytes": 335337,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/short_screwdriver/short_screwdriver_collision/short_screwdriver.obj",
+      "sha256": "f875ff797d5eedf37134990bec0abbcd092bb00fd18e00da0a67b685ac9c72d8"
+    },
+    {
+      "bytes": 1164,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/screwdriver/short_screwdriver/short_screwdriver_decomposed.urdf",
+      "sha256": "7d9d7b3622557c6dcc0ba37f7ad4f03297f0a398ac9706857fd918c399d4a090"
+    },
+    {
+      "bytes": 167414,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/flat_spatula/flat_spatula.obj",
+      "sha256": "d369b9eae030ed400bc9b2e5204df51f7682357d7f3962bba8055b223b101f69"
+    },
+    {
+      "bytes": 516,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/flat_spatula/flat_spatula.urdf",
+      "sha256": "6d9458a48367628f85ef59331035cbf903d740a23134c4aa1abe027a8dc7d7c2"
+    },
+    {
+      "bytes": 24390,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/flat_spatula/flat_spatula_collision/decomp_0.obj",
+      "sha256": "1d82fc6d08cadc774f8bd2530de30a518921fe3a995f55035eeb84eec59a7a27"
+    },
+    {
+      "bytes": 17760,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/flat_spatula/flat_spatula_collision/decomp_1.obj",
+      "sha256": "a17234e1f8d8c310210128542f8e46422f880f9b9499f79e301b178995f6874c"
+    },
+    {
+      "bytes": 21372,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/flat_spatula/flat_spatula_collision/decomp_2.obj",
+      "sha256": "94dca5afcd198e4854197682ff52125b2dadbb60a9ed483c51232ee57ce994f4"
+    },
+    {
+      "bytes": 8444,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/flat_spatula/flat_spatula_collision/decomp_3.obj",
+      "sha256": "bacf1ec7292352311924dabf1bb915dd68b4ed12f43fb4dc38eefe2b949bb291"
+    },
+    {
+      "bytes": 8669,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/flat_spatula/flat_spatula_collision/decomp_4.obj",
+      "sha256": "1c33ecf6780ddeafb2570866d02e72c72c07be642fe89cd5ed02a90306e7ef91"
+    },
+    {
+      "bytes": 83181,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/flat_spatula/flat_spatula_collision/flat_spatula.obj",
+      "sha256": "15213a11a1289ea35812e07ccdb1e1f4ea87b83a0e007a4c09481cc7fd7de618"
+    },
+    {
+      "bytes": 1524,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/flat_spatula/flat_spatula_decomposed.urdf",
+      "sha256": "6e6a49099934d4fcd3e240c309748d9fd155376b36f9f5b2ff1d1d0b36d28dae"
+    },
+    {
+      "bytes": 205,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/flat_spatula/material.mtl",
+      "sha256": "872198b234c4813efc6979cae5705664da79ababcd18878c4a8d1373f96c1623"
+    },
+    {
+      "bytes": 785827,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/flat_spatula/material_0.png",
+      "sha256": "847de23268e383261efc354c268cbd0e8e22ba5b94d44d30ad0fc1328c0f4af4"
+    },
+    {
+      "bytes": 205,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/material.mtl",
+      "sha256": "872198b234c4813efc6979cae5705664da79ababcd18878c4a8d1373f96c1623"
+    },
+    {
+      "bytes": 822181,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/material_0.png",
+      "sha256": "780613343260919b02e5008e367ecb62634e70f42f5c44e715cfcf7271f967bb"
+    },
+    {
+      "bytes": 162350,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula.obj",
+      "sha256": "522809d4a67a73390ed7ceb1684de0b640f7f449ec27a2e836ff18cb55d324b9"
+    },
+    {
+      "bytes": 510,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula.urdf",
+      "sha256": "3e9a757fc35b940dbfde7eb05099118e2ad53dc64f4444b9db0bc22af6d58986"
+    },
+    {
+      "bytes": 44653,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula_collision/decomp_0.obj",
+      "sha256": "67f1546d98a0a4139e7c2582305753359ee201b8856e9b78068d0f1be4e002c9"
+    },
+    {
+      "bytes": 29374,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula_collision/decomp_1.obj",
+      "sha256": "dda93c7109f6a5b9dac7b9c4a81a24e6ac4f025c9d252c1cc0a12c3dc8c88b4b"
+    },
+    {
+      "bytes": 22953,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula_collision/decomp_2.obj",
+      "sha256": "b5c8068f5a5bd019ddeed165516517e68d3a925a2f18041a204f23c19820eb99"
+    },
+    {
+      "bytes": 23849,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula_collision/decomp_3.obj",
+      "sha256": "df72a381a9513d69f372c62dfe8c44fc250c6a2906ab0b86230ee4945d7b1225"
+    },
+    {
+      "bytes": 30495,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula_collision/decomp_4.obj",
+      "sha256": "05cf67ee414889bed75474554f9ef0fd4a3243950501b3d0b9e98568ca0d493c"
+    },
+    {
+      "bytes": 21339,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula_collision/decomp_5.obj",
+      "sha256": "d22121e3a9d7f6fc38e711ede788361e43dd603345f9bbb32a503866b3aeb393"
+    },
+    {
+      "bytes": 16172,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula_collision/decomp_6.obj",
+      "sha256": "2441a9d7591689358d786b8681d989ff4fa7028278aa0aef92d55085ee118f5f"
+    },
+    {
+      "bytes": 20446,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula_collision/decomp_7.obj",
+      "sha256": "db821e79d54471a9165dc06b106e57fc8904aaeb764afda93d49f55badd0aefd"
+    },
+    {
+      "bytes": 14918,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula_collision/decomp_8.obj",
+      "sha256": "adca4ae014e5014f0b2222327b80aa273c03b2afc7b969760911e8aa8c641739"
+    },
+    {
+      "bytes": 237454,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula_collision/spoon_spatula.obj",
+      "sha256": "5e1524c33ad2ac430bd5bb09d23e8e26c0b1aebf5be0be66277e4291619b3aef"
+    },
+    {
+      "bytes": 2296,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/dextoolbench/spatula/spoon_spatula/spoon_spatula_decomposed.urdf",
+      "sha256": "7ece800094cd8dbcf2a99dd8231d6d337f36309928ea72a5a0455bde0c8e7599"
+    },
+    {
+      "bytes": 409,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/CMakeLists.txt",
+      "sha256": "31c46e904bd6d8644c55fa06fad7fb70c82f8343d618061ceeed808df9d9db1a"
+    },
+    {
+      "bytes": 463,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/config/joint_names_Left_Sharpa_HA4.yaml",
+      "sha256": "1ce7a8b64fa98fb2e4772b74c8d5d3d8b1831ebe9fa2eea774aae5b51a3777b0"
+    },
+    {
+      "bytes": 2058,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/config/sharpa.rviz",
+      "sha256": "0f157cc3364f37f7695d98650e69a4928516ef3de135aa4dd3a4dd8fea37a188"
+    },
+    {
+      "bytes": 1554,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/launch/display.launch.py",
+      "sha256": "4b17f48c1c78600aa500af7e2515dc0c3da47a63726f690a54d90153d3fee4fb"
+    },
+    {
+      "bytes": 1345,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/launch/gazebo.launch.py",
+      "sha256": "41891e1c999c3fc35f52903dc88b42d59e4ef09a4acb5f553796e8368bebda73"
+    },
+    {
+      "bytes": 42183,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/left_sharpa_ha4_overlay.usda",
+      "sha256": "cfa99935eac965c5c54e57a71431a663a8893b830d95e6932d82f40e7b991554"
+    },
+    {
+      "bytes": 1477,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/left_sharpa_ha4_v2_1/left_sharpa_ha4_v2_1.usd",
+      "sha256": "45c2d706bd5219753af25a56411b6de73f424a5e20110e48c590df6e2c5463da"
+    },
+    {
+      "bytes": 30044,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/left_sharpa_ha4_v2_1.urdf",
+      "sha256": "bff8709552b0e1d1e923469918d1a27def8dfb40360f711525ad79e9c8bd2cac"
+    },
+    {
+      "bytes": 23488,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/left_sharpa_ha4_v2_1.xml",
+      "sha256": "484d1e9bc37d92800f1a46d981a1619cc1adeb13e2cf2ab4fa9c86030c592edd"
+    },
+    {
+      "bytes": 30597,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/left_sharpa_ha4_v2_1_adjusted_restricted.urdf",
+      "sha256": "aceade162f96dc1c738bf59065c17e1d05441e9a71d0f1376f9b8d7fe4284735"
+    },
+    {
+      "bytes": 30044,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/left_sharpa_ha4_v2_1_modified.urdf",
+      "sha256": "bff8709552b0e1d1e923469918d1a27def8dfb40360f711525ad79e9c8bd2cac"
+    },
+    {
+      "bytes": 23697,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/left_sharpa_ha4_v2_1_offset.xml",
+      "sha256": "df2b2c072f9bbd9114aa4bd111811c75962e630779d176a4f3c1caa0b574ecdd"
+    },
+    {
+      "bytes": 271584,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/elastomer.STL",
+      "sha256": "1611f42070a8fb34226508417bb930af53bbe9e3b619113136b60cb0595ca4ed"
+    },
+    {
+      "bytes": 362534,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/elastomer_surface.STL",
+      "sha256": "7f88a20e862895e3bf97d35c600b9eb5c2f2e49f8918ef9fe07bd82e6572fae8"
+    },
+    {
+      "bytes": 101684,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_DP.STL",
+      "sha256": "09ae5e485d42c651c70d025ef6bcd000f727dd1535836d7d8fa9de0686db4583"
+    },
+    {
+      "bytes": 320284,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_DP_visual.STL",
+      "sha256": "f21c6a8d12a21b29ff05127ec1987135cc966a283707165d93a30f9e74d4a0ed"
+    },
+    {
+      "bytes": 174184,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_hand_C_MC.STL",
+      "sha256": "01e17ed8392d99e76d1c00a849749610c3f7715f18ea12b107ba56eba3541fee"
+    },
+    {
+      "bytes": 1296401,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_hand_C_MC_visual.STL",
+      "sha256": "6e6fd889bb599af3005e7358ffafca9af3275e36a7fa7a67fc9573e1060edcd1"
+    },
+    {
+      "bytes": 214484,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_hand_C_MC_visual_.STL",
+      "sha256": "0e7c42e037b4bc94e35afd2f1c1d3c569d7b14554911bb380fa631691b5d2550"
+    },
+    {
+      "bytes": 322584,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_MCP_VL_visual.STL",
+      "sha256": "0e8b15c4d8426a26cb222b8c1592f5e913c079aebdc0abaecda273b7d8ed0f3a"
+    },
+    {
+      "bytes": 37084,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_MP.STL",
+      "sha256": "1f0a96877af9ec35f20941ae696e9e22cedc6e341703657b0c6d0ebc982897a9"
+    },
+    {
+      "bytes": 369384,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_MP_visual.STL",
+      "sha256": "0e9ac7a8208ab2478cdff8ae40036b93e040a05f89ae0c43ece83a62fdf15293"
+    },
+    {
+      "bytes": 41984,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_pinky_MC.STL",
+      "sha256": "f7a7192ae246a6b88f9096332216013c8f6be507ee0dc9bfd4444518453b0c13"
+    },
+    {
+      "bytes": 66184,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_pinky_MC_visual.STL",
+      "sha256": "98b520aa40d6f1fff0f433cfc6ef2baddb550a6452a8753301934812d111bbf1"
+    },
+    {
+      "bytes": 82484,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_PP.STL",
+      "sha256": "6e4434712a5c668dbeda169e727629e95d4a9492fca431126543109451e2484f"
+    },
+    {
+      "bytes": 559934,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_PP_visual.STL",
+      "sha256": "881e6eeeaecbf0a8bd6b11fa7f41a5aa139900635fe82b765586460c9a9c1580"
+    },
+    {
+      "bytes": 317984,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_thumb_CMC_VL.STL",
+      "sha256": "9c862ce10c4958ef967ed46fed837fafb20dd2c84a23ef9ee4f793576ef1fb93"
+    },
+    {
+      "bytes": 66484,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_thumb_DP.STL",
+      "sha256": "7bd0a9187d9cca7c3136d471784db39a3593b5264e16586002f73db42292dc6e"
+    },
+    {
+      "bytes": 335484,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_thumb_DP_visual.STL",
+      "sha256": "7bac46dd5699d6b2fed60fdb384199cdab7407343d61db3fc8737866096fa440"
+    },
+    {
+      "bytes": 171084,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_thumb_MC.STL",
+      "sha256": "3f15b81f22feec350ae2f60a7c69ca36028bd580d6cf4722d4f759d401ea02f9"
+    },
+    {
+      "bytes": 580084,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_thumb_MC_visual.STL",
+      "sha256": "da4fb47f6126ca3b653689aea6d958e08dde7d0c232a3043773e18f447aa121a"
+    },
+    {
+      "bytes": 300784,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_thumb_MCP_VL_visual.STL",
+      "sha256": "47f990c04f09174666773687f9e4e1b4031dd150481c1d26719bbba874ae0709"
+    },
+    {
+      "bytes": 83784,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_thumb_PP.STL",
+      "sha256": "2847673ad531a6d1fe3d12b3433d080358727def9acade9f0319c18579676b13"
+    },
+    {
+      "bytes": 772184,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/left_thumb_PP_visual.STL",
+      "sha256": "7f4a561b611af82e27bb5c8d6838d574e71e2ede42d25edf1f57c2b54ebde072"
+    },
+    {
+      "bytes": 75184,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/MCP_VL.STL",
+      "sha256": "587e34505de3b4f5b7131e6554e0ab92a18a3c28d250ea46eaf728c4539bf77d"
+    },
+    {
+      "bytes": 270684,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/thumb_elastomer.STL",
+      "sha256": "8fb5b2036eda97fe4c2ce50ad8e021775185961c478c0d6f25f5a776588d9b14"
+    },
+    {
+      "bytes": 506484,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/meshes/thumb_elastomer_surface.STL",
+      "sha256": "1b25efc390f9db9eca87ed167e7baa2e3220a417bbd49924beb077da458c6241"
+    },
+    {
+      "bytes": 877,
+      "path": "assets/dextoolbench/simtoolreal/assets/urdf/left_sharpa_ha4/package.xml",
+      "sha256": "371d0fb62c762d414205be25e3c678dc8b4901340fa25d3bc4f098ae6ae29785"
+    },
+    {
+      "bytes": 49149,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_blue_brush_sweep_forward-static-v8-02bb85ec2828.xml",
+      "sha256": "16275d98744463ff3941059cbdd2efe247953384d5d5ac91ef5e830afdd932e5"
+    },
+    {
+      "bytes": 15080,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_blue_brush_sweep_forward.meta.json",
+      "sha256": "443d480affcca6f036145582e829ab30d7f234272097cc346456ee5d0f475b74"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_blue_brush_sweep_forward.qpos.npy",
+      "sha256": "05cd5ae5958aaca8322da4cbfc6135f4b2e1b3bff5225295f8e67572ba8bf650"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_blue_brush_sweep_forward.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 48324,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_blue_brush_sweep_forward.xml",
+      "sha256": "02bb85ec2828f5756e2ece56ceb297017b0aa2291a737f76fa306c3e016f7245"
+    },
+    {
+      "bytes": 60653,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_red_brush_sweep_forward-static-v8-af158a6e549a.xml",
+      "sha256": "360ff03309620cd18c6d71ac4ed182222a52f9ef3e27468bf1f9f92552f14c44"
+    },
+    {
+      "bytes": 15845,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_red_brush_sweep_forward.meta.json",
+      "sha256": "1cc8c767116d1a07d2e167be7201fe6d9f21f70e0358545cff557d7077bf49a6"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_red_brush_sweep_forward.qpos.npy",
+      "sha256": "7d7b0433cd256429d43552ea4a76b22111f7b8bf4a12c5979223f90d6e2163d3"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_red_brush_sweep_forward.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 59156,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_red_brush_sweep_forward.xml",
+      "sha256": "af158a6e549a6847780965bd4897b2bc28ee8ad767e57e4fc4212f247e9252c8"
+    },
+    {
+      "bytes": 60653,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_red_brush_sweep_right-static-v8-c457e441a2eb.xml",
+      "sha256": "9ac6dbd9d72c9e547493c27ff4f2af85cd29bad7a53718717d3d172dd1fa6054"
+    },
+    {
+      "bytes": 15879,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_red_brush_sweep_right.meta.json",
+      "sha256": "1ffb984176f85b1f292a3b4961860a49a04a0e3cd45787ff728e492fee496a4a"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_red_brush_sweep_right.qpos.npy",
+      "sha256": "d32924e578aeccf7d6d19adebabacf4c432c94020843cb0900895bb0a6890aa3"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_red_brush_sweep_right.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 59156,
+      "path": "assets/dextoolbench/worlds/dextoolbench_brush_red_brush_sweep_right.xml",
+      "sha256": "c457e441a2ebf2a4ee04e574bada9d2bba92e7dd12aa1b49d2211d651846c6dc"
+    },
+    {
+      "bytes": 58391,
+      "path": "assets/dextoolbench/worlds/dextoolbench_eraser_handle_eraser_wipe_c-static-v8-0bc3a1e7afda.xml",
+      "sha256": "c482166342e8faf81931c17919cdb96a551aac1a0d2e0c68885ce7ea675e83b3"
+    },
+    {
+      "bytes": 14574,
+      "path": "assets/dextoolbench/worlds/dextoolbench_eraser_handle_eraser_wipe_c.meta.json",
+      "sha256": "f0864f5a7857f35630fbd268db0c9e4d3d4195529bd6a274352de7f11aedb182"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_eraser_handle_eraser_wipe_c.qpos.npy",
+      "sha256": "492a7ab6f55717a1bef0755fe79d5f5df0fa2f8073ba1ca94e542bc9e3585a97"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_eraser_handle_eraser_wipe_c.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 57054,
+      "path": "assets/dextoolbench/worlds/dextoolbench_eraser_handle_eraser_wipe_c.xml",
+      "sha256": "0bc3a1e7afda64fdb2f11ad2ae6386bccdb3f307ed5fcf935c30278dc682c11d"
+    },
+    {
+      "bytes": 58396,
+      "path": "assets/dextoolbench/worlds/dextoolbench_eraser_handle_eraser_wipe_smile-static-v8-df1d1224f3f7.xml",
+      "sha256": "2786193e3f365e097cd896770fcf61c29dfbf04ffda5a6b39ca61db3a543b188"
+    },
+    {
+      "bytes": 14211,
+      "path": "assets/dextoolbench/worlds/dextoolbench_eraser_handle_eraser_wipe_smile.meta.json",
+      "sha256": "05a9791ff5defe3677590ac88bdabd973bf21485a74f033debb3fb40b3141f31"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_eraser_handle_eraser_wipe_smile.qpos.npy",
+      "sha256": "23d4795e15e8b63721c4d696fd3a9e60b1cb0c265cc79d04f6a692959a4826aa"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_eraser_handle_eraser_wipe_smile.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 57059,
+      "path": "assets/dextoolbench/worlds/dextoolbench_eraser_handle_eraser_wipe_smile.xml",
+      "sha256": "df1d1224f3f7eb06ef10146d6fea311b31e4e69a48a799855ad9ed31d050f1a3"
+    },
+    {
+      "bytes": 44753,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_claw_hammer_swing_down-static-v8-a953749f14fe.xml",
+      "sha256": "1cb9d1958b541609e28ed18d29563da84576db9da4158cda84354af4f4b1bd6a"
+    },
+    {
+      "bytes": 15700,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_claw_hammer_swing_down.meta.json",
+      "sha256": "9dc34633a681fa946102b0e8a3f8b2a22b2ce61fa08d2bc28d5e7c8e9cc37965"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_claw_hammer_swing_down.qpos.npy",
+      "sha256": "5f0328ffde7a203f57b489ecfd61029a84860da9ff5c1be6998587e562836755"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_claw_hammer_swing_down.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 44184,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_claw_hammer_swing_down.xml",
+      "sha256": "a953749f14feb9cdac7a2397ee8c9a19f1b08aa6ddb8d48403fca23cf8fd43e5"
+    },
+    {
+      "bytes": 44756,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_claw_hammer_swing_side-static-v8-fa9d36d89500.xml",
+      "sha256": "7b9f78e17c675b1a7e42f15884908fdc8b735ad80309a43b8cde84d63d424aa4"
+    },
+    {
+      "bytes": 16233,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_claw_hammer_swing_side.meta.json",
+      "sha256": "974887fae04ce083f4fa686d5ad5ab54fc029aac407028c02bd1457b2eaad2b4"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_claw_hammer_swing_side.qpos.npy",
+      "sha256": "126804651a672c858ebeb22a9478d16eb42a4cbb34526b9781c9f840f9c979e6"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_claw_hammer_swing_side.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 44187,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_claw_hammer_swing_side.xml",
+      "sha256": "fa9d36d895003908d36b1711ef440bebbf23c725bd9e21b093a34ca19ffc868b"
+    },
+    {
+      "bytes": 43935,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_mallet_hammer_swing_down-static-v8-b348a368bff8.xml",
+      "sha256": "6056769b3fac87839edc0e2c30730ade415e22c89bf302198ce2841ea6a3a782"
+    },
+    {
+      "bytes": 15527,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_mallet_hammer_swing_down.meta.json",
+      "sha256": "9d892604374527e66ab80153344cbe94294b14312aab75120dc5d6f76587f5ca"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_mallet_hammer_swing_down.qpos.npy",
+      "sha256": "db67dd6c541052491ff27007191748d49c715daecf0265c9742dee2f9dd87c5e"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_mallet_hammer_swing_down.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 43414,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_mallet_hammer_swing_down.xml",
+      "sha256": "b348a368bff81fd7cf4102b8fd8acad33223af818a527db9af11882e63ca4389"
+    },
+    {
+      "bytes": 43937,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_mallet_hammer_swing_side-static-v8-20bd92e98c42.xml",
+      "sha256": "5c187cd7d327420ebcea4e63110a8889e4cc59295391048907b07226662cfbe1"
+    },
+    {
+      "bytes": 14766,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_mallet_hammer_swing_side.meta.json",
+      "sha256": "c32d0a3cd71e126ca820f412de0d9a96a06eca1b1714e967f024449eb5852135"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_mallet_hammer_swing_side.qpos.npy",
+      "sha256": "ba68d79ec4d00171095369255bedb7709de62c3c250c54424ec1296aa713423f"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_mallet_hammer_swing_side.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 43416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_hammer_mallet_hammer_swing_side.xml",
+      "sha256": "20bd92e98c4237486816d23e05bd7e7179c2b35d7fda74551a5f0a2052b3563f"
+    },
+    {
+      "bytes": 44229,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_sharpie_marker_draw_smile-static-v8-c4b551c7a534.xml",
+      "sha256": "1193035a4f16fc4eeb6c97e82c30a272653718bf396ae81d8962a67102981488"
+    },
+    {
+      "bytes": 15477,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_sharpie_marker_draw_smile.meta.json",
+      "sha256": "8da0a470e7a9c55df449794710ed99c689ddbfd17b91375647b96e7ea0cb0882"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_sharpie_marker_draw_smile.qpos.npy",
+      "sha256": "4da12ef101818184158b00c2c325ab88eeed3ed65964d068a6b7c0d7ed96d1b2"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_sharpie_marker_draw_smile.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 43692,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_sharpie_marker_draw_smile.xml",
+      "sha256": "c4b551c7a53488a43026adc00d7257752ccd39a81fc3a4b658e1279878b62ea5"
+    },
+    {
+      "bytes": 44229,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_sharpie_marker_write_c-static-v8-72f42eaf272f.xml",
+      "sha256": "54c1de34c62cbde3e1643cdb33562de13bccb23386f314b879eab961b2b0b1b0"
+    },
+    {
+      "bytes": 13495,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_sharpie_marker_write_c.meta.json",
+      "sha256": "58e43677c2e5ed3d43e0c20252f3a2ae9995d2faeefa36266f9f00f937b7cdf9"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_sharpie_marker_write_c.qpos.npy",
+      "sha256": "3b289109581133fabb7c91b6d696a3e2503b8b365f4d72cf4c955499e4a9d79c"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_sharpie_marker_write_c.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 43692,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_sharpie_marker_write_c.xml",
+      "sha256": "72f42eaf272fd9f01fbf586520f42ce84d88f2fdeaa1eddce9fb7032afc2f79b"
+    },
+    {
+      "bytes": 44226,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_staples_marker_draw_smile-static-v8-02308390c20d.xml",
+      "sha256": "31b14a1083f3c50b09f475ecd25bd0d0570649dec90b50dcc3add7299e86e50c"
+    },
+    {
+      "bytes": 17847,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_staples_marker_draw_smile.meta.json",
+      "sha256": "de22c94227485d4197f046af30610ee5039b46524648445cad5deedb97f88053"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_staples_marker_draw_smile.qpos.npy",
+      "sha256": "68b1ad4236a67f1db68df9a4bcf10518000b021734681874a3fa241bc8627779"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_staples_marker_draw_smile.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 43689,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_staples_marker_draw_smile.xml",
+      "sha256": "02308390c20d48429c1afb1a239c4245f368e219de8e709dbdb30cbbbf03bd04"
+    },
+    {
+      "bytes": 44223,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_staples_marker_write_c-static-v8-f5aa9e033012.xml",
+      "sha256": "9f0c09e84f5d57e7a8a9b71507ad03e7b57b63eebbd1ce8f9569138b93fdee52"
+    },
+    {
+      "bytes": 14186,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_staples_marker_write_c.meta.json",
+      "sha256": "9691cd1709eefd84dd31d923d1fc2e80d41647bf60f455da7b1268818d7d5ad3"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_staples_marker_write_c.qpos.npy",
+      "sha256": "4e7d9e2b8c6d54f4a5c89271f4f6212d48caa2d17b2797f391f43e332c946c1d"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_staples_marker_write_c.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 43686,
+      "path": "assets/dextoolbench/worlds/dextoolbench_marker_staples_marker_write_c.xml",
+      "sha256": "f5aa9e033012fa10f4a9d81eecf8802c8c6a630624069879b2dd6b3b4f1d2a69"
+    },
+    {
+      "bytes": 43971,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_long_screwdriver_spin_horizontal-static-v8-14e201957e51.xml",
+      "sha256": "620a021a52408db8bc7b14c32f29d643194f2ef0adf858d219ae5009541c7aa9"
+    },
+    {
+      "bytes": 14627,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_long_screwdriver_spin_horizontal.meta.json",
+      "sha256": "277022ad8f012f89e548a1dd15c6a224969dc83f6745658f96d44ba5fddffe8d"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_long_screwdriver_spin_horizontal.qpos.npy",
+      "sha256": "72afe44ddce9de153fe05a95224def50f1afb9d25bdfc506be11ccb4c940f2b0"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_long_screwdriver_spin_horizontal.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 43450,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_long_screwdriver_spin_horizontal.xml",
+      "sha256": "14e201957e51779b236723620a14a830bb40342c63600d40eb7023dcea07413d"
+    },
+    {
+      "bytes": 43972,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_long_screwdriver_spin_vertical-static-v8-00864b2c8cc1.xml",
+      "sha256": "3a13106f1ee351fbda9fb2b7eefae0e95a38fd2fc4b8780cd34e74f2700d038c"
+    },
+    {
+      "bytes": 27326,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_long_screwdriver_spin_vertical.meta.json",
+      "sha256": "b2b6ec9146e2909df9119c55134e17b29382aa6fe09572bc7b1a2ee8080e6859"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_long_screwdriver_spin_vertical.qpos.npy",
+      "sha256": "1060a126d54493b8ff7bdcb4558f48bcb571945bd3df2f673c7d2c2fbf8ee7c6"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_long_screwdriver_spin_vertical.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 43451,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_long_screwdriver_spin_vertical.xml",
+      "sha256": "00864b2c8cc1545c5320d941eb89c18fa66bc05815ff43c3a40bb08d787e68aa"
+    },
+    {
+      "bytes": 44270,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_short_screwdriver_spin_horizontal-static-v8-fb81e91b3622.xml",
+      "sha256": "b47208356d17ad87ed432d137ff5d705d3ddf49790a3f204afa30848b6149032"
+    },
+    {
+      "bytes": 15949,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_short_screwdriver_spin_horizontal.meta.json",
+      "sha256": "9fcf984f34528afd2179877ed5e4f952f985c179b0e53928838fa7712cfa8f0d"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_short_screwdriver_spin_horizontal.qpos.npy",
+      "sha256": "1c94013fada591914fa60b625acc7d4d09d00493b2201a3a404356a0de35ccde"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_short_screwdriver_spin_horizontal.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 43733,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_short_screwdriver_spin_horizontal.xml",
+      "sha256": "fb81e91b3622ca48c41d1129e8b1592339cfeadd75e54f2ee5d1e63158b3b801"
+    },
+    {
+      "bytes": 44270,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_short_screwdriver_spin_vertical-static-v8-ca65825a3882.xml",
+      "sha256": "49ea894c598f6f04440e24e122c7abaf3b09742fc1e9036e3b36792825987e7b"
+    },
+    {
+      "bytes": 22896,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_short_screwdriver_spin_vertical.meta.json",
+      "sha256": "4935cebc5bfcc626bd66321c1d926ac49bad681e0e41d649e8a81786e2dbf10e"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_short_screwdriver_spin_vertical.qpos.npy",
+      "sha256": "081f11524e8db2f6a95af9977d8e4366f72f9c3b248c336167bdd0c0fe56fc9b"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_short_screwdriver_spin_vertical.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 43733,
+      "path": "assets/dextoolbench/worlds/dextoolbench_screwdriver_short_screwdriver_spin_vertical.xml",
+      "sha256": "ca65825a388248acc4315725b270c2b5c49894c6f51b04a9db4616b477ffb9ea"
+    },
+    {
+      "bytes": 44771,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_flat_spatula_flip_over-static-v8-2a9912ca3d37.xml",
+      "sha256": "a4769a8cb64aa058a703b7dae67685966b726c7907d9292b859fad97cc98b538"
+    },
+    {
+      "bytes": 17202,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_flat_spatula_flip_over.meta.json",
+      "sha256": "4cb181b98caf4879da805b1c643959f5a8d0389bc51b4d8022472dff86840349"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_flat_spatula_flip_over.qpos.npy",
+      "sha256": "e2b7d27ed9911daf4860f92fe09f202c2d0b27dc942edd2c6bcee934bb814809"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_flat_spatula_flip_over.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 44202,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_flat_spatula_flip_over.xml",
+      "sha256": "2a9912ca3d374dc8e1e3074f75c4a94a693f77525a23484a13f231c6c7828c2e"
+    },
+    {
+      "bytes": 44772,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_flat_spatula_serve_plate-static-v8-f5b71d3f4928.xml",
+      "sha256": "7b43baa5e49a3ecbdb8c04110ff91c8e4314c49418307cba4c01403009337842"
+    },
+    {
+      "bytes": 14910,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_flat_spatula_serve_plate.meta.json",
+      "sha256": "27a1d1bd9c4460c9836204e3498c382ccdab512d883cf1fe6f2421483a2a8881"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_flat_spatula_serve_plate.qpos.npy",
+      "sha256": "bf48ee06e8144ab0ccd7d2eb2fd8867937df22a2ed744bb8563eb4bb6671f0a2"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_flat_spatula_serve_plate.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 44203,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_flat_spatula_serve_plate.xml",
+      "sha256": "f5b71d3f4928c4994bc35b5be75ff30fc4e380f1dda23d4b1e498e0a66eb4283"
+    },
+    {
+      "bytes": 45905,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_spoon_spatula_flip_over-static-v8-5d7fa2e7fdf5.xml",
+      "sha256": "e4649c25f47ac7f0a159de2564b4d566194323218ed0c3685694821c7d9a5e19"
+    },
+    {
+      "bytes": 16253,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_spoon_spatula_flip_over.meta.json",
+      "sha256": "bc52b42acde644ad16b6b12bce615d3aad783f87ee57853a199ea63e30846323"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_spoon_spatula_flip_over.qpos.npy",
+      "sha256": "6771180880b8293b2e5623d4a969f56777019be5c2b41093a8b65c1f6793cb74"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_spoon_spatula_flip_over.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 45272,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_spoon_spatula_flip_over.xml",
+      "sha256": "5d7fa2e7fdf5b5d321657aeace1d0d4ebd4fa5a252dc4c9b3341a0eff1b5f9aa"
+    },
+    {
+      "bytes": 45908,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_spoon_spatula_serve_plate-static-v8-827e49480f2a.xml",
+      "sha256": "2cc8aab12b5325f189c3bcc342870ddff5b535f169ce7f979f754eec2d10e464"
+    },
+    {
+      "bytes": 17693,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_spoon_spatula_serve_plate.meta.json",
+      "sha256": "3d179d3d7460aa015458e359059645efbf58ef2f14e92fe4daa611e3396cf97d"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_spoon_spatula_serve_plate.qpos.npy",
+      "sha256": "d9d37733e94681758008c91a0b278c7c09c468e009bc38094f93d03b20bcc457"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_spoon_spatula_serve_plate.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 45275,
+      "path": "assets/dextoolbench/worlds/dextoolbench_spatula_spoon_spatula_serve_plate.xml",
+      "sha256": "827e49480f2a19ff3ea9cb198070007f93ad72237b29b741d4e1bf20f28e05b7"
+    }
+  ],
+  "packed_files": 436,
+  "schema": 1,
+  "tar": "efe_dextoolbench.tar.gz",
+  "tar_bytes": 23835763,
+  "tar_sha256": "61ff3fa4f3e26e2371a8d8225bf0f413394cd940ea8d6a9a4d79dfba89ddeca9",
+  "total_bytes": 45265734,
+  "unit": "dextoolbench"
+}

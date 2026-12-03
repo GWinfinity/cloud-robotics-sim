@@ -1,0 +1,226 @@
+# Design brief library for the robowits_gen generation pipeline
+# (docs/ROBOWITS_GAP_ANALYSIS.md, W2-6 track).
+#
+# Each entry is handed verbatim to
+# plugins/agents/robowits_gen.TaskGenerationPipeline.run(brief=<text>,
+# n_mutations=...); the pipeline's verifier assigns the final difficulty,
+# so target_difficulty here is the design intent, calibrated later by
+# core/validity.py difficulty_calibration. Entries flagged
+# `differentiation: true` exercise material/deformable dimensions that the
+# RoboWits source suite only simulates with parameter tricks (Genesis MPM is
+# native here) — these are the "超越" candidates from the gap analysis.
+version: 1
+briefs:
+  # ---------------- geometry ----------------
+  - id: geo_narrow_opening_scoop
+    category: geometry
+    target_difficulty: 2
+    text: >
+      A target cube sits inside a container whose opening is too narrow for
+      the gripper to enter; a long thin tool rests in the scene, so the
+      naïve reach-in strategy fails and the policy must fish the cube out.
+  - id: geo_blocked_direct_path
+    category: geometry
+    target_difficulty: 2
+    text: >
+      Push a block onto a target area whose straight-line path is blocked by
+      a tall fixed divider with a gap at one end; the policy must route the
+      block around instead of pushing straight.
+  - id: geo_gap_beyond_reach
+    category: geometry
+    target_difficulty: 3
+    text: >
+      The target object lies beyond the arm's reach across a table gap; a
+      short pusher tool is provided, so the policy must use it as a reach
+      extension rather than attempting a direct grasp.
+  - id: geo_align_with_straightedge
+    category: geometry
+    target_difficulty: 2
+    text: >
+      Three cubes must end up collinear; a long ruler lies on the table and
+      sliding cubes against its edge is the intended strategy, while any
+      final straight line should count.
+  - id: geo_shaft_insertion
+    category: geometry
+    target_difficulty: 3
+    text: >
+      Insert a peg into a matching hole on a vertical plate; the hole axis is
+      horizontal, so the peg must be re-oriented from its lying-flat initial
+      pose before insertion.
+  - id: geo_retrieve_between_rails
+    category: geometry
+    target_difficulty: 3
+    text: >
+      Retrieve an object trapped between two parallel rails spaced just wider
+      than the gripper fingers; only a thin spatula-like tool fits the slot.
+  - id: geo_collision_chain
+    category: geometry
+    target_difficulty: 2
+    text: >
+      A red block must reach a target area behind a line of standing dominos;
+      a single straight push topples the chain and the block must be stopped
+      on the target.
+  - id: geo_lift_over_fence
+    category: geometry
+    target_difficulty: 3
+    text: >
+      Move an object into an enclosure surrounded by a low fence taller than
+      the object's half-height but lower than the gripper travel; the policy
+      must lift over instead of sliding through.
+  - id: geo_funnel_precision
+    category: geometry
+    target_difficulty: 3
+    text: >
+      Drop a ball into a funnel whose throat is only slightly larger than
+      the ball; the ball must be released above the throat, not placed from
+      the side.
+  - id: geo_two_tool_extension
+    category: geometry
+    target_difficulty: 4
+    text: >
+      A single short tool cannot bridge the gap to the target; two identical
+      tools can be chained end-to-end to push it, and the task is solvable
+      only by combining them.
+
+  # ---------------- material ----------------
+  - id: mat_frictionless_slope
+    category: material
+    target_difficulty: 4
+    text: >
+      Place a low-friction cup on a marked spot on a slope without it sliding
+      off; a high-friction coaster in the scene is the intended enabler.
+  - id: mat_water_displacement
+    category: material
+    target_difficulty: 5
+    text: >
+      Collect water in a mug from a fixed pitcher that cannot be tilted;
+      dropping a heavy object into the pitcher raises the level and
+      displaces water into the mug.
+  - id: mat_heavy_vs_light_choice
+    category: material
+    target_difficulty: 3
+    text: >
+      Two visually similar objects differ in mass; only the heavy one can
+      press a depressible platform to expose the target object, and the
+      light one bounces off uselessly.
+  - id: mat_buoyant_retrieval
+    category: material
+    target_difficulty: 4
+    differentiation: true
+    text: >
+      A target object floats in a water-filled tank while a lookalike sinks;
+      the policy must exploit buoyancy to lift the floating one out without
+      toppling the tank.
+  - id: mat_granular_sieving
+    category: material
+    target_difficulty: 4
+    differentiation: true
+    text: >
+      Separate mixed marbles and sand into two containers; sand pours through
+      a colander's holes while marbles do not, and shaking the colander is
+      the intended strategy.
+  - id: mat_compliant_no_crush
+    category: material
+    target_difficulty: 4
+    differentiation: true
+    text: >
+      Transfer a soft ripe fruit into a box; squeezing it with full grip
+      force deforms it past the success-shape check, so the policy must
+      modulate grasp force.
+  - id: mat_fragile_stack
+    category: material
+    target_difficulty: 4
+    differentiation: true
+    text: >
+      Stack a fragmentable object onto a pedestal; any lateral impact beyond
+      a threshold shatters it, so the approach must be slow and vertical.
+  - id: mat_slippery_grasp
+    category: material
+    target_difficulty: 3
+    text: >
+      Lift a wet glass with a low-friction surface; a single fast grasp
+      slips, and using the cloth in the scene as a grip pad is the intended
+      strategy.
+  - id: mat_roll_vs_slide
+    category: material
+    target_difficulty: 2
+    text: >
+      Move a cylinder to a target zone on a tilted board; the cylinder rolls
+      off if pushed on its round side and must instead be guided on its flat
+      end or blocked during the roll.
+  - id: mat_liquid_carry_no_spill
+    category: material
+    target_difficulty: 3
+    differentiation: true
+    text: >
+      Carry an open cup of water across the table; success requires the
+      remaining water level, so tilting past a threshold spills and fails
+      the task even if the cup arrives.
+
+  # ---------------- assembly ----------------
+  - id: asm_two_layer_stack
+    category: assembly
+    target_difficulty: 3
+    text: >
+      Raise the red cube above a green floor marker by building a two-layer
+      stack from the gray support cubes; any stable support geometry counts.
+  - id: asm_lid_seal
+    category: assembly
+    target_difficulty: 3
+    text: >
+      Seal a container with its lid; the lid starts upside down and must be
+      flipped before it seats, and a wrong-size lid nearby does not fit.
+  - id: asm_chopstick_align
+    category: assembly
+    target_difficulty: 4
+    text: >
+      Align two chopsticks perfectly parallel on the rest notches; each
+      stick is too long for a single grasp point and must be re-choked
+      mid-placement.
+  - id: asm_interlocking_insert
+    category: assembly
+    target_difficulty: 4
+    text: >
+      Join two parts whose keys are offset by half a pitch; pressing the
+      obvious face fails and the parts must be slid in from the side.
+  - id: asm_bridge_over_gap
+    category: assembly
+    target_difficulty: 5
+    text: >
+      Bridge a gap between two pedestals using two planks, each too short
+      alone, so one must overlap both the pedestal and the second plank.
+  - id: asm_tower_height
+    category: assembly
+    target_difficulty: 3
+    text: >
+      Build a tower of blocks reaching a marked height band; blocks of
+      mixed sizes are provided and the tower must stay standing at episode
+      end.
+  - id: asm_balance_seesaw
+    category: assembly
+    target_difficulty: 4
+    text: >
+      Place a ball into a cup mounted on the short arm of a seesaw; the
+      counterweight must be slid to the right position first or the cup
+      flips and drops the ball.
+  - id: asm_anchor_then_hang
+    category: assembly
+    target_difficulty: 4
+    text: >
+      Hang an object on a wall hook that starts folded flat; the hook must
+      first be rotated open, but it springs back unless the latch plate is
+      inserted to hold it.
+  - id: asm_sequential_order
+    category: assembly
+    target_difficulty: 4
+    text: >
+      Assemble a two-part stand where the collar must be threaded over the
+      rod's threaded end before the base is screwed on; reversing the order
+      makes the rod unreachable.
+  - id: asm_disassemble_to_access
+    category: assembly
+    target_difficulty: 3
+    text: >
+      A target object is trapped under a stack of rings on a peg; the rings
+      must be removed top-down because the lower ones are blocked by the
+      upper ones.

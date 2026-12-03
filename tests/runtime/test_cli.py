@@ -14,11 +14,13 @@ class TestTrainCommand:
         code = main(["train", "--config", str(missing)])
         assert code == 1
 
-    def test_train_existing_config(self, tmp_path):
+    def test_train_existing_config_points_to_real_tool(self, tmp_path, caplog):
         config = tmp_path / "config.yaml"
         config.write_text("scene: empty_room")
         code = main(["train", "--config", str(config)])
-        assert code == 0
+        assert code == 2
+        assert "tools/train_vec_rl.py" in caplog.text
+        assert "not implemented" in caplog.text
 
 
 class TestEvalCommand:
@@ -29,11 +31,13 @@ class TestEvalCommand:
         code = main(["eval", "--checkpoint", str(missing)])
         assert code == 1
 
-    def test_eval_existing_checkpoint(self, tmp_path):
+    def test_eval_existing_checkpoint_points_to_real_tool(self, tmp_path, caplog):
         checkpoint = tmp_path / "model.pt"
         checkpoint.write_text("dummy")
         code = main(["eval", "--checkpoint", str(checkpoint)])
-        assert code == 0
+        assert code == 2
+        assert "tools/eval_vec_policy.py" in caplog.text
+        assert "not implemented" in caplog.text
 
 
 class TestAgentCommand:

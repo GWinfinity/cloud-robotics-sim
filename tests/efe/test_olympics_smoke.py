@@ -62,6 +62,12 @@ def test_compiled_tasks_compose_and_nop_fails() -> None:
         try:
             obs, info = lt.reset_episode(seed=0)
             assert obs is not None, f"{path}: reset returned no observation"
+            assert (
+                base._instability is not None
+            ), f"{path}: no Genesis instability monitor"
+            assert (
+                info.get("rfo_genesis_unstable") is False
+            ), f"{path}: frozen start must not be flagged unstable"
             condition = lt.success_condition
             assert condition is not None, f"{path}: no success condition"
             if condition.evaluate(lt.env.scene, lt.env.robot, info) is not False:

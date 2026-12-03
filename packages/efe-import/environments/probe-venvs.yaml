@@ -1,0 +1,78 @@
+# Probe environments are optional and never needed by the import project's
+# contract/render tests.  Paths are relative to the consumer repository root.
+schema: efe.probe-venvs/v1
+venvs:
+  - name: .kgvenv
+    suites: [kinder]
+    python: "3.12"
+    packages:
+      - mujoco==3.3.7
+      - numpy==1.26.4
+      - gymnasium
+      - opencv-python-headless
+  - name: .bgvenv
+    suites: [bigym2]
+    python: "3.12"
+    packages:
+      - mujoco==3.8.1
+      - numpy==2.2.6
+      - onnxruntime==1.28.0
+  - name: .abvenv
+    suites: [autobio]
+    python: "3.12"
+    packages:
+      - mujoco==3.3.0
+      - numpy==2.4.6
+  - name: .abcvenv
+    suites: [abc-sim, dextoolbench, mujoco-playground, roboarc, robowits]
+    python: "3.12"
+    packages:
+      - mujoco==3.6
+      - numpy
+      - trimesh
+  - name: .dhxvenv
+    suites: [dexhand]
+    python: "3.12"
+    packages: [mujoco, numpy]
+  - name: .djxvenv
+    suites: [dexjoco]
+    python: "3.12"
+    packages: [mujoco, numpy]
+  - name: .esevenv
+    suites: [embodied-safety-exam]
+    python: "3.12"
+    packages: [mujoco, numpy]
+  - name: .msvenv
+    suites: [molmospaces]
+    python: "3.12"
+    packages: [mujoco, numpy]
+  - name: .ofovenv
+    suites: [embodied-olympics-fun, embodied-olympics-match]
+    python: "3.12"
+    packages: [mujoco, numpy]
+  - name: .pdvenv
+    suites: [pandadyn]
+    python: "3.12"
+    packages: [sapien, numpy]
+  - name: .rwvenv
+    suites: [robotwin-2]
+    python: "3.12"
+    packages:
+      - sapien==3.0.0b1
+      - numpy
+    notes: Requires the Windows SAPIEN wheel and tools/robotwin2_stubs.
+  - name: .usdvenv
+    suites: [robodojo, robolab, yamlab]
+    python: "3.12"
+    packages:
+      - usd-core
+      - numpy
+      - scipy
+      - trimesh
+      - fast-simplification
+      - scikit-image
+  - name: consumer-venv
+    suites: [ambench, labutopia, maniguard, metaworldplus, robocasa, robocasa365, robocasa-gr1, robopaint, vlabench, humanoidbench, libero-max]
+    python: "3.12"
+    packages: []
+    notes: These producers run with the consumer repository's uv venv.

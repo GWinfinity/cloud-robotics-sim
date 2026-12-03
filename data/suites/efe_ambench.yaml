@@ -1,0 +1,13 @@
+# EFE ambench 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-ambench
+tasks:
+  - ../../configs/tasks/efe/ambench/ambench-cabinet-pick-place-fahexa-i00.yaml
+  - ../../configs/tasks/efe/ambench/ambench-lemon-harvesting-fahexa-i00.yaml
+  - ../../configs/tasks/efe/ambench/ambench-ndt-fahexa-i00.yaml
+  - ../../configs/tasks/efe/ambench/ambench-open-door-fahexa-i00.yaml
+  - ../../configs/tasks/efe/ambench/ambench-peg-in-hole-fahexa-i00.yaml
+  - ../../configs/tasks/efe/ambench/ambench-press-button-fahexa-i00.yaml
+  - ../../configs/tasks/efe/ambench/ambench-pull-lever-fahexa-i00.yaml
+  - ../../configs/tasks/efe/ambench/ambench-push-slider-fahexa-i00.yaml
+  - ../../configs/tasks/efe/ambench/ambench-rotate-valve-fahexa-i00.yaml

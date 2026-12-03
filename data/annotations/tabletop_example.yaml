@@ -1,0 +1,36 @@
+# Example asset annotations for the retrieve_cube reasoning family.
+# Consumed by core/task_mutation.py operators (pivot enablers, trap lookalikes).
+version: 1
+annotations:
+  - asset: spoon_long
+    description: Long spoon with a small head — fits narrow openings.
+    bbox: [0.02, 0.02, 0.30]
+    material: rigid
+    affordances: [graspable, insertable]
+    parts:
+      - name: head
+        kind: head
+        center: [0.0, 0.0, 0.15]
+        size: [0.02, 0.02, 0.04]
+  - asset: board_wood
+    description: Flat wooden board — usable as a rigid lever.
+    bbox: [0.30, 0.15, 0.01]
+    material: rigid
+    affordances: [graspable, leverable]
+  - asset: sponge
+    description: Soft sponge — looks like a board but bends under torque.
+    bbox: [0.30, 0.15, 0.01]
+    material: soft
+    affordances: [graspable]
+  - asset: jug_glass
+    description: Glass jug with a narrow opening.
+    bbox: [0.12, 0.12, 0.20]
+    material: rigid
+    affordances: [graspable, containable, pourable]
+    opening_size: [0.04, 0.04]
+    capacity: 0.001
+  - asset: lemon
+    description: Small fruit, harmless clutter.
+    bbox: [0.06, 0.04, 0.04]
+    material: rigid
+    affordances: [graspable, rollable]

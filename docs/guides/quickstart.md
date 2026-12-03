@@ -65,35 +65,28 @@ python hello_sim.py
 
 ## Training a Policy
 
-### 1. Create Configuration
-
-```yaml
-# config.yaml
-experiment:
-  name: franka_pick
-  seed: 42
-
-environment:
-  scene: empty_room
-  robot: franka_panda
-  task: pick_place
-
-training:
-  algorithm: PPO
-  total_timesteps: 100000
-```
-
-### 2. Start Training
+The implemented training pipeline uses a batched `VecTask` and rsl-rl PPO.
+Install the optional training dependencies, then run the training tool:
 
 ```bash
-cloud-robotics-sim train --config config.yaml
+uv sync --extra rl
+uv run python tools/train_vec_rl.py \
+  --device cuda --envs 256 --iterations 200 \
+  --reward-mode guided --out outputs/rl/runs/franka_guided
 ```
 
-### 3. Evaluate
+Evaluate the resulting self-describing checkpoint against zero and random
+action baselines:
 
 ```bash
-cloud-robotics-sim eval --checkpoint outputs/franka_pick/latest.pt
+uv run python tools/eval_vec_policy.py \
+  --checkpoint outputs/rl/runs/franka_guided/model_200.pt \
+  --device cuda --envs 16 --episodes 48
 ```
+
+The generic `crs train --config ...` and `crs eval` commands do not implement
+this pipeline. See [Learning Architecture](../architecture/learning.md) for the
+task interface, checkpoint format, and Eden evaluation boundary.
 
 ## Using Predefined Scenes
 
@@ -112,13 +105,18 @@ env = composer.compose(living_room, robot, task)
 Train on multiple environments in parallel:
 
 ```python
-from cloud_robotics_sim import VecEnvConfig, GenesisVectorizedEnv
+import torch
 
-vec_env = GenesisVectorizedEnv(VecEnvConfig(num_envs=128))
+from cloud_robotics_sim import VecEnvConfig, GenesisVectorizedEnv
+from cloud_robotics_sim.core.vec_tasks import FrankaPickCubeVecTask
+
+vec_env = GenesisVectorizedEnv(
+    VecEnvConfig(num_envs=128),
+    task=FrankaPickCubeVecTask(),
+)
 obs, info = vec_env.reset()
 
-# Batched actions
-actions = np.random.randn(128, 8)
+actions = torch.randn(128, vec_env.num_actions, device=vec_env.device)
 obs, rewards, done, trunc, info = vec_env.step(actions)
 ```
 

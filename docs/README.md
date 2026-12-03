@@ -16,6 +16,15 @@ Welcome to the Cloud Robotics Simulation Platform documentation.
 - [Runtime System](architecture/runtime.md)
 - [Learning Framework](architecture/learning.md)
 
+## EFE Migration
+
+- [EFE Overview](efe/README.md)
+- [Suite Matrix](efe/suite-matrix.md)
+- [Migration Paradigms](efe/paradigms.md)
+- [Probe Environments](efe/environments.md)
+- [Known Gaps](efe/known-gaps.md)
+- [Runbook](efe/runbook.md)
+
 ## API Reference
 
 - [Core API](api/core.md)

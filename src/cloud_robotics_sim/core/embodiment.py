@@ -18,6 +18,24 @@ from cloud_robotics_sim.backend import ArticulationBackend, EntityBackend, Scene
 from cloud_robotics_sim.core.robot_assets import resolve_robot_model
 from cloud_robotics_sim.utils.genesis_compat import is_genesis_scene
 
+
+def _base_orientation_euler(
+    quat_wxyz: tuple[float, float, float, float],
+) -> tuple[float, float, float] | None:
+    """Base orientation as an euler-XYZ degree triple for gs morphs.
+
+    Returns None for the identity quaternion so morphs keep their default
+    (and byte-identical spawn behaviour for every existing config).
+    """
+    w, x, y, z = (float(v) for v in quat_wxyz)
+    if abs(w - 1.0) < 1e-12 and x == 0.0 and y == 0.0 and z == 0.0:
+        return None
+    from scipy.spatial.transform import Rotation
+
+    rx, ry, rz = Rotation.from_quat([x, y, z, w]).as_euler("xyz", degrees=True)
+    return (float(rx), float(ry), float(rz))
+
+
 logger = logging.getLogger(__name__)
 
 _is_genesis_scene = is_genesis_scene
@@ -282,6 +300,7 @@ class FrankaPanda(RobotEmbodiment):
         """Spawn Franka Panda in the scene."""
         self.scene = scene
         pos = position or self.config.base_position
+        euler = _base_orientation_euler(self.config.base_orientation)
 
         # Resolve a real model asset: explicit path -> bundled
         # assets_genesis URDF -> auto-cloned awesome-robot-descriptions MJCF
@@ -298,12 +317,22 @@ class FrankaPanda(RobotEmbodiment):
         if _is_genesis_scene(scene):
             try:
                 if is_mjcf:
-                    morph = gs.morphs.MJCF(file=model_path, pos=pos)
+                    morph = (
+                        gs.morphs.MJCF(file=model_path, pos=pos)
+                        if euler is None
+                        else gs.morphs.MJCF(file=model_path, pos=pos, euler=euler)
+                    )
                 else:
                     # fixed=True welds the base link: these arms are
                     # fixed-base. A floating base drops at spawn and the
                     # impact NaNs the constraint solver on gs.cpu.
-                    morph = gs.morphs.URDF(file=model_path, pos=pos, fixed=True)
+                    morph = (
+                        gs.morphs.URDF(file=model_path, pos=pos, fixed=True)
+                        if euler is None
+                        else gs.morphs.URDF(
+                            file=model_path, pos=pos, fixed=True, euler=euler
+                        )
+                    )
                 self.entity = scene.add_entity(morph)
             except Exception as e:
                 logger.warning(f"Failed to load Franka from '{model_path}': {e}")
@@ -315,11 +344,12 @@ class FrankaPanda(RobotEmbodiment):
                 raise RuntimeError("Scene backend is not available for spawning robots")
 
             try:
+                orient = {} if euler is None else {"euler": euler}
                 if is_mjcf:
-                    self.entity = backend.load_mjcf(file=model_path, pos=pos)
+                    self.entity = backend.load_mjcf(file=model_path, pos=pos, **orient)
                 else:
                     self.entity = backend.load_urdf(
-                        file=model_path, pos=pos, fixed=True
+                        file=model_path, pos=pos, fixed=True, **orient
                     )
                 scene.add_articulation(self.entity)
             except Exception as e:

@@ -1,0 +1,600 @@
+# 编译知识库（生成物）：--resolve 从判据表+上游模型生成；人工修正会被下次 --resolve 覆盖，
+# 持久标注请改 .predicates.yaml。
+suite: ambench
+robot: fahexa
+scene: efe_world
+source:
+  benchmark: AM-Bench (ambench/ambench @ 60bf5b7, Apache-2.0)
+  repo: mll-lab-nu/embodied-first-exam (tasks/ambench)
+  ref: efe:ambench-files-0.6.0 (Isaac Lab @ f4aa17f / Isaac Sim 5.1)
+  simulator: ambench
+  robot: FA-Hexa (hexa_scorpion URDF, world-external)
+  note: 布局=冻结实例由 oracle 行反推（spec 级）；机构=规格尺寸原语重建；NVIDIA 仓库（ndt）不重建
+pending_tasks: []
+pending_reasons: {}
+tasks:
+  ambench-cabinet-pick-place-fahexa-i00:
+    family: cabinet_pick_place
+    goal: CabinetPickPlace
+    robot: fahexa
+    scene: efe_world
+    task_type: efe_ambench
+    world:
+      mjcf_path: assets/ambench/worlds/ambench-cabinet-pick-place-fahexa-i00.xml
+      qpos_path: assets/ambench/worlds/ambench-cabinet-pick-place-fahexa-i00.qpos.npy
+      meta_path: assets/ambench/worlds/ambench-cabinet-pick-place-fahexa-i00.meta.json
+    robot_kwargs:
+      urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+      base_position:
+      - 0.0
+      - 0.0
+      - 1.0
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/ambench/worlds/ambench-cabinet-pick-place-fahexa-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    ambench:
+      task: cabinet_pick_place
+      control_hz: 120
+      action_dim: 8
+      qpos_names:
+      - pull_door_slide
+      joints:
+        pull_door_slide: 0
+      objects:
+        can:
+          pos:
+          - 2.245961799621582
+          - 0.3016679286956787
+          - 1.17
+        cabinet:
+          pos:
+          - 1.5
+          - 0.0
+          - 0.0
+      arm_init: {}
+      judge:
+        type: and
+        conditions:
+        - type: body_z_window
+          body: can
+          min: 1.67
+          max: 1.72
+        - type: body_speed_lt
+          body: can
+          value: 0.1
+      unknowns:
+      - can 抖动 ±2/±5 cm（由闭合抓取段中位 + 工具链估计）
+    success:
+      type: ambench_verdict
+    max_episode_steps: 7199
+    efe:
+      fidelity: spec
+      notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：罐 x ±0.02、y ±0.05）；机器人=FA-Hexa URDF，底座运动学化+臂
+        DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+    simulation_overrides: {}
+  ambench-lemon-harvesting-fahexa-i00:
+    family: lemon_harvesting
+    goal: LemonHarvesting
+    robot: fahexa
+    scene: efe_world
+    task_type: efe_ambench
+    world:
+      mjcf_path: assets/ambench/worlds/ambench-lemon-harvesting-fahexa-i00.xml
+      qpos_path: assets/ambench/worlds/ambench-lemon-harvesting-fahexa-i00.qpos.npy
+      meta_path: assets/ambench/worlds/ambench-lemon-harvesting-fahexa-i00.meta.json
+    robot_kwargs:
+      urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+      base_position:
+      - 0.0
+      - 0.0
+      - 1.0
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/ambench/worlds/ambench-lemon-harvesting-fahexa-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    ambench:
+      task: lemon_harvesting
+      control_hz: 120
+      action_dim: 8
+      qpos_names: []
+      joints: {}
+      objects:
+        lemon:
+          pos:
+          - 1.91
+          - 0.4709973931312561
+          - 1.1398624181747437
+        tote:
+          pos:
+          - 1.5199999809265137
+          - 0.5
+          - 0.66
+          box_min:
+          - 1.3199999809265137
+          - 0.35
+          - 0.66
+          box_max:
+          - 1.7199999809265136
+          - 0.65
+          - 0.8300000000000001
+      arm_init: {}
+      judge:
+        type: and
+        conditions:
+        - type: body_in_box
+          body: lemon
+          box: tote
+        - type: gripper_width_gt
+          value: 0.0898
+      unknowns:
+      - 6 个青柠位置不可观测（与判据无关，按带宽/间距约束占位）
+      - 柠檬墙面固持力 10 N/10 N m（取上游值）
+      - tote 位置由释放点投影（假设释放悬停于 tote 上方）
+    success:
+      type: ambench_verdict
+    max_episode_steps: 3599
+    efe:
+      fidelity: spec
+      notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：墙固定；果位 y ±0.5、z 1.1–1.5、间距 ≥0.15）；机器人=FA-Hexa
+        URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+    simulation_overrides: {}
+  ambench-ndt-fahexa-i00:
+    family: ndt
+    goal: NDT
+    robot: fahexa
+    scene: efe_world
+    task_type: efe_ambench
+    world:
+      mjcf_path: assets/ambench/worlds/ambench-ndt-fahexa-i00.xml
+      qpos_path: assets/ambench/worlds/ambench-ndt-fahexa-i00.qpos.npy
+      meta_path: assets/ambench/worlds/ambench-ndt-fahexa-i00.meta.json
+    robot_kwargs:
+      urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+      base_position:
+      - 0.0
+      - 0.0
+      - 1.0
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/ambench/worlds/ambench-ndt-fahexa-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    ambench:
+      task: ndt
+      control_hz: 120
+      action_dim: 8
+      qpos_names: []
+      joints: {}
+      objects:
+        marker:
+          pos:
+          - 1.962
+          - 0.0
+          - 7.0
+      arm_init: {}
+      judge:
+        type: ee_hold_region
+        center:
+        - 1.77
+        - 0.0
+        - 7.0
+        abs_dx_lt: 0.03
+        radial_lt: 0.08
+        hold_steps: 100
+      unknowns:
+      - NVIDIA 仓库场景不重建（判据只依赖 ee 位姿；以空地+标记替代）
+    success:
+      type: ambench_verdict
+    max_episode_steps: 2399
+    efe:
+      fidelity: spec
+      notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：无随机化（仓库场景不重建））；机器人=FA-Hexa URDF，底座运动学化+臂
+        DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+    simulation_overrides: {}
+  ambench-open-door-fahexa-i00:
+    family: open_door
+    goal: OpenDoor
+    robot: fahexa
+    scene: efe_world
+    task_type: efe_ambench
+    world:
+      mjcf_path: assets/ambench/worlds/ambench-open-door-fahexa-i00.xml
+      qpos_path: assets/ambench/worlds/ambench-open-door-fahexa-i00.qpos.npy
+      meta_path: assets/ambench/worlds/ambench-open-door-fahexa-i00.meta.json
+    robot_kwargs:
+      urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+      base_position:
+      - 0.0
+      - 0.0
+      - 1.0
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/ambench/worlds/ambench-open-door-fahexa-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    ambench:
+      task: open_door
+      control_hz: 120
+      action_dim: 8
+      qpos_names:
+      - Hinge
+      joints:
+        Hinge: 0
+      objects:
+        door:
+          pos:
+          - 0.4821818710068982
+          - 0.6057233587073176
+          - 1.2
+          quat_wxyz:
+          - 0.8191520442889918
+          - 0.0
+          - 0.0
+          - -0.5735764363510462
+      arm_init: {}
+      judge:
+        type: joint_threshold
+        joint: Hinge
+        op: '>'
+        value: 0.349066
+      unknowns:
+      - 铰链阻尼/摩擦（判据不依赖，取上游名义）
+    success:
+      type: ambench_verdict
+    max_episode_steps: 1799
+    efe:
+      fidelity: spec
+      notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：门 x/y ±0.3、yaw ±15°）；机器人=FA-Hexa URDF，底座运动学化+臂
+        DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+    simulation_overrides: {}
+  ambench-peg-in-hole-fahexa-i00:
+    family: peg_in_hole
+    goal: PegInHole
+    robot: fahexa
+    scene: efe_world
+    task_type: efe_ambench
+    world:
+      mjcf_path: assets/ambench/worlds/ambench-peg-in-hole-fahexa-i00.xml
+      qpos_path: assets/ambench/worlds/ambench-peg-in-hole-fahexa-i00.qpos.npy
+      meta_path: assets/ambench/worlds/ambench-peg-in-hole-fahexa-i00.meta.json
+    robot_kwargs:
+      urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+      base_position:
+      - 0.0
+      - 0.0
+      - 1.0
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/ambench/worlds/ambench-peg-in-hole-fahexa-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    ambench:
+      task: peg_in_hole
+      control_hz: 120
+      action_dim: 8
+      qpos_names: []
+      joints: {}
+      objects:
+        socket:
+          pos:
+          - 1.8080264992009671
+          - -0.28165867924690247
+          - 1.2669794905417264
+          quat_wxyz:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+          half_side: 0.03
+        peg:
+          pos:
+          - 0.36699981927871705
+          - 4.673640141561464e-09
+          - 1.1237499713897705
+      arm_init: {}
+      judge:
+        type: peg_in_socket
+        peg: peg
+        socket: socket
+      unknowns:
+      - socket 缩放 0.75–1.5（取 1.0）
+      - 墙偏航（取 0）
+    success:
+      type: ambench_verdict
+    max_episode_steps: 2399
+    efe:
+      fidelity: spec
+      notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：墙 x/y ±0.2、俯仰 ±30°；插座 y/z ±0.3；缩放 0.75–1.5）；机器人=FA-Hexa
+        URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+    simulation_overrides: {}
+  ambench-press-button-fahexa-i00:
+    family: press_button
+    goal: PressButton
+    robot: fahexa
+    scene: efe_world
+    task_type: efe_ambench
+    world:
+      mjcf_path: assets/ambench/worlds/ambench-press-button-fahexa-i00.xml
+      qpos_path: assets/ambench/worlds/ambench-press-button-fahexa-i00.qpos.npy
+      meta_path: assets/ambench/worlds/ambench-press-button-fahexa-i00.meta.json
+    robot_kwargs:
+      urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+      base_position:
+      - 0.0
+      - 0.0
+      - 1.0
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/ambench/worlds/ambench-press-button-fahexa-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    ambench:
+      task: press_button
+      control_hz: 120
+      action_dim: 8
+      qpos_names:
+      - PlungerSlideJoint
+      joints:
+        PlungerSlideJoint: 0
+      objects:
+        button:
+          pos:
+          - 1.9048109703063967
+          - -0.28165867924690247
+          - 1.2069036960601807
+      arm_init: {}
+      judge:
+        type: joint_threshold
+        joint: PlungerSlideJoint
+        op: '>='
+        value: 0.004
+      unknowns:
+      - button scale（0.5–1.0 不可观测，取 1.0）
+      - wall 面内 y/z 偏移（取名义 0/1.0）
+    success:
+      type: ambench_verdict
+    max_episode_steps: 2399
+    efe:
+      fidelity: spec
+      notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：墙 x/y ±0.2、俯仰 ±0.2 rad；按钮 y/z ±0.3；缩放
+        0.5–1.0）；机器人=FA-Hexa URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+    simulation_overrides: {}
+  ambench-pull-lever-fahexa-i00:
+    family: pull_lever
+    goal: PullLever
+    robot: fahexa
+    scene: efe_world
+    task_type: efe_ambench
+    world:
+      mjcf_path: assets/ambench/worlds/ambench-pull-lever-fahexa-i00.xml
+      qpos_path: assets/ambench/worlds/ambench-pull-lever-fahexa-i00.qpos.npy
+      meta_path: assets/ambench/worlds/ambench-pull-lever-fahexa-i00.meta.json
+    robot_kwargs:
+      urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+      base_position:
+      - 0.0
+      - 0.0
+      - 1.0
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/ambench/worlds/ambench-pull-lever-fahexa-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    ambench:
+      task: pull_lever
+      control_hz: 120
+      action_dim: 8
+      qpos_names:
+      - lever_joint
+      joints:
+        lever_joint: 0
+      objects:
+        lever:
+          pos:
+          - 2.02326425075531
+          - -0.24165868759155273
+          - 1.1781178712844849
+      arm_init:
+        arm_link4_roll_joint: 1.5707963
+      judge:
+        type: joint_threshold
+        joint: lever_joint
+        op: '>'
+        value: 0.698132
+      unknowns:
+      - 目标行≠实际位姿（上游整机控制器跟踪），摆角不可由轨迹直接测量
+      - 墙偏航/俯仰取 0（≤5°）
+    success:
+      type: ambench_verdict
+    max_episode_steps: 2399
+    efe:
+      fidelity: spec
+      notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：墙 x/y ±0.2、俯仰 ±5°；杠杆 y/z ±0.3）；机器人=FA-Hexa
+        URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+    simulation_overrides: {}
+  ambench-push-slider-fahexa-i00:
+    family: push_slider
+    goal: PushSlider
+    robot: fahexa
+    scene: efe_world
+    task_type: efe_ambench
+    world:
+      mjcf_path: assets/ambench/worlds/ambench-push-slider-fahexa-i00.xml
+      qpos_path: assets/ambench/worlds/ambench-push-slider-fahexa-i00.qpos.npy
+      meta_path: assets/ambench/worlds/ambench-push-slider-fahexa-i00.meta.json
+    robot_kwargs:
+      urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+      base_position:
+      - 0.0
+      - 0.0
+      - 1.0
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/ambench/worlds/ambench-push-slider-fahexa-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    ambench:
+      task: push_slider
+      control_hz: 120
+      action_dim: 8
+      qpos_names:
+      - SliderJoint
+      joints:
+        SliderJoint: 0
+      objects:
+        slider:
+          pos:
+          - 1.869618835449219
+          - 0.19335718154907228
+          - 1.172420620918274
+      arm_init: {}
+      judge:
+        type: joint_threshold
+        joint: SliderJoint
+        op: '>='
+        value: 0.45
+      unknowns:
+      - rail 在墙面上的精确安装位（由末态反推）
+    success:
+      type: ambench_verdict
+    max_episode_steps: 3119
+    efe:
+      fidelity: spec
+      notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：墙 x/y ±0.2（无倾斜）；滑轨 y/z ±0.3）；机器人=FA-Hexa
+        URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+    simulation_overrides: {}
+  ambench-rotate-valve-fahexa-i00:
+    family: rotate_valve
+    goal: RotateValve
+    robot: fahexa
+    scene: efe_world
+    task_type: efe_ambench
+    world:
+      mjcf_path: assets/ambench/worlds/ambench-rotate-valve-fahexa-i00.xml
+      qpos_path: assets/ambench/worlds/ambench-rotate-valve-fahexa-i00.qpos.npy
+      meta_path: assets/ambench/worlds/ambench-rotate-valve-fahexa-i00.meta.json
+    robot_kwargs:
+      urdf_path: assets/ambench/robots/urdf/hexa_scorpion.urdf
+      base_position:
+      - 0.0
+      - 0.0
+      - 1.0
+    assets_task_relevant:
+    - name: world
+      shape_type: mjcf
+      mjcf_path: assets/ambench/worlds/ambench-rotate-valve-fahexa-i00.xml
+      position:
+      - 0.0
+      - 0.0
+      - 0.0
+      orientation:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      static: true
+    ambench:
+      task: rotate_valve
+      control_hz: 120
+      action_dim: 8
+      qpos_names:
+      - base_to_shaft
+      joints:
+        base_to_shaft: 0
+      objects:
+        valve:
+          pos:
+          - 1.9252417469024659
+          - -0.1855485724931622
+          - 1.1338182681001845
+      arm_init: {}
+      judge:
+        type: joint_unwrapped
+        joint: base_to_shaft
+        op: '>='
+        value: 2.96706
+      unknowns:
+      - 阀盘/手柄精确几何（判据只需关节角，取 USD 名义）
+    success:
+      type: ambench_verdict
+    max_episode_steps: 2399
+    efe:
+      fidelity: spec
+      notes: 世界=oracle 轨迹反推布局（上游 nominal 范围：墙 x/y ±0.2（无倾斜）；阀 y/z ±0.2）；机器人=FA-Hexa
+        URDF，底座运动学化+臂 DLS IK 伺服（不建模旋翼整机控制器）；判据逐字转写自 instruction.md
+    simulation_overrides: {}

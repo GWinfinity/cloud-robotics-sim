@@ -19,6 +19,6 @@ efe:
   core: 4
 project:
   tier: T1
-  status: planned
+  status: partial
   target: src/cloud_robotics_sim/runtime registry 新 task 族
-  note: TidyBot++ 移动操作物理推理小套件（5 任务），公开资产，适合 T1 早批次
+  note: TidyBot++ 移动操作物理推理小套件（5 任务），公开资产，适合 T1 早批次。5/5 已编译（2026-11-22，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_kinder_{nop,smoke}.py；判据表 data/efe/compile/kinder.predicates.yaml）

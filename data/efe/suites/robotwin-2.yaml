@@ -21,4 +21,4 @@ project:
   tier: T2
   status: partial
   target: src/cloud_robotics_sim/robotwin 扩展
-  note: 项目本体资产与 robotwin 插件直接来源；47 任务全量移植是 T2 第一批
+  note: 项目本体资产与 robotwin 插件直接来源；47 任务全量移植是 T2 第一批。47/47 已编译（2026-11-23，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_robotwin2_{nop,smoke}.py；判据表 data/efe/compile/robotwin-2.predicates.yaml）

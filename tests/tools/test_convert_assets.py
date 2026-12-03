@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
@@ -18,10 +19,12 @@ from tools.convert_assets import (  # noqa: E402
     find_mesh_references,
     find_missing_inertial,
     find_root_link,
+    load_inertial_patches,
     main,
     parse_urdf,
     smoke_test_meshes,
 )
+from tools.inject_urdf_inertial import InertialError  # noqa: E402
 
 ARM_WITH_MIMIC = """<?xml version="1.0"?>
 <robot name="gripper_bot">
@@ -267,3 +270,77 @@ class TestMeshSmoke:
         )
         report = smoke_test_meshes(src, tmp_path / "out")
         assert report["n_assets"] == 1
+
+
+class TestInertialPatches:
+    """Reviewed inertial patches applied during conversion (Menagerie gold)."""
+
+    def _patch_params(self) -> dict:
+        return {
+            "match": "embodiments/bot/robot.urdf",
+            "links": {
+                "finger_left": {
+                    "mass": 0.05,
+                    "origin": {"xyz": [0, 0, 0.02], "rpy": [0, 0, 0]},
+                    "inertia": {
+                        "ixx": 1e-05,
+                        "ixy": 0.0,
+                        "ixz": 0.0,
+                        "iyy": 1e-05,
+                        "iyz": 0.0,
+                        "izz": 1e-05,
+                    },
+                },
+                "finger_right": {
+                    "mass": 0.05,
+                    "origin": {"xyz": [0, 0, 0.02], "rpy": [0, 0, 0]},
+                    "inertia": {
+                        "ixx": 1e-05,
+                        "ixy": 0.0,
+                        "ixz": 0.0,
+                        "iyy": 1e-05,
+                        "iyz": 0.0,
+                        "izz": 1e-05,
+                    },
+                },
+            },
+        }
+
+    def test_patch_applied_and_reported(self, asset_tree: Path, tmp_path: Path) -> None:
+        patch_dir = tmp_path / "patches"
+        _write(patch_dir / "bot.yaml", yaml.safe_dump(self._patch_params()))
+        report = convert_assets(asset_tree, tmp_path / "out", patch_dir=patch_dir)
+
+        bot = next(
+            a
+            for a in report["assets"]
+            if Path(a["urdf"]).as_posix().endswith("bot/robot.urdf")
+        )
+        assert bot["missing_inertial"] == []
+        assert bot["inertial_source"] == "bot.yaml"
+        floater = next(
+            a
+            for a in report["assets"]
+            if Path(a["urdf"]).as_posix().endswith("floater/robot.urdf")
+        )
+        assert floater["inertial_source"] is None
+
+        tree = ET.parse(str(tmp_path / "out" / "embodiments" / "bot" / "robot.urdf"))
+        n_inertial = sum(1 for _ in tree.getroot().iter("inertial"))
+        assert n_inertial == 2  # replaced existing + injected missing
+
+    def test_patch_without_match_ignored(self, tmp_path: Path) -> None:
+        patch_dir = tmp_path / "patches"
+        _write(patch_dir / "nomatch.yaml", yaml.safe_dump({"links": {}}))
+        assert load_inertial_patches(patch_dir) == {}
+
+    def test_mismatched_patch_aborts_conversion(
+        self, asset_tree: Path, tmp_path: Path
+    ) -> None:
+        params = self._patch_params()
+        params["match"] = "embodiments/bot/robot.urdf"
+        params["links"]["ghost_link"] = params["links"].pop("finger_left")
+        patch_dir = tmp_path / "patches"
+        _write(patch_dir / "bot.yaml", yaml.safe_dump(params))
+        with pytest.raises(InertialError, match="absent from URDF"):
+            convert_assets(asset_tree, tmp_path / "out", patch_dir=patch_dir)

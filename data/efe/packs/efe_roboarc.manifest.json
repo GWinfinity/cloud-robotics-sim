@@ -1,0 +1,2288 @@
+{
+  "compression": "gzip",
+  "file_count": 455,
+  "files": [
+    {
+      "bytes": 19448,
+      "path": "assets/roboarc/robots/aloha/aloha.xml",
+      "sha256": "952890245463437cb8245ffe7646b9109b5afbe6fe0dd485b799318b512e807c"
+    },
+    {
+      "bytes": 1242284,
+      "path": "assets/roboarc/robots/aloha/assets/d405_solid.stl",
+      "sha256": "8a9a84dd9c9a67687e5ad0b37a7ed334dbfea6b0f995fef28524cc8da5f21ed2"
+    },
+    {
+      "bytes": 99984,
+      "path": "assets/roboarc/robots/aloha/assets/vx300s_1_base.stl",
+      "sha256": "d100cafe656671ca8fde98fb6a4cf2d1b746995c51c61c25ad9ea2715635d146"
+    },
+    {
+      "bytes": 63884,
+      "path": "assets/roboarc/robots/aloha/assets/vx300s_2_shoulder.stl",
+      "sha256": "139745a74055cb0b23430bb5bc032bf68cf7bea5e4975c8f4c04107ae005f7f0"
+    },
+    {
+      "bytes": 102984,
+      "path": "assets/roboarc/robots/aloha/assets/vx300s_3_upper_arm.stl",
+      "sha256": "900f236320dd3d500870c5fde763b2d47502d51e043a5c377875e70237108729"
+    },
+    {
+      "bytes": 49584,
+      "path": "assets/roboarc/robots/aloha/assets/vx300s_4_upper_forearm.stl",
+      "sha256": "4104fc54bbfb8a9b533029f1e7e3ade3d54d638372b3195daa0c98f57e0295b5"
+    },
+    {
+      "bytes": 99884,
+      "path": "assets/roboarc/robots/aloha/assets/vx300s_5_lower_forearm.stl",
+      "sha256": "66814e27fa728056416e25e02e89eb7d34c51d51c51e7c3df873829037ddc6b8"
+    },
+    {
+      "bytes": 70784,
+      "path": "assets/roboarc/robots/aloha/assets/vx300s_6_wrist.stl",
+      "sha256": "90eb145c85627968c3776ae6de23ccff7e112c9dd713c46bc9acdfdaa859a048"
+    },
+    {
+      "bytes": 723384,
+      "path": "assets/roboarc/robots/aloha/assets/vx300s_7_gripper_bar.stl",
+      "sha256": "b76420544e84102b1cd30745f3c6c2675f9bf08a656808101f32b6466a33f2ee"
+    },
+    {
+      "bytes": 456684,
+      "path": "assets/roboarc/robots/aloha/assets/vx300s_7_gripper_prop.stl",
+      "sha256": "4536e8975278953841f25391dccef10907859e69c71b9f06f794fef6dfc5959c"
+    },
+    {
+      "bytes": 2314484,
+      "path": "assets/roboarc/robots/aloha/assets/vx300s_7_gripper_wrist_mount.stl",
+      "sha256": "50c54e0486d3e349785163dbce209313f7b4b3feadc252ab2e2c9e55a5d0e7ef"
+    },
+    {
+      "bytes": 1531384,
+      "path": "assets/roboarc/robots/aloha/assets/vx300s_8_custom_finger_left.stl",
+      "sha256": "5853af5b66dd9fc954b6705a883d8569c96536d86775d094f3670befaff67a93"
+    },
+    {
+      "bytes": 1530484,
+      "path": "assets/roboarc/robots/aloha/assets/vx300s_8_custom_finger_right.stl",
+      "sha256": "9a1bbd942b887f27e2680b4c99dd3b3d2f73578fa9a87cc0f4dd1da3cf88b2e2"
+    },
+    {
+      "bytes": 1174,
+      "path": "assets/roboarc/robots/aloha/joint_position_actuators.xml",
+      "sha256": "574fc2bb1a85f8c728ee7e2a77f8428ed6cfd16c75c84388e8716559ee458351"
+    },
+    {
+      "bytes": 233,
+      "path": "assets/roboarc/robots/aloha/keyframe_ctrl.xml",
+      "sha256": "af0ca5d220ee67e7ae61375b1f7de185451a8a08c6c14fa4037fcbd1c50c5e8c"
+    },
+    {
+      "bytes": 1529,
+      "path": "assets/roboarc/robots/aloha/LICENSE",
+      "sha256": "a6f1bde1043b461fa45e6a89c293c53108e592c7b019685ec4d4ac05842fcfbe"
+    },
+    {
+      "bytes": 1461,
+      "path": "assets/roboarc/robots/aloha/README.md",
+      "sha256": "1d04cc07f08f0c5f5fb73f739e3f0fcc73c0baf7002e4c553619f6a99d7c47a2"
+    },
+    {
+      "bytes": 1927,
+      "path": "assets/roboarc/robots/aloha/source.json",
+      "sha256": "3504e11ae4d3889d37aeba4518b8f836fb96fbc05cac773eb43fc8a83c228a58"
+    },
+    {
+      "bytes": 2249,
+      "path": "assets/roboarc/robots/aloha/UPSTREAM_README.md",
+      "sha256": "f3e7b949e54a67c1db0bb516ad1c23e5bbec9f6004741b4519019f4700f0f9da"
+    },
+    {
+      "bytes": 8,
+      "path": "assets/roboarc/robots/franka_emika_panda/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 87872,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/finger_0.obj",
+      "sha256": "215098c0fcdf7192f6c503a37cf49e3efecf8a9e1320f02b17c5584d89cc5b2c"
+    },
+    {
+      "bytes": 64651,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/finger_1.obj",
+      "sha256": "cf239e9aca26bba09dbbf1c544c47d87cfc9a2f0637c8bb786af750b6d4eca44"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/hand.stl",
+      "sha256": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed"
+    },
+    {
+      "bytes": 9091,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/hand_0.obj",
+      "sha256": "b94aab901086f85df04c019b30f43bf9aa23a7ad0443ec80a8c14662a41cabd2"
+    },
+    {
+      "bytes": 121863,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/hand_1.obj",
+      "sha256": "cd76f7494bb314406a1819c46eb826ee254894f87235714f604a470653d9badb"
+    },
+    {
+      "bytes": 596001,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/hand_2.obj",
+      "sha256": "e0f44a71712afa5b98eb20355eff17763d3e2e19f459b2bef19abed3727e64b3"
+    },
+    {
+      "bytes": 902145,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/hand_3.obj",
+      "sha256": "a431a06d99e88a1b322b3122a01424ee7704daeaad0bc343b90b9604f014ad0c"
+    },
+    {
+      "bytes": 151988,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/hand_4.obj",
+      "sha256": "21f96ef6a8de082e41b1ea9834f1043de359e5d60305541bcb63539581f53bff"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link0.stl",
+      "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa"
+    },
+    {
+      "bytes": 296497,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link0_0.obj",
+      "sha256": "6b9f41a4c203540daaeb7a33cc3d0d6c6a32dc8bba187074eeaf97b3e36b3f9c"
+    },
+    {
+      "bytes": 103978,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link0_1.obj",
+      "sha256": "57673d2ee2a9db2e10c8986ae57c56a7c39c012b60fd26d7d8549553b664a5ed"
+    },
+    {
+      "bytes": 343308,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link0_10.obj",
+      "sha256": "c9198b9d8534d628d097b0f2b239bb30343353182df098ce0d9db6bc13326848"
+    },
+    {
+      "bytes": 22295,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link0_11.obj",
+      "sha256": "f0adec78d6677b7799d25121981270e8bfe119b5c18d08a91ee37a54ad75f65c"
+    },
+    {
+      "bytes": 590892,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link0_2.obj",
+      "sha256": "1ca435a2a87a9608a146a47955724d43dd7ce10fc3dd3018800aa98f8ba86e05"
+    },
+    {
+      "bytes": 47588,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link0_3.obj",
+      "sha256": "3e9c6334d2b3b47944af3458ee5f20519abc20fe7ee23063bb53405ccab28046"
+    },
+    {
+      "bytes": 211200,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link0_4.obj",
+      "sha256": "215d25789704936120f119c0bc1cc7f68516dd3f8f1df61457b71acac3873f26"
+    },
+    {
+      "bytes": 17023,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link0_5.obj",
+      "sha256": "9361b104e93743045107aa5b15fb1a0835ba9c1f355aae71f56403cf6a9c33f6"
+    },
+    {
+      "bytes": 30699,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link0_7.obj",
+      "sha256": "2dc0b8ebbbc80e4c065d71e195adbc384f673438641fac82b07b801b4d2837cb"
+    },
+    {
+      "bytes": 3263194,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link0_8.obj",
+      "sha256": "3b8c436999db5586b8eb47bed2b0aa7de6993868b2681b4c04246eeac42fdb7a"
+    },
+    {
+      "bytes": 105629,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link0_9.obj",
+      "sha256": "45178f97d2b5da6bce11f610212c4ef7d08c73db33a4fc38e1b7f66b93d023f5"
+    },
+    {
+      "bytes": 3274995,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link1.obj",
+      "sha256": "51091e776b16babdbe2f3849b5c041f921d1f11dd94ac19a0f1c81abf496fbae"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link1.stl",
+      "sha256": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2"
+    },
+    {
+      "bytes": 3295608,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link2.obj",
+      "sha256": "5c9f8e715de52c3eb71b475de35993b3b96081e02abea9f28c414768877fc59b"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link2.stl",
+      "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link3.stl",
+      "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1"
+    },
+    {
+      "bytes": 3046804,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link3_0.obj",
+      "sha256": "ce2da87f51708e11b189249d41401065dabe89a06e251185a06cef4d5ff27178"
+    },
+    {
+      "bytes": 65260,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link3_1.obj",
+      "sha256": "2880b7753a7173f38fa87ee21da4dfc7fa7be46fbe07bac5aef9e128513cb118"
+    },
+    {
+      "bytes": 83591,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link3_2.obj",
+      "sha256": "670cff81ae84693769ca4ae658c154cf909d81167e7c8d22b70ea977f2504efa"
+    },
+    {
+      "bytes": 457684,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link3_3.obj",
+      "sha256": "30ede0c812efd0e0b767d134a4eae0b84e0fa407bb6325a5a555e0569b3a3ffd"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link4.stl",
+      "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d"
+    },
+    {
+      "bytes": 83486,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link4_0.obj",
+      "sha256": "443bf6d178177cf347951ecf107ccd10ca444e605e375b67304579e5f948806f"
+    },
+    {
+      "bytes": 3148001,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link4_1.obj",
+      "sha256": "ca935ec7cc8b3f0e86aa079c76b0b3bf593b1e9830bab0fa7131ac51577c74f0"
+    },
+    {
+      "bytes": 455522,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link4_2.obj",
+      "sha256": "c89caf26d379c35bb9e191ee2d91d09ab29ecc792b48d8bc10b39e5b38222175"
+    },
+    {
+      "bytes": 67497,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link4_3.obj",
+      "sha256": "1495d17f45bdb230cf58b0beef9da4e8c9cfe76a3d2d38da89017efe5e093136"
+    },
+    {
+      "bytes": 824158,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link5_0.obj",
+      "sha256": "a3238b8f2af0f2eb66d9fe63dc5d41ac52d5d38507241b5ed10e3cb019ab3e71"
+    },
+    {
+      "bytes": 63174,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link5_1.obj",
+      "sha256": "9d994bbf83ec241e301b5197a6846da13f2a4a0582edb2c0f76962c5549649d6"
+    },
+    {
+      "bytes": 3856621,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link5_2.obj",
+      "sha256": "83b4ffe9f772cd7fe182e98640650eebc899aaf01842656574b0416c90dd40a4"
+    },
+    {
+      "bytes": 3861,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link5_collision_0.obj",
+      "sha256": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b"
+    },
+    {
+      "bytes": 2412,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link5_collision_1.obj",
+      "sha256": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15"
+    },
+    {
+      "bytes": 3786,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link5_collision_2.obj",
+      "sha256": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6.stl",
+      "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77"
+    },
+    {
+      "bytes": 157563,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_0.obj",
+      "sha256": "0504c70ebf1b284ee8faae7dcb896b8830bc672a6552015dd5dbd121fa031fb9"
+    },
+    {
+      "bytes": 27106,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_1.obj",
+      "sha256": "45f7ca77695198b6d86ec2417ad4e42e6275044f0f96266699ee8e1057757ac1"
+    },
+    {
+      "bytes": 368502,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_10.obj",
+      "sha256": "365f26c21d10332cab8d8704645cb46930c30b3085956f2d097498c793f24db4"
+    },
+    {
+      "bytes": 32653,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_11.obj",
+      "sha256": "8ae61e08b3ad064f25bbf03b22e59cc15d65883b5a7ce92711aff29df2493901"
+    },
+    {
+      "bytes": 3894,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_12.obj",
+      "sha256": "f28d1bfd62b0244ffd19fb35fe9edefdf583d3c9167db944e87185d919e1d021"
+    },
+    {
+      "bytes": 3798,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_13.obj",
+      "sha256": "0a55fa92dccb261d07200e6565fca4c850fd17f0c1ecf38821c0b97d51796c7d"
+    },
+    {
+      "bytes": 444469,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_14.obj",
+      "sha256": "750ae3ee4781e62e3a045c662195247b03f6642b05aa93104f08258e5f6eba26"
+    },
+    {
+      "bytes": 668552,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_15.obj",
+      "sha256": "5999c1c2497a004a7c4bbe034cdf13744f839d85ae7a11b1bc386c48a3e642e6"
+    },
+    {
+      "bytes": 3675358,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_16.obj",
+      "sha256": "551d7a8b37c53e7a152d008b4e36992e5b5abe74a4be18b57ee6319c27def09f"
+    },
+    {
+      "bytes": 9916,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_2.obj",
+      "sha256": "e54eee4d8232947ee8af65afd5a067e09dac2da6e7e585cb1dccb65496457da0"
+    },
+    {
+      "bytes": 11943,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_3.obj",
+      "sha256": "d4f6a25ef32fa1fa4734146981994ee760232cb077c80fea6487d78a077c7f27"
+    },
+    {
+      "bytes": 13846,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_4.obj",
+      "sha256": "be353480fe71d46f7a96f0a3cbb7e112caaf8d88368826f321a36a253c8749b2"
+    },
+    {
+      "bytes": 11841,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_5.obj",
+      "sha256": "7c87664623c3e1a6cb330db273227a69626dc5e53b4caff1d4ee7911eb3340c6"
+    },
+    {
+      "bytes": 12597,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_6.obj",
+      "sha256": "8fbc031e0d07b795ebf99115c75223141caaba317cab569159f3d477a7821681"
+    },
+    {
+      "bytes": 4382,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_7.obj",
+      "sha256": "7dc5ebb799fe281aab27d6e84e7a4efa0a8e42da2369ec83de3ea3f206f62d73"
+    },
+    {
+      "bytes": 9131,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_8.obj",
+      "sha256": "e3f77381817a341030f9dcc4c4aa7c559f80411b453fd87eb0fefecca82151bf"
+    },
+    {
+      "bytes": 17616,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link6_9.obj",
+      "sha256": "25a56ea9b02a03b6cb5a81f31c54f54d0185e1a0b3937c37e4289d896e50215a"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link7.stl",
+      "sha256": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c"
+    },
+    {
+      "bytes": 1362355,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link7_0.obj",
+      "sha256": "04586b0bde011715cfc22072ac72fe0717eb4d4817bcf665987ce6cd88eb2b93"
+    },
+    {
+      "bytes": 121358,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link7_1.obj",
+      "sha256": "c3f72289f394c9d6749a4a327fb11f05b203c37c95032c92f28019b40ebe7e00"
+    },
+    {
+      "bytes": 208907,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link7_2.obj",
+      "sha256": "d2faecedb304d0989040d082410378dc949dbbda23bd18c05134f08aae984db5"
+    },
+    {
+      "bytes": 123684,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link7_3.obj",
+      "sha256": "b62d87c4d4bdb7b281ed341d347c39dad0e50bf36aed8ac11d050073701d5f70"
+    },
+    {
+      "bytes": 85732,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link7_4.obj",
+      "sha256": "cb78ccb61fd4ad6c7bff4c4d2e6cb41e1964a5a3e1a28e67c0c6202371cfc018"
+    },
+    {
+      "bytes": 226402,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link7_5.obj",
+      "sha256": "099071d3090b51471ba52f4f90814fd3089f4975d196e4d488117073d0bfe491"
+    },
+    {
+      "bytes": 99900,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link7_6.obj",
+      "sha256": "99469e2d95ab74ce0292f2f16954c87a8a7dc16652e62e970fe37c94330a81bb"
+    },
+    {
+      "bytes": 792162,
+      "path": "assets/roboarc/robots/franka_emika_panda/assets/link7_7.obj",
+      "sha256": "426c3db8a19373f3dc73d4bec672e948121b2914c10e2e7b9c7ea80643a19e54"
+    },
+    {
+      "bytes": 10173,
+      "path": "assets/roboarc/robots/franka_emika_panda/LICENSE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "bytes": 14369,
+      "path": "assets/roboarc/robots/franka_emika_panda/panda.xml",
+      "sha256": "e502e07fcef6219024be02dfb9cd65d5c194b4767adf381ca51f10172ff8a32d"
+    },
+    {
+      "bytes": 2236,
+      "path": "assets/roboarc/robots/franka_emika_panda/README.md",
+      "sha256": "32f6f18ec7df9fb50d70d970e93e36fe0da151649a95a91c1cd0679c225acc13"
+    },
+    {
+      "bytes": 1662,
+      "path": "assets/roboarc/robots/franka_emika_panda/ROBOTANGLE.md",
+      "sha256": "bb6063b43ce4b3150d0b9c335bfca9415591c5697d4ea9600b8142f46e5481b4"
+    },
+    {
+      "bytes": 6948,
+      "path": "assets/roboarc/robots/franka_emika_panda/source.json",
+      "sha256": "5c0bf7842e8c21ae9c12330281f79cccab4c49b33036feaf5cc4fa064981a753"
+    },
+    {
+      "bytes": 9732,
+      "path": "assets/roboarc/robots/robotiq_2f85/2f85.xml",
+      "sha256": "833abe7f96d4903d169a5c857f1857dad917f44305334bd8cc6d1441e942d65a"
+    },
+    {
+      "bytes": 1712484,
+      "path": "assets/roboarc/robots/robotiq_2f85/assets/base.stl",
+      "sha256": "1c7b9f2bd92d705fc4e897c94e905973a3c05f406845e942229433deb7041453"
+    },
+    {
+      "bytes": 1091784,
+      "path": "assets/roboarc/robots/robotiq_2f85/assets/base_mount.stl",
+      "sha256": "87971dfdd6e5311b5a723e7b73c4701ebf5c2364df671500f30dfc1c53c8e61a"
+    },
+    {
+      "bytes": 89084,
+      "path": "assets/roboarc/robots/robotiq_2f85/assets/coupler.stl",
+      "sha256": "d5ee95e62f8415bf5b6e503c831a958f5fc1990bf9b2865329ec38a28932727c"
+    },
+    {
+      "bytes": 67084,
+      "path": "assets/roboarc/robots/robotiq_2f85/assets/driver.stl",
+      "sha256": "bbd6e868b1778bead60d2516c7ede581d7ad4e431744b1828757d6ea5129c112"
+    },
+    {
+      "bytes": 110484,
+      "path": "assets/roboarc/robots/robotiq_2f85/assets/follower.stl",
+      "sha256": "633793332c081641ce200df27a40643cc293b29956e3cb5cb29cb811c33ef1c7"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/roboarc/robots/robotiq_2f85/assets/pad.stl",
+      "sha256": "4af1fa8d9bb285abecbf5dfc88e74cb30f059a7a074c2030dc35e9ee4316019d"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/roboarc/robots/robotiq_2f85/assets/silicone_pad.stl",
+      "sha256": "ca20c0fa61e6d3ce7b04bed25360e048e31dfd88ace04187aa6d9e8f4ca3fd0f"
+    },
+    {
+      "bytes": 84884,
+      "path": "assets/roboarc/robots/robotiq_2f85/assets/spring_link.stl",
+      "sha256": "4fb74a8a0d76c0e471cf19fd48bc676fd5b19123798e7a39eb6aa56869354283"
+    },
+    {
+      "bytes": 24722,
+      "path": "assets/roboarc/robots/robotiq_2f85/calibration.json",
+      "sha256": "cb2fabb96b507e17495468ec66702625ad704405b80089c751233d8a9ae0a408"
+    },
+    {
+      "bytes": 1320,
+      "path": "assets/roboarc/robots/robotiq_2f85/LICENSE",
+      "sha256": "233f497818715b5ac1248c7c0d574834ce7fc954a01127820f7d2bab592324e3"
+    },
+    {
+      "bytes": 1405,
+      "path": "assets/roboarc/robots/robotiq_2f85/README.md",
+      "sha256": "af7d818aabb6919c04ef4f794b7a48627d210d6a0aa0f5e94de3fe973b6c9de0"
+    },
+    {
+      "bytes": 1003,
+      "path": "assets/roboarc/robots/robotiq_2f85/source_hashes.json",
+      "sha256": "884b1c7fc85d4d5c3f78c3e71d767e00e47caefd5992e717b1a44103deb27d6f"
+    },
+    {
+      "bytes": 2272,
+      "path": "assets/roboarc/robots/robotiq_2f85/TOPOGYM.md",
+      "sha256": "deb02f4fbab51c83712f635b5ee2db10a42a9df1c463d60847f2a47022a6cf10"
+    },
+    {
+      "bytes": 154752,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-01-i01-static-v8-b62039bf9939.xml",
+      "sha256": "e56be824eda7f9b3def0fd4bf618a5a8955d58fbe7201e72cee5b96a2b788a21"
+    },
+    {
+      "bytes": 27116,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-01-i01.meta.json",
+      "sha256": "f5d3cc85eca2fc4295a7d481d4f39ef22a82472c7491080c7240666737f5b30f"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-01-i01.qpos.npy",
+      "sha256": "b654d6606ef2071532b41911a392cc612ff7811d78db0faa6755ff5e73a7c345"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-01-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 154116,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-01-i01.xml",
+      "sha256": "b62039bf99395bcbb9cadc9a87e1092d9050c7f6c13d2ca2d9cb258bec11398d"
+    },
+    {
+      "bytes": 162806,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-02-i01-static-v8-f1d532486637.xml",
+      "sha256": "f5aaddcd93f71d21379ba70681939a5aa577401995e683095f6b1fd04a0892bc"
+    },
+    {
+      "bytes": 28063,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-02-i01.meta.json",
+      "sha256": "39ad5c771cc153db153878e03d218a853c9b5128452d86351d210be811ede80e"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-02-i01.qpos.npy",
+      "sha256": "b654d6606ef2071532b41911a392cc612ff7811d78db0faa6755ff5e73a7c345"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-02-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 162183,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-02-i01.xml",
+      "sha256": "f1d53248663761ac005eb63cad0c7d1937cf17e337a8aff582a06f2d0c53ae34"
+    },
+    {
+      "bytes": 218164,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-03-i01-static-v8-0d40da8d7904.xml",
+      "sha256": "a24aa59fb13c4638f14d50c8938c0661a4fc826db11476eb083ffe601c62ad99"
+    },
+    {
+      "bytes": 38032,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-03-i01.meta.json",
+      "sha256": "1b2c17fa4180b6648bce2551a16cf0e767b52f15114741cfbe84685c52d9919c"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-03-i01.qpos.npy",
+      "sha256": "b654d6606ef2071532b41911a392cc612ff7811d78db0faa6755ff5e73a7c345"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-03-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 217666,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-03-i01.xml",
+      "sha256": "0d40da8d7904eb269c2960d2a1ff4d117047927a3ef11a8550f24e4dac1754d9"
+    },
+    {
+      "bytes": 460336,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-04-i01-static-v8-f344fe2c5a6f.xml",
+      "sha256": "b36b1f394b24eff90b930becd9b911db2a0f30ad45682ff8069fc76d1a6768a3"
+    },
+    {
+      "bytes": 82425,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-04-i01.meta.json",
+      "sha256": "e45dc2dc1794a8ef912f7fd163548c5b18d5b27cd32b1f617934043ef06acb76"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-04-i01.qpos.npy",
+      "sha256": "fc1503d2a708e76c515cbc51219450f72dc7c803b0243b484e34ee1f473120ac"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-04-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 460413,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-04-i01.xml",
+      "sha256": "f344fe2c5a6f405043b131957caf4c811e3a3d5695574e89cfe3e046a142ffa4"
+    },
+    {
+      "bytes": 394843,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-05-i01-static-v8-dfdd6f390b72.xml",
+      "sha256": "908b930920b2695256b8738ace79241eef6e80f8dc65e04d50096ac746db1746"
+    },
+    {
+      "bytes": 68652,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-05-i01.meta.json",
+      "sha256": "baac7dfd68b74105d5a9a5288138c5e04e9b5b892b8462450a2be75f8dd93f28"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-05-i01.qpos.npy",
+      "sha256": "4ec1b1cd948f76d7f8bdd6350e5f1f4ffe5b05e9a1b1932e7e0bae9e89910c8f"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-05-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 394768,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-05-i01.xml",
+      "sha256": "dfdd6f390b72e56a1067ce1e45cf6f896a065be66b6e1413f5efd0f597b063ff"
+    },
+    {
+      "bytes": 280164,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-06-i01-static-v8-acbc3429914c.xml",
+      "sha256": "0a75b01b02d9b064b573fab76b70a09dbabfe36eb840b3d53191819eb3543feb"
+    },
+    {
+      "bytes": 51158,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-06-i01.meta.json",
+      "sha256": "f1e6f55239a73707e93804d954df8f71d12f404995d8a9c036320d72c2d649b8"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-06-i01.qpos.npy",
+      "sha256": "169c1207e3a696ef8edf3f60941deefcf4226587e0e76bd6377fbef66850636e"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-06-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 279826,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-06-i01.xml",
+      "sha256": "acbc3429914c4c200bb30da38e13922c8a4cb88d5825cfb9419a28b2dd066ddc"
+    },
+    {
+      "bytes": 309871,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-07-i01-static-v8-10338c12da28.xml",
+      "sha256": "8d93a6a82581f7abe834d0e9b4247ae75752b70aaf39d3f7f3bb87d5f861546d"
+    },
+    {
+      "bytes": 55025,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-07-i01.meta.json",
+      "sha256": "35b7afed9103fef94420d8d1a9a5661e53b788f0f58bb64d6be0c80f630d9e6c"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-07-i01.qpos.npy",
+      "sha256": "a71ce0f24653d3231225ae229bec5ed49acc17a58f78dc51c863a18ed9ee1552"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-07-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 309580,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-07-i01.xml",
+      "sha256": "10338c12da287886b39366972586be592ff03b25c30a7163e60984e8cf58f6ea"
+    },
+    {
+      "bytes": 343698,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-08-i01-static-v8-25e6aec9c4e4.xml",
+      "sha256": "7cd4f15675b910e4492a9b93692bfb252b8dc4d046c367c172a26a0afff4a598"
+    },
+    {
+      "bytes": 62206,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-08-i01.meta.json",
+      "sha256": "58e4aa377d041feb00b446002e30215e97a2c1347615a6c86636bcc02098c90b"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-08-i01.qpos.npy",
+      "sha256": "53c884d1dc23c5210484497207611f52502f89caf272c8d44b5cd0d8498c4892"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-08-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 343490,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-08-i01.xml",
+      "sha256": "25e6aec9c4e4377c87274124c1e83d57373b2a1e723c0686ef741cac4a6fd270"
+    },
+    {
+      "bytes": 348980,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-09-i01-static-v8-5333db1fa128.xml",
+      "sha256": "fcbbf9bfce5f7cf9a2a321e217107268715938e2515cdcf23634e5ba27c6b99c"
+    },
+    {
+      "bytes": 63488,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-09-i01.meta.json",
+      "sha256": "8fd2f403b243aa73c622eb4b864150c0fce002476d0fa2dc76dfa506b3778978"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-09-i01.qpos.npy",
+      "sha256": "40176b483955a79ea9dd7177d9d903829caf067f7805299ceb23ed02f11a10bc"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-09-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 348787,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-09-i01.xml",
+      "sha256": "5333db1fa12862777615322141832bc8d0d9dc1331214df3949ddbb5b3fd43f1"
+    },
+    {
+      "bytes": 350803,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-10-i01-static-v8-bbf1abb8ea7b.xml",
+      "sha256": "8b99a8b5ac11676a6b80a1d0a3b7e10a1030d2019e51371f2896fcdb12eb1f99"
+    },
+    {
+      "bytes": 63482,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-10-i01.meta.json",
+      "sha256": "3bc15c922b710d3db59c70c54d91e24c0fac2ee0ee2abb1f1e6644cdfb0b0bf7"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-10-i01.qpos.npy",
+      "sha256": "2dc212859e6f48f05fcc46287937d0d1605f5367eca46ac26bf2b0d7dab7cd53"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-10-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 350611,
+      "path": "assets/roboarc/worlds/buzz-wire-3d-10-i01.xml",
+      "sha256": "bbf1abb8ea7b27385c2f685052485d5d8aa1085f2c6a841927c807866d0f11f3"
+    },
+    {
+      "bytes": 32977,
+      "path": "assets/roboarc/worlds/cast-coil-01-i01-static-v8-4b6eced20df3.xml",
+      "sha256": "4b51ef2152b21306a60e6f73c57bbaadafe90066eaf0954fdcdc3ad55d241dc5"
+    },
+    {
+      "bytes": 13561,
+      "path": "assets/roboarc/worlds/cast-coil-01-i01.meta.json",
+      "sha256": "5cf06e86ffbf991a2f5dd8dab152351362c38a8633e87809fcbeda42dbe7c2f2"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-coil-01-i01.qpos.npy",
+      "sha256": "fed502b2f137944fdcc1a6131f2c597389d5097c86573a9f4269542cb88f1fdb"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-coil-01-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 33053,
+      "path": "assets/roboarc/worlds/cast-coil-01-i01.xml",
+      "sha256": "4b6eced20df3053a860879b88c10e73d5f5f972870bfe84ed7d480e27e3d0884"
+    },
+    {
+      "bytes": 32666,
+      "path": "assets/roboarc/worlds/cast-coil-02-i01-static-v8-7161f0d3b0ed.xml",
+      "sha256": "3f5f67b0ff57f579b30b8826e8d21d941f3f85c189b22e3428811438f9796297"
+    },
+    {
+      "bytes": 13437,
+      "path": "assets/roboarc/worlds/cast-coil-02-i01.meta.json",
+      "sha256": "d8543e71289523414437f8dc32c060a8042e08a1e049631af18a5a9f0ee27ec6"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-coil-02-i01.qpos.npy",
+      "sha256": "56cf52172730671da7dd2c80cb9947d00381d4d2b97497bb862ad218712cd881"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-coil-02-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 32741,
+      "path": "assets/roboarc/worlds/cast-coil-02-i01.xml",
+      "sha256": "7161f0d3b0ededa3932894eb8a00c1277e570483e186f2fafc43893cad6b7346"
+    },
+    {
+      "bytes": 39173,
+      "path": "assets/roboarc/worlds/cast-coil-03-i01-static-v8-899972e1e6be.xml",
+      "sha256": "089af49b9d1f6444c2bc87ebdd23b7e03b444886d5089239c2ea1be350ffbcc9"
+    },
+    {
+      "bytes": 27137,
+      "path": "assets/roboarc/worlds/cast-coil-03-i01.meta.json",
+      "sha256": "8b98f558262b21d191aaefae99f8ce63405c62538c248da8a8123d3f848046f6"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-coil-03-i01.qpos.npy",
+      "sha256": "5ce4d9dbe1cc87d9d50709a85b4ddf102f5878dc4d6311377b87a68c9debf65d"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-coil-03-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 39267,
+      "path": "assets/roboarc/worlds/cast-coil-03-i01.xml",
+      "sha256": "899972e1e6befd277dfa60be77dca86f798c95286c70e3bdacffa6cef226b63a"
+    },
+    {
+      "bytes": 75770,
+      "path": "assets/roboarc/worlds/cast-coil-04-i01-static-v8-9e6edd2856b7.xml",
+      "sha256": "4967e36962f30ff0c99245699d788f92bef64a3dd2272c53cb9f06d314fe637f"
+    },
+    {
+      "bytes": 105156,
+      "path": "assets/roboarc/worlds/cast-coil-04-i01.meta.json",
+      "sha256": "3b13055c18db1fc12b4f613bcc831110e38ee9422f80e9d23639a6ca4ec3250d"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-coil-04-i01.qpos.npy",
+      "sha256": "2e56762c9be2dcc4c89cfa428606510f0ef57950d5898297bc031bb2f5860845"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-coil-04-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 75973,
+      "path": "assets/roboarc/worlds/cast-coil-04-i01.xml",
+      "sha256": "9e6edd2856b7dc950593e4682a78fbd6019e8b233145694ff5f859b217729307"
+    },
+    {
+      "bytes": 42280,
+      "path": "assets/roboarc/worlds/cast-coil-05-i01-static-v8-0c2b0cb39e20.xml",
+      "sha256": "8360f05ff380184f672d553f9879c07401db0d9e12cc085125d86ed915fe7934"
+    },
+    {
+      "bytes": 34662,
+      "path": "assets/roboarc/worlds/cast-coil-05-i01.meta.json",
+      "sha256": "5344477d5214f962f6203bd276a843970ac4e70f82e2dfafb242a6e6328ed145"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-coil-05-i01.qpos.npy",
+      "sha256": "b15ce71e9e30d34cde76b24291f1268523307ea1de6cdbd1c41b8e25a3ed7f53"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-coil-05-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 42384,
+      "path": "assets/roboarc/worlds/cast-coil-05-i01.xml",
+      "sha256": "0c2b0cb39e20d6084389db300b26f1fde69b737cc97ba93d44cbf33a15f53daf"
+    },
+    {
+      "bytes": 42801,
+      "path": "assets/roboarc/worlds/cast-coil-06-i01-static-v8-d53106bb8062.xml",
+      "sha256": "f392d1c306d0f6b35783d92df3fa05c26e9f4e9719b109943d11eab6ee2e2058"
+    },
+    {
+      "bytes": 41277,
+      "path": "assets/roboarc/worlds/cast-coil-06-i01.meta.json",
+      "sha256": "a659a07015d4d0c1d2be1113795e8ce38dc10df98ed3ce32b4f9069c62a4a64c"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-coil-06-i01.qpos.npy",
+      "sha256": "371e26327646d0a1d4829a4fc69d64a69c9b020c531b6f7e5091c750719b7f49"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-coil-06-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 42874,
+      "path": "assets/roboarc/worlds/cast-coil-06-i01.xml",
+      "sha256": "d53106bb80622d83cda69e258887ff0147315e78f74f00a1c6ddfefeecb3ca63"
+    },
+    {
+      "bytes": 60081,
+      "path": "assets/roboarc/worlds/cast-coil-07-i01-static-v8-c9056045d3fc.xml",
+      "sha256": "f8426167913ee9832227138dd01f8d6b2dc7ad2602132a8849db06df5b13684e"
+    },
+    {
+      "bytes": 121174,
+      "path": "assets/roboarc/worlds/cast-coil-07-i01.meta.json",
+      "sha256": "cebf35acd28e75079d8ffdf1453229ba358ac261d01466f8b6a443a285e49c28"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-coil-07-i01.qpos.npy",
+      "sha256": "53db49f2c410aebc73952cad3015d5a0755b1f0e61db425c77013502acce3029"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-coil-07-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 60174,
+      "path": "assets/roboarc/worlds/cast-coil-07-i01.xml",
+      "sha256": "c9056045d3fcfd57274e0f91b99002295c46832c77535500bdff28aafa278d6f"
+    },
+    {
+      "bytes": 75851,
+      "path": "assets/roboarc/worlds/cast-coil-08-i01-static-v8-6d81d4a408bf.xml",
+      "sha256": "7885378769d66eec7c42ec7ed2e841be1716fd67029fb665de5bbfceedf35d47"
+    },
+    {
+      "bytes": 215456,
+      "path": "assets/roboarc/worlds/cast-coil-08-i01.meta.json",
+      "sha256": "9a4637c448b6699341ad6c31e27d606c8add81977f8da658b635bf6822206a5e"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-coil-08-i01.qpos.npy",
+      "sha256": "f49e65f42b2eaeb541d066064d73387eaf4b5faa58a53d364679b34c7fad18a9"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-coil-08-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 75976,
+      "path": "assets/roboarc/worlds/cast-coil-08-i01.xml",
+      "sha256": "6d81d4a408bf18322f8e0c230508d9a00284b67378b271ed23da8b2097945e83"
+    },
+    {
+      "bytes": 48326,
+      "path": "assets/roboarc/worlds/cast-keyhole-01-i01-static-v8-534a65127b8c.xml",
+      "sha256": "b5b8c306ff19112adbe47dff2bcc63b7c7bb9d2d5ec5d2aa08c00e98ad170450"
+    },
+    {
+      "bytes": 41665,
+      "path": "assets/roboarc/worlds/cast-keyhole-01-i01.meta.json",
+      "sha256": "399e954eeb9c3fa3adc6210c076ce577fcf5fcc93984f60bdf5c0bbd18ddd30e"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-keyhole-01-i01.qpos.npy",
+      "sha256": "6138ab95a0ea62c5bfc82daec737fb4c8d87021d80863898c60dba675eec3e0f"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-keyhole-01-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 47876,
+      "path": "assets/roboarc/worlds/cast-keyhole-01-i01.xml",
+      "sha256": "534a65127b8c380908ef51e1542639b652d1d69f0ecc4fb1e9d1b42338efb862"
+    },
+    {
+      "bytes": 48827,
+      "path": "assets/roboarc/worlds/cast-keyhole-02-i01-static-v8-49cab47e72ce.xml",
+      "sha256": "1ed45e2f5dbaafa80e9ff60dcfa71e3c27a9b0e978ef0eef82f8158f8e24cd27"
+    },
+    {
+      "bytes": 42004,
+      "path": "assets/roboarc/worlds/cast-keyhole-02-i01.meta.json",
+      "sha256": "50eb30eb047f94d332c8b65c0ae8734ca0a6a8627466d3085ca5ec67e5505ca9"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-keyhole-02-i01.qpos.npy",
+      "sha256": "8b747376414190e4c3211e187bc6fceab1e567e6c99720221c4d7fd009c62d1c"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-keyhole-02-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 48363,
+      "path": "assets/roboarc/worlds/cast-keyhole-02-i01.xml",
+      "sha256": "49cab47e72ce5e152c87d33eef15fd84bbae351b6073bb21defe1632696dc6f5"
+    },
+    {
+      "bytes": 68248,
+      "path": "assets/roboarc/worlds/cast-keyhole-03-i01-static-v8-a1905a653478.xml",
+      "sha256": "d90df1604efa1a9828482eb19b7e9be195a24126c1e824bd71b5fa8be77533fb"
+    },
+    {
+      "bytes": 68700,
+      "path": "assets/roboarc/worlds/cast-keyhole-03-i01.meta.json",
+      "sha256": "807fa564677fa506fea70e358de7d6ecb3cadff074296768e5c92541c3fbd1d9"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-keyhole-03-i01.qpos.npy",
+      "sha256": "adf39af218ec4a7930b9b31eb22c1b9ad13a3b3473007dbbdcddb8396a8fba24"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-keyhole-03-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 67252,
+      "path": "assets/roboarc/worlds/cast-keyhole-03-i01.xml",
+      "sha256": "a1905a653478809af82f7c6d82125ba0db4ef44837ec0fff1b42ed349cc84f5a"
+    },
+    {
+      "bytes": 58228,
+      "path": "assets/roboarc/worlds/cast-keyhole-04-i01-static-v8-fbde6138562b.xml",
+      "sha256": "1ecd05bef95e9604f310fc6dcc009372290b335ffe53017a5588f98e556bf63a"
+    },
+    {
+      "bytes": 56570,
+      "path": "assets/roboarc/worlds/cast-keyhole-04-i01.meta.json",
+      "sha256": "81ddd1d3ec0f5399dc366c3e204d59ecbc5f511ed1b344b457735a26e6a6df9e"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-keyhole-04-i01.qpos.npy",
+      "sha256": "35d1a312eda503ef58f0086abd6cc0b5252bc7d352baff6c9a05a9f2f473069c"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-keyhole-04-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 57512,
+      "path": "assets/roboarc/worlds/cast-keyhole-04-i01.xml",
+      "sha256": "fbde6138562bcb5451ecff2f704bd0b67d64f1848e58277caa4f604f8d14835a"
+    },
+    {
+      "bytes": 75263,
+      "path": "assets/roboarc/worlds/cast-keyhole-05-i01-static-v8-8efbc524816f.xml",
+      "sha256": "00b7023d774ef948d153800b22421898b450bb16aca6810f0ff616f969829f41"
+    },
+    {
+      "bytes": 80313,
+      "path": "assets/roboarc/worlds/cast-keyhole-05-i01.meta.json",
+      "sha256": "6b7debe0b498ab7ed4b46aef471c5411226944cc5b1b7aa8b2f90c451a155ce1"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-keyhole-05-i01.qpos.npy",
+      "sha256": "9397b0dca01e04d0e6d22cb60b67a7cc929491e452bb3bc1184a03877245f1c7"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-keyhole-05-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 74071,
+      "path": "assets/roboarc/worlds/cast-keyhole-05-i01.xml",
+      "sha256": "8efbc524816f715aff4ba1d8493cc48a7e522b46a9892afc0ddf8e5f06dd70eb"
+    },
+    {
+      "bytes": 77556,
+      "path": "assets/roboarc/worlds/cast-keyhole-06-i01-static-v8-d584ba3b3543.xml",
+      "sha256": "20f0f452a942e49526562e131afbc41568d02d0ea2f55098983382121a6d4339"
+    },
+    {
+      "bytes": 89177,
+      "path": "assets/roboarc/worlds/cast-keyhole-06-i01.meta.json",
+      "sha256": "c8293ba63032cb1e69d172ad0ba7b381fde0aa07f9c0fc7cd99d5aa72cdb46aa"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/cast-keyhole-06-i01.qpos.npy",
+      "sha256": "217129840daf8dae7236a234c6298bc46c9ad8fa7f3d5f8114aff53b3cf5612d"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/cast-keyhole-06-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 76310,
+      "path": "assets/roboarc/worlds/cast-keyhole-06-i01.xml",
+      "sha256": "d584ba3b3543a4f136d57d123fbb089e869243860ac15681209519d2d77932e7"
+    },
+    {
+      "bytes": 301200,
+      "path": "assets/roboarc/worlds/fiber-bundling-01-i01-static-v8-c589b2da1256.xml",
+      "sha256": "7fb09a07c443bf13cc8a013c024630bb16e51c36bd14a58ba3345073a9c06623"
+    },
+    {
+      "bytes": 13943,
+      "path": "assets/roboarc/worlds/fiber-bundling-01-i01.meta.json",
+      "sha256": "c2cbf21dcb27e5f3769a0691ecedf77fe0370448f893bf92048e0961d73d1a8e"
+    },
+    {
+      "bytes": 1720,
+      "path": "assets/roboarc/worlds/fiber-bundling-01-i01.qpos.npy",
+      "sha256": "0b108b7e2532cff32ff621a3ff68b17a79dc19e3be7db320647f8052b8d585d5"
+    },
+    {
+      "bytes": 1352,
+      "path": "assets/roboarc/worlds/fiber-bundling-01-i01.qvel.npy",
+      "sha256": "4fb9a343c4f6de47583c3310ae145183ed0c7650e3f4a80de191ee96b8930c48"
+    },
+    {
+      "bytes": 301474,
+      "path": "assets/roboarc/worlds/fiber-bundling-01-i01.xml",
+      "sha256": "c589b2da125675fc69b5c623595e42f5c48b91d115ecda919d46cc7fc40d9476"
+    },
+    {
+      "bytes": 309305,
+      "path": "assets/roboarc/worlds/fiber-bundling-02-i01-static-v8-5ce16360602a.xml",
+      "sha256": "c3e1b6446eecaa7bd8e24d207d937ca56e55c7161d74649cafa6ef7d9781af35"
+    },
+    {
+      "bytes": 14700,
+      "path": "assets/roboarc/worlds/fiber-bundling-02-i01.meta.json",
+      "sha256": "013b9212af2f518b9edf00a880f34983fdf2a20c1983c16c3843d862e0c5dadc"
+    },
+    {
+      "bytes": 2040,
+      "path": "assets/roboarc/worlds/fiber-bundling-02-i01.qpos.npy",
+      "sha256": "64cd56ad3653206aec44ab2193061b583d8ef5ab7e344c890d0df4cf2cbb8e36"
+    },
+    {
+      "bytes": 1592,
+      "path": "assets/roboarc/worlds/fiber-bundling-02-i01.qvel.npy",
+      "sha256": "b5e9fd3f9937a66b9d432d62050a47837252abf0439bed9515e2f4a933415630"
+    },
+    {
+      "bytes": 309629,
+      "path": "assets/roboarc/worlds/fiber-bundling-02-i01.xml",
+      "sha256": "5ce16360602a2c816d930647d3550a19d87e5bb4ca25a1f2a7d1d9d6640777ed"
+    },
+    {
+      "bytes": 317461,
+      "path": "assets/roboarc/worlds/fiber-bundling-03-i01-static-v8-221d97c031a0.xml",
+      "sha256": "f60f569a9aa17c71cc89ab37a77cfc38e031f436ec4bb81beac521bbdcc2715e"
+    },
+    {
+      "bytes": 15458,
+      "path": "assets/roboarc/worlds/fiber-bundling-03-i01.meta.json",
+      "sha256": "a3ac97b7c3ab9bd38272037f74f80d92dd4b717f85358fa21ec9bb974ec5e52c"
+    },
+    {
+      "bytes": 2360,
+      "path": "assets/roboarc/worlds/fiber-bundling-03-i01.qpos.npy",
+      "sha256": "7756f7459b4859537d8ae18b4820b589abbe9fc9fe77aabff454a3d7fa49265f"
+    },
+    {
+      "bytes": 1832,
+      "path": "assets/roboarc/worlds/fiber-bundling-03-i01.qvel.npy",
+      "sha256": "c940f923be5e09fba5174c5b781d32ffe46796e2ee072b4bb3ec73771df564cd"
+    },
+    {
+      "bytes": 317835,
+      "path": "assets/roboarc/worlds/fiber-bundling-03-i01.xml",
+      "sha256": "221d97c031a01826400e923a1b36132067aa7e4652f6f74ba0aabc1ac8c79474"
+    },
+    {
+      "bytes": 350021,
+      "path": "assets/roboarc/worlds/fiber-bundling-04-i01-static-v8-0f1d67037886.xml",
+      "sha256": "84e20cd740ff49cb9452d1b966b82557e5a91fc433fd92f4338f733b3da2f210"
+    },
+    {
+      "bytes": 18500,
+      "path": "assets/roboarc/worlds/fiber-bundling-04-i01.meta.json",
+      "sha256": "ad55ff9344b0d50701a221e03119c961f6dbe8d47d0c627b1e57ee038dd0ca0b"
+    },
+    {
+      "bytes": 3640,
+      "path": "assets/roboarc/worlds/fiber-bundling-04-i01.qpos.npy",
+      "sha256": "374709fcf1eb00cb0ddf6ce6907a73b11f11239543a7e309c73b956687963be8"
+    },
+    {
+      "bytes": 2792,
+      "path": "assets/roboarc/worlds/fiber-bundling-04-i01.qvel.npy",
+      "sha256": "2b410aa0b7a5928fc56011935bf7ec81bcf202582b913a78e51494ed4845ba45"
+    },
+    {
+      "bytes": 350595,
+      "path": "assets/roboarc/worlds/fiber-bundling-04-i01.xml",
+      "sha256": "0f1d67037886b7fc1e9a4dcde9df25cdb3ca68c1c5c6c8737953365c272ddafb"
+    },
+    {
+      "bytes": 415093,
+      "path": "assets/roboarc/worlds/fiber-bundling-05-i01-static-v8-9fd516adf032.xml",
+      "sha256": "0bdc2c9a4bd730877852ba08734e00d4ce0aa748e6c16d86669d9be4579e491c"
+    },
+    {
+      "bytes": 24578,
+      "path": "assets/roboarc/worlds/fiber-bundling-05-i01.meta.json",
+      "sha256": "b90981a7fd5295af80a66df5037c524d7ee57bdad24c1ae603b4c4addb1fdb85"
+    },
+    {
+      "bytes": 6200,
+      "path": "assets/roboarc/worlds/fiber-bundling-05-i01.qpos.npy",
+      "sha256": "1febba50aa318960366e0b2c913babbbe480b44742d6da6958ed5de762cd73c0"
+    },
+    {
+      "bytes": 4712,
+      "path": "assets/roboarc/worlds/fiber-bundling-05-i01.qvel.npy",
+      "sha256": "349ce491ac8c90bda969d58d2288bda970bfb81d577f408d5fbdab6053234dfe"
+    },
+    {
+      "bytes": 416067,
+      "path": "assets/roboarc/worlds/fiber-bundling-05-i01.xml",
+      "sha256": "9fd516adf032c42808f1934c6a0f6965a2e837bc76c378c0c732894c06c92efb"
+    },
+    {
+      "bytes": 415093,
+      "path": "assets/roboarc/worlds/fiber-bundling-06-i01-static-v8-c5d1fc5969fe.xml",
+      "sha256": "64b8ded26eb0c1c2460e62f10dd48b2775581e3be57d53e30f4e4ad028adcdf0"
+    },
+    {
+      "bytes": 24586,
+      "path": "assets/roboarc/worlds/fiber-bundling-06-i01.meta.json",
+      "sha256": "2dac89c7219f8f72d6a60174c5fe0ffa34ef0f9ba110ff3b120bf935e47f034b"
+    },
+    {
+      "bytes": 6200,
+      "path": "assets/roboarc/worlds/fiber-bundling-06-i01.qpos.npy",
+      "sha256": "1febba50aa318960366e0b2c913babbbe480b44742d6da6958ed5de762cd73c0"
+    },
+    {
+      "bytes": 4712,
+      "path": "assets/roboarc/worlds/fiber-bundling-06-i01.qvel.npy",
+      "sha256": "349ce491ac8c90bda969d58d2288bda970bfb81d577f408d5fbdab6053234dfe"
+    },
+    {
+      "bytes": 416067,
+      "path": "assets/roboarc/worlds/fiber-bundling-06-i01.xml",
+      "sha256": "c5d1fc5969fece1713e837a86a9ef3df4b269e59a73580f262932434db53a2eb"
+    },
+    {
+      "bytes": 415093,
+      "path": "assets/roboarc/worlds/fiber-bundling-07-i01-static-v8-f96494ed2551.xml",
+      "sha256": "19e6c55ce8ce0c463287dd43d917590a4f22575989aafe51a67502d397d15971"
+    },
+    {
+      "bytes": 24794,
+      "path": "assets/roboarc/worlds/fiber-bundling-07-i01.meta.json",
+      "sha256": "3634c849052227c12f6e1415a87cbe2cd6300b022d6dd10fc117a22e5a3f694e"
+    },
+    {
+      "bytes": 6200,
+      "path": "assets/roboarc/worlds/fiber-bundling-07-i01.qpos.npy",
+      "sha256": "1febba50aa318960366e0b2c913babbbe480b44742d6da6958ed5de762cd73c0"
+    },
+    {
+      "bytes": 4712,
+      "path": "assets/roboarc/worlds/fiber-bundling-07-i01.qvel.npy",
+      "sha256": "349ce491ac8c90bda969d58d2288bda970bfb81d577f408d5fbdab6053234dfe"
+    },
+    {
+      "bytes": 416067,
+      "path": "assets/roboarc/worlds/fiber-bundling-07-i01.xml",
+      "sha256": "f96494ed25516f70172e274baa91032b09599daef97b1d1b4a670d742c7a0dcf"
+    },
+    {
+      "bytes": 415220,
+      "path": "assets/roboarc/worlds/fiber-bundling-08-i01-static-v8-201aa0894ece.xml",
+      "sha256": "d9357db557062ed3fad085fd7b9183b3ba9f5174f2e28363fe7c44b813fcfc14"
+    },
+    {
+      "bytes": 24897,
+      "path": "assets/roboarc/worlds/fiber-bundling-08-i01.meta.json",
+      "sha256": "95e04624bcbf83d8855c47bbf6d16ae616b136ebbdd269fa6749cfb5bf4d5ba4"
+    },
+    {
+      "bytes": 6200,
+      "path": "assets/roboarc/worlds/fiber-bundling-08-i01.qpos.npy",
+      "sha256": "1febba50aa318960366e0b2c913babbbe480b44742d6da6958ed5de762cd73c0"
+    },
+    {
+      "bytes": 4712,
+      "path": "assets/roboarc/worlds/fiber-bundling-08-i01.qvel.npy",
+      "sha256": "349ce491ac8c90bda969d58d2288bda970bfb81d577f408d5fbdab6053234dfe"
+    },
+    {
+      "bytes": 416194,
+      "path": "assets/roboarc/worlds/fiber-bundling-08-i01.xml",
+      "sha256": "201aa0894ece9ede90fde6ae2b4e4a6656bbf475f28d7396e8761c5fa5b7fa91"
+    },
+    {
+      "bytes": 512315,
+      "path": "assets/roboarc/worlds/fiber-bundling-09-i01-static-v8-dea9b86be3ed.xml",
+      "sha256": "14c495797e186d808bdc0bd05cacf5a6795f8688711fd8876deda36a8026c2ef"
+    },
+    {
+      "bytes": 26421,
+      "path": "assets/roboarc/worlds/fiber-bundling-09-i01.meta.json",
+      "sha256": "31e948be2a5b258ede6fb850be2efa4fa4c522c582c1a79acae61b33a1c18d50"
+    },
+    {
+      "bytes": 6296,
+      "path": "assets/roboarc/worlds/fiber-bundling-09-i01.qpos.npy",
+      "sha256": "9a191f401b5c9f4345d18b22e5e4bcdcc82ba4f22c6ea1037cb96750a5a1f360"
+    },
+    {
+      "bytes": 4784,
+      "path": "assets/roboarc/worlds/fiber-bundling-09-i01.qvel.npy",
+      "sha256": "db71dabfa00b79e990464697048b10e7bf3024b6098dfb46173fcffae5b66d2a"
+    },
+    {
+      "bytes": 513670,
+      "path": "assets/roboarc/worlds/fiber-bundling-09-i01.xml",
+      "sha256": "dea9b86be3ed061834f808380e29ef5bba7d768c42fbd105b309f4d01632f7bf"
+    },
+    {
+      "bytes": 513219,
+      "path": "assets/roboarc/worlds/fiber-bundling-10-i01-static-v8-9c32962c85dc.xml",
+      "sha256": "5bad344bba8f30986535f906611ba3a348352a5dbab374113e368ba22b32a56e"
+    },
+    {
+      "bytes": 27737,
+      "path": "assets/roboarc/worlds/fiber-bundling-10-i01.meta.json",
+      "sha256": "6e4715a7b9adbeaf2bd5bd801e0a68bdb6970e5f5db510c9fe9429562601cb9e"
+    },
+    {
+      "bytes": 6296,
+      "path": "assets/roboarc/worlds/fiber-bundling-10-i01.qpos.npy",
+      "sha256": "9a191f401b5c9f4345d18b22e5e4bcdcc82ba4f22c6ea1037cb96750a5a1f360"
+    },
+    {
+      "bytes": 4784,
+      "path": "assets/roboarc/worlds/fiber-bundling-10-i01.qvel.npy",
+      "sha256": "db71dabfa00b79e990464697048b10e7bf3024b6098dfb46173fcffae5b66d2a"
+    },
+    {
+      "bytes": 514580,
+      "path": "assets/roboarc/worlds/fiber-bundling-10-i01.xml",
+      "sha256": "9c32962c85dc438e67df81ad4d3ffecad701e76d8c51f481e36b3c6700a92f1c"
+    },
+    {
+      "bytes": 280677,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-01-i01-static-v8-add513340736.xml",
+      "sha256": "b62d016e389060e33a5c5bd78dfb591cfa78a90fa452b7569a61a41ece4f053f"
+    },
+    {
+      "bytes": 7834,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-01-i01.meta.json",
+      "sha256": "14a23001d0b21ccc7382782a37037b0ccd7f5527bf5b7157fc11f21c62222052"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-01-i01.qpos.npy",
+      "sha256": "614b3bdfd8dc157d4b143bc1fe1d1b16412269ca384fcab6b950baf883f6623a"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-01-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 272843,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-01-i01.xml",
+      "sha256": "add513340736e6052f8142769c705111a496521918ec221838bbaa382fd96011"
+    },
+    {
+      "bytes": 300027,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-02-i01-static-v8-d87771f3b106.xml",
+      "sha256": "6ea8aee68f3a350f40de2d77658fde188e9eef8013daedf5011c3b19abf5222a"
+    },
+    {
+      "bytes": 7831,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-02-i01.meta.json",
+      "sha256": "23925dd74542668ba05af3a5d51b8eb7064a655316f98030603bbb20236a8c93"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-02-i01.qpos.npy",
+      "sha256": "614b3bdfd8dc157d4b143bc1fe1d1b16412269ca384fcab6b950baf883f6623a"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-02-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 291633,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-02-i01.xml",
+      "sha256": "d87771f3b106afe77f3659ca7db865420bebc2fa928aea67eb8cc9fa1021cc38"
+    },
+    {
+      "bytes": 331992,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-03-i01-static-v8-9367b9c2a151.xml",
+      "sha256": "685ba438a434bbc3d2515db4795617aab2e912398a58e83312fffb53ed301b1b"
+    },
+    {
+      "bytes": 7827,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-03-i01.meta.json",
+      "sha256": "f5cbff13642d311d928c1ffd943dde044c9e35cb4be96404299a73a8117597b8"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-03-i01.qpos.npy",
+      "sha256": "7b87630642d6e6b30388d0ebc21d41f074afe3fadc72730c93e96c3902cf460d"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-03-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 322674,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-03-i01.xml",
+      "sha256": "9367b9c2a151a2e9910fd95e20ec91a3e52205f1f39551806cbe0264779b6fc6"
+    },
+    {
+      "bytes": 251829,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-04-i01-static-v8-9d0f8a166b57.xml",
+      "sha256": "78aaabc67e7660a1137de6bfcea97f7cee75d7ec520a8be69250d520b3a938e9"
+    },
+    {
+      "bytes": 7828,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-04-i01.meta.json",
+      "sha256": "ad941be7e355aefcd0a8d4355e5e58e94d713c16c241da76aed563d8857097a4"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-04-i01.qpos.npy",
+      "sha256": "a59d7f5cdbcf80c4211c2a9b723fc630a763ec9775f7ba7c71fff3ebdb3998f9"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-04-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 244863,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-04-i01.xml",
+      "sha256": "9d0f8a166b570e301d8c9d7fbedbb5f5ceca65943c85861a57d1bff3990fad95"
+    },
+    {
+      "bytes": 250211,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-05-i01-static-v8-197905cdf710.xml",
+      "sha256": "284cc56a42ace25b02a9fdc1afb0aa3d7d0b2bc06b380ebe873a2017d8d6e38b"
+    },
+    {
+      "bytes": 7814,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-05-i01.meta.json",
+      "sha256": "a56d624abd7db1c788f008c7a9c9fd648c70c13e682b80df8e9023e6e7081d13"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-05-i01.qpos.npy",
+      "sha256": "ef996439d741dd6b0bb44ca3bdba060a5b396c5b42c0001f977538c067ad14cc"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-05-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 243259,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-05-i01.xml",
+      "sha256": "197905cdf710f042d23a52a742511063ea8e7af729220dd50a130ef8236fc18f"
+    },
+    {
+      "bytes": 168513,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-06-i01-static-v8-9a6b3a517f89.xml",
+      "sha256": "4cd068897ef5f5d3bfbdab2f30d368431524749aeade2dcdc52f32eae178c7f7"
+    },
+    {
+      "bytes": 9160,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-06-i01.meta.json",
+      "sha256": "0a704a8d3265be9dcc047ec5e85beeaefff4dea4d6b3af275f111a3c71951789"
+    },
+    {
+      "bytes": 360,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-06-i01.qpos.npy",
+      "sha256": "8be0051c1488c29a305bb8685b5a9d1b80d91006bf57478e252a33aa73fba3ee"
+    },
+    {
+      "bytes": 344,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-06-i01.qvel.npy",
+      "sha256": "2e349bef65808d4775768d6765a81a6604e216f653e83165abc045feee19d788"
+    },
+    {
+      "bytes": 163906,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-06-i01.xml",
+      "sha256": "9a6b3a517f897e229162322fe301305fb364cdccc5a13787d06a625b888c8003"
+    },
+    {
+      "bytes": 73557,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-07-i01-static-v8-636820f78b0b.xml",
+      "sha256": "ee72ffc4fba8012eaf8a09eb2aacb73092d358d665fbdb188fa1a933f1a4b13e"
+    },
+    {
+      "bytes": 9219,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-07-i01.meta.json",
+      "sha256": "031263e18eda72ca81de75bf30942ce00a3d34ffff469f36f85a7f99a3a192e9"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-07-i01.qpos.npy",
+      "sha256": "348b65e259ab6ad35264cba46a02f852fbb29ad3be5eb3dbb3948439193f5842"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-07-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 71783,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-07-i01.xml",
+      "sha256": "636820f78b0b901fc106415f789d9955b4f5bfb5441d20a74d50fc1894aafcbe"
+    },
+    {
+      "bytes": 328149,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-08-i01-static-v8-b66862585006.xml",
+      "sha256": "3b07dcbe10fb6d5223601da7ef97851b44eaf21076812e47229f6f77be677699"
+    },
+    {
+      "bytes": 7860,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-08-i01.meta.json",
+      "sha256": "bffd7f71cdf82df964de2a3279dae1d6e2213c4e4db41bc3ff9ac1769bd17a24"
+    },
+    {
+      "bytes": 304,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-08-i01.qpos.npy",
+      "sha256": "7cb3c3de66c547be57ff0c17a29135766585b5039ac7d1e3573084ad93871af7"
+    },
+    {
+      "bytes": 296,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-08-i01.qvel.npy",
+      "sha256": "1c2616d52fb622d5adccf60c8d938e9e36f0428c31aa0423e82387e754f12ac4"
+    },
+    {
+      "bytes": 318943,
+      "path": "assets/roboarc/worlds/hedgehog-in-cage-08-i01.xml",
+      "sha256": "b66862585006699fd3b5412cd0af4f2dce6e366cb60a8624f963f10a26a3a347"
+    },
+    {
+      "bytes": 212235,
+      "path": "assets/roboarc/worlds/horseshoe-ring-01-i01-static-v8-933c9f232edc.xml",
+      "sha256": "253acbee5dd19ee18704e9f4dc5af0f96738af64ada923f9fbec3d6490050207"
+    },
+    {
+      "bytes": 1150704,
+      "path": "assets/roboarc/worlds/horseshoe-ring-01-i01.meta.json",
+      "sha256": "fea7d9850a5b184959589847fc969c79b9023ca6046a85946b10c9c20dfaf05d"
+    },
+    {
+      "bytes": 536,
+      "path": "assets/roboarc/worlds/horseshoe-ring-01-i01.qpos.npy",
+      "sha256": "54680a71b8e6055ecf168a95f2f548d5dc1ec1d81207cc367735e25c9b06b945"
+    },
+    {
+      "bytes": 496,
+      "path": "assets/roboarc/worlds/horseshoe-ring-01-i01.qvel.npy",
+      "sha256": "6deacaa9e0f50fab97e7be2594931374f92036556eebc86f223fed9f77468ab7"
+    },
+    {
+      "bytes": 210514,
+      "path": "assets/roboarc/worlds/horseshoe-ring-01-i01.xml",
+      "sha256": "933c9f232edcaf7f0276d0155666b181ff405ad100dd9a869f0d208307694b3f"
+    },
+    {
+      "bytes": 217083,
+      "path": "assets/roboarc/worlds/horseshoe-ring-02-i01-static-v8-d203eedb8410.xml",
+      "sha256": "b2bbbac33660efd704730454a959d648b0d883d3819a5d0684fe557e1a29eea2"
+    },
+    {
+      "bytes": 1150832,
+      "path": "assets/roboarc/worlds/horseshoe-ring-02-i01.meta.json",
+      "sha256": "7bd58d1eb46063f4ed46d2917bcb9286d85e685d418c648e4c3f0460b5c922aa"
+    },
+    {
+      "bytes": 536,
+      "path": "assets/roboarc/worlds/horseshoe-ring-02-i01.qpos.npy",
+      "sha256": "3ad4bd3f755b25e6e4e778da8f37b77a014f9421c6f72509294380af2dbf9c08"
+    },
+    {
+      "bytes": 496,
+      "path": "assets/roboarc/worlds/horseshoe-ring-02-i01.qvel.npy",
+      "sha256": "6deacaa9e0f50fab97e7be2594931374f92036556eebc86f223fed9f77468ab7"
+    },
+    {
+      "bytes": 215032,
+      "path": "assets/roboarc/worlds/horseshoe-ring-02-i01.xml",
+      "sha256": "d203eedb8410511e749a3e50db6da8880476dbf03157fd0623cd11a0e7878b8e"
+    },
+    {
+      "bytes": 217562,
+      "path": "assets/roboarc/worlds/horseshoe-ring-03-i01-static-v8-4b8d30c32f59.xml",
+      "sha256": "8f21f2e5faf31e702059c0ad746c2672ebdcc60962a6004994ea5f18e476ce9d"
+    },
+    {
+      "bytes": 1150807,
+      "path": "assets/roboarc/worlds/horseshoe-ring-03-i01.meta.json",
+      "sha256": "e12f9e7ef93f52da27973b3a7b95832dc257d6784a340f162d2995a08378b036"
+    },
+    {
+      "bytes": 536,
+      "path": "assets/roboarc/worlds/horseshoe-ring-03-i01.qpos.npy",
+      "sha256": "d56f5249f3798bb72cd34dfe3c1659defc9fe428604e1ffd3d651d5f42dca051"
+    },
+    {
+      "bytes": 496,
+      "path": "assets/roboarc/worlds/horseshoe-ring-03-i01.qvel.npy",
+      "sha256": "6deacaa9e0f50fab97e7be2594931374f92036556eebc86f223fed9f77468ab7"
+    },
+    {
+      "bytes": 215481,
+      "path": "assets/roboarc/worlds/horseshoe-ring-03-i01.xml",
+      "sha256": "4b8d30c32f59258a44f28d2a03d1aa9ac98550e6c6e6930d62a7321f631a8981"
+    },
+    {
+      "bytes": 217033,
+      "path": "assets/roboarc/worlds/horseshoe-ring-04-i01-static-v8-5ab575cfd059.xml",
+      "sha256": "1a8ae8c404047b9d88a906d705d8758d8cd1821af1ca473689a1e45515540109"
+    },
+    {
+      "bytes": 1150579,
+      "path": "assets/roboarc/worlds/horseshoe-ring-04-i01.meta.json",
+      "sha256": "1dcebb9e7aed8856b3d3a144ad245b4ba1d8021a211887ba14ed70a65290d2c4"
+    },
+    {
+      "bytes": 536,
+      "path": "assets/roboarc/worlds/horseshoe-ring-04-i01.qpos.npy",
+      "sha256": "d980208ce3de36568f5ee926cb5b7b1eb51e7f52e1ec87fe400c5ce27849552e"
+    },
+    {
+      "bytes": 496,
+      "path": "assets/roboarc/worlds/horseshoe-ring-04-i01.qvel.npy",
+      "sha256": "6deacaa9e0f50fab97e7be2594931374f92036556eebc86f223fed9f77468ab7"
+    },
+    {
+      "bytes": 214982,
+      "path": "assets/roboarc/worlds/horseshoe-ring-04-i01.xml",
+      "sha256": "5ab575cfd059a518c9d07350b098743911ae77ec7ae9674fba442127cb1889b6"
+    },
+    {
+      "bytes": 210684,
+      "path": "assets/roboarc/worlds/horseshoe-ring-05-i01-static-v8-1bab63285cf4.xml",
+      "sha256": "3cfc5575665a87e2346a90231f052a1b6256c3d6055693a21b5171f1a50f6d6d"
+    },
+    {
+      "bytes": 1150436,
+      "path": "assets/roboarc/worlds/horseshoe-ring-05-i01.meta.json",
+      "sha256": "fdc5f4fd60ec4c3f2a77897e8c86944f56a0f6693bf4279ef6d048caae334a74"
+    },
+    {
+      "bytes": 536,
+      "path": "assets/roboarc/worlds/horseshoe-ring-05-i01.qpos.npy",
+      "sha256": "51ee6874ac56a1224966bcdb5f02cb48636cc54c4bb43a800d705e91fce42bfa"
+    },
+    {
+      "bytes": 496,
+      "path": "assets/roboarc/worlds/horseshoe-ring-05-i01.qvel.npy",
+      "sha256": "6deacaa9e0f50fab97e7be2594931374f92036556eebc86f223fed9f77468ab7"
+    },
+    {
+      "bytes": 209053,
+      "path": "assets/roboarc/worlds/horseshoe-ring-05-i01.xml",
+      "sha256": "1bab63285cf4e009bd28141b307c20c516ee444a801608a1a331776aa257cea0"
+    },
+    {
+      "bytes": 31995,
+      "path": "assets/roboarc/worlds/interlocked-claws-01-i01-static-v8-58e705f3ec08.xml",
+      "sha256": "ab2c8ae02094e5c59544c89402bdedc109dcaa2fd5d21106484369100115f432"
+    },
+    {
+      "bytes": 11104,
+      "path": "assets/roboarc/worlds/interlocked-claws-01-i01.meta.json",
+      "sha256": "bdcdc321db72c0a7b485cd240a4129802bbda1e6481ce87065f958948fcde425"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/interlocked-claws-01-i01.qpos.npy",
+      "sha256": "2ce451cdfafb00159dd445d5c4543bf3b5af2c9606a1e23d2a0404b3a9c61653"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/interlocked-claws-01-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 32055,
+      "path": "assets/roboarc/worlds/interlocked-claws-01-i01.xml",
+      "sha256": "58e705f3ec08938791481b64a1af68b5df81d364f57c86bebd15cb716e31bcce"
+    },
+    {
+      "bytes": 33319,
+      "path": "assets/roboarc/worlds/interlocked-claws-02-i01-static-v8-60b0c0c6d98f.xml",
+      "sha256": "d603a2a6b5dd59dcaf370e92579061598b50458970fe5d351cae64a775a80158"
+    },
+    {
+      "bytes": 13117,
+      "path": "assets/roboarc/worlds/interlocked-claws-02-i01.meta.json",
+      "sha256": "771a253a82140f0a2be0e02d48b5d089c2b4295a8128c680ca13aa3df8dcb1a8"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/interlocked-claws-02-i01.qpos.npy",
+      "sha256": "2ce451cdfafb00159dd445d5c4543bf3b5af2c9606a1e23d2a0404b3a9c61653"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/interlocked-claws-02-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 33384,
+      "path": "assets/roboarc/worlds/interlocked-claws-02-i01.xml",
+      "sha256": "60b0c0c6d98f67642f0c2bce85db020181f96ebda4da21663f9353daf01ee44b"
+    },
+    {
+      "bytes": 189732,
+      "path": "assets/roboarc/worlds/interlocked-claws-03-i01-static-v8-ef995e3cdad5.xml",
+      "sha256": "a3e47bb9b4f7bb9e5f8757d54caad42e041bf55aa89d383a7b018e1b90665432"
+    },
+    {
+      "bytes": 309226,
+      "path": "assets/roboarc/worlds/interlocked-claws-03-i01.meta.json",
+      "sha256": "6744fc3d519068ecc2cdda298570eaa410e9f75fe4ded00d6b92c751c456f397"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/interlocked-claws-03-i01.qpos.npy",
+      "sha256": "73b637f43913dff9860917a2f3de5d35dcc6cefea1092ba9345693da3d6db043"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/interlocked-claws-03-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 190178,
+      "path": "assets/roboarc/worlds/interlocked-claws-03-i01.xml",
+      "sha256": "ef995e3cdad56f81a94952a136ada218a7f4684d3ef4c32fb696c8560cfc4cca"
+    },
+    {
+      "bytes": 40567,
+      "path": "assets/roboarc/worlds/interlocked-claws-04-i01-static-v8-b78c223d4076.xml",
+      "sha256": "f93dd1e50f62e906fdeb5d5728e98401cee4e23c30ea7e4f84b786e5969063a2"
+    },
+    {
+      "bytes": 89950,
+      "path": "assets/roboarc/worlds/interlocked-claws-04-i01.meta.json",
+      "sha256": "2e26ff7a70f603dade3022c69e5a0b5fa7ae86239591182e78d4e0c240aec2f7"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/interlocked-claws-04-i01.qpos.npy",
+      "sha256": "4bf69eb083312bd1a808f55df9d43d4e084abc87b0e7d62246a39f9393809aed"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/interlocked-claws-04-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 40511,
+      "path": "assets/roboarc/worlds/interlocked-claws-04-i01.xml",
+      "sha256": "b78c223d4076401d94a550664f60db37e388f2fede3726b112360f8a1ad5856b"
+    },
+    {
+      "bytes": 2777314,
+      "path": "assets/roboarc/worlds/interlocked-claws-05-i01-static-v8-50888181c7cc.xml",
+      "sha256": "34e230aaa5c44c2308604a1fa453f4a1311d7d663d7950ad4fb0887df5b98e11"
+    },
+    {
+      "bytes": 18024440,
+      "path": "assets/roboarc/worlds/interlocked-claws-05-i01.meta.json",
+      "sha256": "eca5706cbe291652ce8928dadd04eb48b40121c3e1ea10e98cc9b8d73ed74d9e"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/interlocked-claws-05-i01.qpos.npy",
+      "sha256": "f5f04f5475df90264c1ebbb001b793f4debae2959e2117fa616a166b831cdd02"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/interlocked-claws-05-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 2696086,
+      "path": "assets/roboarc/worlds/interlocked-claws-05-i01.xml",
+      "sha256": "50888181c7cc0055043d7a9a28f71260384e436c14db06e117f9d95c28802497"
+    },
+    {
+      "bytes": 41034,
+      "path": "assets/roboarc/worlds/interlocked-claws-06-i01-static-v8-68e953c7863e.xml",
+      "sha256": "f696fa702cf1aa0a94d59bb6cc445bea57e56ff78bdb195d9c06d699d583f577"
+    },
+    {
+      "bytes": 27082,
+      "path": "assets/roboarc/worlds/interlocked-claws-06-i01.meta.json",
+      "sha256": "d964b852bd264c3ddf3c2b576e15c25e7bf613e749a7379446699e73fcc6727a"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/interlocked-claws-06-i01.qpos.npy",
+      "sha256": "8c08db033b6acd8e810d533400729f26e6cd26a9e0d03ea933eaa1c1f24049d4"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/interlocked-claws-06-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 41121,
+      "path": "assets/roboarc/worlds/interlocked-claws-06-i01.xml",
+      "sha256": "68e953c7863e930de5429b385701107d184ebc567bf09ad681d28c33cc74de25"
+    },
+    {
+      "bytes": 49019,
+      "path": "assets/roboarc/worlds/interlocked-claws-07-i01-static-v8-26b404ed9a68.xml",
+      "sha256": "b54ad74092861fc94d2605a6b3bd74ccfb9ae9382be6e7f488b25e63dce11c4a"
+    },
+    {
+      "bytes": 43140,
+      "path": "assets/roboarc/worlds/interlocked-claws-07-i01.meta.json",
+      "sha256": "cf8404b151bd7370e6f5e8fb5a6bad20d3b1e902594eb6df3728aa8ded1c327a"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/interlocked-claws-07-i01.qpos.npy",
+      "sha256": "7f328e84d1121ee24b0c2b01350291a3ded190845d1195e4f8bbcac301f00893"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/interlocked-claws-07-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 49132,
+      "path": "assets/roboarc/worlds/interlocked-claws-07-i01.xml",
+      "sha256": "26b404ed9a68980d51c3d7b283a96b4a8e780823941f85c480d8bcedf6fdd41d"
+    },
+    {
+      "bytes": 46690,
+      "path": "assets/roboarc/worlds/interlocked-claws-08-i01-static-v8-c4cb39911a2a.xml",
+      "sha256": "2b4fdefcfc6208ad98e641eea22314a28ac4c76f5b74413c67f99dbb9aaedc1f"
+    },
+    {
+      "bytes": 35156,
+      "path": "assets/roboarc/worlds/interlocked-claws-08-i01.meta.json",
+      "sha256": "7a35a848b7255667515e70c07cf86a8329fc2833218449ab47ef65b85ca0909a"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/interlocked-claws-08-i01.qpos.npy",
+      "sha256": "b6e30890cd73159d52ed55c5bcd6c572212bc01b466cd47dae3c1c4241fde8c9"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/interlocked-claws-08-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 46799,
+      "path": "assets/roboarc/worlds/interlocked-claws-08-i01.xml",
+      "sha256": "c4cb39911a2a87ed6461170f09e6cf653bf73f270c1bab6a67c929d6dcc33d5d"
+    },
+    {
+      "bytes": 49579,
+      "path": "assets/roboarc/worlds/interlocked-claws-09-i01-static-v8-7fdc08320a5a.xml",
+      "sha256": "40412d91a0ef7e72758fd8501ded66fab7c3eb8da0a5d768abbecd0a56a58b1e"
+    },
+    {
+      "bytes": 40651,
+      "path": "assets/roboarc/worlds/interlocked-claws-09-i01.meta.json",
+      "sha256": "04e6f1328bdba2015e5a86ab873e07482d0637f86504904f92f8a7b48b0df6e0"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/interlocked-claws-09-i01.qpos.npy",
+      "sha256": "55f405e0447b8bb6b94b06e913b4602737e3ba1cdfd1c2ca37ca12cbbbb60855"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/interlocked-claws-09-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 49695,
+      "path": "assets/roboarc/worlds/interlocked-claws-09-i01.xml",
+      "sha256": "7fdc08320a5a4585e2adb1f9bf601e25df056004cececc99c8bac683bf210b1a"
+    },
+    {
+      "bytes": 52956,
+      "path": "assets/roboarc/worlds/interlocked-claws-10-i01-static-v8-827c560e692a.xml",
+      "sha256": "5e42fd53dcbfd6173d9eefd6164ea6b317b47ec8b4788216c07bc8d78d1fa349"
+    },
+    {
+      "bytes": 47712,
+      "path": "assets/roboarc/worlds/interlocked-claws-10-i01.meta.json",
+      "sha256": "ac6c59b62bf63ae10ad995ec2ffada0901a62b21b19f8fe8f3bd6f2cfaced665"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/interlocked-claws-10-i01.qpos.npy",
+      "sha256": "9fe35b2993fcac7ddc248f1b811d1284bf84643f2af6a2673b27034ac0a34800"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/interlocked-claws-10-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 53081,
+      "path": "assets/roboarc/worlds/interlocked-claws-10-i01.xml",
+      "sha256": "827c560e692ac27c31f8ce7c2f8cb6defc543a5fa0d12ba33a4f88dea6b45f9c"
+    },
+    {
+      "bytes": 175570,
+      "path": "assets/roboarc/worlds/interlocked-claws-11-i01-static-v8-f99991f8d7c5.xml",
+      "sha256": "3be2028eb6b083a628ae939662fdd4f614bf7cfbc66adfe6e190811c977e36c0"
+    },
+    {
+      "bytes": 270503,
+      "path": "assets/roboarc/worlds/interlocked-claws-11-i01.meta.json",
+      "sha256": "3543b249b971d847e3612962ef147f78bdfbc0cec12b23838f086b133b6c0888"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/interlocked-claws-11-i01.qpos.npy",
+      "sha256": "4c2ca5ad113216da7b24b9fec5b1ecc43bc6fc9519236bc6c939056ac534e45d"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/interlocked-claws-11-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 171396,
+      "path": "assets/roboarc/worlds/interlocked-claws-11-i01.xml",
+      "sha256": "f99991f8d7c541ae9ff771ad7b30497861b9a4d9a37b2c2ecb14c0eb32c35be2"
+    },
+    {
+      "bytes": 3459161,
+      "path": "assets/roboarc/worlds/interlocked-claws-12-i01-static-v8-d41290603714.xml",
+      "sha256": "ecbc24d8f2efeacc6520e16d29a7c370e09c561586df960f087d380bc4f01513"
+    },
+    {
+      "bytes": 6708864,
+      "path": "assets/roboarc/worlds/interlocked-claws-12-i01.meta.json",
+      "sha256": "00949df89c9981296b1ff3f0b64c94c36f81344485accd1ad2f1cf96e9424d1d"
+    },
+    {
+      "bytes": 368,
+      "path": "assets/roboarc/worlds/interlocked-claws-12-i01.qpos.npy",
+      "sha256": "ca100152a079f33742914aa8e1a7a6c7129959bcdf539738229f825f05ff15b0"
+    },
+    {
+      "bytes": 352,
+      "path": "assets/roboarc/worlds/interlocked-claws-12-i01.qvel.npy",
+      "sha256": "82c1ebcc2790e24f85112ee726a99f69b53d227e7492f0c9ab84ffbdfc45e249"
+    },
+    {
+      "bytes": 3396698,
+      "path": "assets/roboarc/worlds/interlocked-claws-12-i01.xml",
+      "sha256": "d4129060371480da6638f655a1d330a5c0a11f21cd04d3c4159082c55072086f"
+    },
+    {
+      "bytes": 365282,
+      "path": "assets/roboarc/worlds/lock-picking-01-i01-static-v8-f53e85e8a8d2.xml",
+      "sha256": "3f233adfad7ff5e72d4854d6e028ae48ef43b363abb213068d83fbab8f4efbf6"
+    },
+    {
+      "bytes": 14539,
+      "path": "assets/roboarc/worlds/lock-picking-01-i01.meta.json",
+      "sha256": "a08facc0b7c3ac334f76f9291e333741bd23acad5f81bb20b0085bf3cb650f12"
+    },
+    {
+      "bytes": 320,
+      "path": "assets/roboarc/worlds/lock-picking-01-i01.qpos.npy",
+      "sha256": "7565e682a3942c5a6db200c6bb67dfa20b0bd88e2899d3747d2ae5ce0952c2d7"
+    },
+    {
+      "bytes": 312,
+      "path": "assets/roboarc/worlds/lock-picking-01-i01.qvel.npy",
+      "sha256": "affbbc7a25b9e0c132270a9bc1f561f1889e554b725fdc7abe60cc03412c067e"
+    },
+    {
+      "bytes": 357851,
+      "path": "assets/roboarc/worlds/lock-picking-01-i01.xml",
+      "sha256": "f53e85e8a8d2b2286a0e251f2e0d22cfe03fc1e2aba99d758d008f57b2c8cb6d"
+    },
+    {
+      "bytes": 479689,
+      "path": "assets/roboarc/worlds/lock-picking-02-i01-static-v8-cdd39748c264.xml",
+      "sha256": "c57d2ba74ba8531cdc4095d3de11af279abac03842f3f405c139c060ed5d06e6"
+    },
+    {
+      "bytes": 15750,
+      "path": "assets/roboarc/worlds/lock-picking-02-i01.meta.json",
+      "sha256": "a8effcba0ee191432f3a68ce163440d7dac8e808af40ed37f17b7202bf16035f"
+    },
+    {
+      "bytes": 328,
+      "path": "assets/roboarc/worlds/lock-picking-02-i01.qpos.npy",
+      "sha256": "015a4b372db4627b338ff458a2fb2ba14947b65f9a75a6878fda694720d54532"
+    },
+    {
+      "bytes": 320,
+      "path": "assets/roboarc/worlds/lock-picking-02-i01.qvel.npy",
+      "sha256": "f9396fe677a871d489c096899926c4974eaf2c9da13db7cf36ea7a967aabf575"
+    },
+    {
+      "bytes": 471795,
+      "path": "assets/roboarc/worlds/lock-picking-02-i01.xml",
+      "sha256": "cdd39748c2645b6bc6ce60d5ee8aaa4c65c602c0bd34c9f6f4fda31854ae0451"
+    },
+    {
+      "bytes": 497134,
+      "path": "assets/roboarc/worlds/lock-picking-03-i01-static-v8-b893ffe87d22.xml",
+      "sha256": "5d5987ddd565e6bf539d2c30d253b16c1468054562e1da7e337be067e5ca6774"
+    },
+    {
+      "bytes": 15803,
+      "path": "assets/roboarc/worlds/lock-picking-03-i01.meta.json",
+      "sha256": "e936dfa12dc93b3defe1ef62f256951aca321acc1d5106bf653495c2ca46d99d"
+    },
+    {
+      "bytes": 328,
+      "path": "assets/roboarc/worlds/lock-picking-03-i01.qpos.npy",
+      "sha256": "015a4b372db4627b338ff458a2fb2ba14947b65f9a75a6878fda694720d54532"
+    },
+    {
+      "bytes": 320,
+      "path": "assets/roboarc/worlds/lock-picking-03-i01.qvel.npy",
+      "sha256": "f9396fe677a871d489c096899926c4974eaf2c9da13db7cf36ea7a967aabf575"
+    },
+    {
+      "bytes": 488243,
+      "path": "assets/roboarc/worlds/lock-picking-03-i01.xml",
+      "sha256": "b893ffe87d22e6e4be4f3bf33d5bbbb7831830930847584a72f661676c36d5f5"
+    },
+    {
+      "bytes": 492033,
+      "path": "assets/roboarc/worlds/lock-picking-04-i01-static-v8-35f25e585172.xml",
+      "sha256": "31b92430d2aa54ff7fd8d2b401057d9360ab10115688933801e3438f82869e2f"
+    },
+    {
+      "bytes": 15819,
+      "path": "assets/roboarc/worlds/lock-picking-04-i01.meta.json",
+      "sha256": "2e9614fb9365644c0b0feefda9e3c52d94769ed792be362b221bd593852c7618"
+    },
+    {
+      "bytes": 328,
+      "path": "assets/roboarc/worlds/lock-picking-04-i01.qpos.npy",
+      "sha256": "015a4b372db4627b338ff458a2fb2ba14947b65f9a75a6878fda694720d54532"
+    },
+    {
+      "bytes": 320,
+      "path": "assets/roboarc/worlds/lock-picking-04-i01.qvel.npy",
+      "sha256": "f9396fe677a871d489c096899926c4974eaf2c9da13db7cf36ea7a967aabf575"
+    },
+    {
+      "bytes": 483248,
+      "path": "assets/roboarc/worlds/lock-picking-04-i01.xml",
+      "sha256": "35f25e585172a809384d7b8f9e3ea52b3f40665bc7686cfe291a7336fe1dbd8b"
+    },
+    {
+      "bytes": 602536,
+      "path": "assets/roboarc/worlds/lock-picking-05-i01-static-v8-bf50585246be.xml",
+      "sha256": "b1c91adc436117688fac41807ffce459aa18425a4b09be56e6b477a399b875c4"
+    },
+    {
+      "bytes": 17002,
+      "path": "assets/roboarc/worlds/lock-picking-05-i01.meta.json",
+      "sha256": "a821d02fe6474506f897623322c62258d327ed86512d3ef2c60bcdd5f08e1a41"
+    },
+    {
+      "bytes": 336,
+      "path": "assets/roboarc/worlds/lock-picking-05-i01.qpos.npy",
+      "sha256": "e99864ad9a086276d519bbcb31085638f28d344ff43f42e0cfcfb048f4aca7d7"
+    },
+    {
+      "bytes": 328,
+      "path": "assets/roboarc/worlds/lock-picking-05-i01.qvel.npy",
+      "sha256": "c8a58ae0ae2a0913365d1eade198928a7a4adbaf6d133158f7c77ce2935590bf"
+    },
+    {
+      "bytes": 593624,
+      "path": "assets/roboarc/worlds/lock-picking-05-i01.xml",
+      "sha256": "bf50585246bead51e4096da764a10d4d2e0244ee4dec40285cb53435c719a4f9"
+    },
+    {
+      "bytes": 7921,
+      "path": "assets/roboarc/worlds/orbits-01-i01.meta.json",
+      "sha256": "245957c72485e68c5820f87295fa3b25242fc7342f14a824a533adb4ce2c0e5e"
+    },
+    {
+      "bytes": 2008,
+      "path": "assets/roboarc/worlds/orbits-01-i01.qpos.npy",
+      "sha256": "dbffc3b94b0775903f31aebaae3d5ece8ef759334da06b088d57f89ee8e92129"
+    },
+    {
+      "bytes": 1576,
+      "path": "assets/roboarc/worlds/orbits-01-i01.qvel.npy",
+      "sha256": "019ea898da700053a0bef0b628b30184825dd7ea18ee2694994ef5599b449b50"
+    },
+    {
+      "bytes": 84312,
+      "path": "assets/roboarc/worlds/orbits-01-i01.xml",
+      "sha256": "d0cc80afc2869b378ac6c0003762e4c8874d27e499aaae6c5b8799551fba3e26"
+    },
+    {
+      "bytes": 106515,
+      "path": "assets/roboarc/worlds/slotted-post-ring-01-i01-static-v8-764940c47938.xml",
+      "sha256": "5bfdb308c7a94e9238b0e5e0872234251e162597c2509958e1d5da8e6c1b5282"
+    },
+    {
+      "bytes": 6513,
+      "path": "assets/roboarc/worlds/slotted-post-ring-01-i01.meta.json",
+      "sha256": "5829aaa4e7c87d10ae2d90fa514d9f044527b0483f32ca806aa2921393d35cbc"
+    },
+    {
+      "bytes": 3328,
+      "path": "assets/roboarc/worlds/slotted-post-ring-01-i01.qpos.npy",
+      "sha256": "b0cfcf692c0ce73153717661797db4889aa085d911925fe02dacdfa9a5f84d46"
+    },
+    {
+      "bytes": 2584,
+      "path": "assets/roboarc/worlds/slotted-post-ring-01-i01.qvel.npy",
+      "sha256": "d41519d42ec3341d389a4482ee742a07a84d1a079bf1763a3dfd11402f9eee3f"
+    },
+    {
+      "bytes": 107083,
+      "path": "assets/roboarc/worlds/slotted-post-ring-01-i01.xml",
+      "sha256": "764940c4793850013445c685a09da91b7060fc3b17936ebfee3bda1a4f97cfe2"
+    },
+    {
+      "bytes": 106108,
+      "path": "assets/roboarc/worlds/slotted-post-ring-02-i01-static-v8-feef321aac96.xml",
+      "sha256": "9111545433da960d4bfea3721da259a69f929e347edc43023286b7ca1652a3a9"
+    },
+    {
+      "bytes": 6513,
+      "path": "assets/roboarc/worlds/slotted-post-ring-02-i01.meta.json",
+      "sha256": "169ab48c34c4802417edf1d17a69acf91ce57337ff792a711cdece668eaf60b1"
+    },
+    {
+      "bytes": 3328,
+      "path": "assets/roboarc/worlds/slotted-post-ring-02-i01.qpos.npy",
+      "sha256": "6c102fc274bfc3fe8fadff19157561ad8eeddefff9dcc2e01db8d11b5ecda07d"
+    },
+    {
+      "bytes": 2584,
+      "path": "assets/roboarc/worlds/slotted-post-ring-02-i01.qvel.npy",
+      "sha256": "d41519d42ec3341d389a4482ee742a07a84d1a079bf1763a3dfd11402f9eee3f"
+    },
+    {
+      "bytes": 106676,
+      "path": "assets/roboarc/worlds/slotted-post-ring-02-i01.xml",
+      "sha256": "feef321aac960d454ea1df0cf65f4b46727bfb3ff90d16d4c063b1fdf626ea86"
+    },
+    {
+      "bytes": 106188,
+      "path": "assets/roboarc/worlds/slotted-post-ring-03-i01-static-v8-5d5d7982bc93.xml",
+      "sha256": "80eadfc1af7b263ff07fa595bd08d2fab5e2bd0fe83143de74463e2c57f499aa"
+    },
+    {
+      "bytes": 6514,
+      "path": "assets/roboarc/worlds/slotted-post-ring-03-i01.meta.json",
+      "sha256": "b022dbf3c7e34ca5206ce1b9148cf13dd4248c4ba51ad2f9c60460b010e34acd"
+    },
+    {
+      "bytes": 3328,
+      "path": "assets/roboarc/worlds/slotted-post-ring-03-i01.qpos.npy",
+      "sha256": "d1c0b5b694f1a9326013d29a4cb9cd38bddd845b2085c61a23180444b8b4876f"
+    },
+    {
+      "bytes": 2584,
+      "path": "assets/roboarc/worlds/slotted-post-ring-03-i01.qvel.npy",
+      "sha256": "d41519d42ec3341d389a4482ee742a07a84d1a079bf1763a3dfd11402f9eee3f"
+    },
+    {
+      "bytes": 106756,
+      "path": "assets/roboarc/worlds/slotted-post-ring-03-i01.xml",
+      "sha256": "5d5d7982bc9343b873ccbcd5e4b4eef07025ff13d4a81340bcef2b51b7bffd9d"
+    },
+    {
+      "bytes": 106178,
+      "path": "assets/roboarc/worlds/slotted-post-ring-04-i01-static-v8-884106a54c6f.xml",
+      "sha256": "9250ef25ee64f5be2905554e3370b009f1bd3231329d0004b74a37971a72118e"
+    },
+    {
+      "bytes": 6517,
+      "path": "assets/roboarc/worlds/slotted-post-ring-04-i01.meta.json",
+      "sha256": "884780242094a9995cf4d1a5fa852ec170b37b123b20d7928c7415a5952bb881"
+    },
+    {
+      "bytes": 3328,
+      "path": "assets/roboarc/worlds/slotted-post-ring-04-i01.qpos.npy",
+      "sha256": "d1c0b5b694f1a9326013d29a4cb9cd38bddd845b2085c61a23180444b8b4876f"
+    },
+    {
+      "bytes": 2584,
+      "path": "assets/roboarc/worlds/slotted-post-ring-04-i01.qvel.npy",
+      "sha256": "d41519d42ec3341d389a4482ee742a07a84d1a079bf1763a3dfd11402f9eee3f"
+    },
+    {
+      "bytes": 106746,
+      "path": "assets/roboarc/worlds/slotted-post-ring-04-i01.xml",
+      "sha256": "884106a54c6f3fe18f1d5239c9313d7f9a982b1576662474ecca002716a3c244"
+    },
+    {
+      "bytes": 106204,
+      "path": "assets/roboarc/worlds/slotted-post-ring-05-i01-static-v8-ffde082b97af.xml",
+      "sha256": "b79e481776a42eb43fcc4c1c4644aebf72eb5ed68a165950f27bc60c3a7400a9"
+    },
+    {
+      "bytes": 6515,
+      "path": "assets/roboarc/worlds/slotted-post-ring-05-i01.meta.json",
+      "sha256": "0ec5994761f77721eaef93a375928be781fd155ceccd27e63e9584c11f74fec8"
+    },
+    {
+      "bytes": 3328,
+      "path": "assets/roboarc/worlds/slotted-post-ring-05-i01.qpos.npy",
+      "sha256": "d1c0b5b694f1a9326013d29a4cb9cd38bddd845b2085c61a23180444b8b4876f"
+    },
+    {
+      "bytes": 2584,
+      "path": "assets/roboarc/worlds/slotted-post-ring-05-i01.qvel.npy",
+      "sha256": "d41519d42ec3341d389a4482ee742a07a84d1a079bf1763a3dfd11402f9eee3f"
+    },
+    {
+      "bytes": 106772,
+      "path": "assets/roboarc/worlds/slotted-post-ring-05-i01.xml",
+      "sha256": "ffde082b97af64b26eec80c4de66b5ca0e92dace551385615b804f0e056dbe1f"
+    }
+  ],
+  "packed_files": 455,
+  "schema": 1,
+  "tar": "efe_roboarc.tar.gz",
+  "tar_bytes": 17944812,
+  "tar_sha256": "d8e733d114850d47696266ff40f28e51b94dae395ca72f3a8f9f55a0b0d1f422",
+  "total_bytes": 120603911,
+  "unit": "roboarc"
+}

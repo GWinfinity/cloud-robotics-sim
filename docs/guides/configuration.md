@@ -152,41 +152,23 @@ environment:
 
 ## Training Configuration
 
-### PPO
+The generic YAML `training.algorithm` examples formerly shown here are not
+consumed by an implemented trainer. The supported PPO pipeline is configured
+with command-line options and writes its complete resolved configuration to
+`train_config.json`:
 
-```yaml
-training:
-  algorithm: PPO
-  total_timesteps: 1000000
-  
-  ppo:
-    learning_rate: 3.0e-4
-    n_steps: 2048
-    batch_size: 64
-    n_epochs: 10
-    gamma: 0.99
-    gae_lambda: 0.95
-    clip_range: 0.2
-    ent_coef: 0.01
-    vf_coef: 0.5
-    max_grad_norm: 0.5
+```bash
+uv sync --extra rl
+uv run python tools/train_vec_rl.py \
+  --device cuda --envs 256 --iterations 200 \
+  --steps-per-env 24 --epochs 5 --mini-batches 4 \
+  --lr 1e-3
 ```
 
-### SAC
-
-```yaml
-training:
-  algorithm: SAC
-  total_timesteps: 1000000
-  
-  sac:
-    learning_rate: 3.0e-4
-    buffer_size: 1000000
-    learning_starts: 10000
-    batch_size: 256
-    tau: 0.005
-    gamma: 0.99
-```
+Run `uv run python tools/train_vec_rl.py --help` for all task, network, PPO,
+and checkpoint options. There is no core generic SAC trainer. See
+[Learning Architecture](../architecture/learning.md) for the actual training
+stack and plugin-specific learning implementations.
 
 ## Environment Variables
 
@@ -208,6 +190,6 @@ import yaml
 with open("config.yaml", "r") as f:
     config = yaml.safe_load(f)
 
-# Use with CLI
-cloud-robotics-sim train --config config.yaml
+# Pass the loaded values to the environment/task constructors that consume them.
+# There is no generic YAML training command.
 ```

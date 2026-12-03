@@ -19,6 +19,6 @@ efe:
   core: 8
 project:
   tier: T3
-  status: planned
+  status: excluded
   target: 待定（需先落地 T3 资产管线）
-  note: 目标仅以图像给出的移动双臂空间推理；依赖 BEHAVIOR-1K 数据集与 OmniGibson 场景
+  note: 目标仅以图像给出的移动双臂空间推理；依赖 BEHAVIOR-1K 数据集与 OmniGibson 场景。永久排除（2026-12-03 用户决策：不拉取 OmniGibson；BlenderKit 模型亦不购买）

@@ -1,0 +1,68 @@
+# Ported seed — RoboWits 25 "Water Into Mug" (MIT, UMass-Embodied-AGI/RoboWits).
+# Original: bimanual tabletop, Genesis 1.3.1, SPH water in a fixed pitcher.
+# Reasoning core: the pitcher cannot be tilted (fixed), so the heavy object
+# must be dropped in to displace water into the mug (Archimedes overflow).
+# Port: single-arm franka on empty_room; pitcher/mug as primitive cylinders
+# (box placeholders). Water entity is declarative; MPM/SPH liquid spawning is
+# an open execution-stack gap tracked in provenance.
+version: 2
+id: water_into_mug
+instruction: Collect water in the mug without moving the pitcher.
+category: material
+difficulty: 5
+objects:
+  - name: pitcher
+    role: container
+    shape_type: box
+    size: [0.14, 0.14, 0.20]
+    position: [0.50, -0.03, 0.10]
+    material: rigid
+    static: true
+    attributes:
+      water_level: 0.75
+  - name: mug
+    role: container
+    shape_type: box
+    size: [0.09, 0.09, 0.10]
+    position: [0.50, 0.15, 0.05]
+    material: rigid
+  - name: heavy_large_object
+    role: tool
+    shape_type: box
+    size: [0.08, 0.08, 0.08]
+    position: [0.35, 0.2, 0.04]
+    material: rigid
+    attributes:
+      density_ratio: 5.0
+  - name: water
+    role: target
+    shape_type: box
+    size: [0.10, 0.10, 0.15]
+    position: [0.50, -0.03, 0.175]
+    material: liquid
+success:
+  type: distance_threshold
+  params:
+    # Proxy: success mechanism = heavy object dropped into the pitcher raises
+    # the water level and overflows into the mug. Original predicate counts
+    # >= 1 SPH water particle inside the mug interior; that needs the code
+    # metric from core/metric_gen.py (liquid particle query API).
+    object: heavy_large_object
+    target_position: [0.50, -0.03, 0.18]
+    threshold: 0.08
+    failure_stage: place_fail
+solutions:
+  - drop the heavy large object into the pitcher to displace water into the mug
+provenance:
+  source: robowits/25-water-into-mug-v0
+  source_license: MIT (UMass-Embodied-AGI/RoboWits)
+  ported: "2026-11-17"
+  coordinate_map: z' = z - 0.76 (RoboWits table surface -> empty_room ground)
+  metric_note: >
+    v1 block proxies the mechanism state (heavy object inside the pitcher).
+    The shippable metric must count liquid particles in the mug via the
+    simulator state query API; liquid spawning in the execution stack is not
+    wired yet (declarative material only).
+evaluation:
+  seeds: [0, 1, 2]
+  episodes_per_seed: 1

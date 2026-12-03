@@ -23,6 +23,6 @@ efe:
   core: 0
 project:
   tier: T1
-  status: planned
+  status: partial
   target: src/cloud_robotics_sim/runtime registry 新 task 族
-  note: 数字生物实验室自动化；控制率高达 500Hz，需注意 Genesis 步进预算
+  note: 数字生物实验室自动化；控制率高达 500Hz，需注意 Genesis 步进预算。9/9 已编译（2026-11-23，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_autobio_{nop,smoke}.py；判据表 data/efe/compile/autobio.predicates.yaml）

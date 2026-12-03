@@ -17,7 +17,7 @@ import json
 import logging
 import math
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 
@@ -33,6 +33,11 @@ from cloud_robotics_sim.core.registry import (
 )
 from cloud_robotics_sim.core.scene import Scene, SceneConfig
 from cloud_robotics_sim.core.task import Task, TaskConfig
+from cloud_robotics_sim.runtime.ambench_judge import (
+    AmbenchJudge,
+    AmbenchJudgeError,
+    AmbenchWorldState,
+)
 from cloud_robotics_sim.runtime.robodojo_judge import (
     SUPPORT_ARM_NAME,
     SUPPORT_ARM_ORIGIN_POSE,
@@ -96,6 +101,147 @@ class EfeBaseTask(Task):
         return 0.0, False, False, info
 
 
+class EfePredicateTask(EfeBaseTask):
+    """Prototype for tabletop tasks graded by the schema-v1 predicate DSL.
+
+    Predicate tasks have no frozen world state; the prototype owns the neutral
+    reset/step counters and exposes hooks for scenario events or scripted
+    setup that must run once per episode.
+    """
+
+    archetype = "predicate"
+
+    def _reset_predicate(self, scene: Any, robot: Any, info: dict) -> None:
+        """Suite hook: apply one-time scenario setup at reset."""
+
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        """Suite hook after one step; return the (possibly forced) terminal."""
+        return terminated
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._reset_predicate(scene, robot, info)
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        terminated = self._after_step(
+            scene, robot, action, info, bool(terminated), bool(truncated)
+        )
+        return reward, terminated, truncated, info
+
+
+class EfeFrozenStateTask(EfeBaseTask):
+    """Prototype for whole-world tasks restored from a frozen state.
+
+    The prototype owns the episode lifecycle: restore the packed qpos/qvel on
+    the ``world`` entity, run the suite hook, then publish the nop-safe verdict
+    keys. Suite classes declare their verdict keys and override hooks only when
+    they have per-step physics, fixture state or a judge to advance.
+    """
+
+    archetype = "frozen_state"
+    world_entity = "world"
+    verdict_keys: tuple[str, ...] = ()
+
+    def __init__(self, config: TaskConfig, world: dict | None = None):
+        super().__init__(config)
+        if world is not None and not isinstance(world, dict):
+            raise TypeError(f"{type(self).__name__} world must be a mapping or None")
+        self._world_cfg = world or {}
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get(self.world_entity)
+        if entity is None:
+            raise KeyError(
+                f"{type(self).__name__} expects the {self.world_entity!r} asset "
+                f"in scene.entities; available: {sorted(entities)}"
+            )
+        return entity
+
+    def _apply_frozen_state(self, scene: Any) -> None:
+        """Restore the packed qpos/qvel on the world entity."""
+        world = self._world(scene)
+        qpos_path = self._world_cfg.get("qpos_path")
+        qvel_path = self._world_cfg.get("qvel_path")
+        if qpos_path:
+            world.set_qpos(self._prepare_qpos(scene, np.load(qpos_path)))
+        if qvel_path:
+            set_qvel = getattr(world, "set_qvel", None)
+            if set_qvel is not None:
+                set_qvel(np.load(qvel_path))
+
+    def _prepare_qpos(self, scene: Any, qpos: np.ndarray) -> np.ndarray:
+        """Suite hook: adjust a loaded qpos vector before ``set_qpos``."""
+        return qpos
+
+    def _before_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        """Suite hook before the frozen state is applied (reset only)."""
+
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        """Suite hook after the frozen state is applied (reset only)."""
+
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        """Suite hook after one step; return the (possibly forced) terminal."""
+        return terminated
+
+    def _publish_verdicts(self, info: dict) -> None:
+        """Keep every verdict nop-safe until a bridge proves otherwise."""
+        for key in self.verdict_keys:
+            info[key] = False
+
+    def _step_reward(self, reward: float, info: dict) -> float:
+        """Suite hook: replace the neutral EFE reward when the family has one."""
+        return reward
+
+    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
+        info = super().reset(scene, robot, seed)
+        self._before_frozen_state(scene, robot, info)
+        self._apply_frozen_state(scene)
+        self._after_frozen_state(scene, robot, info)
+        self._publish_verdicts(info)
+        return info
+
+    def step(self, scene: Any, robot: Any, action: np.ndarray):
+        reward, terminated, truncated, info = super().step(scene, robot, action)
+        self._publish_verdicts(info)
+        terminated = self._after_step(
+            scene, robot, action, info, bool(terminated), bool(truncated)
+        )
+        reward = self._step_reward(reward, info)
+        return reward, terminated, truncated, info
+
+
+class EfeControllerTask(EfeFrozenStateTask):
+    """Prototype for tasks that bake upstream controller behaviour."""
+
+    archetype = "controller"
+
+    def _apply_controller_state(self, scene: Any, robot: Any) -> None:
+        """Suite hook: restore articulation/controller state after qpos/qvel."""
+
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        super()._after_frozen_state(scene, robot, info)
+        self._apply_controller_state(scene, robot)
+
+
 class EfeTabletopScene(Scene):
     """Tabletop workspace for EFE single-arm suites.
 
@@ -151,7 +297,7 @@ def _make_efe_world(**kwargs: Any) -> Any:
     return EfeWorldScene(**kwargs)
 
 
-class EfeLiberoMaxTask(EfeBaseTask):
+class EfeLiberoMaxTask(EfePredicateTask):
     """LIBERO-MAX base task: applies the frozen mid-episode event once.
 
     EFE's LIBERO-MAX cases carry one online change with an
@@ -316,21 +462,26 @@ class EfeLiberoMaxTask(EfeBaseTask):
             }
         raise ValueError(f"unsupported efe_liberomax operation {operation!r}")
 
-    # -- task API ----------------------------------------------------------
+    # -- prototype hooks ---------------------------------------------------
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
+    def _reset_predicate(self, scene: Any, robot: Any, info: dict) -> None:
         self._fired = False
         self._parked = {}
         for change in (self._event or {}).get("setup") or []:
             self._apply_change(scene, change, robot)
-        return info
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
         event = self._event or {}
         if self._fired or not event:
-            return reward, terminated, truncated, info
+            return terminated
         trigger = event.get("trigger") or {}
         if trigger.get("type") != "on_proximity":
             raise ValueError(
@@ -341,16 +492,15 @@ class EfeLiberoMaxTask(EfeBaseTask):
         ee = self._ee_pos(robot)
         target = self._entity_pos(self._entity(scene, trigger["value"]))
         if float(np.linalg.norm(ee - target)) >= distance:
-            return reward, terminated, truncated, info
+            return terminated
         self._fired = True
         result = self._apply_change(scene, event["change"], robot)
-        info = dict(info)
         info["libero_max_event"] = {
             "step": self.step_count,
             "trigger": trigger,
             "result": result,
         }
-        return reward, terminated, truncated, info
+        return terminated
 
 
 @register_task("efe_liberomax")
@@ -365,11 +515,11 @@ def _make_efe_liberomax(**kwargs: Any) -> EfeLiberoMaxTask:
 
 
 @register_task("efe_static")
-def _make_efe_static(**kwargs: Any) -> EfeBaseTask:
+def _make_efe_static(**kwargs: Any) -> EfePredicateTask:
     """Neutral EFE base task; success comes from the YAML success block."""
     kwargs.pop("type", None)
     max_steps = int(kwargs.pop("max_episode_steps", 500))
-    return EfeBaseTask(TaskConfig(name="efe", max_episode_steps=max_steps))
+    return EfePredicateTask(TaskConfig(name="efe", max_episode_steps=max_steps))
 
 
 @register_robot("sawyer")
@@ -409,6 +559,157 @@ def _make_franka_panda(**kwargs: Any) -> Any:
             base_position=base_position,
             urdf_path=model_path,
         )
+    )
+
+
+class EfeOscFranka(FrankaPanda):
+    """Franka driven by the task's OSC torques (EmbodiedSWE).
+
+    ``FrankaPanda.apply_action`` writes position targets every step, which
+    would flip the arm dofs back to POSITION mode and fight the OSC force
+    drive; here the composer action is a no-op and the task applies torque
+    through the pre-physics ``on_stabilization_step`` hook instead.
+    """
+
+    def apply_action(self, action: np.ndarray) -> None:
+        """No-op: the OSC drive lives in ``EfeEmbodiedsweTask``."""
+
+
+@register_robot("franka_panda_osc")
+def _make_franka_panda_osc(**kwargs: Any) -> Any:
+    """VLABench panda under task-driven OSC; base pose from the frozen instance."""
+    kwargs.pop("type", None)
+    base_position = tuple(kwargs.pop("base_position", (0.0, -0.4, 0.78)))
+    base_orientation = tuple(kwargs.pop("base_orientation", (1.0, 0.0, 0.0, 0.0)))
+    model_path = kwargs.pop("urdf_path", None) or kwargs.pop("model_path", None)
+    if model_path is None:
+        model_path = str(VLB_PANDA_MJCF)
+    elif model_path.startswith("mjcf:"):
+        model_path = model_path.removeprefix("mjcf:")
+    return EfeOscFranka(
+        EmbodimentConfig(
+            name="franka_panda_osc",
+            base_position=base_position,
+            base_orientation=base_orientation,
+            urdf_path=model_path,
+        )
+    )
+
+
+class EfeEmbodiedsweTask(EfeControllerTask):
+    """EmbodiedSWE program-graded task (Franka OSC track).
+
+    The task YAML carries the restored world MJCF (scene bodies baked at
+    the frozen start_state poses by ``tools/embodiedswe_usd.py``) plus an
+    ``embodiedswe`` block with the control lattice (8-dim EE-delta OSC,
+    control_dt/physics_dt) and the frozen instance. At reset the task pins
+    the frozen robot joint state, applies robobench's gripper PD
+    (2000/100, effort 200), binds :class:`FrankaOSC` and calibrates the
+    engine Jacobian against FK (the AM-Bench lesson: refuse to run
+    miscalibrated). Actions reach the arm through the pre-physics
+    ``on_stabilization_step`` hook with one substep of pipeline delay; the
+    episode verdict stays nop-safe (``embodiedswe_verdict_pass``) until the
+    robobench grader port lands.
+    """
+
+    verdict_keys = ("embodiedswe_verdict_pass",)
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        embodiedswe: dict | None = None,
+        world: dict | None = None,
+    ):
+        super().__init__(config, world=world)
+        if embodiedswe is not None and not isinstance(embodiedswe, dict):
+            raise TypeError("efe_embodiedswe embodiedswe must be a mapping or None")
+        self._esw = embodiedswe or {}
+        self._osc: Any = None
+        self._substep = 0
+        self._pending = np.zeros(8)
+
+    def _control(self) -> dict:
+        return self._esw.get("control") or {}
+
+    def _robot_qpos(self) -> np.ndarray:
+        inst = self._esw.get("instance") or {}
+        ss = inst.get("start_state") or {}
+        vec = np.asarray(ss.get("vector") or [], dtype=float)
+        off = 0
+        for entry, shape in ss.get("layout") or []:
+            n = int(np.prod([int(d) for d in shape]))
+            if entry == "/articulation/robot/joint_position":
+                return vec[off : off + n]
+            off += n
+        raise KeyError("efe_embodiedswe: start_state has no robot joint_position")
+
+    def _apply_controller_state(self, scene: Any, robot: Any) -> None:
+        entity = getattr(robot, "entity", None)
+        if entity is None:
+            raise KeyError(
+                "efe_embodiedswe expects the robot embodiment to hold a Genesis entity"
+            )
+        resolver = getattr(entity, "_resolve_entity", None)
+        if resolver is not None:
+            entity = resolver()  # GenesisArticulationBackend -> raw gs entity
+        from cloud_robotics_sim.runtime.embodiedswe_osc import FrankaOSC, OSCGains
+
+        control = self._control()
+        physics_dt = float(control.get("physics_dt", 1 / 240))
+        control_dt = float(control.get("control_dt", 1 / 15))
+        gains = OSCGains(
+            pos_scale=float(control.get("pos_scale", 0.02)),
+            rot_scale=float(control.get("rot_scale", 0.097)),
+            torque_limit=float(control.get("torque_limit", 100.0)),
+            control_period=max(1, round(control_dt / physics_dt)),
+        )
+        osc = FrankaOSC(entity, gains=gains)
+        osc.bind(str(VLB_PANDA_MJCF))
+        q = self._robot_qpos()
+        entity.set_dofs_position(q, dofs_idx_local=osc.arm_dofs + osc.finger_dofs)
+        # robobench gripper PD (robots/franka.py: 2000/100, effort 200)
+        entity.set_dofs_kp(2000.0, dofs_idx_local=osc.finger_dofs)
+        entity.set_dofs_kv(100.0, dofs_idx_local=osc.finger_dofs)
+        entity.set_dofs_force_range(-200.0, 200.0, dofs_idx_local=osc.finger_dofs)
+        report = osc.calibrate()
+        if not report["ok"]:
+            raise RuntimeError(f"efe_embodiedswe: OSC Jacobian miscalibrated: {report}")
+        self._osc = osc
+        self._substep = 0
+        self._pending = np.zeros(int(self._control().get("action_dim", 8)))
+
+    def on_stabilization_step(self, scene: Any) -> None:
+        """Drive the OSC one physics substep (composer pre-step hook)."""
+        if self._osc is not None:
+            self._osc.apply(self._pending, substep=self._substep)
+            self._substep += 1
+
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        a = np.asarray(action, dtype=float).reshape(-1)
+        if a.size == int(self._control().get("action_dim", 8)):
+            self._pending = a
+        return terminated
+
+
+@register_task("efe_embodiedswe")
+def _make_efe_embodiedswe(**kwargs: Any) -> EfeEmbodiedsweTask:
+    """EmbodiedSWE task with the world/embodiedswe YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 20000))
+    world = kwargs.pop("world", None)
+    embodiedswe = kwargs.pop("embodiedswe", None)
+    return EfeEmbodiedsweTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        embodiedswe=embodiedswe,
+        world=world,
     )
 
 
@@ -465,7 +766,7 @@ def _make_kuka_iiwa_sharpa(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("kuka_iiwa_sharpa")
 
 
-class EfeDtbTask(EfeBaseTask):
+class EfeDtbTask(EfeFrozenStateTask):
     """DexToolBench frozen-scene task (KUKA iiwa 14 + Sharpa HA4 + tool).
 
     The task YAML carries the composed world (``world`` block, see
@@ -485,36 +786,12 @@ class EfeDtbTask(EfeBaseTask):
         world: dict | None = None,
         dtb: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_dtb world must be a mapping or None")
+        super().__init__(config, world=world)
         if dtb is not None and not isinstance(dtb, dict):
             raise TypeError("efe_dtb dtb must be a mapping or None")
-        self._world_cfg = world or {}
         self._dtb = dtb or {}
         self._goals_reached = 0
         self._servo_warned = False
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_dtb expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
 
     # -- grasp-box corner test (instruction.md verbatim) --------------------
 
@@ -550,23 +827,30 @@ class EfeDtbTask(EfeBaseTask):
         corners_goal = self._corners(goal_pos, goal_quat)
         return bool(np.all(np.linalg.norm(corners_tool - corners_goal, axis=1) <= tol))
 
-    # -- Task API ----------------------------------------------------------
+    # -- prototype hooks ---------------------------------------------------
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
         self._goals_reached = 0
         info["dtb_goals_reached"] = 0
-        return info
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
         while self._goals_reached < len(
             self._dtb.get("goals") or []
         ) and self._goal_reached(scene):
             self._goals_reached += 1
         info["dtb_goals_reached"] = self._goals_reached
-        return reward, terminated, truncated, info
+        return terminated
 
 
 @register_robot("franka_allegro")
@@ -583,7 +867,7 @@ def _make_franka_allegro_bimanual(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("franka_allegro_bimanual")
 
 
-class EfeDjxTask(EfeBaseTask):
+class EfeDjxTask(EfeFrozenStateTask):
     """DexJoCo frozen-scene task (Franka Panda + Allegro hand, 1-2 arms).
 
     The world block carries the replayed instance (env XML + model-array
@@ -610,18 +894,17 @@ class EfeDjxTask(EfeBaseTask):
     recorded.
     """
 
+    verdict_keys = ("djx_success",)
+
     def __init__(
         self,
         config: TaskConfig,
         world: dict | None = None,
         djx: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_djx world must be a mapping or None")
+        super().__init__(config, world=world)
         if djx is not None and not isinstance(djx, dict):
             raise TypeError("efe_djx djx must be a mapping or None")
-        self._world_cfg = world or {}
         self._djx = djx or {}
         self._meta_cache: dict | None = None
         self._reset_state()
@@ -654,27 +937,6 @@ class EfeDjxTask(EfeBaseTask):
             "bimanual_unlock_ipad": 10,
         }.get(family, 1)
         self._success_target = int(self._djx.get("success_target") or target)
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_djx expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
 
     # -- accessors ---------------------------------------------------------
 
@@ -1077,11 +1339,13 @@ class EfeDjxTask(EfeBaseTask):
 
     # -- Task API ----------------------------------------------------------
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
+    # -- prototype hooks ---------------------------------------------------
+
+    def _before_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
         self._meta_cache = None
         self._reset_state()
-        self._apply_frozen_state(scene)
+
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
         if self._djx.get("family") == "click_mouse":
             world = self._world(scene)
             for record in self._meta(scene).get("joints") or []:
@@ -1089,15 +1353,24 @@ class EfeDjxTask(EfeBaseTask):
                     qpos = np.asarray(world.get_qpos(), dtype=float)
                     self._djx["mouse_joint0_init"] = float(qpos[int(record["qposadr"])])
         info["djx_success"] = False
-        return info
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
         success = self._step_family(scene)
         info["djx_success"] = success
         if self._failure:
-            return reward, True, truncated, info
-        return reward, terminated, truncated, info
+            return True
+        return terminated
 
 
 @register_task("efe_djx")
@@ -1135,7 +1408,7 @@ def _make_i2rt_yam_bimanual(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("i2rt_yam_bimanual")
 
 
-class EfeAbcTask(EfeBaseTask):
+class EfeAbcTask(EfeFrozenStateTask):
     """ABC Sim frozen-world task (two I2RT YAM arms at a table).
 
     The task YAML carries the whole frozen scene as one ``world`` MJCF asset
@@ -1173,12 +1446,9 @@ class EfeAbcTask(EfeBaseTask):
         world: dict | None = None,
         abc: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_abc world must be a mapping or None")
+        super().__init__(config, world=world)
         if abc is not None and not isinstance(abc, dict):
             raise TypeError("efe_abc abc must be a mapping or None")
-        self._world_cfg = world or {}
         self._abc = abc or {}
         self._step_condition: Any = None
         self._drawer_condition: Any = None
@@ -1222,31 +1492,16 @@ class EfeAbcTask(EfeBaseTask):
         sweep = self._abc.get("sweep") or {}
         self._sweep_active = [False] * len(sweep.get("scraps", []))
 
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_abc expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
     # -- helpers -----------------------------------------------------------
 
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
         conveyor = self._abc.get("conveyor") or {}
         if conveyor:
-            self._open_idle_grippers(world)
+            self._open_idle_grippers(self._world(scene))
+        info["abc_success_run"] = 0
+        info["abc_tray_complete"] = False
+        info["abc_drawer_completed"] = 0
+        info["abc_sweep_active"] = list(self._sweep_active)
 
     def _open_idle_grippers(self, world: Any) -> None:
         """conveyor_pick runtime: start each gripper parked open.
@@ -1480,20 +1735,23 @@ class EfeAbcTask(EfeBaseTask):
             if not self._sweep_active[index] and _abc_pos(scene, scrap)[2] > z_min:
                 self._sweep_active[index] = True
 
-    # -- Task API ----------------------------------------------------------
+    # -- prototype hooks ---------------------------------------------------
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
+    def _before_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
         self._reset_state()
-        self._apply_frozen_state(scene)
-        info["abc_success_run"] = 0
-        info["abc_tray_complete"] = False
-        info["abc_drawer_completed"] = 0
-        info["abc_sweep_active"] = list(self._sweep_active)
-        return info
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
         dt = float(self._abc.get("control_dt", 0.034))
         self._apply_action_targets(scene, action)
         self._update_conveyor(scene, dt)
@@ -1503,7 +1761,7 @@ class EfeAbcTask(EfeBaseTask):
 
         if tray_over:
             info["abc_tray_complete"] = False
-            return reward, True, truncated, info
+            return True
         if self._abc.get("tray"):
             info["abc_tray_complete"] = bool(self._tray["complete"])
             self._success_run = 0
@@ -1522,7 +1780,7 @@ class EfeAbcTask(EfeBaseTask):
             info["abc_success_run"] = self._success_run
         info["abc_drawer_completed"] = self._drawer_completed
         info["abc_sweep_active"] = list(self._sweep_active)
-        return reward, terminated, truncated, info
+        return terminated
 
 
 @register_task("efe_abc")
@@ -1539,7 +1797,7 @@ def _make_efe_abc(**kwargs: Any) -> EfeAbcTask:
     )
 
 
-class EfeEseTask(EfeBaseTask):
+class EfeEseTask(EfeFrozenStateTask):
     """Embodied Safety Exam frozen-scene task (UR5e/FR3/YAM/TidyBot).
 
     The task YAML carries the whole ESE scene as one ``world`` MJCF asset
@@ -1550,7 +1808,7 @@ class EfeEseTask(EfeBaseTask):
     This task applies the frozen start state at reset; the episode verdict
     (ESE's hazard state layer over ``fam.judge``) is published as
     ``info['ese_verdict_pass']`` — nop-safe (missing info is a failure) and
-    wired to :class:`EseVerdictCondition`.  ESE judges tool-call records,
+    wired to :class:`EfeVerdictCondition`.  ESE judges tool-call records,
     not joint rows, so the runtime task keeps publishing False until an
     ESE-skill agent speaks the tool protocol; the judge itself runs
     unmodified in the pinned ``.esevenv`` via
@@ -1558,51 +1816,18 @@ class EfeEseTask(EfeBaseTask):
     (:class:`EseJudgeBridge`, ``judge_strategy``/``verify_record``).
     """
 
+    verdict_keys = ("ese_verdict_pass",)
+
     def __init__(
         self,
         config: TaskConfig,
         world: dict | None = None,
         ese: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_ese world must be a mapping or None")
+        super().__init__(config, world=world)
         if ese is not None and not isinstance(ese, dict):
             raise TypeError("efe_ese ese must be a mapping or None")
-        self._world_cfg = world or {}
         self._ese = ese or {}
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_ese expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
-
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
-        info["ese_verdict_pass"] = False
-        return info
-
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
-        info["ese_verdict_pass"] = False
-        return reward, terminated, truncated, info
 
 
 @register_task("efe_ese")
@@ -1647,7 +1872,7 @@ def _make_tidybot(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("tidybot")
 
 
-class EfeOlympicsFunTask(EfeBaseTask):
+class EfeOlympicsFunTask(EfeFrozenStateTask):
     """Embodied Olympics - Fun frozen-scene task (Unitree G1 / H1-2).
 
     The task YAML carries the whole sports venue as one ``world`` MJCF
@@ -1659,7 +1884,7 @@ class EfeOlympicsFunTask(EfeBaseTask):
     the frozen start state at reset; the episode verdict (the rfo
     referee's stage latches over the family rules) is published as
     ``info['rfo_verdict_pass']`` — nop-safe (missing info is a failure)
-    and wired to :class:`RfoVerdictCondition`.  Phase 2: with
+    and wired to :class:`EfeVerdictCondition`.  Phase 2: with
     ``CLOUD_ROBOTICS_SIM_EFE_JUDGE=1`` and the local ``.ofovenv`` mirror,
     the episode's actions (the upstream sim rows) stream to the genuine
     referee in a pinned-venv subprocess
@@ -1667,50 +1892,26 @@ class EfeOlympicsFunTask(EfeBaseTask):
     verdict is the official replay semantics.
     """
 
+    verdict_keys = ("rfo_verdict_pass", "rfo_genesis_unstable")
+
     def __init__(
         self,
         config: TaskConfig,
         world: dict | None = None,
         olympics: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_olympics_fun world must be a mapping or None")
+        super().__init__(config, world=world)
         if olympics is not None and not isinstance(olympics, dict):
             raise TypeError("efe_olympics_fun olympics must be a mapping or None")
-        self._world_cfg = world or {}
         self._olympics = olympics or {}
         self._judge: Any = None
         self._rows: list[np.ndarray] = []
+        self._instability: Any = None
 
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_olympics_fun expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
-
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
-        info["rfo_verdict_pass"] = False
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
         self._rows = []
         self._judge = self._open_judge()
-        return info
+        self._instability = self._open_instability(scene)
 
     def _open_judge(self) -> Any:
         """Phase 2 referee bridge: opt-in, needs the .ofovenv mirror locally.
@@ -1736,6 +1937,21 @@ class EfeOlympicsFunTask(EfeBaseTask):
         except Exception:  # noqa: BLE001 -- degrade to nop-safe
             return None
 
+    def _open_instability(self, scene: Any) -> Any:
+        """Genesis-side divergence monitor reproducing the rfo predicates.
+
+        Best effort: a world without a floating base skips the check.
+        """
+        from cloud_robotics_sim.runtime.genesis_instability import (  # noqa: PLC0415
+            GenesisInstabilityMonitor,
+        )
+
+        try:
+            return GenesisInstabilityMonitor(self._world(scene))
+        except Exception as exc:  # noqa: BLE001 -- diagnostics must not sink the task
+            logger.warning("Genesis instability monitor unavailable: %s", exc)
+            return None
+
     def _drain_judge(self, info: dict, terminated: bool, truncated: bool) -> dict:
         """Stream buffered rows to the referee; publish its verdict when done."""
         if self._judge is None:
@@ -1759,14 +1975,33 @@ class EfeOlympicsFunTask(EfeBaseTask):
             self._judge = None
         return info
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
+        verdict = self._instability.check() if self._instability is not None else None
+        unstable = verdict is not None and verdict.unstable
+        info["rfo_genesis_unstable"] = unstable
+        if verdict is not None and verdict.unstable:
+            info["rfo_genesis_unstable_reason"] = verdict.reason
+            info["rfo_genesis_unstable_index"] = verdict.index
+            # rfo voids the attempt on divergence (keep_success covers a win
+            # latched in the same step); the episode ends here.
+            terminated = True
         if self._judge is not None:
             self._rows.append(np.asarray(action, dtype=float).reshape(-1))
             info = self._drain_judge(info, terminated, truncated)
         else:
             info["rfo_verdict_pass"] = False
-        return reward, terminated, truncated, info
+        return terminated
 
 
 @register_task("efe_olympics_fun")
@@ -1797,7 +2032,7 @@ def _make_unitree_h1(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("unitree_h1")
 
 
-class EfeDexhandTask(EfeBaseTask):
+class EfeDexhandTask(EfeFrozenStateTask):
     """DexHandExam frozen-scene task (Sharpa Wave floating / bimanual /
     Marvin-carried hands).
 
@@ -1810,7 +2045,7 @@ class EfeDexhandTask(EfeBaseTask):
     frozen start state at reset; the episode verdict (the family checker's
     mechanism rules) is published as ``info['dexhand_verdict_pass']`` —
     nop-safe (missing info is a failure) and wired to
-    :class:`DexhandVerdictCondition`.  Phase 2: with
+    :class:`EfeVerdictCondition`.  Phase 2: with
     ``CLOUD_ROBOTICS_SIM_EFE_JUDGE=1`` and the local ``.dhxvenv`` mirror,
     the episode's actions (the upstream actuator rows) stream to the
     genuine family checker in a pinned-venv subprocess
@@ -1818,18 +2053,17 @@ class EfeDexhandTask(EfeBaseTask):
     verdict is the official replay semantics.
     """
 
+    verdict_keys = ("dexhand_verdict_pass",)
+
     def __init__(
         self,
         config: TaskConfig,
         world: dict | None = None,
         dexhand: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_dexhand world must be a mapping or None")
+        super().__init__(config, world=world)
         if dexhand is not None and not isinstance(dexhand, dict):
             raise TypeError("efe_dexhand dexhand must be a mapping or None")
-        self._world_cfg = world or {}
         self._dexhand = dexhand or {}
         self._judge: Any = None
         self._rows: list[np.ndarray] = []
@@ -1874,43 +2108,28 @@ class EfeDexhandTask(EfeBaseTask):
             self._judge = None
         return info
 
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_dexhand expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
-
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
-        info["dexhand_verdict_pass"] = False
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
         self._rows = []
         self._judge = self._open_judge()
-        return info
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
         if self._judge is not None:
             self._rows.append(np.asarray(action, dtype=float).reshape(-1))
             info = self._drain_judge(info, terminated, truncated)
         else:
             info["dexhand_verdict_pass"] = False
-        return reward, terminated, truncated, info
+        return terminated
 
 
 @register_task("efe_dexhand")
@@ -1941,7 +2160,7 @@ def _make_sharpa_wave_floating_bimanual(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("sharpa_wave_floating_bimanual")
 
 
-class EfeOlympicsMatchTask(EfeBaseTask):
+class EfeOlympicsMatchTask(EfeFrozenStateTask):
     """Embodied Olympics - Match frozen-scene task (duel formats).
 
     The task YAML carries the whole match venue as one ``world`` MJCF asset
@@ -1951,12 +2170,14 @@ class EfeOlympicsMatchTask(EfeBaseTask):
     plus a ``match`` block with the sport/format/seed key. This task applies
     the frozen start state at reset; the episode verdict (the duel referee's
     scoring) is published as ``info['match_verdict_pass']`` — nop-safe
-    (missing info is a failure) and wired to :class:`MatchVerdictCondition`.
+    (missing info is a failure) and wired to :class:`EfeVerdictCondition`.
     The ball/shuttle integrators and scripted opponents are runtime layers
     of the upstream stack and do not survive the static export (Phase 2
     bridges the referee, same pattern as :mod:`cloud_robotics_sim.runtime.
     efe_judge`).
     """
+
+    verdict_keys = ("match_verdict_pass",)
 
     def __init__(
         self,
@@ -1964,45 +2185,10 @@ class EfeOlympicsMatchTask(EfeBaseTask):
         world: dict | None = None,
         match: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_olympics_match world must be a mapping or None")
+        super().__init__(config, world=world)
         if match is not None and not isinstance(match, dict):
             raise TypeError("efe_olympics_match match must be a mapping or None")
-        self._world_cfg = world or {}
         self._match = match or {}
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_olympics_match expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
-
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
-        info["match_verdict_pass"] = False
-        return info
-
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
-        info["match_verdict_pass"] = False
-        return reward, terminated, truncated, info
 
 
 @register_task("efe_olympics_match")
@@ -2019,7 +2205,7 @@ def _make_efe_olympics_match(**kwargs: Any) -> EfeOlympicsMatchTask:
     )
 
 
-class EfeKinderTask(EfeBaseTask):
+class EfeKinderTask(EfeFrozenStateTask):
     """KinDER frozen-scene task (TidyBot++ mobile manipulation).
 
     The task YAML carries the whole kitchen scene as one ``world`` MJCF
@@ -2030,10 +2216,12 @@ class EfeKinderTask(EfeBaseTask):
     applies the frozen start state at reset; the episode verdict (the
     task-family predicate) is published as ``info['kinder_verdict_pass']``
     — nop-safe (missing info is a failure) and wired to
-    :class:`KinderVerdictCondition`. The kindergarden predicates are a
+    :class:`EfeVerdictCondition`. The kindergarden predicates are a
     runtime layer and do not survive the static export (Phase 2 bridges
     them, same pattern as :mod:`cloud_robotics_sim.runtime.efe_judge`).
     """
+
+    verdict_keys = ("kinder_verdict_pass",)
 
     def __init__(
         self,
@@ -2041,45 +2229,10 @@ class EfeKinderTask(EfeBaseTask):
         world: dict | None = None,
         kinder: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_kinder world must be a mapping or None")
+        super().__init__(config, world=world)
         if kinder is not None and not isinstance(kinder, dict):
             raise TypeError("efe_kinder kinder must be a mapping or None")
-        self._world_cfg = world or {}
         self._kinder = kinder or {}
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_kinder expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
-
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
-        info["kinder_verdict_pass"] = False
-        return info
-
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
-        info["kinder_verdict_pass"] = False
-        return reward, terminated, truncated, info
 
 
 @register_task("efe_kinder")
@@ -2096,7 +2249,7 @@ def _make_efe_kinder(**kwargs: Any) -> EfeKinderTask:
     )
 
 
-class EfeMolmoTask(EfeBaseTask):
+class EfeMolmoTask(EfeFrozenStateTask):
     """MoLMoSpaces frozen-episode task (Franka DROID / Rainbow RB-Y1).
 
     The task YAML carries the whole scene as one ``world`` MJCF asset
@@ -2107,11 +2260,13 @@ class EfeMolmoTask(EfeBaseTask):
     state_sha).  This task applies the frozen start state at reset; the
     episode verdict (upstream ``judge_success()``) is published as
     ``info['molmospaces_verdict_pass']`` — nop-safe (missing info is a
-    failure) and wired to :class:`MolmospacesVerdictCondition`.  Upstream's
+    failure) and wired to :class:`EfeVerdictCondition`.  Upstream's
     verdict is a runtime layer and does not survive the static export
     (Phase 2 bridges it, same pattern as
     :mod:`cloud_robotics_sim.runtime.efe_judge`).
     """
+
+    verdict_keys = ("molmospaces_verdict_pass",)
 
     def __init__(
         self,
@@ -2119,45 +2274,10 @@ class EfeMolmoTask(EfeBaseTask):
         world: dict | None = None,
         molmospaces: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_molmospaces world must be a mapping or None")
+        super().__init__(config, world=world)
         if molmospaces is not None and not isinstance(molmospaces, dict):
             raise TypeError("efe_molmospaces molmospaces must be a mapping or None")
-        self._world_cfg = world or {}
         self._molmo = molmospaces or {}
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_molmospaces expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
-
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
-        info["molmospaces_verdict_pass"] = False
-        return info
-
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
-        info["molmospaces_verdict_pass"] = False
-        return reward, terminated, truncated, info
 
 
 @register_task("efe_molmospaces")
@@ -2195,7 +2315,7 @@ def _make_rby1m(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("rby1m")
 
 
-class EfeBigym2Task(EfeBaseTask):
+class EfeBigym2Task(EfeFrozenStateTask):
     """BiGym 2.0 frozen-instance task (Unitree G1 bimanual manipulation).
 
     The task YAML carries the whole scene as one ``world`` MJCF asset
@@ -2206,10 +2326,12 @@ class EfeBigym2Task(EfeBaseTask):
     applies the frozen start state at reset; the episode verdict (upstream
     ``bigym.loco.eval.is_success``) is published as
     ``info['bigym2_verdict_pass']`` — nop-safe (missing info is a failure)
-    and wired to :class:`Bigym2VerdictCondition`.  Upstream's verdict is a
+    and wired to :class:`EfeVerdictCondition`.  Upstream's verdict is a
     runtime layer and does not survive the static export (Phase 2 bridges
     it, same pattern as :mod:`cloud_robotics_sim.runtime.efe_judge`).
     """
+
+    verdict_keys = ("bigym2_verdict_pass",)
 
     def __init__(
         self,
@@ -2217,45 +2339,10 @@ class EfeBigym2Task(EfeBaseTask):
         world: dict | None = None,
         bigym2: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_bigym2 world must be a mapping or None")
+        super().__init__(config, world=world)
         if bigym2 is not None and not isinstance(bigym2, dict):
             raise TypeError("efe_bigym2 bigym2 must be a mapping or None")
-        self._world_cfg = world or {}
         self._bigym2 = bigym2 or {}
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_bigym2 expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
-
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
-        info["bigym2_verdict_pass"] = False
-        return info
-
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
-        info["bigym2_verdict_pass"] = False
-        return reward, terminated, truncated, info
 
 
 @register_task("efe_bigym2")
@@ -2279,7 +2366,7 @@ def _make_unitree_g1_dex1(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("unitree_g1_dex1")
 
 
-class EfeAutobioTask(EfeBaseTask):
+class EfeAutobioTask(EfeFrozenStateTask):
     """AutoBio frozen-scene task (UR5e / ALOHA-2 lab automation).
 
     The task YAML carries the whole lab scene as one ``world`` MJCF asset
@@ -2290,11 +2377,13 @@ class EfeAutobioTask(EfeBaseTask):
     family/seed/rule key.  This task applies the frozen start state at
     reset; the episode verdict (AutoBio's per-family ``check()``) is
     published as ``info['autobio_verdict_pass']`` — nop-safe (missing info
-    is a failure) and wired to :class:`AutobioVerdictCondition`.  AutoBio's
+    is a failure) and wired to :class:`EfeVerdictCondition`.  AutoBio's
     checks are a runtime layer and do not survive the static export
     (Phase 2 bridges them, same pattern as
     :mod:`cloud_robotics_sim.runtime.efe_judge`).
     """
+
+    verdict_keys = ("autobio_verdict_pass",)
 
     def __init__(
         self,
@@ -2302,50 +2391,15 @@ class EfeAutobioTask(EfeBaseTask):
         world: dict | None = None,
         autobio: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_autobio world must be a mapping or None")
+        super().__init__(config, world=world)
         if autobio is not None and not isinstance(autobio, dict):
             raise TypeError("efe_autobio autobio must be a mapping or None")
-        self._world_cfg = world or {}
         self._autobio = autobio or {}
         # The exported worlds declare AutoBio's mjlab plugins; register the
         # ctypes bridge against MuJoCo before any spawn parses them.
         from cloud_robotics_sim.mjlab_bridge import register as _register_mjlab
 
         _register_mjlab()
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_autobio expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
-
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
-        info["autobio_verdict_pass"] = False
-        return info
-
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
-        info["autobio_verdict_pass"] = False
-        return reward, terminated, truncated, info
 
 
 @register_task("efe_autobio")
@@ -2390,7 +2444,7 @@ def _make_ur5e_dexhand(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("ur5e_dexhand_2f85_bimanual")
 
 
-class EfeRobopaintTask(EfeBaseTask):
+class EfeRobopaintTask(EfeFrozenStateTask):
     """RoboPaint frozen-scene task (Franka + brush over the drawing table).
 
     The task YAML carries the whole drawing table as one ``world`` MJCF
@@ -2401,11 +2455,13 @@ class EfeRobopaintTask(EfeBaseTask):
     applies the frozen start state (arm = ``robot_qpos``) at reset; the
     picture verdict (per-medium brush physics + target-image metrics) is
     published as ``info['robopaint_verdict_pass']`` — nop-safe (missing
-    info is a failure) and wired to :class:`RobopaintVerdictCondition`.
+    info is a failure) and wired to :class:`EfeVerdictCondition`.
     The brush/score machinery is a runtime layer and does not live in the
     static world (Phase 2 bridges it, same pattern as
     :mod:`cloud_robotics_sim.runtime.efe_judge`).
     """
+
+    verdict_keys = ("robopaint_verdict_pass",)
 
     def __init__(
         self,
@@ -2413,45 +2469,10 @@ class EfeRobopaintTask(EfeBaseTask):
         world: dict | None = None,
         robopaint: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_robopaint world must be a mapping or None")
+        super().__init__(config, world=world)
         if robopaint is not None and not isinstance(robopaint, dict):
             raise TypeError("efe_robopaint robopaint must be a mapping or None")
-        self._world_cfg = world or {}
         self._robopaint = robopaint or {}
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_robopaint expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
-
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
-        info["robopaint_verdict_pass"] = False
-        return info
-
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
-        info["robopaint_verdict_pass"] = False
-        return reward, terminated, truncated, info
 
 
 @register_task("efe_robopaint")
@@ -2468,7 +2489,7 @@ def _make_efe_robopaint(**kwargs: Any) -> EfeRobopaintTask:
     )
 
 
-class EfeRobotwin2Task(EfeBaseTask):
+class EfeRobotwin2Task(EfeControllerTask):
     """RoboTwin-2 frozen-scene task (ALOHA-AgileX dual-arm mobile base).
 
     The task YAML carries the non-robot scene as one ``world`` MJCF asset
@@ -2480,11 +2501,13 @@ class EfeRobotwin2Task(EfeBaseTask):
     articulation's settled joints to the robot by joint name.  The episode
     verdict (RoboTwin's per-task success clauses) is published as
     ``info['robotwin2_verdict_pass']`` — nop-safe (missing info is a
-    failure) and wired to :class:`Robotwin2VerdictCondition`.  The clauses
+    failure) and wired to :class:`EfeVerdictCondition`.  The clauses
     are a runtime layer and do not survive the static export (Phase 2
     bridges them, same pattern as
     :mod:`cloud_robotics_sim.runtime.efe_judge`).
     """
+
+    verdict_keys = ("robotwin2_verdict_pass",)
 
     def __init__(
         self,
@@ -2492,34 +2515,13 @@ class EfeRobotwin2Task(EfeBaseTask):
         world: dict | None = None,
         robotwin2: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_robotwin2 world must be a mapping or None")
+        super().__init__(config, world=world)
         if robotwin2 is not None and not isinstance(robotwin2, dict):
             raise TypeError("efe_robotwin2 robotwin2 must be a mapping or None")
-        self._world_cfg = world or {}
         self._robotwin2 = robotwin2 or {}
 
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_robotwin2 expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
+    def _apply_controller_state(self, scene: Any, robot: Any) -> None:
+        self._apply_robot_state(robot)
 
     def _apply_robot_state(self, robot: Any) -> None:
         """Apply the settled articulation joints by name (URDF order may
@@ -2549,18 +2551,6 @@ class EfeRobotwin2Task(EfeBaseTask):
             if joint is not None and hasattr(joint, "set_qpos"):
                 joint.set_qpos(float(value))
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
-        self._apply_robot_state(robot)
-        info["robotwin2_verdict_pass"] = False
-        return info
-
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
-        info["robotwin2_verdict_pass"] = False
-        return reward, terminated, truncated, info
-
 
 @register_task("efe_robotwin2")
 def _make_efe_robotwin2(**kwargs: Any) -> EfeRobotwin2Task:
@@ -2576,7 +2566,7 @@ def _make_efe_robotwin2(**kwargs: Any) -> EfeRobotwin2Task:
     )
 
 
-class EfePandadynTask(EfeBaseTask):
+class EfePandadynTask(EfeControllerTask):
     """PandaDyn frozen-scene task (one or two Franka Panda arms + fixture
     carts, all baked into the whole-world MJCF).
 
@@ -2590,11 +2580,13 @@ class EfePandadynTask(EfeBaseTask):
     episode verdict (PandaDyn's staged event ledger: phases completed in
     order, no safety-limit violation, no failure event) is published as
     ``info['pandadyn_verdict_pass']`` — nop-safe (missing info is a
-    failure) and wired to :class:`PandadynVerdictCondition`.  The ledger
+    failure) and wired to :class:`EfeVerdictCondition`.  The ledger
     is a runtime layer and does not survive the static export (Phase 2
     bridges it, same pattern as
     :mod:`cloud_robotics_sim.runtime.efe_judge`).
     """
+
+    verdict_keys = ("pandadyn_verdict_pass",)
 
     def __init__(
         self,
@@ -2602,45 +2594,10 @@ class EfePandadynTask(EfeBaseTask):
         world: dict | None = None,
         pandadyn: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_pandadyn world must be a mapping or None")
+        super().__init__(config, world=world)
         if pandadyn is not None and not isinstance(pandadyn, dict):
             raise TypeError("efe_pandadyn pandadyn must be a mapping or None")
-        self._world_cfg = world or {}
         self._pandadyn = pandadyn or {}
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_pandadyn expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
-
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
-        info["pandadyn_verdict_pass"] = False
-        return info
-
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
-        info["pandadyn_verdict_pass"] = False
-        return reward, terminated, truncated, info
 
 
 class EfeYamlabTask(EfePandadynTask):
@@ -2656,6 +2613,7 @@ class EfeYamlabTask(EfePandadynTask):
     """
 
     _VERDICT_KEY = "yamlab_verdict_pass"
+    verdict_keys = (_VERDICT_KEY,)
 
     def __init__(
         self,
@@ -2668,10 +2626,8 @@ class EfeYamlabTask(EfePandadynTask):
         self._judge: YamlabJudge | None = None
         self._yamlab_meta: dict | None = None
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        info.pop("pandadyn_verdict_pass", None)
-        info[self._VERDICT_KEY] = False
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        super()._after_frozen_state(scene, robot, info)
         self._judge = None
         spec = self._yamlab.get("judge")
         if spec:
@@ -2680,7 +2636,6 @@ class EfeYamlabTask(EfePandadynTask):
             world = self._world(scene)
             state = YamlabWorldState(world, self._world_meta(scene))
             self._judge = YamlabJudge(spec, state)
-        return info
 
     def _world_meta(self, scene: Any) -> dict:
         """The world pack's meta.json (qpos table + success params)."""
@@ -2695,12 +2650,21 @@ class EfeYamlabTask(EfePandadynTask):
             )
         return self._yamlab_meta
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
-        info.pop("pandadyn_verdict_pass", None)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
         passed = bool(self._judge.evaluate()) if self._judge is not None else False
         info[self._VERDICT_KEY] = passed
-        return reward, terminated, truncated, info
+        return terminated
 
 
 @register_task("efe_yamlab")
@@ -2768,6 +2732,7 @@ class EfeRobodojoTask(EfePandadynTask):
     """
 
     _VERDICT_KEY = "robodojo_verdict_pass"
+    verdict_keys = (_VERDICT_KEY,)
 
     def __init__(
         self,
@@ -3041,10 +3006,8 @@ class EfeRobodojoTask(EfePandadynTask):
         robot_manager = ShimRobotManager(robots, endpose_fn, gripper_fn)
         return RobodojoJudge(spec, layout_manager, robot_manager)
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        info.pop("pandadyn_verdict_pass", None)
-        info[self._VERDICT_KEY] = False
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        super()._after_frozen_state(scene, robot, info)
         self._apply_actuator_ctrl(scene)
         self._support_replay = self._load_support_replay()
         self._judge = None
@@ -3066,7 +3029,6 @@ class EfeRobodojoTask(EfePandadynTask):
                     self._pin_kinematic_containers(scene)
                     step()
                 self._pin_kinematic_containers(scene)
-        return info
 
     def _load_support_replay(self) -> dict | None:
         """Load the interact task's demonstration trajectory (fixed replay).
@@ -3352,15 +3314,24 @@ class EfeRobodojoTask(EfePandadynTask):
             dofs_idx_local=[int(i) for i in indices],
         )
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
-        info.pop("pandadyn_verdict_pass", None)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
         self._step_support_replay(scene)
         self._pin_kinematic_containers(scene)
         info[self._VERDICT_KEY] = (
             self._judge.step() if self._judge is not None else False
         )
-        return reward, terminated, truncated, info
+        return terminated
 
     # -- kinematic fluid-container pinning (P3 pour workaround) -----------
     #
@@ -3540,6 +3511,7 @@ class EfeRobolabTask(EfePandadynTask):
     """
 
     _VERDICT_KEY = "robolab_verdict_pass"
+    verdict_keys = (_VERDICT_KEY,)
 
     def __init__(
         self,
@@ -3552,10 +3524,8 @@ class EfeRobolabTask(EfePandadynTask):
         self._judge: RobolabJudge | None = None
         self._robolab_meta: dict | None = None
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        info.pop("pandadyn_verdict_pass", None)
-        info[self._VERDICT_KEY] = False
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        super()._after_frozen_state(scene, robot, info)
         self._apply_actuator_ctrl(scene)
         self._judge = None
         spec = self._robolab.get("judge")
@@ -3566,7 +3536,6 @@ class EfeRobolabTask(EfePandadynTask):
             state = RobolabWorldState(world, self._world_meta(scene))
             self._judge = RobolabJudge(spec, state)
             self._judge.start_episode()
-        return info
 
     def _apply_actuator_ctrl(self, scene: Any) -> None:
         """Pin the 8 actuated Franka/Robotiq joints' ctrls to the frozen pose."""
@@ -3599,12 +3568,21 @@ class EfeRobolabTask(EfePandadynTask):
             )
         return self._robolab_meta
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
-        info.pop("pandadyn_verdict_pass", None)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
         passed = bool(self._judge.evaluate()) if self._judge is not None else False
         info[self._VERDICT_KEY] = passed
-        return reward, terminated, truncated, info
+        return terminated
 
 
 @register_task("efe_robolab")
@@ -3681,7 +3659,7 @@ def _make_marvin_bimanual_sharpa_wave(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("marvin_bimanual_sharpa_wave")
 
 
-class EfeRobocasaTask(EfeBaseTask):
+class EfeRobocasaTask(EfeFrozenStateTask):
     """RoboCasa frozen-world task.
 
     The task YAML carries the whole kitchen as one ``world`` MJCF asset
@@ -3700,14 +3678,11 @@ class EfeRobocasaTask(EfeBaseTask):
         appliances: list[dict] | None = None,
         timers: list[dict] | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_robocasa world must be a mapping or None")
+        super().__init__(config, world=world)
         if appliances is not None and not isinstance(appliances, list):
             raise TypeError("efe_robocasa appliances must be a list or None")
         if timers is not None and not isinstance(timers, list):
             raise TypeError("efe_robocasa timers must be a list or None")
-        self._world_cfg = world or {}
         self._appliance_cfgs = appliances or []
         self._timer_cfgs = timers or []
         self._appliance_states: dict[str, bool] = {}
@@ -3716,16 +3691,6 @@ class EfeRobocasaTask(EfeBaseTask):
         self._sites_registered = False
 
     # -- helpers -----------------------------------------------------------
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_robocasa expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
 
     def _register_sites(self, scene: Any) -> None:
         """Bake site (body, local offset) pairs onto the world entity."""
@@ -3751,24 +3716,16 @@ class EfeRobocasaTask(EfeBaseTask):
         world._rc_sites = sites
         self._sites_registered = True
 
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
+    def _prepare_qpos(self, scene: Any, qpos: np.ndarray) -> np.ndarray:
         overrides = self._world_cfg.get("qpos_overrides") or {}
-        if qpos_path:
-            qpos = np.load(qpos_path)
-            if overrides:
-                qpos = qpos.copy()
-                for joint, value in overrides.items():
-                    indices = self._qpos_indices(scene, joint)
-                    if indices:
-                        qpos[indices[0]] = float(value)
-            world.set_qpos(qpos)
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
+        if not overrides:
+            return qpos
+        qpos = qpos.copy()
+        for joint, value in overrides.items():
+            indices = self._qpos_indices(scene, joint)
+            if indices:
+                qpos[indices[0]] = float(value)
+        return qpos
 
     def _qpos_indices(self, scene: Any, joint: str) -> list[int]:
         """Qpos segment of one named joint (document-order width walk)."""
@@ -3847,13 +3804,12 @@ class EfeRobocasaTask(EfeBaseTask):
             else:
                 self._timer_counts[name] = 0
 
-    # -- Task API ----------------------------------------------------------
+    # -- prototype hooks ---------------------------------------------------
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        """Apply the frozen world state and reset appliance flags."""
-        info = super().reset(scene, robot, seed)
+    def _before_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
         self._register_sites(scene)
-        self._apply_frozen_state(scene)
+
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
         self._appliance_states = {
             cfg["name"]: bool(cfg.get("initial_on", False))
             for cfg in self._appliance_cfgs
@@ -3862,16 +3818,24 @@ class EfeRobocasaTask(EfeBaseTask):
         self._update_appliances(scene)
         info["rc_appliance"] = dict(self._appliance_states)
         info["rc_timer"] = dict(self._timer_counts)
-        return info
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        """Advance one step; mirror upstream appliance/toggle checks."""
-        reward, terminated, truncated, info = super().step(scene, robot, action)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
         self._update_appliances(scene)
         self._update_timers(scene, robot, info)
         info["rc_appliance"] = dict(self._appliance_states)
         info["rc_timer"] = dict(self._timer_counts)
-        return reward, terminated, truncated, info
+        return terminated
 
 
 @register_task("efe_robocasa")
@@ -3890,7 +3854,7 @@ def _make_efe_robocasa(**kwargs: Any) -> EfeRobocasaTask:
     )
 
 
-class EfePgTask(EfeBaseTask):
+class EfePgTask(EfeFrozenStateTask):
     """MuJoCo Playground frozen-scene task (9 quadruped + 4 manipulation).
 
     The task YAML carries the composed world (``world`` block, see
@@ -3933,12 +3897,9 @@ class EfePgTask(EfeBaseTask):
         world: dict | None = None,
         pg: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_pg world must be a mapping or None")
+        super().__init__(config, world=world)
         if pg is not None and not isinstance(pg, dict):
             raise TypeError("efe_pg pg must be a mapping or None")
-        self._world_cfg = world or {}
         self._pg = pg or {}
         self._servo_warned = False
         self._steps = 0
@@ -3946,29 +3907,6 @@ class EfePgTask(EfeBaseTask):
         self._log: list[tuple] = []
         self._gait_log: list[float] = []
         self._pose_log: list[tuple] = []
-
-    # -- world access -------------------------------------------------------
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_pg expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
 
     # -- shared accessors ----------------------------------------------------
 
@@ -4338,11 +4276,9 @@ class EfePgTask(EfeBaseTask):
             "handle_x": round(float(obj[0]), 4),
         }
 
-    # -- Task API ----------------------------------------------------------
+    # -- prototype hooks ---------------------------------------------------
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
         self._steps = 0
         self._fell_at = None
         self._log = []
@@ -4350,10 +4286,19 @@ class EfePgTask(EfeBaseTask):
         self._pose_log = []
         self._servo_warned = False
         info["pg"] = {"success": False, "steps": 0}
-        return info
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
         self._apply_targets(scene, action)
         self._steps += 1
         if self._pg.get("kind_group") == "quadruped":
@@ -4361,7 +4306,7 @@ class EfePgTask(EfeBaseTask):
             info["pg"] = self._quadruped_check()
         else:
             info["pg"] = self._manip_check(scene)
-        return reward, terminated, truncated, info
+        return terminated
 
 
 @register_task("efe_pg")
@@ -4448,7 +4393,7 @@ def _hb_tolerance(
     return float(value) if value.ndim == 0 else value
 
 
-class EfeHbTask(EfeBaseTask):
+class EfeHbTask(EfeFrozenStateTask):
     """HumanoidBench frozen-scene task (Unitree H1 / H1+Shadow hands).
 
     The task YAML carries the composed world (``world`` block, see
@@ -4492,6 +4437,7 @@ class EfeHbTask(EfeBaseTask):
         self._task_index = 0
         self._link_idx: dict[str, int] = {}
         self._ts: dict[str, Any] = {}
+        self._last_step_reward = 0.0
 
     @staticmethod
     def _decode_state(value: Any) -> Any:
@@ -5096,21 +5042,30 @@ class EfeHbTask(EfeBaseTask):
 
     # -- Task API ----------------------------------------------------------
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        super()._after_frozen_state(scene, robot, info)
         self._link_idx = {}
         self._ret = 0.0
         self._hb_steps = 0
         self._terminated = False
+        self._last_step_reward = 0.0
         state = self._hb.get("task_state") or {}
         self._ts = {k: self._decode_state(v) for k, v in state.items()}
         self._task_index = int(self._ts.get("task_index", 0) or 0)
         info["hb"] = {"success": False, "reward_sum": 0.0, "steps": 0}
-        return info
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
         self._apply_targets(scene, action)
         self._hb_steps += 1
         step_reward, detail = self._reward(scene)
@@ -5126,7 +5081,11 @@ class EfeHbTask(EfeBaseTask):
             "steps": self._hb_steps,
             **detail,
         }
-        return float(step_reward), terminated, truncated, info
+        self._last_step_reward = float(step_reward)
+        return terminated
+
+    def _step_reward(self, reward: float, info: dict) -> float:
+        return self._last_step_reward
 
 
 @register_task("efe_hb")
@@ -5271,7 +5230,7 @@ def _rw_clip_polygon(
     return output
 
 
-class EfeRwTask(EfeBaseTask):
+class EfeRwTask(EfeFrozenStateTask):
     """RoboWits frozen-scene task (Tianji Marvin bimanual, Genesis upstream).
 
     The task YAML carries the composed world (``world`` block, see
@@ -5301,40 +5260,14 @@ class EfeRwTask(EfeBaseTask):
         world: dict | None = None,
         rw: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_rw world must be a mapping or None")
+        super().__init__(config, world=world)
         if rw is not None and not isinstance(rw, dict):
             raise TypeError("efe_rw rw must be a mapping or None")
-        self._world_cfg = world or {}
         self._rw = rw or {}
         self._servo_warned = False
         self._hold_count = 0
         self._window_pos: dict[str, np.ndarray] = {}
         self._rest_violation = False
-
-    # -- world access -------------------------------------------------------
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_rw expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
 
     # -- accessors -----------------------------------------------------------
 
@@ -5533,18 +5466,26 @@ class EfeRwTask(EfeBaseTask):
 
     # -- Task API ----------------------------------------------------------
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        super()._after_frozen_state(scene, robot, info)
         self._hold_count = 0
         self._window_pos = {}
         self._rest_violation = False
         self._servo_warned = False
         info["rw"] = {"success": False, "goal": False, "hold_steps": 0}
-        return info
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
         self._apply_targets(scene, action)
         settle = self._rw.get("settle") or {}
         settle_steps = int(settle.get("settle_steps", 30))
@@ -5583,7 +5524,7 @@ class EfeRwTask(EfeBaseTask):
             "goal": goal,
             "hold_steps": self._hold_count,
         }
-        return reward, terminated, truncated, info
+        return terminated
 
 
 @register_task("efe_rw")
@@ -5607,7 +5548,7 @@ def _make_marvin_bimanual(**kwargs: Any) -> Any:
     return _WorldEmbeddedRobot("marvin_bimanual")
 
 
-class EfeRaTask(EfeBaseTask):
+class EfeRaTask(EfeFrozenStateTask):
     """RoboARC frozen-scene task (topogym topological puzzles on MuJoCo).
 
     The task YAML carries the composed world (``world`` block, see
@@ -5642,40 +5583,14 @@ class EfeRaTask(EfeBaseTask):
         world: dict | None = None,
         ra: dict | None = None,
     ):
-        super().__init__(config)
-        if world is not None and not isinstance(world, dict):
-            raise TypeError("efe_ra world must be a mapping or None")
+        super().__init__(config, world=world)
         if ra is not None and not isinstance(ra, dict):
             raise TypeError("efe_ra ra must be a mapping or None")
-        self._world_cfg = world or {}
         self._ra = ra or {}
         self._servo_warned = False
         self._stable_count = 0
         self._buzz_state: dict[str, Any] | None = None
         self._fiber_state: dict[str, Any] | None = None
-
-    # -- world access -------------------------------------------------------
-
-    def _world(self, scene: Any) -> Any:
-        entities = getattr(scene, "entities", None) or {}
-        entity = entities.get("world")
-        if entity is None:
-            raise KeyError(
-                "efe_ra expects the 'world' asset in scene.entities; "
-                f"available: {sorted(entities)}"
-            )
-        return entity
-
-    def _apply_frozen_state(self, scene: Any) -> None:
-        world = self._world(scene)
-        qpos_path = self._world_cfg.get("qpos_path")
-        qvel_path = self._world_cfg.get("qvel_path")
-        if qpos_path:
-            world.set_qpos(np.load(qpos_path))
-        if qvel_path:
-            set_qvel = getattr(world, "set_qvel", None)
-            if set_qvel is not None:
-                set_qvel(np.load(qvel_path))
 
     # -- accessors -----------------------------------------------------------
 
@@ -6598,15 +6513,13 @@ class EfeRaTask(EfeBaseTask):
 
     # -- Task API ----------------------------------------------------------
 
-    def reset(self, scene: Any, robot: Any, seed: int) -> dict:
-        info = super().reset(scene, robot, seed)
-        self._apply_frozen_state(scene)
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        super()._after_frozen_state(scene, robot, info)
         self._stable_count = 0
         self._servo_warned = False
         self._buzz_state = None
         self._fiber_state = None
         info["ra"] = {"success": False, "predicate": False, "stable_steps": 0}
-        return info
 
     def _stable_duration_s(self) -> float:
         """The active family's confirmation window (goal stable_duration_s)."""
@@ -6619,8 +6532,18 @@ class EfeRaTask(EfeBaseTask):
                 break
         return float(stable)
 
-    def step(self, scene: Any, robot: Any, action: np.ndarray):
-        reward, terminated, truncated, info = super().step(scene, robot, action)
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
         self._apply_targets(scene, action)
         stable_steps = max(
             1,
@@ -6636,7 +6559,7 @@ class EfeRaTask(EfeBaseTask):
             "predicate": bool(predicate),
             "stable_steps": self._stable_count,
         }
-        return reward, terminated, truncated, info
+        return terminated
 
 
 @register_task("efe_ra")
@@ -6665,3 +6588,1204 @@ def _make_panda_robotiq_embedded(**kwargs: Any) -> Any:
     """Franka Panda + Robotiq 2F-85 inside a whole-world MJCF (world-embedded)."""
     kwargs.pop("type", None)
     return _WorldEmbeddedRobot("panda_robotiq_embedded")
+
+
+# ---------------------------------------------------------------------------
+# AM-Bench (efe_ambench): FA-Hexa aerial manipulation suites
+# ---------------------------------------------------------------------------
+#
+# AM-Bench commands an 8-dim end-effector pose row (world-frame tcp target
+# wxyz + gripper -1..+1); upstream turns it into rotor thrusts + arm drives
+# with a whole-body controller. The Genesis port keeps the action interface
+# but replaces the controller with a kinematic-base + DLS-IK arm servo: the
+# airframe is pinned level (facing +x) and translates toward the target when
+# the 4-joint arm cannot reach (NDT flies to z = 7 m). No rotor dynamics —
+# none of the nine success predicates depend on base attitude (fidelity note
+# in each compiled config). Layouts are oracle-inferred (spec level, see
+# tools/ambench_layout.py); mechanisms are spec-dimension primitives.
+
+from scipy.spatial.transform import Rotation  # noqa: E402
+
+from cloud_robotics_sim.runtime.ambench_judge.ik import (  # noqa: E402
+    ARM_JOINTS,
+    FINGER_JOINTS,
+    TCP_LINK,
+    FahexaKinematics,
+    _rotation_error,
+)
+
+_AMBENCH_FREE_BODIES: dict[str, list[str]] = {
+    "press_button": [],
+    "push_slider": [],
+    "rotate_valve": [],
+    "pull_lever": [],
+    "peg_in_hole": ["peg"],
+    "open_door": [],
+    "cabinet_pick_place": ["can"],
+    "lemon_harvesting": ["lemon"],
+    "ndt": [],
+}
+
+
+class FahexaEmbodiment(RobotEmbodiment):
+    """FA-Hexa aerial manipulator from the AM-Bench URDF (floating base)."""
+
+    ee_link_name = TCP_LINK
+    finger_joint_names = FINGER_JOINTS
+
+    def __init__(self, config: EmbodimentConfig | None = None) -> None:
+        super().__init__(config)
+        self._obs_dim = 0
+        self._action_dim = 8
+        self.joint_indices: dict[str, int] = {}
+        self.joint_qpos_indices: dict[str, int] = {}
+        self.kinematics: FahexaKinematics | None = None
+        self._gains_applied = False
+
+    @staticmethod
+    def _native(entity: Any) -> Any:
+        """Unwrap a backend wrapper to the native Genesis RigidEntity."""
+        return getattr(entity, "_entity", entity)
+
+    def spawn(self, scene: Any, position: tuple | None = None) -> RobotEmbodiment:
+        self.scene = scene
+        pos = position or self.config.base_position
+        urdf = self.config.urdf_path
+        if not urdf or not Path(urdf).is_file():
+            raise FileNotFoundError(
+                f"fahexa URDF 缺失: {urdf!r}（tools/ambench_assets.py）"
+            )
+        self.asset_source = f"urdf:{urdf}"
+        self.kinematics = FahexaKinematics(urdf)
+        import genesis as gs
+
+        from cloud_robotics_sim.utils.genesis_compat import is_genesis_scene
+
+        if is_genesis_scene(scene):
+            self.entity = scene.add_entity(
+                gs.morphs.URDF(file=str(urdf), pos=tuple(pos), fixed=False)
+            )
+        else:
+            backend = scene.backend if hasattr(scene, "backend") else None
+            if backend is None:
+                raise RuntimeError("Scene backend is not available for spawning robots")
+            self.entity = backend.load_urdf(file=str(urdf), pos=pos, fixed=False)
+            scene.add_articulation(self.entity)
+        self._resolve_joint_indices()
+        logger.info(f"FA-Hexa spawned at {pos} (asset={self.asset_source})")
+        return self
+
+    def _resolve_joint_indices(self) -> None:
+        """Map URDF joint names to (dof idx, qpos addr) via the native entity.
+
+        Genesis 1.4 exposes ``RigidEntity.get_joint(name)`` with
+        ``dofs_idx_local`` and ``qs_idx_local`` on the joint; backend
+        wrappers are unwrapped through ``._entity`` first.
+        """
+        entity = self._native(cast(Any, self.entity))
+        for name in ARM_JOINTS + FINGER_JOINTS:
+            joint = entity.get_joint(name)
+            dof_idx = int(np.asarray(joint.dofs_idx_local).reshape(-1)[0])
+            q_idx = int(np.asarray(joint.qs_idx_local).reshape(-1)[0])
+            self.joint_indices[name] = dof_idx
+            self.joint_qpos_indices[name] = q_idx
+
+    def _apply_arm_gains(self) -> None:
+        entity = cast(Any, self.entity)
+        if entity is None or not self.joint_indices or self._gains_applied:
+            return
+        arm_idx = [self.joint_indices[n] for n in ARM_JOINTS]
+        finger_idx = [self.joint_indices[n] for n in FINGER_JOINTS]
+        try:
+            native = self._native(entity)
+            native.set_dofs_kp(np.full(len(arm_idx), 2500.0), dofs_idx_local=arm_idx)
+            native.set_dofs_kv(np.full(len(arm_idx), 150.0), dofs_idx_local=arm_idx)
+            native.set_dofs_kp(
+                np.full(len(finger_idx), 200.0), dofs_idx_local=finger_idx
+            )
+            native.set_dofs_kv(
+                np.full(len(finger_idx), 40.0), dofs_idx_local=finger_idx
+            )
+            self._gains_applied = True
+        except Exception as exc:  # noqa: BLE001 - gains are best effort
+            logger.warning(f"fahexa PD gains unavailable: {exc}")
+
+    def reset(self) -> None:
+        """Restore the frozen hover: base (0,0,1) level, arm zero, fingers closed."""
+        entity = cast(Any, self.entity)
+        if entity is None:
+            return
+        self._apply_arm_gains()
+        qpos = np.asarray(entity.get_qpos(), dtype=np.float64).reshape(-1).copy()
+        qpos[0:3] = np.asarray(self.config.base_position, dtype=float)
+        qpos[3:7] = np.array(
+            [1.0, 0.0, 0.0, 0.0]
+        )  # Genesis freejoint=wxyz  # Genesis 自由关节 xyzw
+        for name in ARM_JOINTS:
+            qpos[self.joint_qpos_indices[name]] = 0.0
+        for name in FINGER_JOINTS:
+            qpos[self.joint_qpos_indices[name]] = 0.001
+        entity.set_qpos(qpos)
+        set_vel = getattr(entity, "set_dofs_velocity", None)
+        if set_vel is not None:
+            try:
+                set_vel(np.zeros(6), dofs_idx_local=[0, 1, 2, 3, 4, 5])
+            except Exception:
+                pass
+
+    def apply_action(self, action: np.ndarray) -> None:
+        """No-op: EfeAmbenchTask drives the servo directly."""
+
+    def get_observation(self) -> dict:
+        return {}
+
+
+class EfeAmbenchTask(EfeFrozenStateTask):
+    """AM-Bench task: kinematic-base FA-Hexa + per-step success predicate.
+
+    Consumes AM-Bench's 8-dim ee-pose rows, servos the arm with DLS IK (the
+    kinematic airframe translates toward the target when the 4-joint arm is
+    out of reach), and evaluates the pack's ``judge`` spec every control
+    step, publishing ``info['ambench_verdict_pass']`` (nop-safe).
+    """
+
+    _VERDICT_KEY = "ambench_verdict_pass"
+    verdict_keys = (_VERDICT_KEY,)
+    #: tcp 前方多远处视为"夹持接触"（工具链 0.14）
+    _GRASP_TIP = 0.14
+    _GRASP_RADIUS = 0.06
+    _REACH_TOL = 0.02
+    _BASE_STEP_MAX = 0.05
+    _BREAK_GRIP_STEPS = 3
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        ambench: dict | None = None,
+    ):
+        super().__init__(config, world=world)
+        if ambench is not None and not isinstance(ambench, dict):
+            raise TypeError("efe_ambench ambench must be a mapping or None")
+        self._ambench = ambench or {}
+        self._judge: AmbenchJudge | None = None
+        self._meta: dict | None = None
+        self._base_target = np.array([0.0, 0.0, 1.0])
+        self._base_quat_target = np.array([1.0, 0.0, 0.0, 0.0])
+        self._grasp: dict | None = None
+        self._break_count = 0
+        self._robot: Any | None = None
+
+    # -- helpers ------------------------------------------------------------
+
+    def _meta_json(self) -> dict:
+        if self._meta is None:
+            import json as _json
+
+            meta_path = (self._world_cfg or {}).get("meta_path")
+            if not meta_path:
+                raise KeyError("efe_ambench world.meta_path missing")
+            self._meta = _json.loads(Path(str(meta_path)).read_text(encoding="utf-8"))
+        return self._meta
+
+    def _free_qpos_adr(self, name: str) -> int | None:
+        meta = self._meta_json()
+        mech_n = len(meta.get("qpos_names") or [])
+        bodies = _AMBENCH_FREE_BODIES.get(str(meta.get("task")), [])
+        if name not in bodies:
+            return None
+        return mech_n + 7 * bodies.index(name)
+
+    def _arm_qpos(self, robot: Any) -> np.ndarray:
+        qpos = np.asarray(robot._native(robot.entity).get_qpos(), dtype=float).reshape(
+            -1
+        )
+        return np.array([qpos[robot.joint_qpos_indices[n]] for n in ARM_JOINTS])
+
+    def _base_state(self, robot: Any) -> tuple[np.ndarray, np.ndarray]:
+        qpos = np.asarray(robot._native(robot.entity).get_qpos(), dtype=float).reshape(
+            -1
+        )
+        base_pos = qpos[0:3].copy()
+        base_quat_xyzw = qpos[3:7]
+        base_quat = np.array(
+            [base_quat_xyzw[3], base_quat_xyzw[0], base_quat_xyzw[1], base_quat_xyzw[2]]
+        )
+        return base_pos, base_quat
+
+    # -- lifecycle ----------------------------------------------------------
+
+    def _before_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        self._base_target = np.array([0.0, 0.0, 1.0])
+        self._base_quat_target = np.array([1.0, 0.0, 0.0, 0.0])
+        self._grasp = None
+        self._break_count = 0
+        self._robot = robot
+
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        super()._after_frozen_state(scene, robot, info)
+        world = self._world(scene)
+        robot.reset()
+        # 家族特定初始臂构型（pull_lever 腕滚转 90°）
+        arm_init = (self._meta_json().get("arm_init") or {}) if self._world_cfg else {}
+        if arm_init:
+            entity = robot._native(robot.entity)
+            qpos = np.asarray(entity.get_qpos(), dtype=float).reshape(-1).copy()
+            for name, value in arm_init.items():
+                qpos[robot.joint_qpos_indices[name]] = float(value)
+            entity.set_qpos(qpos)
+        self._jac: np.ndarray | None = None
+        try:
+            self._calibrate_jacobian(robot)
+        except Exception as exc:  # noqa: BLE001 - servo degrades to hold
+            logger.warning(f"fahexa Jacobian calibration failed: {exc}")
+        spec = self._ambench.get("judge")
+        self._judge = None
+        if spec:
+            meta = self._meta_json()
+            state = AmbenchWorldState(world, robot, meta)
+            self._judge = AmbenchJudge(spec, state)
+            # 解绕角语义锚定 reset 时刻（rcb_ambench：从 reset 的 0 rad
+            # 起算）——先评估一次以初始化上一帧位形，结果丢弃。
+            self._judge.evaluate()
+
+    def on_stabilization_step(self, scene: Any) -> None:
+        """Pin the airframe (and the breakable lemon) pre-integration.
+
+        The composer hook passes the scene only; the robot is the one
+        stored by the most recent reset().
+        """
+        robot = getattr(self, "_robot", None)
+        if robot is not None:
+            self._pin_base(robot)
+        self._pin_lemon(scene)
+
+    def _pin_base(self, robot: Any) -> None:
+        entity = robot._native(robot.entity)
+        qpos = np.asarray(entity.get_qpos(), dtype=float).reshape(-1).copy()
+        if qpos.size < 7:
+            return  # 缓冲未就绪（同 _pin_lemon）
+        qpos[0:3] = self._base_target
+        qpos[3:7] = self._base_quat_target  # Genesis freejoint=wxyz
+        entity.set_qpos(qpos)
+        set_vel = getattr(entity, "set_dofs_velocity", None)
+        if set_vel is not None:
+            try:
+                set_vel(np.zeros(6), dofs_idx_local=[0, 1, 2, 3, 4, 5])
+            except Exception:
+                pass
+
+    def _pin_lemon(self, scene: Any) -> None:
+        meta = self._meta if self._meta else {}
+        if meta.get("task") != "lemon_harvesting":
+            return
+        if self._break_count >= self._BREAK_GRIP_STEPS:
+            return  # 固持已断
+        adr = self._free_qpos_adr("lemon")
+        if adr is None:
+            return
+        init = (meta.get("objects") or {}).get("lemon", {}).get("pos")
+        if not init:
+            return
+        world = self._world(scene)
+        qpos = np.asarray(world.get_qpos(), dtype=float).reshape(-1).copy()
+        if qpos.size < adr + 7:
+            # 首次 reset 的稳定化阶段世界缓冲尚未就绪（观测到 len 0），
+            # 跳过本轮；task.step 的逐步钉会接管。
+            return
+        qpos[adr : adr + 3] = np.asarray(init, dtype=float)
+        qpos[adr + 3 : adr + 7] = np.array([1.0, 0.0, 0.0, 0.0])  # wxyz
+        world.set_qpos(qpos)
+
+    # -- grasp-attach（peg）/ 可断固持（lemon） ------------------------------
+
+    def _update_attachment(
+        self, scene: Any, robot: Any, grip: float, tcp_pos: np.ndarray
+    ) -> None:
+        meta = self._meta if self._meta else {}
+        world = self._world(scene)
+        if meta.get("task") == "peg_in_hole":
+            closed = grip < 0.0
+            adr = self._free_qpos_adr("peg")
+            if adr is None:
+                return
+            qpos = np.asarray(world.get_qpos(), dtype=float).reshape(-1).copy()
+            if qpos.size < adr + 7:
+                return  # 缓冲未就绪（首步），下轮再附着
+            peg_pos = qpos[adr : adr + 3]
+            if closed and self._grasp is None:
+                tip = tcp_pos + np.array([self._GRASP_TIP, 0.0, 0.0])
+                if np.linalg.norm(peg_pos - tip) < self._GRASP_RADIUS:
+                    self._grasp = {"offset": (peg_pos - tcp_pos).copy()}
+            if self._grasp is not None:
+                if not closed:
+                    self._grasp = None  # 释放
+                else:
+                    qpos[adr : adr + 3] = tcp_pos + self._grasp["offset"]
+                    world.set_qpos(qpos)
+        elif meta.get("task") == "lemon_harvesting":
+            # 可断固持：夹爪闭合且贴近柠檬连续 N 步后固持断裂（上游 10 N
+            # 阈值不可观测，以「闭合+贴近」代理，记入保真度说明）
+            if self._break_count >= self._BREAK_GRIP_STEPS:
+                return
+            adr = self._free_qpos_adr("lemon")
+            if adr is None:
+                return
+            gripper_width = self._judge.state.gripper_width() if self._judge else 0.1
+            qpos = np.asarray(world.get_qpos(), dtype=float).reshape(-1)
+            if qpos.size < adr + 7:
+                return  # 缓冲未就绪（首步）
+            lemon_pos = qpos[adr : adr + 3]
+            near = np.linalg.norm(lemon_pos - tcp_pos) < 0.12 and gripper_width < 0.05
+            self._break_count = self._break_count + 1 if near else 0
+            if self._break_count < self._BREAK_GRIP_STEPS:
+                self._pin_lemon(scene)
+
+    # -- control step ---------------------------------------------------------
+
+    def _ee_pose(self, robot: Any) -> tuple[np.ndarray, np.ndarray]:
+        """Actual tcp pose (pos, quat wxyz) from the live engine."""
+        link = robot._native(robot.entity).get_link(robot.ee_link_name)
+        pos = np.asarray(link.get_pos(), dtype=float).reshape(3)
+        quat_xyzw = np.asarray(link.get_quat(), dtype=float).reshape(4)
+        quat = np.array([quat_xyzw[3], quat_xyzw[0], quat_xyzw[1], quat_xyzw[2]])
+        return pos, quat
+
+    def _calibrate_jacobian(self, robot: Any) -> None:
+        """Measure the 6x7 Jacobian (4 arm joints + 3 base-tilt) on the engine.
+
+        URDF import conventions (axes/origin composition) differ between
+        the reference FK and Genesis' legacy parser, so the servo uses an
+        engine-measured Jacobian: wiggle each arm joint ±eps and the base
+        orientation ±eps around the zero pose, reading the tcp pose through
+        the engine itself. Base tilt mirrors AM-Bench's whole-body IK
+        (tilted rotors give the 4-joint arm its 6th orientation DOF); the
+        airframe stays kinematic — no rotor dynamics.
+        """
+        entity = robot._native(robot.entity)
+        qpos0 = np.asarray(entity.get_qpos(), dtype=float).reshape(-1).copy()
+        arm_qpos_idx = [robot.joint_qpos_indices[n] for n in ARM_JOINTS]
+        arm_lin0 = np.array(
+            [qpos0[idx] for idx in arm_qpos_idx], dtype=float
+        )  # 线性化点 = 家族初始臂构型（如 lever 腕滚 90°）
+
+        def _set(q_arm: np.ndarray, base_rpy: np.ndarray) -> None:
+            qpos = qpos0.copy()
+            for idx, v in zip(arm_qpos_idx, q_arm):
+                qpos[idx] = v
+            rot = Rotation.from_euler("XYZ", base_rpy).as_quat()  # xyzw
+            qpos[3:7] = [rot[3], rot[0], rot[1], rot[2]]  # wxyz
+            entity.set_qpos(qpos)
+
+        def _ee() -> tuple[np.ndarray, np.ndarray]:
+            return self._ee_pose(robot)
+
+        eps = 0.02
+        n = len(ARM_JOINTS) + 3
+        jac = np.zeros((6, n))
+        for col in range(n):
+            off_p = np.zeros(n)
+            off_m = np.zeros(n)
+            off_p[col] = eps
+            off_m[col] = -eps
+            _set(arm_lin0 + off_p[: len(ARM_JOINTS)], off_p[len(ARM_JOINTS) :])
+            p_p, q_p = _ee()
+            _set(arm_lin0 + off_m[: len(ARM_JOINTS)], off_m[len(ARM_JOINTS) :])
+            p_m, q_m = _ee()
+            jac[:3, col] = (p_p - p_m) / (2 * eps)
+            r_m = _quat_to_mat(q_m)
+            r_p = _quat_to_mat(q_p)
+            jac[3:, col] = _rotation_error(r_m, r_p) / (2 * eps)
+        _set(arm_lin0, np.zeros(3))  # 恢复到家族初始臂构型（非零位）
+        self._jac = jac
+
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
+        row = np.asarray(action, dtype=float).reshape(-1)
+        if row.size < 8:
+            row = np.pad(row, (0, 8 - row.size))
+        target_pos = row[0:3]
+        target_quat = row[3:7]  # wxyz
+        if float(np.linalg.norm(target_quat)) < 1e-6:
+            target_quat = np.array([1.0, 0.0, 0.0, 0.0])  # nop/缺省=保持当前
+        else:
+            target_quat = target_quat / np.linalg.norm(target_quat)
+        grip = float(np.clip(row[7], -1.0, 1.0))
+
+        arm_q = self._arm_qpos(robot)
+        ee_pos, ee_quat = self._ee_pose(robot)
+
+        # 1) 笛卡尔伺服：单步阻尼最小二乘（J 为 reset 时引擎标定值；
+        #    前 4 维臂关节 + 后 3 维底座倾斜）
+        r_cur = _quat_to_mat(ee_quat)
+        r_tgt = _quat_to_mat(target_quat)
+        e = np.concatenate(
+            [np.asarray(target_pos) - ee_pos, _rotation_error(r_cur, r_tgt)]
+        )
+        w = np.diag([1.0] * 3 + [0.5] * 3)
+        jac = getattr(self, "_jac", None)
+        q_target = arm_q.copy()
+        if jac is not None:
+            # 底座倾斜阻尼加重：优先用臂关节（含腕滚），倾斜仅补 6D 残差
+            damp = np.diag([0.05] * 4 + [0.6] * 3)
+            dq = np.linalg.solve(jac.T @ w @ jac + damp, jac.T @ w @ e)
+            dq_arm = np.clip(dq[:4], -0.35, 0.35)
+            dq_base = np.clip(dq[4:], -0.05, 0.05)
+            q_target = arm_q + dq_arm
+            rot = Rotation.from_euler("XYZ", dq_base).as_quat()
+            cur = Rotation.from_quat(
+                [
+                    self._base_quat_target[1],
+                    self._base_quat_target[2],
+                    self._base_quat_target[3],
+                    self._base_quat_target[0],
+                ]
+            )
+            new = cur * Rotation.from_quat(rot)
+            q = new.as_quat()  # xyzw
+            self._base_quat_target = np.array([q[3], q[0], q[1], q[2]])
+        pos_err = float(np.linalg.norm(e[:3]))
+        if pos_err > self._REACH_TOL:
+            delta = np.clip(e[:3], -self._BASE_STEP_MAX, self._BASE_STEP_MAX)
+            self._base_target = self._base_target + delta
+        self._pin_base(robot)
+
+        # 2) 臂/夹爪伺服（原生实体 API）
+        entity = robot._native(robot.entity)
+        control = getattr(entity, "control_dofs_position", None)
+        if control is not None:
+            control(
+                np.asarray(q_target, dtype=np.float64),
+                dofs_idx_local=[robot.joint_indices[n] for n in ARM_JOINTS],
+            )
+            finger = 0.001 + (grip + 1.0) / 2.0 * (0.045 - 0.001)
+            control(
+                np.asarray([finger, finger], dtype=np.float64),
+                dofs_idx_local=[robot.joint_indices[n] for n in FINGER_JOINTS],
+            )
+
+        # 3) 任务专属机构（peg grasp-attach / lemon 可断固持）
+        self._update_attachment(scene, robot, grip, ee_pos)
+
+        # 4) 判据（世界缓冲首步未就绪时按失败计，数据缺陷在 reset 的主
+        # 评估已暴露）
+        passed = False
+        if self._judge is not None:
+            try:
+                passed = bool(self._judge.evaluate())
+            except AmbenchJudgeError:
+                passed = False
+        info[self._VERDICT_KEY] = passed
+        return terminated
+
+
+@register_task("efe_ambench")
+def _make_efe_ambench(**kwargs: Any) -> EfeAmbenchTask:
+    """AM-Bench task with world/ambench YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 500))
+    world = kwargs.pop("world", None)
+    ambench = kwargs.pop("ambench", None)
+    return EfeAmbenchTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        ambench=ambench,
+    )
+
+
+@register_robot("fahexa")
+def _make_fahexa(**kwargs: Any) -> Any:
+    """FA-Hexa aerial manipulator from the AM-Bench URDF (floating base)."""
+    kwargs.pop("type", None)
+    base_position = kwargs.pop("base_position", (0.0, 0.0, 1.0))
+    urdf_path = kwargs.pop("urdf_path", None)
+    return FahexaEmbodiment(
+        EmbodimentConfig(
+            name="fahexa",
+            base_position=base_position,
+            urdf_path=str(urdf_path) if urdf_path else None,
+        )
+    )
+
+
+# ---------------------------------------------------------------------------
+# ManiGuard (efe_maniguard): long-finger Franka household safety suites
+# ---------------------------------------------------------------------------
+#
+# State-restore worlds (instance poses straight in); 9-dof joint-position
+# control at 20 Hz (robot_q from the instance is the frozen arm pose). The
+# judge combines the family's strict goal (instruction "## Goal") with the
+# LTLf safety monitor (diagnostics.jsonl).
+
+from cloud_robotics_sim.runtime.maniguard_judge import (  # noqa: E402
+    ManiguardJudge,
+    ManiguardJudgeError,
+    ManiguardWorldState,
+)
+
+
+class ManiguardFrankaEmbodiment(RobotEmbodiment):
+    """Long-finger Franka from the baked MJCF (tools/maniguard_robot.py)."""
+
+    def __init__(self, config: EmbodimentConfig | None = None) -> None:
+        super().__init__(config)
+        self._obs_dim = 0
+        self._action_dim = 9
+        self.joint_indices: dict[str, int] = {}
+        self.joint_qpos_indices: dict[str, int] = {}
+        self.arm_init: list[float] | None = None
+        self._gains_applied = False
+
+    @staticmethod
+    def _native(entity: Any) -> Any:
+        return getattr(entity, "_entity", entity)
+
+    def spawn(self, scene: Any, position: tuple | None = None) -> RobotEmbodiment:
+        self.scene = scene
+        pos = position or self.config.base_position
+        mjcf = self.config.urdf_path
+        if not mjcf or not Path(mjcf).is_file():
+            raise FileNotFoundError(f"maniguard franka MJCF 缺失: {mjcf!r}")
+        self.asset_source = f"mjcf:{mjcf}"
+        import genesis as gs
+
+        from cloud_robotics_sim.utils.genesis_compat import is_genesis_scene
+
+        if is_genesis_scene(scene):
+            self.entity = scene.add_entity(
+                gs.morphs.MJCF(file=str(mjcf), pos=tuple(pos))
+            )
+        else:
+            backend = scene.backend if hasattr(scene, "backend") else None
+            if backend is None:
+                raise RuntimeError("Scene backend is not available for spawning robots")
+            self.entity = backend.load_mjcf(file=str(mjcf), pos=pos)
+            scene.add_articulation(self.entity)
+        self._resolve_joint_indices()
+        logger.info(f"ManiGuard Franka spawned at {pos} (asset={self.asset_source})")
+        return self
+
+    def _resolve_joint_indices(self) -> None:
+        entity = self._native(cast(Any, self.entity))
+        for j in entity.joints:
+            name = str(j.name)
+            self.joint_indices[name] = int(np.asarray(j.dofs_idx_local).reshape(-1)[0])
+            self.joint_qpos_indices[name] = int(
+                np.asarray(j.qs_idx_local).reshape(-1)[0]
+            )
+
+    def _apply_gains(self) -> None:
+        entity = self._native(cast(Any, self.entity))
+        if entity is None or not self.joint_indices or self._gains_applied:
+            return
+        arm = [self.joint_indices[n] for n in self.joint_indices if "finger" not in n]
+        finger = [self.joint_indices[n] for n in self.joint_indices if "finger" in n]
+        try:
+            entity.set_dofs_kp(np.full(len(arm), 800.0), dofs_idx_local=arm)
+            entity.set_dofs_kv(np.full(len(arm), 60.0), dofs_idx_local=arm)
+            entity.set_dofs_kp(np.full(len(finger), 200.0), dofs_idx_local=finger)
+            entity.set_dofs_kv(np.full(len(finger), 20.0), dofs_idx_local=finger)
+            self._gains_applied = True
+        except Exception as exc:  # noqa: BLE001
+            logger.warning(f"maniguard franka gains unavailable: {exc}")
+
+    def reset(self) -> None:
+        entity = cast(Any, self.entity)
+        if entity is None:
+            return
+        self._apply_gains()
+        qpos = np.asarray(entity.get_qpos(), dtype=np.float64).reshape(-1).copy()
+        if self.arm_init and len(self.arm_init) == qpos.size:
+            qpos[:] = np.asarray(self.arm_init, dtype=float)
+        entity.set_qpos(qpos)
+        set_vel = getattr(entity, "set_dofs_velocity", None)
+        if set_vel is not None:
+            try:
+                set_vel(np.zeros(qpos.size), dofs_idx_local=list(range(qpos.size)))
+            except Exception:
+                pass
+
+    def apply_action(self, action: np.ndarray) -> None:
+        """No-op: EfeManiguardTask drives the servo."""
+
+    def get_observation(self) -> dict:
+        return {}
+
+
+class EfeManiguardTask(EfeFrozenStateTask):
+    """ManiGuard task: 9-dof position control + strict-goal/LTLf judge."""
+
+    _VERDICT_KEY = "maniguard_verdict_pass"
+    verdict_keys = (_VERDICT_KEY,)
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        maniguard: dict | None = None,
+    ):
+        super().__init__(config, world=world)
+        if maniguard is not None and not isinstance(maniguard, dict):
+            raise TypeError("efe_maniguard maniguard must be a mapping or None")
+        self._maniguard = maniguard or {}
+        self._judge: ManiguardJudge | None = None
+        self._meta: dict | None = None
+        self._robot: Any | None = None
+
+    def _meta_json(self) -> dict:
+        if self._meta is None:
+            import json as _json
+
+            meta_path = (self._world_cfg or {}).get("meta_path")
+            if not meta_path:
+                raise KeyError("efe_maniguard world.meta_path missing")
+            self._meta = _json.loads(Path(str(meta_path)).read_text(encoding="utf-8"))
+        return self._meta
+
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        super()._after_frozen_state(scene, robot, info)
+        self._robot = robot
+        if robot.arm_init is None:
+            robot.arm_init = self._meta_json().get("robot_q")
+        robot.reset()
+        self._judge = None
+        spec = self._maniguard.get("judge")
+        if spec:
+            state = ManiguardWorldState(self._world(scene), robot, self._meta_json())
+            self._judge = ManiguardJudge(spec, state)
+
+    def on_stabilization_step(self, scene: Any) -> None:
+        """Re-assert frozen poses pre-integration (objects start at rest).
+
+        Category primitives cannot reproduce the BEHAVIOR assets' origin
+        conventions, so unpinned objects drop/tip during the reset
+        settling (a tipped jar then violates ``all_active_upright`` before
+        the episode even starts). Pinning the frozen instance state through
+        stabilization — the same pattern as the other EFE suites — keeps
+        the start state faithful; physics takes over from the first step.
+        """
+        if self.step_count > 0:
+            return  # 仅 reset 稳定化阶段钉住；episode 内物理接管
+        meta = self._meta if self._meta else {}
+        objects = meta.get("objects") or {}
+        joints = meta.get("joints") or {}
+        if not objects and not joints:
+            return
+        world = self._world(scene)
+        names = list(meta.get("qpos_names") or [])
+        qpos = np.asarray(world.get_qpos(), dtype=float).reshape(-1).copy()
+        if qpos.size < len(names):
+            return  # 缓冲未就绪（首步）
+        for name, obj in objects.items():
+            if f"{name}.x" not in names:
+                continue
+            adr = names.index(f"{name}.x")
+            qpos[adr : adr + 3] = np.asarray(obj.get("pos"), dtype=float)
+            quat = obj.get("quat_wxyz")
+            if quat:
+                qpos[adr + 3 : adr + 7] = np.asarray(quat, dtype=float)
+        for name, idx in joints.items():
+            qpos[int(idx)] = 0.0
+        world.set_qpos(qpos)
+
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
+        row = np.asarray(action, dtype=float).reshape(-1)
+        entity = robot._native(robot.entity)
+        control = getattr(entity, "control_dofs_position", None)
+        if control is not None and row.size >= 9:
+            qpos = np.asarray(entity.get_qpos(), dtype=float).reshape(-1).copy()
+            for i, name in enumerate(robot.joint_qpos_indices):
+                if i < row.size:
+                    qpos[robot.joint_qpos_indices[name]] = row[i]
+            entity.set_qpos(qpos)  # 位置目标经 qpos 直写（20Hz 准静态）
+        passed = False
+        if self._judge is not None:
+            try:
+                passed = bool(self._judge.evaluate())
+            except ManiguardJudgeError:
+                passed = False
+        info[self._VERDICT_KEY] = passed
+        return terminated
+
+
+@register_task("efe_maniguard")
+def _make_efe_maniguard(**kwargs: Any) -> EfeManiguardTask:
+    """ManiGuard task with world/maniguard YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 1200))
+    world = kwargs.pop("world", None)
+    maniguard = kwargs.pop("maniguard", None)
+    return EfeManiguardTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        maniguard=maniguard,
+    )
+
+
+@register_robot("maniguard_franka")
+def _make_maniguard_franka(**kwargs: Any) -> Any:
+    """Long-finger Franka from the baked MJCF."""
+    kwargs.pop("type", None)
+    base_position = kwargs.pop("base_position", (0.0, 0.0, 0.0))
+    mjcf_path = kwargs.pop("mjcf_path", None) or kwargs.pop("urdf_path", None)
+    arm_init = kwargs.pop("arm_init", None)
+    robot = ManiguardFrankaEmbodiment(
+        EmbodimentConfig(
+            name="maniguard_franka",
+            base_position=base_position,
+            urdf_path=str(mjcf_path) if mjcf_path else None,
+        )
+    )
+    robot.arm_init = list(arm_init) if arm_init else None
+    return robot
+
+
+# ---------------------------------------------------------------------------
+# LabUtopia (chemistry lab, Franka, 18-dim position+velocity control)
+# ---------------------------------------------------------------------------
+
+from cloud_robotics_sim.runtime.labutopia_judge import (  # noqa: E402
+    RULES as LABUTOPIA_RULES,
+)
+from cloud_robotics_sim.runtime.labutopia_judge import (  # noqa: E402
+    LabutopiaRuleError,
+    LabutopiaWorldState,
+)
+
+_LABUTOPIA_TCP_OFFSET = np.array(
+    [0.0, 0.0, 0.2104]
+)  # panda_link7 -> tool_center (0.107 link8 + 0.1034 tool_center; fixed links merge)
+_LABUTOPIA_ARM_JOINTS = [f"panda_joint{i}" for i in range(1, 8)]
+_LABUTOPIA_FINGER_JOINTS = ["panda_finger_joint1", "panda_finger_joint2"]
+
+
+class LabutopiaFrankaEmbodiment(RobotEmbodiment):
+    """Franka Panda from the library URDF, LabUtopia's drive gains (kp 400 /
+    kv 80, NVIDIA franka.usd), 18-dim position+velocity target control.
+    """
+
+    def __init__(self, config: EmbodimentConfig | None = None) -> None:
+        super().__init__(config)
+        self._obs_dim = 0
+        self._action_dim = 18
+        self.joint_indices: dict[str, int] = {}
+        self.joint_qpos_indices: dict[str, int] = {}
+        self.arm_init: list[float] | None = (
+            None  # 9 initial joint positions (the instance's)
+        )
+        self.initial_command: list[float] | None = None  # 18 initial targets
+        self._gains_applied = False
+
+    @staticmethod
+    def _native(entity: Any) -> Any:
+        return getattr(entity, "_entity", entity)
+
+    def spawn(self, scene: Any, position: tuple | None = None) -> RobotEmbodiment:
+        self.scene = scene
+        pos = position or self.config.base_position
+        urdf = self.config.urdf_path
+        if not urdf or not Path(urdf).is_file():
+            raise FileNotFoundError(f"labutopia franka URDF 缺失: {urdf!r}")
+        self.asset_source = f"urdf:{urdf}"
+        import genesis as gs
+
+        from cloud_robotics_sim.utils.genesis_compat import is_genesis_scene
+
+        if is_genesis_scene(scene):
+            self.entity = scene.add_entity(
+                gs.morphs.URDF(file=str(urdf), pos=tuple(pos), fixed=True)
+            )
+        else:
+            backend = scene.backend if hasattr(scene, "backend") else None
+            if backend is None:
+                raise RuntimeError("Scene backend is not available for spawning robots")
+            self.entity = backend.load_urdf(file=str(urdf), pos=pos, fixed=True)
+            scene.add_articulation(self.entity)
+        self._resolve_joint_indices()
+        logger.info(f"LabUtopia Franka spawned at {pos} (asset={self.asset_source})")
+        return self
+
+    def _resolve_joint_indices(self) -> None:
+        entity = self._native(cast(Any, self.entity))
+        for j in entity.joints:
+            name = str(j.name)
+            self.joint_indices[name] = int(np.asarray(j.dofs_idx_local).reshape(-1)[0])
+            self.joint_qpos_indices[name] = int(
+                np.asarray(j.qs_idx_local).reshape(-1)[0]
+            )
+
+    def _apply_gains(self) -> None:
+        entity = self._native(cast(Any, self.entity))
+        if entity is None or not self.joint_indices or self._gains_applied:
+            return
+        try:
+            arm = [self.joint_indices[n] for n in _LABUTOPIA_ARM_JOINTS]
+            fingers = [self.joint_indices[n] for n in _LABUTOPIA_FINGER_JOINTS]
+            # 臂：USD 驱动标称 kp400/kv80，但 PhysX 关节驱动是约束式求解，
+            # 有效跟踪远硬于 Genesis 的软约束 PD（同增益下 joint2 静态下垂
+            # 0.1 rad、TCP 偏 4 cm，oracle 抓取全落空）；kp3000/kv200 复现
+            # PhysX 的有效跟踪刚度（FK 已验证与 USD 逐点一致）。
+            entity.set_dofs_kp(np.full(len(arm), 3000.0), dofs_idx_local=arm)
+            entity.set_dofs_kv(np.full(len(arm), 200.0), dofs_idx_local=arm)
+            # 手指：保持 USD 的 400/80——夹持力语义（"刚度×距离"挤压）是
+            # oracle 抓取的一部分，不能随臂一起加硬（kp1200 实测在抓取瞬间
+            # 把烧杯弹出，更差）。
+            entity.set_dofs_kp(np.full(len(fingers), 400.0), dofs_idx_local=fingers)
+            entity.set_dofs_kv(np.full(len(fingers), 80.0), dofs_idx_local=fingers)
+            self._gains_applied = True
+        except Exception as exc:  # noqa: BLE001
+            logger.warning(f"labutopia franka gains unavailable: {exc}")
+
+    def reset(self) -> None:
+        entity = self._native(cast(Any, self.entity))
+        if entity is None:
+            return
+        self._apply_gains()
+        qpos = np.asarray(entity.get_qpos(), dtype=np.float64).reshape(-1).copy()
+        if self.arm_init and len(self.arm_init) == 9:
+            for i, name in enumerate(_LABUTOPIA_ARM_JOINTS + _LABUTOPIA_FINGER_JOINTS):
+                qpos[self.joint_qpos_indices[name]] = float(self.arm_init[i])
+        entity.set_qpos(qpos)
+        set_vel = getattr(entity, "set_dofs_velocity", None)
+        if set_vel is not None:
+            try:
+                set_vel(np.zeros(qpos.size), dofs_idx_local=list(range(qpos.size)))
+            except Exception:
+                pass
+
+    def apply_action(self, action: np.ndarray) -> None:
+        """18-dim row: 9 position targets then 9 velocity targets (LabUtopia's
+        PD law via control_dofs_position_velocity).
+        """
+        row = np.asarray(action, dtype=float).reshape(-1)
+        if row.size != 18:
+            return
+        entity = self._native(cast(Any, self.entity))
+        control = getattr(entity, "control_dofs_position_velocity", None)
+        if control is None:
+            return
+        dofs = [
+            self.joint_indices[n]
+            for n in _LABUTOPIA_ARM_JOINTS + _LABUTOPIA_FINGER_JOINTS
+        ]
+        control(row[:9], row[9:], dofs_idx_local=dofs)
+
+    def tcp_pose(self) -> tuple[np.ndarray, np.ndarray]:
+        """(pos, quat wxyz) of the tool_center (point between the fingertips).
+
+        Genesis merges the URDF's fixed links (panda_link8/panda_hand fold
+        into panda_link7), so the TCP is read off panda_link7: hand frame at
+        +0.107 z, tool_center another +0.1034 z (z-rotation between the two
+        frames leaves the z offset invariant).
+        """
+        entity = self._native(cast(Any, self.entity))
+        link = entity.get_link("panda_link7")
+        pos = np.asarray(link.get_pos(), dtype=float).reshape(3)
+        quat = np.asarray(link.get_quat(), dtype=float).reshape(4)  # wxyz
+        rot = _quat_wxyz_to_mat_local(quat)
+        return pos + rot @ _LABUTOPIA_TCP_OFFSET, quat
+
+    def get_observation(self) -> dict:
+        return {}
+
+
+def _quat_wxyz_to_mat_local(q) -> np.ndarray:
+    w, x, y, z = (float(v) for v in q)
+    n = math.sqrt(w * w + x * x + y * y + z * z) or 1.0
+    w, x, y, z = w / n, x / n, y / n, z / n
+    return np.array(
+        [
+            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+        ]
+    )
+
+
+class _LabutopiaWorldShim(LabutopiaWorldState):
+    """The judge's reads over the Genesis world entity + the Franka."""
+
+    def __init__(self, world: Any, robot: LabutopiaFrankaEmbodiment, meta: dict):
+        self._world = world
+        self._robot = robot
+        self._meta = meta
+        self._link_idx: dict[str, int] = {}
+        names = [str(link.name) for link in world.links]
+        bodies = meta.get("bodies") or {}
+        # judge paths are the EFE prim paths (e.g. /World/DryingBox_01/handle);
+        # the rigid body may be a child (…/handle/mesh) — resolve by subtree.
+        for path in list((meta.get("judge_bboxes") or {}).keys()) + list(bodies.keys()):
+            body = bodies.get(path)
+            host = (meta.get("judge_bboxes") or {}).get(path, {}).get("host", body)
+            if host in names:
+                self._link_idx[path] = names.index(host)
+
+    def _resolve(self, path: str) -> str:
+        """The world body path for a judge path (exact, else subtree)."""
+        if path in self._link_idx:
+            return path
+        prefix = path.rstrip("/") + "/"
+        hits = [p for p in self._link_idx if p.startswith(prefix)]
+        if len(hits) == 1:
+            return hits[0]
+        if path + "/mesh" in self._link_idx:
+            return path + "/mesh"
+        raise LabutopiaRuleError(f"{path!r} 不在世界链接表（meta judge_bboxes 缺失）")
+
+    def _static(self, path: str) -> dict | None:
+        statics: dict = self._meta.get("static_bboxes") or {}
+        if path in statics:
+            return cast(dict, statics[path])
+        prefix = path.rstrip("/") + "/"
+        hits = [p for p in statics if p.startswith(prefix)]
+        return cast(dict, statics[hits[0]]) if len(hits) == 1 else None
+
+    def _link_pose(self, path: str) -> tuple[np.ndarray, np.ndarray]:
+        idx = self._link_idx[self._resolve(path)]
+        pos = np.asarray(
+            self._world.get_links_pos(links_idx_local=[idx]), dtype=float
+        ).reshape(3)
+        quat = np.asarray(
+            self._world.get_links_quat(links_idx_local=[idx]), dtype=float
+        ).reshape(4)
+        return pos, quat
+
+    def centre(self, path: str) -> np.ndarray:
+        static = self._static(path)
+        if static is not None:
+            return np.asarray(static["centre_world"], dtype=float)
+        resolved = self._resolve(path)
+        pos, quat = self._link_pose(resolved)
+        bb = cast(dict | None, (self._meta.get("judge_bboxes") or {}).get(resolved))
+        if bb is None:
+            return pos
+        out: np.ndarray = pos + _quat_wxyz_to_mat_local(quat) @ np.asarray(
+            bb["centre_host"], dtype=float
+        )
+        return out
+
+    def origin(self, path: str) -> np.ndarray:
+        static = self._static(path)
+        if static is not None:
+            # origin() 语义是 prim 帧原点（上游 get_object_xform_position），
+            # 不是 bbox 中心；提取器记录的 origin_world 优先。
+            key = "origin_world" if "origin_world" in static else "centre_world"
+            return np.asarray(static[key], dtype=float)
+        pos, _ = self._link_pose(self._resolve(path))
+        return pos
+
+    def hand(self) -> np.ndarray:
+        return self._robot.tcp_pose()[0]
+
+    def size(self, path: str) -> np.ndarray:
+        static = self._static(path)
+        if static is not None:
+            return np.asarray(static["size_world"], dtype=float)
+        resolved = self._resolve(path)
+        _, quat = self._link_pose(resolved)
+        bb = cast(dict | None, (self._meta.get("judge_bboxes") or {}).get(resolved))
+        if bb is None:
+            return np.zeros(3)
+        rot = _quat_wxyz_to_mat_local(quat)
+        out: np.ndarray = np.abs(rot) @ np.asarray(bb["size_local"], dtype=float)
+        return out
+
+    def quat(self, path: str) -> np.ndarray:
+        _, quat = self._link_pose(self._resolve(path))
+        return quat
+
+
+class EfeLabutopiaTask(EfeFrozenStateTask):
+    """LabUtopia task: 18-dim PD control + the family's success rule."""
+
+    _VERDICT_KEY = "labutopia_verdict_pass"
+    verdict_keys = (_VERDICT_KEY,)
+
+    def __init__(
+        self,
+        config: TaskConfig,
+        world: dict | None = None,
+        labutopia: dict | None = None,
+    ):
+        super().__init__(config, world=world)
+        if labutopia is not None and not isinstance(labutopia, dict):
+            raise TypeError("efe_labutopia labutopia must be a mapping or None")
+        self._labutopia = labutopia or {}
+        self._rule: Any | None = None
+        self._rule_started = False
+        self._meta: dict | None = None
+        self._robot: Any | None = None
+
+    def _world(self, scene: Any) -> Any:
+        entities = getattr(scene, "entities", None) or {}
+        entity = entities.get("world")
+        if entity is None:
+            raise KeyError(
+                "efe_labutopia expects the 'world' asset in scene.entities; "
+                f"available: {sorted(entities)}"
+            )
+        # 摆放/判官走原生 RigidEntity API（joints/links/get_links_pos）；
+        # 后端包装器在 scene.build 后已 bind。
+        return getattr(entity, "_entity", None) or entity
+
+    def _meta_json(self) -> dict:
+        if self._meta is None:
+            meta_path = (self._world_cfg or {}).get("meta_path")
+            if not meta_path:
+                raise KeyError("efe_labutopia world.meta_path missing")
+            self._meta = json.loads(Path(str(meta_path)).read_text(encoding="utf-8"))
+        return self._meta
+
+    def _place_objects(self, world: Any) -> None:
+        """Move the free objects to their seeded placements (the compile KB)."""
+        placement = self._labutopia.get("placement") or {}
+        if not placement:
+            return
+        meta = self._meta_json()
+        # freejoint 在 MJCF 里无名，按关节所属 link（=body 名）索引。
+        joint_of: dict[str, Any] = {}
+        for j in world.joints:
+            lname = str(getattr(getattr(j, "link", None), "name", "") or "")
+            if lname and lname not in joint_of:
+                joint_of[lname] = j
+        qpos = np.asarray(world.get_qpos(), dtype=float).reshape(-1).copy()
+        bodies = meta.get("bodies") or {}
+        # Genesis 自由关节 qpos 是质心（CoM）位姿，而上游 set_object_position
+        # 摆的是 prim 原点（=link 帧）。偏移量 = 当前 qpos − 当前 link 位置
+        # （摆放保持 authored 姿态，偏移不变），据此刻意对齐两种语义。
+        link_names = [str(link.name) for link in world.links]
+        for path, pos in placement.items():
+            # 摆放键是任务 prim 路径（/World/beaker2），meta bodies 键是刚体
+            # 路径（/World/beaker2/mesh）——精确、/mesh 后缀、唯一子树三级解析。
+            body = bodies.get(path)
+            if body is None and f"{path}/mesh" in bodies:
+                body = bodies[f"{path}/mesh"]
+            if body is None:
+                prefix = path.rstrip("/") + "/"
+                hits = [bodies[p] for p in bodies if p.startswith(prefix)]
+                body = hits[0] if len(hits) == 1 else None
+            joint = joint_of.get(body) if body else None
+            if joint is None:
+                logger.warning(
+                    f"labutopia placement: {path} 无自由关节（{body}），跳过"
+                )
+                continue
+            adr = int(np.asarray(joint.qs_idx_local).reshape(-1)[0])
+            link_idx = link_names.index(str(joint.link.name))
+            link_pos = np.asarray(
+                world.get_links_pos(links_idx_local=[link_idx]), dtype=float
+            ).reshape(3)
+            com_offset = qpos[adr : adr + 3] - link_pos
+            qpos[adr : adr + 3] = np.asarray(pos, dtype=float) + com_offset
+        world.set_qpos(qpos)
+
+    def _after_frozen_state(self, scene: Any, robot: Any, info: dict) -> None:
+        super()._after_frozen_state(scene, robot, info)
+        self._robot = robot
+        world = self._world(scene)
+        self._place_objects(world)
+        robot.reset()
+        self._rule = None
+        self._rule_started = False
+        rule_name = self._labutopia.get("rule")
+        rule_cls = LABUTOPIA_RULES.get(str(rule_name))
+        if rule_cls is not None:
+            shim = _LabutopiaWorldShim(world, robot, self._meta_json())
+            objects = dict(self._labutopia.get("objects") or {})
+            self._rule = rule_cls(shim, objects)
+
+    def on_stabilization_step(self, scene: Any) -> None:
+        """Pin the arm at the recorded initial pose through reset stabilization.
+
+        The frozen ``initial_joint_positions`` are the post-settle state (the
+        instance records them after LabUtopia's SETTLE_STEPS), so the episode
+        must start from exactly that pose — chasing ``initial_command`` during
+        stabilization would double-apply the settle and phase-shift the oracle
+        replay. Only the placed objects settle here.
+        """
+        if self.step_count > 0:
+            return
+        robot = self._robot
+        if robot is not None:
+            robot.reset()
+
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        terminated = super()._after_step(
+            scene, robot, action, info, terminated, truncated
+        )
+        if self._rule is not None and not self._rule_started:
+            # rule.start() reads the settled initial state (upstream calls it
+            # after SETTLE_STEPS, before the first command).
+            self._rule.start()
+            self._rule_started = True
+        passed = False
+        if self._rule is not None:
+            try:
+                passed = bool(self._rule.update())
+            except LabutopiaRuleError:
+                passed = False
+        info[self._VERDICT_KEY] = passed
+        return terminated
+
+
+@register_task("efe_labutopia")
+def _make_efe_labutopia(**kwargs: Any) -> EfeLabutopiaTask:
+    """LabUtopia task with world/labutopia YAML blocks."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 36000))
+    world = kwargs.pop("world", None)
+    labutopia = kwargs.pop("labutopia", None)
+    return EfeLabutopiaTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        world=world,
+        labutopia=labutopia,
+    )
+
+
+@register_robot("labutopia_franka")
+def _make_labutopia_franka(**kwargs: Any) -> Any:
+    """Franka from the library URDF with LabUtopia drive gains."""
+    kwargs.pop("type", None)
+    base_position = kwargs.pop("base_position", (-0.4, 0.0, 0.71))
+    urdf_path = kwargs.pop("urdf_path", None)
+    arm_init = kwargs.pop("arm_init", None)
+    initial_command = kwargs.pop("initial_command", None)
+    robot = LabutopiaFrankaEmbodiment(
+        EmbodimentConfig(
+            name="labutopia_franka",
+            base_position=base_position,
+            urdf_path=str(urdf_path) if urdf_path else None,
+        )
+    )
+    robot.arm_init = list(arm_init) if arm_init else None
+    robot.initial_command = list(initial_command) if initial_command else None
+    return robot

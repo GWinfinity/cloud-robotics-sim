@@ -1,0 +1,14 @@
+# Suite policy only; task facts live in data/efe/compile/<suite>.yaml.
+schema: efe.suite/v1
+suite: ambench
+source_adapter: ambench
+resolver: efe_import.resolvers.ambench_resolver:resolve_suite
+world_exporter: ambench_worlds
+world_strategy: reconstruct
+archetype: frozen_state
+judge_mode: native
+robot_mode: embedded
+fidelity: spec
+expected_tasks: 9
+notes: Policy only; task facts live in data/efe/compile.
+overrides: {}

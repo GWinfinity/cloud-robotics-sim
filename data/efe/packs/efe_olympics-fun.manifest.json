@@ -1,0 +1,2438 @@
+{
+  "compression": "gzip",
+  "file_count": 485,
+  "files": [
+    {
+      "bytes": 1761,
+      "path": "assets/olympics-fun/README.md",
+      "sha256": "7fa592b720b43a9e9ec5613f30b095b895dfbd3d434422d1c5880844f4107684"
+    },
+    {
+      "bytes": 139884,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/head_link.stl",
+      "sha256": "7f521c99e468cda5381b88de4ec05dfee599d53659371a97748f611eb711ddb1"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_ankle_pitch_link.stl",
+      "sha256": "1dca4a92c90edce064bd358a697a09078d456b97ba71c9753ce0c89ce5e95e20"
+    },
+    {
+      "bytes": 97934,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_ankle_roll_link.stl",
+      "sha256": "daeb41423a730353c32a663a25081249adab1e0d2b1f75680032427286c98d47"
+    },
+    {
+      "bytes": 15034,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_elbow_link.stl",
+      "sha256": "11b90a65c436cc6e29732665e69b262770550f85495ef818a31c9843a48e9453"
+    },
+    {
+      "bytes": 27284,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_hip_pitch_link.stl",
+      "sha256": "23b44cf14be710741889451e7ca22e57df9c80d74aec0ea6945827962bd807b8"
+    },
+    {
+      "bytes": 28884,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_hip_roll_link.stl",
+      "sha256": "169e1d38fde7752d66ba0a604d83dfb1c6bd7cb75669f380fae03fe01184d4f5"
+    },
+    {
+      "bytes": 44484,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_hip_yaw_link.stl",
+      "sha256": "cc6d89db6683d52c02b859b92601b3d98a7d46883c0d16a327811d976fd8a827"
+    },
+    {
+      "bytes": 128284,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_knee_link.stl",
+      "sha256": "7d566d51ea3fe5dde90470f36cd9809bbc2edd36aecc9b119512bfb2d4495893"
+    },
+    {
+      "bytes": 343184,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_rubber_hand.stl",
+      "sha256": "be14d2b3e72e59094e119b2d0cba50f2b780ce74ab351c90282afe29061b80fb"
+    },
+    {
+      "bytes": 26484,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_shoulder_pitch_link.stl",
+      "sha256": "d671bd2a7831a8b4c9d5c5487676ca5d94d84f5cb86026acfcd833f549197bc9"
+    },
+    {
+      "bytes": 60084,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_shoulder_roll_link.stl",
+      "sha256": "8f491a0fbe1f34947de1e16c81658bd26dfe0f2958c59ae83829192044672131"
+    },
+    {
+      "bytes": 37384,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_shoulder_yaw_link.stl",
+      "sha256": "8151d536bc0bbd6d38277a047e0109649aa174b17b15fc2878253d47d2a0d548"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_wrist_pitch_link.stl",
+      "sha256": "b57e59744483c9b389373e326a9e9597047b32e78ed6df7d8c7a6c3a96105701"
+    },
+    {
+      "bytes": 53484,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_wrist_roll_link.stl",
+      "sha256": "5d2e89cab6c5583269179cd573a7b8e09a7a9eec86ad842f680df8ee9c8f7fc5"
+    },
+    {
+      "bytes": 47784,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/left_wrist_yaw_link.stl",
+      "sha256": "5fa6603d707585f94259ad63d0a9ae0ebc430116443bf6c491b98e411a88436b"
+    },
+    {
+      "bytes": 36484,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/logo_link.stl",
+      "sha256": "033edba23cd6314aac5a9710c81d4cfc0b77f28b9bdbafade3fdec7bfeb1438b"
+    },
+    {
+      "bytes": 159134,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/pelvis.stl",
+      "sha256": "7fc122ba00b406a79014370b9a5e6d81cb75e12def7faf5a313f6ea55f1cb371"
+    },
+    {
+      "bytes": 445384,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/pelvis_contour_link.stl",
+      "sha256": "86838d78054520c8a7987632cb8fc102d06e310ae04a0c211a96fc1173f8f33f"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_ankle_pitch_link.stl",
+      "sha256": "5dba280683a0fe546b75cd17677b35e128098947dc7df15240fec645622b064b"
+    },
+    {
+      "bytes": 98084,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_ankle_roll_link.stl",
+      "sha256": "1f9b09689332ae170e309a91dcb28b685cac310c897a3bb689d8bc85a8050f4a"
+    },
+    {
+      "bytes": 15084,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_elbow_link.stl",
+      "sha256": "fdb1d4142e9a6cc64f4b6602538dde3310eda04589899f5f534a90922a574732"
+    },
+    {
+      "bytes": 27184,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_hip_pitch_link.stl",
+      "sha256": "0073660201fd7db9f04153f27af02ed50f48393e32c6168fc7eadeb404bdc053"
+    },
+    {
+      "bytes": 28884,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_hip_roll_link.stl",
+      "sha256": "35c50fe31dd2c87b4dd249c3d7706039525b760e1068fcc2b28737f771289661"
+    },
+    {
+      "bytes": 44484,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_hip_yaw_link.stl",
+      "sha256": "8971d1918c578ab17df99f2dccc1c8679f1e00f7e46ae39bb63c984aea321aad"
+    },
+    {
+      "bytes": 127684,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_knee_link.stl",
+      "sha256": "53dd565d24d70730499f7a41087fd46c54413e5dc3b30defb481e6d688550aec"
+    },
+    {
+      "bytes": 328884,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_rubber_hand.stl",
+      "sha256": "8916bd1b87d7abfb7f9ce3bbbae1223dd597b9df7e7590ed64e373d579c43f6e"
+    },
+    {
+      "bytes": 26484,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_shoulder_pitch_link.stl",
+      "sha256": "874e9386b11996653323b0a27812de93c8604b5cd26c951e2db5c94fc7ed878c"
+    },
+    {
+      "bytes": 60284,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_shoulder_roll_link.stl",
+      "sha256": "50de6c85248dbf89c64c3c9ff9c97b6a4203cf9811cabd81e0a93cdef107cdaf"
+    },
+    {
+      "bytes": 37484,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_shoulder_yaw_link.stl",
+      "sha256": "b46b13c35fe1e8aedb600ea46ea5e6703a9988fd8a6b5a065a3a6fb5436a7fb7"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_wrist_pitch_link.stl",
+      "sha256": "0a453978ebf4624d6962f0908768be89182c108d3762499ff0f0a40934db7911"
+    },
+    {
+      "bytes": 53484,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_wrist_roll_link.stl",
+      "sha256": "1a8f1274d785cce6bd40035b46d7206256bda51cb8c0d16ac75a4feb7da126ea"
+    },
+    {
+      "bytes": 51284,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/right_wrist_yaw_link.stl",
+      "sha256": "e75956daf0cb161e28815ff0f3f04d6a5e5cb27f2516b61ae06973c02f9d4b37"
+    },
+    {
+      "bytes": 385584,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/torso_link_rev_1_0.stl",
+      "sha256": "49d4916cac621b3cc03bddf4a4095eae32c318ea5075ecb275c7f1c5fddfe2f4"
+    },
+    {
+      "bytes": 14984,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/waist_roll_link_rev_1_0.stl",
+      "sha256": "f8eb2b56bb080b8bd89778d931d7f060d0106acc3ea5a662a2f5ef1313d10814"
+    },
+    {
+      "bytes": 92984,
+      "path": "assets/olympics-fun/robots/unitree_g1/meshes/waist_yaw_link_rev_1_0.stl",
+      "sha256": "6cda482220cf900e8eb72ac08499c0c0f49ff020e3cbe6176293ea0fd0815e4f"
+    },
+    {
+      "bytes": 94084,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/L_hand_base_link.stl",
+      "sha256": "b4579f68b32e697d16bdfb2a8eebb6488581200323999ca7ceb85baebe977027"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/left_ankle_pitch_link.stl",
+      "sha256": "de393b72c9708f15da34e5c237b736062b1e92f3569db1bfb1a48e2baea2d35c"
+    },
+    {
+      "bytes": 13084,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/left_ankle_roll_link.stl",
+      "sha256": "7086fed2abeeb14d8ed057b76409293fa5361cc04dfc842eaa8b57923a3a18dd"
+    },
+    {
+      "bytes": 83684,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/left_elbow_pitch_link.stl",
+      "sha256": "87a350c74dd28820fe1d8623931f6cfe343ed1b1a93c7b23a5247896e4979764"
+    },
+    {
+      "bytes": 80784,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/left_elbow_roll_link.stl",
+      "sha256": "21f66ceba39c9416b71560166a67fe19654408c5583099beb9e371de7977c747"
+    },
+    {
+      "bytes": 97684,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/left_hip_pitch_link.stl",
+      "sha256": "cd95ca3dd3e57410c56ac1010190294efa13a51558ad1e5fcb64469441e45835"
+    },
+    {
+      "bytes": 24984,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/left_hip_roll_link.stl",
+      "sha256": "79c9d87950235c8df932e46fc5f5036a1f28c352df187e0c8c418a11157a777a"
+    },
+    {
+      "bytes": 54284,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/left_hip_yaw_link.stl",
+      "sha256": "58e9c2d8ae89c3c869cd70ab9cc6f47abb49b13ac6e9599c6f9a02f25430601a"
+    },
+    {
+      "bytes": 13784,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/left_knee_link.stl",
+      "sha256": "454b5378385077e60c6088a11e3c4e52ddc7b7370f5cd5788d66729493c834de"
+    },
+    {
+      "bytes": 127984,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/left_shoulder_pitch_link.stl",
+      "sha256": "aa9e7f3e86168b8f63a28631e98b85b6ea271f6b04f28a8900a1b0625f55de8d"
+    },
+    {
+      "bytes": 199284,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/left_shoulder_roll_link.stl",
+      "sha256": "bf18ffd12e5c5755bd7687bf18f11b0dc385f4df5db105a657977fab732db96c"
+    },
+    {
+      "bytes": 138984,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/left_shoulder_yaw_link.stl",
+      "sha256": "ec6045097d9126db710ff6321d64ec2e826bf056d1fc6b0655ea81f9337e05a7"
+    },
+    {
+      "bytes": 40984,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/left_wrist_pitch_link.stl",
+      "sha256": "c36f9bb695f8965e8d77ee57781fc8c0b4353d46f335503c40c7afb4fe83bc1d"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link11_L.stl",
+      "sha256": "4d1099de793191f0511cd8d0b749a193a4cea4ccb03540d6d5f2f6eb69373d0e"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link11_R.stl",
+      "sha256": "a8ee401377fa3f05b13493400c23b28fc776cec7b0518b78bc4165bdc0fe47bb"
+    },
+    {
+      "bytes": 59584,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link12_L.stl",
+      "sha256": "0bf8a73f78a9a3e30e5434a8c87aaa0356d58f14e62e712b5091ed8e4304dffd"
+    },
+    {
+      "bytes": 59884,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link12_R.stl",
+      "sha256": "7bbac0eba9bc2bfaae3388d52976b1f18f4fb99df742ed7e0c77e9dd223e275a"
+    },
+    {
+      "bytes": 31784,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link13_L.stl",
+      "sha256": "b5cfb14d57516d2c16eb0902d16bebe1d120a048269a0a7f4063338217d2ad83"
+    },
+    {
+      "bytes": 31484,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link13_R.stl",
+      "sha256": "9ecaf768ea9f39c7afeffdea38a33d69b28585517da6f9d08bc25ae7b1a1f1b0"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link14_L.stl",
+      "sha256": "27e55cfe337ee8a6271059e4f3d49b64b2e7383703b0fbb27247fb91cdbf06de"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link14_R.stl",
+      "sha256": "00e8bfa9e4727f36cfae80f368d8e3e1b16d69110c100629a938db2e83014e3c"
+    },
+    {
+      "bytes": 26484,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link15_L.stl",
+      "sha256": "d5ac569f08d44fd9d19823171f32ab263406e292f168bbb3cbe56b62539e1c61"
+    },
+    {
+      "bytes": 26784,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link15_R.stl",
+      "sha256": "7f3b769ba56e18e36c2764938b76da3c2f2edf288b79a183ba208aeadd7b408d"
+    },
+    {
+      "bytes": 21384,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link16_L.stl",
+      "sha256": "460654e1d8f90b50c64b3eab2fb0fbd1c3a5e62a9c5f6913b7297e382bdabea2"
+    },
+    {
+      "bytes": 21784,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link16_R.stl",
+      "sha256": "6904df2dbd6f58031d5d906eddad68973175b2e7229b0011721a2298a08b9d10"
+    },
+    {
+      "bytes": 26484,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link17_L.stl",
+      "sha256": "b5729db6ec63bcba4c118269723adba2ebcd9585d62e37303aa556c6e9f461d9"
+    },
+    {
+      "bytes": 26784,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link17_R.stl",
+      "sha256": "a52ec8645ba75c4c8c8d41ed8d57186ef130133572b53384eb86ca45640afae6"
+    },
+    {
+      "bytes": 11884,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link18_L.stl",
+      "sha256": "e54e71aaaff30760eb31c22079aaecf1886ddf210f1668c67e6fa2e72c79f219"
+    },
+    {
+      "bytes": 11884,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link18_R.stl",
+      "sha256": "751170a8467d9a067b5c108e429671d8112bb7d66d1d67cf91d6e1176b721370"
+    },
+    {
+      "bytes": 26484,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link19_L.stl",
+      "sha256": "dc284bce3d9ebabc182b56cf1df1ac11a1f2f5fdc320d8e47aa7d0e3f336d6a0"
+    },
+    {
+      "bytes": 26784,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link19_R.stl",
+      "sha256": "3dec9004fcc4da1659aa3eb166d23625e898c9969b1ddcb382e0d01304c87d37"
+    },
+    {
+      "bytes": 21484,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link20_L.stl",
+      "sha256": "2be1c96e0d9b6e083a6b8f177dfd4f3d589cd005f1e17ec1a30a32dc688f15a2"
+    },
+    {
+      "bytes": 21784,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link20_R.stl",
+      "sha256": "885ea995b3f020300991e9980a0378092e8db1dc579890c8d2ee8f3fbd045118"
+    },
+    {
+      "bytes": 26484,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link21_L.stl",
+      "sha256": "5e84654239ed5a53a53752e1d8cadc21f1113b7533d3d60025a6f74ce130193c"
+    },
+    {
+      "bytes": 26784,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link21_R.stl",
+      "sha256": "a1385de4681798de2fc447ecf0e4cf7f39331e745e976031cfdaa4dfd37062a6"
+    },
+    {
+      "bytes": 26884,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link22_L.stl",
+      "sha256": "0c30e05ecea64939ddc54a97bf80ea141652cf59248d267c4c88b47b295fc076"
+    },
+    {
+      "bytes": 27084,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/link22_R.stl",
+      "sha256": "cab03f842f1508d5417e9df762f32f8ada6067c12a0470a4446d0d0b79202ee7"
+    },
+    {
+      "bytes": 9984,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/logo_link.stl",
+      "sha256": "e2dd8c68e2936c6d2e6d621640e44547e1ae6bd010bd91c1bd219800d2476431"
+    },
+    {
+      "bytes": 138684,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/pelvis.stl",
+      "sha256": "cfc4e60a5a32228b666edcc16d16db84cf9b528233e2d3540af513a8299733e2"
+    },
+    {
+      "bytes": 95684,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/R_hand_base_link.stl",
+      "sha256": "e9cd3371fc6e060a66bf1bf91f36a289de937e30c619df44abb20f609e097dc7"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/right_ankle_pitch_link.stl",
+      "sha256": "de393b72c9708f15da34e5c237b736062b1e92f3569db1bfb1a48e2baea2d35c"
+    },
+    {
+      "bytes": 13084,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/right_ankle_roll_link.stl",
+      "sha256": "7086fed2abeeb14d8ed057b76409293fa5361cc04dfc842eaa8b57923a3a18dd"
+    },
+    {
+      "bytes": 83584,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/right_elbow_pitch_link.stl",
+      "sha256": "9ca020c04ee6262e7c8d2f2d73f9196ae742cfbd042424c3ce1b38b8703b3071"
+    },
+    {
+      "bytes": 92184,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/right_elbow_roll_link.stl",
+      "sha256": "fa51708be2bb2a050957c0d75234a1300359dff177e0ac7e357e5d83b85496e8"
+    },
+    {
+      "bytes": 92184,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/right_hip_pitch_link.stl",
+      "sha256": "9d9f7e6c1a3356ff904c8638937548c07dcb5533b824f5fc8224c9f3959293fe"
+    },
+    {
+      "bytes": 25184,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/right_hip_roll_link.stl",
+      "sha256": "403c930c73591804dae6ed7dbd456559c82c13f26b8134669be60c7a353db2d6"
+    },
+    {
+      "bytes": 54584,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/right_hip_yaw_link.stl",
+      "sha256": "90097b830b2f92ba68e8b21811e6d15bf96f26e146ca5e997bc3127debdeb0f8"
+    },
+    {
+      "bytes": 13784,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/right_knee_link.stl",
+      "sha256": "454b5378385077e60c6088a11e3c4e52ddc7b7370f5cd5788d66729493c834de"
+    },
+    {
+      "bytes": 127784,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/right_shoulder_pitch_link.stl",
+      "sha256": "1797abeddb084b1aba3a1750eb7f83015eba095e5b102d3fabe8c5128a27a49b"
+    },
+    {
+      "bytes": 222984,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/right_shoulder_roll_link.stl",
+      "sha256": "d94ccfd661f6c6afa0a3de65dd25c942ca3f651fe9bcb5a69f232023dc9bf07a"
+    },
+    {
+      "bytes": 140284,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/right_shoulder_yaw_link.stl",
+      "sha256": "c048a91a565cb69e366101a46a5a5e1b930b5ad34a7d8137153405e602e211db"
+    },
+    {
+      "bytes": 40984,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/right_wrist_pitch_link.stl",
+      "sha256": "290a1ddfcb91796ac91aa66dd2818763885df7abbd88eddb8c0485df2d48d6dd"
+    },
+    {
+      "bytes": 137984,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/torso_link.stl",
+      "sha256": "a5f8c3d122d0e6a7741ac8b250e90eabe33232c09fddcb25b3965ff0cbef680f"
+    },
+    {
+      "bytes": 10084,
+      "path": "assets/olympics-fun/robots/unitree_h1/meshes/wrist_yaw_link.stl",
+      "sha256": "57c20d59064b38d1013b304a48dc9ca88ee783b0cb2ee1a27c9432d251350ce5"
+    },
+    {
+      "bytes": 500166,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00-static-v8-f435aee5f772.xml",
+      "sha256": "c90cee262358012f2e00f2b2c77cd845a8f23c238ac38e2b58be28ddc3189213"
+    },
+    {
+      "bytes": 716,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00.meta.json",
+      "sha256": "36c5d37d432b625543a5e4a05ac47bafe4e4eb2f3f9f69411639ed9be4af1cf7"
+    },
+    {
+      "bytes": 1584,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00.qpos.npy",
+      "sha256": "5f603ff3d6c8eeb8598a7e2dd6507d0d5060a7146a5476e3ff7fa7dcdc379085"
+    },
+    {
+      "bytes": 1560,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00.qvel.npy",
+      "sha256": "a6cc5e42f8c964a5812d736a0bc0bdcae7888b7c62035b0d452f2388e807ad0f"
+    },
+    {
+      "bytes": 502588,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-alpine-slalom-i00.xml",
+      "sha256": "f435aee5f7724f79396b3bb5d6cf8190167e8b6f239d88c6729be0108e506c37"
+    },
+    {
+      "bytes": 945521,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00-static-v8-4641a6fbee2d.xml",
+      "sha256": "cfd7277c1374e11418145dc5739c59d70b36ecdef9e0c63fa3536cb2b235ca52"
+    },
+    {
+      "bytes": 700,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00.meta.json",
+      "sha256": "a14ab42af57a66016f0df6e56c85153e25eadba993de6f9a9f529924bb7f1df2"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00.qpos.npy",
+      "sha256": "4fcac3a27c25a8177d9fba70fced9b72dec07eeb6ca0f0abe5cb07be237db635"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 946430,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-backflip-i00.xml",
+      "sha256": "4641a6fbee2d817ec3fab0a157a0a4c0878176b02506bea689cc1d2e2e7ed995"
+    },
+    {
+      "bytes": 1095611,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00-static-v8-9cf43f98cca0.xml",
+      "sha256": "1afc86cf84ad069ed2cfab6c6fa406937ce554d63fefd29716458710dd5015d7"
+    },
+    {
+      "bytes": 730,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00.meta.json",
+      "sha256": "4b63a998281605c4472c107dbfe474bf311008acbd11ee16c9ff36e4a6156b57"
+    },
+    {
+      "bytes": 928,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00.qpos.npy",
+      "sha256": "b982122be1abb25ac403bbcc5449ff2490e5dbb9323600ef0a1d55ce35ad0a9a"
+    },
+    {
+      "bytes": 904,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00.qvel.npy",
+      "sha256": "9d38c29a80567e83a50b5f5e094f0a6f3c461adead3ff831d28a7e39c7defa52"
+    },
+    {
+      "bytes": 1097513,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-badminton-serve-i00.xml",
+      "sha256": "9cf43f98cca0b21b5dcb90eaacd5b05e8db146ae49feb33397b6797c47aea71e"
+    },
+    {
+      "bytes": 760189,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00-static-v8-9ba5a3149a06.xml",
+      "sha256": "912e23d37cb348c0e58f0d5e68dcb4c3a5cebec123d51f9a3c49d113d1a3704f"
+    },
+    {
+      "bytes": 712,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.meta.json",
+      "sha256": "77eff3d237a13ef6990862ba33af8e9cbfdd43a17be35daacc980bcafa6b3a8a"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.qpos.npy",
+      "sha256": "adb379eb37652976355eaba61fabb87e408d9f4e74bb431c9a39e714583c66a3"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 761093,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-balance-beam-i00.xml",
+      "sha256": "9ba5a3149a06a290cd7d5e0c4acaedf08117fe627077fcc2378f84ba928a4b3a"
+    },
+    {
+      "bytes": 760801,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00-static-v8-68a5cc488a75.xml",
+      "sha256": "33787028177ddb6d80383c07ab4a6355c1f8e8cce56cbae11b2e4339f7f5fb3f"
+    },
+    {
+      "bytes": 715,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.meta.json",
+      "sha256": "b83edeeaaf9d5f441edf306074298e22243e7b87dea197c7b44d852cca5e9d9c"
+    },
+    {
+      "bytes": 528,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.qpos.npy",
+      "sha256": "2724a6ce388fcd3e51c6d7c09bf8a3a03e02124492f605c802424161cf8e7260"
+    },
+    {
+      "bytes": 504,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.qvel.npy",
+      "sha256": "088a49f6cb550ab2b9593a60abd3db54c9ef98f77175e7bde887624e42d8296e"
+    },
+    {
+      "bytes": 761712,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-balance-board-i00.xml",
+      "sha256": "68a5cc488a75f8780e0c079b0cdd1d88391431cce355d3a4553234ceb2f9d8f5"
+    },
+    {
+      "bytes": 1202354,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00-static-v8-e14c06ae8105.xml",
+      "sha256": "d79dc70ce40c608dbf458c530568ed8eac05f24ebd425da8fd22022057aa87f9"
+    },
+    {
+      "bytes": 746,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00.meta.json",
+      "sha256": "edb517521694e8a6a75a261cbf4f8a34a27d4f910fccc245c045d0b790d07a21"
+    },
+    {
+      "bytes": 648,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00.qpos.npy",
+      "sha256": "31a45c28759cd2b3c9e3ff8b08ffef74e24c241d3f50cd4b1645b3a4ee12686e"
+    },
+    {
+      "bytes": 632,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00.qvel.npy",
+      "sha256": "7dc202332ba18ea36bb2ecd99a866256d0ab8a336446b146a5fbf07ad540db6c"
+    },
+    {
+      "bytes": 1204017,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-basketball-dribble-i00.xml",
+      "sha256": "e14c06ae8105f5c5696a4489d948e2fccc5590c1fbde9755eecc9d70dee5ff40"
+    },
+    {
+      "bytes": 1111284,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00-static-v8-7e205b045ca6.xml",
+      "sha256": "587696b1e281998f0a7fa1932f48cccecba75e5a8096bb20b1003ad38cf1002c"
+    },
+    {
+      "bytes": 717,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00.meta.json",
+      "sha256": "1338cb0f06dca2055e5c8a99439b4c666854ade4a2c2420ee673d823a959269a"
+    },
+    {
+      "bytes": 1016,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00.qpos.npy",
+      "sha256": "f119888d243df674697ed72945bf572ddb9dd80a6eeec14273fbdce2bf5b62eb"
+    },
+    {
+      "bytes": 920,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00.qvel.npy",
+      "sha256": "051b073ffb56c48564d944ce9bb0d1e8ccab3043b32771d58444ddf9c5fb6c4e"
+    },
+    {
+      "bytes": 1113038,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-bowling-i00.xml",
+      "sha256": "7e205b045ca6c916d1c762004a084a9fab02e5f7cb40ff4b5f5f352c09f4a454"
+    },
+    {
+      "bytes": 895538,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00-static-v8-53f09c8bbca5.xml",
+      "sha256": "6cf05638ea8751bb107aa57e587e15ebd75146ff3704b2018f242404a85c62f9"
+    },
+    {
+      "bytes": 700,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00.meta.json",
+      "sha256": "678c9c9637c5546592250178288374c899f83f78b64b13f6db2bda84c6a1ca8a"
+    },
+    {
+      "bytes": 456,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00.qpos.npy",
+      "sha256": "745f8f24407fe14f6330204f087add4a7d48841e3af19823495b2f663ff8ea7c"
+    },
+    {
+      "bytes": 440,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00.qvel.npy",
+      "sha256": "546f49641f68ce6c994a8d78bac01bf41bbc65b7fbe529af21bfc190ba071eea"
+    },
+    {
+      "bytes": 896995,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-box-jump-i00.xml",
+      "sha256": "53f09c8bbca5ee4cae641d28132cdcf3c1c8c9d55f55cd7d2b4689468704ebb0"
+    },
+    {
+      "bytes": 895976,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00-static-v8-9b3601806c20.xml",
+      "sha256": "1d56b41890318cda59ebd3a7d9022044d2519af482e3c2b3887258184bdce8bf"
+    },
+    {
+      "bytes": 729,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00.meta.json",
+      "sha256": "0e556921cde054a03f995f3cff33f5515ea6037a0cdb4681109b13905b8eec75"
+    },
+    {
+      "bytes": 432,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00.qpos.npy",
+      "sha256": "55d62b7bc5f58237ececbc5132cc9a89b8311b2bc6749516c8677442f6bba8db"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00.qvel.npy",
+      "sha256": "4c9a322c117d29df185117ee720aa1191e9428419d2eab140f7076dad217c03c"
+    },
+    {
+      "bytes": 897437,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-boxing-i00.xml",
+      "sha256": "9b3601806c201c1c40cf7d9438104d2982e2c14c37681f6681a0f6edc451cb26"
+    },
+    {
+      "bytes": 781959,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00-static-v8-d49c26fab75f.xml",
+      "sha256": "f603a425d516e06c8467f4bd2dc6ac5a791173b5ae5eb4ec96aabbfdd56b27a3"
+    },
+    {
+      "bytes": 729,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00.meta.json",
+      "sha256": "f7ad7c3758360c81dce11f63e66bc8a172772261a2e2a3d3cd9d0b3abf65b7d5"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00.qpos.npy",
+      "sha256": "4fcac3a27c25a8177d9fba70fced9b72dec07eeb6ca0f0abe5cb07be237db635"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 782861,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-breaking-windmill-i00.xml",
+      "sha256": "d49c26fab75f9bdab2b62ef8d408f3179d2c014a0664affa83e926731ceeff95"
+    },
+    {
+      "bytes": 1207812,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00-static-v8-6ae2fdce4aa3.xml",
+      "sha256": "f4736f494db9270fbaf3e8d86256af6e2aefe5c10e1bb19134b4313cceeb46c0"
+    },
+    {
+      "bytes": 730,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.meta.json",
+      "sha256": "3a2c5392ff6393ee1c9170109d3a993666221786a5032491827436b7c9c603c0"
+    },
+    {
+      "bytes": 680,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.qpos.npy",
+      "sha256": "b4a74081ec8ebc15e53f6e28879145f26dee69316a210e72fe36606d2c1d3055"
+    },
+    {
+      "bytes": 664,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.qvel.npy",
+      "sha256": "8993a11c0bc340cd914711aad894cc2466a2e1140ca6bde19c55557c9fbda166"
+    },
+    {
+      "bytes": 1209516,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-catch-and-shoot-i00.xml",
+      "sha256": "6ae2fdce4aa324d2544f6e9020d3656853da85c810591f111b59f889653f8de6"
+    },
+    {
+      "bytes": 1135257,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00-static-v8-788f461480a5.xml",
+      "sha256": "7775d916e291f986f82d336d20a33c46a82c24f875a2b1446d6325c46120a2d1"
+    },
+    {
+      "bytes": 712,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00.meta.json",
+      "sha256": "208d9bafcfd8e1c1cc189eddf2282c8146645ec9d0b48ebd7d8518ca2ef2d304"
+    },
+    {
+      "bytes": 680,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00.qpos.npy",
+      "sha256": "d34899205d075c2c11d591427cff282e8f0e16f55624ed2ecaf7ca2f1353543c"
+    },
+    {
+      "bytes": 664,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00.qvel.npy",
+      "sha256": "59dd7b4fe63b6a724ae034a07e51eac43eeab2ed3c7cb8e5dc9187392eae6090"
+    },
+    {
+      "bytes": 1136737,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-catch-i00.xml",
+      "sha256": "788f461480a57753b937f32bf58bf766fd09d122a1e5234ed1cdac7c322c9859"
+    },
+    {
+      "bytes": 894964,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00-static-v8-b66fba7d1067.xml",
+      "sha256": "1c173d7253be00cc0777b34c0f0ed89c0e4859c1861a7001c2efd68bc9d13c00"
+    },
+    {
+      "bytes": 733,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00.meta.json",
+      "sha256": "efa4e97d59932e094a74655c48f27de624cfbf20b2d3550737d9d895d5279870"
+    },
+    {
+      "bytes": 664,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00.qpos.npy",
+      "sha256": "2c4e6be920ebcc89882e786463d82922ea36acc254cccc7336e452e82632eea2"
+    },
+    {
+      "bytes": 648,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00.qvel.npy",
+      "sha256": "2b53cd65d80eef9d2a686420f7bf15a8b223dae5daa46ae0e84af946042c3fc4"
+    },
+    {
+      "bytes": 896403,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-clean-and-jerk-i00.xml",
+      "sha256": "b66fba7d1067517d01860e1614d17f9dab0b2f9728ceb81f70ace5e4c31d346d"
+    },
+    {
+      "bytes": 756451,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00-static-v8-1b95ff231446.xml",
+      "sha256": "7bbe053f1901b0d8ad39a31507085af53f98a87a778fcc6fbd695710f36ae139"
+    },
+    {
+      "bytes": 701,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.meta.json",
+      "sha256": "fc4e388e444706ea011453d229fe5bb7c1af5f96313de830f03ec9d27626b18c"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.qpos.npy",
+      "sha256": "4fcac3a27c25a8177d9fba70fced9b72dec07eeb6ca0f0abe5cb07be237db635"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 757415,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-crawl-i00.xml",
+      "sha256": "1b95ff231446c36737633efd158a93129a13d775f8cbfb3c85b13778004169a2"
+    },
+    {
+      "bytes": 1431623,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00-static-v8-ed8e34ef9e61.xml",
+      "sha256": "9575468bc50c97b64d01cb106ae9be962c2300e55ef4ae209bff9c4f7159b290"
+    },
+    {
+      "bytes": 713,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00.meta.json",
+      "sha256": "bd8507a49fce28cb8370a02b12130c01ef52a83a4b6188de08eaf1fcacb90908"
+    },
+    {
+      "bytes": 552,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00.qpos.npy",
+      "sha256": "040e1dfb6700602ecf3d6483febb12e14127dde95885a760da02417800f49401"
+    },
+    {
+      "bytes": 536,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00.qvel.npy",
+      "sha256": "b99004e55388b7d764d1bf74ed80fcd4a775f46bf0667659484b96332778bf0e"
+    },
+    {
+      "bytes": 1433246,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-discus-i00.xml",
+      "sha256": "ed8e34ef9e6116afbf50298082760534e98895233baf7fdd18cb04db8dc0cad3"
+    },
+    {
+      "bytes": 1020569,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00-static-v8-6dc9be243026.xml",
+      "sha256": "89b1834a66275e4ed44a209aad0ad7ebeec5361bab3b1b1219d0f1b685dcd088"
+    },
+    {
+      "bytes": 724,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.meta.json",
+      "sha256": "5f621c435982c1665113bb99e97600d56fea6e17c0606aedc7bfd7cba5054403"
+    },
+    {
+      "bytes": 936,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.qpos.npy",
+      "sha256": "102912024783dbaca5d646ca48f999fbe97da5464e12e64af7ecb002619a66f2"
+    },
+    {
+      "bytes": 888,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.qvel.npy",
+      "sha256": "5e3623ac084c70ad5c28a9c432f1a0aa3986d935a0fa23e67a971b88bef4a506"
+    },
+    {
+      "bytes": 1021766,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dodgeball-i00.xml",
+      "sha256": "6dc9be243026d07a05ed791bc1d5235628d83541c6b81ab0c0ef33d5dc67eeee"
+    },
+    {
+      "bytes": 797521,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00-static-v8-8057826aa7ff.xml",
+      "sha256": "da5fc5b3d7cafe612429871f36f00a1b4cffeabe5028980e7ea83b116fbd5db9"
+    },
+    {
+      "bytes": 744,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.meta.json",
+      "sha256": "8e5512463e22256aea0d825c9a27fc89e8e28ec45c2181b7367a7d6884557b34"
+    },
+    {
+      "bytes": 1280,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.qpos.npy",
+      "sha256": "468dee57abd900d1c511295e5e024e9d8348fc13b73993f5b34f8bcf002a2e93"
+    },
+    {
+      "bytes": 1240,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.qvel.npy",
+      "sha256": "ddbbf87c7a4c1021fe7cd82f5390fee34486d682f91e510cad226c6ac8d11d16"
+    },
+    {
+      "bytes": 798800,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-double-dutch-i00.xml",
+      "sha256": "8057826aa7ffc83fa638e8039f94a23c25e7f083375541f4903dfce926eb5e3d"
+    },
+    {
+      "bytes": 895275,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00-static-v8-7c9156d39746.xml",
+      "sha256": "a7bde6593b242e2d287cd3a111a22845da9d1c4ecf19f9d1c5824fd84c7cfde6"
+    },
+    {
+      "bytes": 726,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00.meta.json",
+      "sha256": "128aa5bc5fef2d6a185f7e911a22314937e748778d4fd4b99af47731e10de25d"
+    },
+    {
+      "bytes": 808,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00.qpos.npy",
+      "sha256": "ab7bd9ecc86b92fd648aac6cfc803334b7fee7a70e00a6529609f8aa79b857df"
+    },
+    {
+      "bytes": 744,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00.qvel.npy",
+      "sha256": "edba974b44ad25921f1250f35f39d656dccfbc4c025583fee10cfa149905a59a"
+    },
+    {
+      "bytes": 896226,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dribble-slalom-i00.xml",
+      "sha256": "7c9156d3974651f6c64acdf2093f1ce390b5057ad829e5a7d95a53d145eecdea"
+    },
+    {
+      "bytes": 1203161,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00-static-v8-85824a4ffd5c.xml",
+      "sha256": "d26b48376e7bfbe974d0d09a37867d1d0cefd357512b5a43bb4c1c78a450641c"
+    },
+    {
+      "bytes": 752,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00.meta.json",
+      "sha256": "eb72954af4490e5047202a939aeb226693db73cb5cd5774d389affdee4cd306f"
+    },
+    {
+      "bytes": 648,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00.qpos.npy",
+      "sha256": "19a663e6c21046342011da3591032f61de4af167ad08e401ed6fa58dce6771d7"
+    },
+    {
+      "bytes": 632,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00.qvel.npy",
+      "sha256": "7dc202332ba18ea36bb2ecd99a866256d0ab8a336446b146a5fbf07ad540db6c"
+    },
+    {
+      "bytes": 1204822,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dunk-between-legs-i00.xml",
+      "sha256": "85824a4ffd5c8303a9554a4884579ae051a9dca572bcd71c226066fdbab962ee"
+    },
+    {
+      "bytes": 1204057,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00-static-v8-417c18a14155.xml",
+      "sha256": "87620913619d28af735b2fefd0159d8a93c115cd759ebcf2564c790141cab852"
+    },
+    {
+      "bytes": 720,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00.meta.json",
+      "sha256": "ed622af8d70e97640f6aa9d32359dc7d426d4895eaada269349505e79eb457b5"
+    },
+    {
+      "bytes": 648,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00.qpos.npy",
+      "sha256": "19a663e6c21046342011da3591032f61de4af167ad08e401ed6fa58dce6771d7"
+    },
+    {
+      "bytes": 632,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00.qvel.npy",
+      "sha256": "7dc202332ba18ea36bb2ecd99a866256d0ab8a336446b146a5fbf07ad540db6c"
+    },
+    {
+      "bytes": 1205718,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-dunk-i00.xml",
+      "sha256": "417c18a141554e52c3a2f501156996036bc6b6e4859471ac7b7d68d162814ff6"
+    },
+    {
+      "bytes": 1509919,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00-static-v8-f8fdd3f87943.xml",
+      "sha256": "51e0542c0cdabbd5c6f5e281ce4aff090abe6c955243900adaf879dd0fa7bea1"
+    },
+    {
+      "bytes": 729,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00.meta.json",
+      "sha256": "1fe7a075a19853d687038904ec7625ad16a0d0651b4c7803d84523280cbf873f"
+    },
+    {
+      "bytes": 480,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00.qpos.npy",
+      "sha256": "79fe35a6a4b9c7317e6e19122d4443199251fe259033c2570a595392a9262f8d"
+    },
+    {
+      "bytes": 464,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00.qvel.npy",
+      "sha256": "30ddb9232c56cbca2359568082e4a76414c7b0e0e9d24d96aa35846d0266bcc2"
+    },
+    {
+      "bytes": 1510907,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-first-time-shot-i00.xml",
+      "sha256": "f8fdd3f8794342bbbdbab9cf271eb9b13fbcf0d7cd18ec0f6b419c0f1f3f3d6d"
+    },
+    {
+      "bytes": 1541293,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00-static-v8-22a84da54518.xml",
+      "sha256": "df527caf2a220b00d1d17e5200b79649763229ffacc576d8b35b93e3e043869a"
+    },
+    {
+      "bytes": 752,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00.meta.json",
+      "sha256": "34428ad778c26cb109bbd5412b27d717c995c4cc3e6c1a76ae2e1cfee543d930"
+    },
+    {
+      "bytes": 696,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00.qpos.npy",
+      "sha256": "5df5c6adf00f949dfeabf5f1728b2e6f66855d229a50dda8933d9844deb22e39"
+    },
+    {
+      "bytes": 648,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00.qvel.npy",
+      "sha256": "2b53cd65d80eef9d2a686420f7bf15a8b223dae5daa46ae0e84af946042c3fc4"
+    },
+    {
+      "bytes": 1542276,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-free-kick-wall-i00.xml",
+      "sha256": "22a84da5451812d0311200d68de23c9cb3ee7255eb70260793566f9e3e397b1e"
+    },
+    {
+      "bytes": 1203142,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00-static-v8-d5d539b613a3.xml",
+      "sha256": "b1265fb06f7b7d6d530f89e424bbd12642c185a621b54015ae245dec76c9a9d8"
+    },
+    {
+      "bytes": 715,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00.meta.json",
+      "sha256": "21c40748b320c0984f3b97504c4cfb786f283699d8ec7fc8625fb6d36b2caf20"
+    },
+    {
+      "bytes": 648,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00.qpos.npy",
+      "sha256": "19a663e6c21046342011da3591032f61de4af167ad08e401ed6fa58dce6771d7"
+    },
+    {
+      "bytes": 632,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00.qvel.npy",
+      "sha256": "7dc202332ba18ea36bb2ecd99a866256d0ab8a336446b146a5fbf07ad540db6c"
+    },
+    {
+      "bytes": 1204803,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-free-throw-i00.xml",
+      "sha256": "d5d539b613a324dfe1fe04a79a21def7f03df124c8b25ee8280785663308298d"
+    },
+    {
+      "bytes": 475907,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00-static-v8-6fbbb1e126f3.xml",
+      "sha256": "8d48fd2c9df529e4190af93b3db5e570bff7ed0c429d376de167913e5498ea9d"
+    },
+    {
+      "bytes": 713,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.meta.json",
+      "sha256": "97b78cdf862dd505ac729f92984999aa958acf234453098466f4cc6ffc4ae95c"
+    },
+    {
+      "bytes": 560,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.qpos.npy",
+      "sha256": "64fa88001b246938af5ee53cdcd83016f899d9bdb38472abd2338ad40dbfb03c"
+    },
+    {
+      "bytes": 536,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.qvel.npy",
+      "sha256": "b99004e55388b7d764d1bf74ed80fcd4a775f46bf0667659484b96332778bf0e"
+    },
+    {
+      "bytes": 477656,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-freeski-360-i00.xml",
+      "sha256": "6fbbb1e126f317e5118e9363f48bec73a9125ad175f1bd14392ff98e382bb105"
+    },
+    {
+      "bytes": 475907,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00-static-v8-6fbbb1e126f3.xml",
+      "sha256": "8d48fd2c9df529e4190af93b3db5e570bff7ed0c429d376de167913e5498ea9d"
+    },
+    {
+      "bytes": 735,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00.meta.json",
+      "sha256": "043dcc76b4f0049b4f54ba2e91a284946e57acf533b6b4f22f74723d672c4209"
+    },
+    {
+      "bytes": 560,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00.qpos.npy",
+      "sha256": "64fa88001b246938af5ee53cdcd83016f899d9bdb38472abd2338ad40dbfb03c"
+    },
+    {
+      "bytes": 536,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00.qvel.npy",
+      "sha256": "b99004e55388b7d764d1bf74ed80fcd4a775f46bf0667659484b96332778bf0e"
+    },
+    {
+      "bytes": 477656,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-freeski-straight-air-i00.xml",
+      "sha256": "6fbbb1e126f317e5118e9363f48bec73a9125ad175f1bd14392ff98e382bb105"
+    },
+    {
+      "bytes": 706369,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00-static-v8-b2cae34cac09.xml",
+      "sha256": "55bf7aa599885297029b42a652b18672e6da990a557a903818860c4fdaaaf3fc"
+    },
+    {
+      "bytes": 721,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.meta.json",
+      "sha256": "8ed41fd5954daec3fe4dc8797956ddd89cb863779d0c29c08f03e078a3356c34"
+    },
+    {
+      "bytes": 1392,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.qpos.npy",
+      "sha256": "6efc54801e184ee802c12f0f96bdce4ecbc10c97aeb76c045d0c4509ca542ab5"
+    },
+    {
+      "bytes": 1368,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.qvel.npy",
+      "sha256": "3e69790395275306a4d670f6e934c91302d4fe77c56485ab6264c327fe851922"
+    },
+    {
+      "bytes": 709998,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-giant-slalom-i00.xml",
+      "sha256": "b2cae34cac09afa26adfd3834d75283ab061ee4d026d7c8f47dcdc62f1be8bb9"
+    },
+    {
+      "bytes": 1654070,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00-static-v8-da71451d86f9.xml",
+      "sha256": "3673d8698028808c346b7f4fc6e17adca2beb56dd4ebc5d921fc66937749ef57"
+    },
+    {
+      "bytes": 746,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00.meta.json",
+      "sha256": "dee03984315c2bb52296a0b6c53d47a75ac3b4f9a8f3edaf5f8b1fb22068cd1b"
+    },
+    {
+      "bytes": 664,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00.qpos.npy",
+      "sha256": "791f382b531a5655af5b7db6ed881f2cba88ea3744345ca00839dc615b59e2ac"
+    },
+    {
+      "bytes": 632,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00.qvel.npy",
+      "sha256": "a980e4f1a250874985131aba4628fa367f9277090d494d98e5e1978d2c869ae4"
+    },
+    {
+      "bytes": 1655709,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-goalkeeper-save-i00.xml",
+      "sha256": "da71451d86f93a93279927868ea1442d31b892f4dd2fe6541cca4aae07d945df"
+    },
+    {
+      "bytes": 310129,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00-static-v8-0b91bd43582b.xml",
+      "sha256": "a6d3f99ba6b6f45c72ac3f55275d0930b92589ebcac9ce8ad1abd318eceacc00"
+    },
+    {
+      "bytes": 707,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.meta.json",
+      "sha256": "20074b610ff7048c3f834c122b8e5278158defcdbac6f627ac52a0be8a96c4c7"
+    },
+    {
+      "bytes": 584,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.qpos.npy",
+      "sha256": "83bf7163c8d324180e0e871d116339463fa68fa33ed0e8ace3310399ed16b527"
+    },
+    {
+      "bytes": 560,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.qvel.npy",
+      "sha256": "fa4e6e377f771dde54fd38b017aa7bf0e9967b45ffda8ad7233aa115767f963b"
+    },
+    {
+      "bytes": 311312,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-golf-putt-i00.xml",
+      "sha256": "0b91bd43582b2267a04e9d984292a186783ff8719bd742b99acd42d8b51fd8ce"
+    },
+    {
+      "bytes": 945524,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00-static-v8-24deee7997ca.xml",
+      "sha256": "a1acc7dd3fca85d995252bfb798d8e7b1559d5c9dfb85ebbea2699208891ad4d"
+    },
+    {
+      "bytes": 703,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00.meta.json",
+      "sha256": "893d3f4761cda76540351e6059204d174091bd14ecc2f4e2dfbe6ea78524e378"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00.qpos.npy",
+      "sha256": "4fcac3a27c25a8177d9fba70fced9b72dec07eeb6ca0f0abe5cb07be237db635"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 946433,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-handstand-i00.xml",
+      "sha256": "24deee7997ca9049df41c70f988833fb5619a653624104f519c8df87c159591c"
+    },
+    {
+      "bytes": 1659931,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-header-i00-static-v8-96e64c81f72d.xml",
+      "sha256": "4f3f42363b0ba80fb8627ca9c0a8efa482b45abd516176dff33d077aea384cc8"
+    },
+    {
+      "bytes": 702,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-header-i00.meta.json",
+      "sha256": "1e06e1cae0dbc04695ab6e189e8c7f9a19b77cb37ecef72a7bc8314e9a970480"
+    },
+    {
+      "bytes": 496,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-header-i00.qpos.npy",
+      "sha256": "46506de45cbe4bcebb3f668bd7309ec965d0260463c0da31c0e1e36c98ee652b"
+    },
+    {
+      "bytes": 480,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-header-i00.qvel.npy",
+      "sha256": "01ce05a8f263f9f735d8e9bba5c6a5dccea789582025f6960284e7f8834381a2"
+    },
+    {
+      "bytes": 1661479,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-header-i00.xml",
+      "sha256": "96e64c81f72d4edbd3fab84a6e2b105c5d313ff36794c786c4efddb94ccdb8f5"
+    },
+    {
+      "bytes": 981907,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00-static-v8-c1751d3988cc.xml",
+      "sha256": "2ec1c8fe73b46dc9cebc16a81b25a9443648b5af5b22d40f0584c018fbf4c31b"
+    },
+    {
+      "bytes": 745,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.meta.json",
+      "sha256": "ebafe0a7ccaf5266f01c1c745c77a71ba0dd2df82f821f534cadc0fc7bbfeea8"
+    },
+    {
+      "bytes": 528,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.qpos.npy",
+      "sha256": "c9e6462519870434219ad10e8ea7f2ca2ec78fe837fb282f5b4a5d754fd38c32"
+    },
+    {
+      "bytes": 520,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.qvel.npy",
+      "sha256": "416c17cdf2ebc6154ae2c9f8f27d546ab4a0761f7d74242ba03af7dcf668eb56"
+    },
+    {
+      "bytes": 983474,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-high-bar-swing-i00.xml",
+      "sha256": "c1751d3988cc4e93494cad212fa1188a47017493dc3febbc2dcf8870c8986c6c"
+    },
+    {
+      "bytes": 996202,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00-static-v8-3247c812df9d.xml",
+      "sha256": "099a9eed4d29e54c32eb55da74a8af2ba79bbd300eff5cc9d7a8d17c9d9c6de4"
+    },
+    {
+      "bytes": 693,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.meta.json",
+      "sha256": "f00ca8e138612462d042ad240ab22f73bc6b1b62222649ddcf7b4627c2cf2126"
+    },
+    {
+      "bytes": 456,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.qpos.npy",
+      "sha256": "2cd6837264c6e903b077757cfaf7d65d832f442b14248b3b336fd160da0f089a"
+    },
+    {
+      "bytes": 440,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.qvel.npy",
+      "sha256": "546f49641f68ce6c994a8d78bac01bf41bbc65b7fbe529af21bfc190ba071eea"
+    },
+    {
+      "bytes": 997671,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-high-jump-i00.xml",
+      "sha256": "3247c812df9db27325a84cf11ba93e9ddb1d48eb42a314b626017e13cefa9756"
+    },
+    {
+      "bytes": 2138677,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00-static-v8-5160119a88b4.xml",
+      "sha256": "c8f9affc0691e237dec48dc6a36ba1dfbd1444fc9923218d97ccbf478c504c29"
+    },
+    {
+      "bytes": 742,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.meta.json",
+      "sha256": "fc3dfd117e8e5477ed801edf119a1f417e367f8727f2f9c99fc67d2545aa1227"
+    },
+    {
+      "bytes": 624,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.qpos.npy",
+      "sha256": "2947cc673b624b8a78aac84122f4ab9be482f5ac73784a004a0edc7deafc3092"
+    },
+    {
+      "bytes": 584,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.qvel.npy",
+      "sha256": "21aa1c79aa5fc7a88457b51c7c2762b62d7363abbddddf2ca989239e3904cd63"
+    },
+    {
+      "bytes": 2140255,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-hurdles-freestanding-i00.xml",
+      "sha256": "5160119a88b4e20ada67a8d5cee36e79a898b74ebe7301beb3989e496469a3e5"
+    },
+    {
+      "bytes": 1152689,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00-static-v8-1fd40ce9abfe.xml",
+      "sha256": "90ef86248b501ac7a5875b07ff9452f908c7094a9f244e2f1ea430937eccb981"
+    },
+    {
+      "bytes": 723,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.meta.json",
+      "sha256": "4edb147caa6e6b4469f2bb4b224675535ec189f471025cd59c72d8a1da0773bb"
+    },
+    {
+      "bytes": 1712,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.qpos.npy",
+      "sha256": "91121cfd7ec8a9b7ae2c013123c85632cd672a87957304f5b76ce68a873ac2ad"
+    },
+    {
+      "bytes": 1528,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.qvel.npy",
+      "sha256": "8d4495389c9f80778d944dd29da45a4feac5cbf3499f8a6916e6af36513584f8"
+    },
+    {
+      "bytes": 1153787,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-inline-slalom-i00.xml",
+      "sha256": "1fd40ce9abfe04c1165092c44756cdaedd2be3b6c019edf9d77f8ec82290d0c6"
+    },
+    {
+      "bytes": 1825765,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00-static-v8-b093f555daf9.xml",
+      "sha256": "bfcba6c0184b4eb155681352250c488fe43b3622b0f42d4973a952b6d9a20de3"
+    },
+    {
+      "bytes": 715,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.meta.json",
+      "sha256": "147062374b8ae751b7f77053ddf9565b7b1dee0045a8321309c71da2dc65c75c"
+    },
+    {
+      "bytes": 552,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.qpos.npy",
+      "sha256": "74bfff0d1c674f0632af2f35255a9ff38cb38679ed89b1266b00189aa3aeb321"
+    },
+    {
+      "bytes": 536,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.qvel.npy",
+      "sha256": "b99004e55388b7d764d1bf74ed80fcd4a775f46bf0667659484b96332778bf0e"
+    },
+    {
+      "bytes": 1827304,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-javelin-i00.xml",
+      "sha256": "b093f555daf92a5cb1655b74581fe273ec99ba8a91551171e5a35f781095a494"
+    },
+    {
+      "bytes": 986660,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00-static-v8-df11c45f1fdc.xml",
+      "sha256": "c1fcfb3baf86e3f5876596d5dcbad407cc309c4786dcdf626655ed21a16d151e"
+    },
+    {
+      "bytes": 731,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.meta.json",
+      "sha256": "12b37b9398207ce9967bfd7fcfd93cbbfaf41b0e135bb5bbffb9d19744677979"
+    },
+    {
+      "bytes": 728,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.qpos.npy",
+      "sha256": "39e14e60c0d658e4b3b062f87da433cc56c5d4e81994df3c5f577dbb56c51eb5"
+    },
+    {
+      "bytes": 696,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.qvel.npy",
+      "sha256": "bbb5d9bc292fbe18ac3c2b47ed8b3c25d7eba3aaae864cfb81cac7c0428ef752"
+    },
+    {
+      "bytes": 988275,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggle-three-i00.xml",
+      "sha256": "df11c45f1fdcd0139d6aa258c04c5f9b6579d2e73bea417d0bddbfd5bf512e97"
+    },
+    {
+      "bytes": 761069,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00-static-v8-9600e878a1e7.xml",
+      "sha256": "d05ba85e23566faa7d04aa415319ce1f2adce502ea908eb2ffaa096c9f876ce0"
+    },
+    {
+      "bytes": 736,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.meta.json",
+      "sha256": "8fda3abcc108f4a79369aea5458d8649b3be58f0530b6767e82d84348af5d86a"
+    },
+    {
+      "bytes": 472,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.qpos.npy",
+      "sha256": "5d3ae38cf853a240920a72406fcabe03c6b1f41040149fd166d3232c304417b8"
+    },
+    {
+      "bytes": 456,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.qvel.npy",
+      "sha256": "dfc8eaf0337192581b0f7399e2a0dc7f073d63ef4d339d765b636117937f7fb3"
+    },
+    {
+      "bytes": 761979,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-feet-i00.xml",
+      "sha256": "9600e878a1e7624d0af3186a0228321edd28ba7a9f0d0b21784f8c23f1427b2a"
+    },
+    {
+      "bytes": 832598,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00-static-v8-a942010062a2.xml",
+      "sha256": "d353c222cff47ee32b5ce16457ab1e8fa5899618e683e6c5f456d3e7de14b037"
+    },
+    {
+      "bytes": 723,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.meta.json",
+      "sha256": "dcdf484c70bbc454d80c030040a963819318b09c36f8148e6adc1ca5ba494e6d"
+    },
+    {
+      "bytes": 728,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.qpos.npy",
+      "sha256": "a1ce974b6c65c3daeb88ab41d9a90a549c9b696379df3df527c588d5ac402333"
+    },
+    {
+      "bytes": 680,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.qvel.npy",
+      "sha256": "0d68006d4d667034042e038e39ef537c35fc80656aa5acdb331f3dcefaa61656"
+    },
+    {
+      "bytes": 833574,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-head-i00.xml",
+      "sha256": "a942010062a225dbb18fb9eff90e319863546b0aefb18589918ae252568006a8"
+    },
+    {
+      "bytes": 760440,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00-static-v8-9dc2ce828c49.xml",
+      "sha256": "9e831f3b3f53e1cdc01c030516b262bb8b79d792204d0cac89a971d102435f21"
+    },
+    {
+      "bytes": 712,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00.meta.json",
+      "sha256": "6f6a910d1f7df243b266f490725ddf201c1ea81b519f982ab1de49f28bcf5401"
+    },
+    {
+      "bytes": 472,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00.qpos.npy",
+      "sha256": "5d3ae38cf853a240920a72406fcabe03c6b1f41040149fd166d3232c304417b8"
+    },
+    {
+      "bytes": 456,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00.qvel.npy",
+      "sha256": "dfc8eaf0337192581b0f7399e2a0dc7f073d63ef4d339d765b636117937f7fb3"
+    },
+    {
+      "bytes": 761346,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-juggling-i00.xml",
+      "sha256": "9dc2ce828c49f73c27dfa0811a71d036977a53b1127a197ce923e546d3a78185"
+    },
+    {
+      "bytes": 1005443,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00-static-v8-6994ea21cb5c.xml",
+      "sha256": "1f6a62010f6ee8765fbc3b413f7e90c15a01c6f0d1af1db24229a61f8ab401c3"
+    },
+    {
+      "bytes": 712,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.meta.json",
+      "sha256": "193cb1b39b06d72b66903885c0fc86429b5c9c35e8f149287812ce027fb73b42"
+    },
+    {
+      "bytes": 2208,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.qpos.npy",
+      "sha256": "9914dc947df9821a565e4f938d6e7cb658ded9cf70997e513c41f0b1f7a49d69"
+    },
+    {
+      "bytes": 1960,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.qvel.npy",
+      "sha256": "6904b9b28cfb9b752e996e40b8af441c2143bd5a3d8f51db7c104208893130c2"
+    },
+    {
+      "bytes": 1007323,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-jump-rope-i00.xml",
+      "sha256": "6994ea21cb5c95d28237e813c682e9cb5da69d5319655dfa10bcbeed47836aa6"
+    },
+    {
+      "bytes": 896007,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00-static-v8-9b793fd96674.xml",
+      "sha256": "655b21b963741c214b1dad9201f2b05e130e405417ca5398b988e1d99cb8b322"
+    },
+    {
+      "bytes": 733,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.meta.json",
+      "sha256": "6b453ffd478fbaaf57bb604bcfe5a4b0a8028df289a88b140829ccb8767d0ebf"
+    },
+    {
+      "bytes": 432,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.qpos.npy",
+      "sha256": "55d62b7bc5f58237ececbc5132cc9a89b8311b2bc6749516c8677442f6bba8db"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.qvel.npy",
+      "sha256": "4c9a322c117d29df185117ee720aa1191e9428419d2eab140f7076dad217c03c"
+    },
+    {
+      "bytes": 897468,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-kick-target-i00.xml",
+      "sha256": "9b793fd96674a197efe199227996f3788aa9b5703709dd4c00bc747dfac4f345"
+    },
+    {
+      "bytes": 1203827,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00-static-v8-e0385bf955d4.xml",
+      "sha256": "7331af8665e2ae34fabfff3218316e0caee7718bb54827d59247134e0a96ab69"
+    },
+    {
+      "bytes": 700,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.meta.json",
+      "sha256": "da57d0729b99b6f374c923016430d3ed98f33eab43e934183e4510105d993b26"
+    },
+    {
+      "bytes": 648,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.qpos.npy",
+      "sha256": "31a45c28759cd2b3c9e3ff8b08ffef74e24c241d3f50cd4b1645b3a4ee12686e"
+    },
+    {
+      "bytes": 632,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.qvel.npy",
+      "sha256": "7dc202332ba18ea36bb2ecd99a866256d0ab8a336446b146a5fbf07ad540db6c"
+    },
+    {
+      "bytes": 1205490,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-layup-i00.xml",
+      "sha256": "e0385bf955d4675a0b1d21b811457961c2a08d7b917172be87fea1dcd8c097d4"
+    },
+    {
+      "bytes": 193135,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00-static-v8-e1dec4b6f1eb.xml",
+      "sha256": "85f129eff110fb2c9b35d7ff9732607a5106cf2dd565888141363980cb0ffee5"
+    },
+    {
+      "bytes": 693,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.meta.json",
+      "sha256": "76d22acc3d7fc88a0b45498e7567bef1737105f5d8681741e4dab68e32d6f944"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.qpos.npy",
+      "sha256": "e1c841d9863c62dd12c8313e783052d417537236e83c31d9f34cd86f8900b905"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 193961,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-long-jump-i00.xml",
+      "sha256": "e1dec4b6f1eb24f3713da1657ef262e2231a565734e05f3164abaf4fd8962a0f"
+    },
+    {
+      "bytes": 790946,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00-static-v8-b836d2ec2a61.xml",
+      "sha256": "0ff93dc638eb9acd3599dcf2a9c6970284c05a79311a18424a66f8fea92c7076"
+    },
+    {
+      "bytes": 734,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.meta.json",
+      "sha256": "a050775152c6ded799c03c89f1e9a47361d48e2c799ae865494f83d4c514dad0"
+    },
+    {
+      "bytes": 2672,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.qpos.npy",
+      "sha256": "d7d6ac51e9522727062ef31f47ad6830d14d6c871c70bd4a6bfc44926d80a7fe"
+    },
+    {
+      "bytes": 2344,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.qvel.npy",
+      "sha256": "a28b93cc730ebefed84ea1bd0e28dde85e315a190afc9cf8e7277c66e3b44c0a"
+    },
+    {
+      "bytes": 792234,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-long-rope-i00.xml",
+      "sha256": "b836d2ec2a611c006f10b41a33af1a14bca235f4d41ad7e3d730fbd989b3869d"
+    },
+    {
+      "bytes": 872477,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00-static-v8-b011e67c53f6.xml",
+      "sha256": "e14e6dc7196c93066a6087392df3dfefd14c897fa53c82c9fc992e9f46206821"
+    },
+    {
+      "bytes": 747,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.meta.json",
+      "sha256": "e26c0dda89fa4e7501455a13fed9e49f051d3f39999021fb305b1bbccf2a60e7"
+    },
+    {
+      "bytes": 608,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.qpos.npy",
+      "sha256": "93faf846249db50ad413038b74ebf847af83336c4d637b58a9416b8cabe1cff5"
+    },
+    {
+      "bytes": 584,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.qvel.npy",
+      "sha256": "21aa1c79aa5fc7a88457b51c7c2762b62d7363abbddddf2ca989239e3904cd63"
+    },
+    {
+      "bytes": 873733,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-paddle-bounce-i00.xml",
+      "sha256": "b011e67c53f6bbc1caa384c5055e967edcf42d308b188f15100fe95880617713"
+    },
+    {
+      "bytes": 1504317,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00-static-v8-5192c4236508.xml",
+      "sha256": "86152a439252fd73cdf1ba4376c529ad8c3cf6e087969e35df7210bf1723a100"
+    },
+    {
+      "bytes": 720,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.meta.json",
+      "sha256": "f61936c5fe001574f0f0aa4afd398c271ff9ac2c9fac1c53dddd1993e739f4e4"
+    },
+    {
+      "bytes": 480,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.qpos.npy",
+      "sha256": "8b780a01b02724be50b10612302e48eeb3083c0936600ee457402433233b9be2"
+    },
+    {
+      "bytes": 464,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.qvel.npy",
+      "sha256": "30ddb9232c56cbca2359568082e4a76414c7b0e0e9d24d96aa35846d0266bcc2"
+    },
+    {
+      "bytes": 1505280,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-penalty-kick-i00.xml",
+      "sha256": "5192c423650836747141c46fda50aac6b1528910f0dfab021d822f09059b62ab"
+    },
+    {
+      "bytes": 1026645,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00-static-v8-fa29921cd731.xml",
+      "sha256": "9725b9f176fa41d99c72f511b3ee0870828df8b614723432f3921c318c4f51be"
+    },
+    {
+      "bytes": 725,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.meta.json",
+      "sha256": "2393054433a6c4f712c96fb76f896959679a4a5fc9d52cd2c166df7eaa15fb59"
+    },
+    {
+      "bytes": 552,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.qpos.npy",
+      "sha256": "9545a3acf66ece6660f2f76534192be20281caf9e6145bb4949d1c9d844b0f7a"
+    },
+    {
+      "bytes": 536,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.qvel.npy",
+      "sha256": "b99004e55388b7d764d1bf74ed80fcd4a775f46bf0667659484b96332778bf0e"
+    },
+    {
+      "bytes": 1028112,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-pitch-target-i00.xml",
+      "sha256": "fa29921cd731717f7a2b49a701aa4efdb147ead3aff70e9097be1793455b8a81"
+    },
+    {
+      "bytes": 1114060,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00-static-v8-30fb96da04d0.xml",
+      "sha256": "1a09d270ebd1e1ca60c471832d89edc84bb7df9eb3f0eb46339e147bc2bd0011"
+    },
+    {
+      "bytes": 743,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00.meta.json",
+      "sha256": "ceba691144c7fcb941816900c411f5bbff0dba8b8d76b4fe16414055a8652be7"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00.qpos.npy",
+      "sha256": "d4ca8be9f074a791235f1d39c51c633576f4380018b002260711417931196e07"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 1114989,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-platform-10m-i00.xml",
+      "sha256": "30fb96da04d0d2844113229c894a8e3d29335ca4e870b94a526e928d4a049e23"
+    },
+    {
+      "bytes": 2077154,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00-static-v8-e4764de8d8bd.xml",
+      "sha256": "cd195b8d8a6abfa24cc86dfd1e9a77e01f847ad67f91013c488f5c72a32a1595"
+    },
+    {
+      "bytes": 696,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00.meta.json",
+      "sha256": "25c8b0cd5a320085cba4743eddffd5388080ab26330cbb8fd7e1873dd2a47d8f"
+    },
+    {
+      "bytes": 640,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00.qpos.npy",
+      "sha256": "495d1fd336fd8ce0033a2b3e7090ec55fe2f4b6d02a26ac82b3c2ab1797d4d04"
+    },
+    {
+      "bytes": 616,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00.qvel.npy",
+      "sha256": "99acbd9a9474a3e7fd7d61e1f830e04211e5b3924b63c2a1559d6fe699a23bb0"
+    },
+    {
+      "bytes": 2078790,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-pole-vault-i00.xml",
+      "sha256": "e4764de8d8bddb8dba9b250d1f972967f0a0c011ef2a3fc780a0c2ad00047e25"
+    },
+    {
+      "bytes": 945499,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00-static-v8-b1f53c450445.xml",
+      "sha256": "1b4c6494c08db322e0c1f53cde798aad0d1c6030aebb82eaa94dd99aa14283d3"
+    },
+    {
+      "bytes": 703,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00.meta.json",
+      "sha256": "3ba844f7b4a18821f321637b226d39cd4b88c84ad22935e0cfe5342fd3034816"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00.qpos.npy",
+      "sha256": "4fcac3a27c25a8177d9fba70fced9b72dec07eeb6ca0f0abe5cb07be237db635"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 946408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-round-off-i00.xml",
+      "sha256": "b1f53c4504450b23a709f36ca799a529ee2e4cd54bfdff96fd3b6ace8ac44959"
+    },
+    {
+      "bytes": 1332255,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00-static-v8-aeafdb3c72bc.xml",
+      "sha256": "e7748fbccff09550f7cd219241e54c87a5143ca7654289f4e35b37a13674f79e"
+    },
+    {
+      "bytes": 746,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.meta.json",
+      "sha256": "9ac806fca42b239e5b153d0219213653dd04670ec29e8eca713c8e3dce0a64ee"
+    },
+    {
+      "bytes": 528,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.qpos.npy",
+      "sha256": "92c038adb2063d9768ed7adad57cda4bd0e241875ae01da0c3b9a8f110df5b42"
+    },
+    {
+      "bytes": 504,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.qvel.npy",
+      "sha256": "088a49f6cb550ab2b9593a60abd3db54c9ef98f77175e7bde887624e42d8296e"
+    },
+    {
+      "bytes": 1333205,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-rugby-conversion-i00.xml",
+      "sha256": "aeafdb3c72bc3dfd9aa182154812415ddcb7967eea9bdfccdb9cf049c490d3d8"
+    },
+    {
+      "bytes": 1167306,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00-static-v8-1b4c177635e1.xml",
+      "sha256": "98ad6ad1d17ffa69908a306885fe62d35a58563bd876b6c5941d3726b3cce324"
+    },
+    {
+      "bytes": 713,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00.meta.json",
+      "sha256": "60494182ee5ff3f876a7d5754505809fef1e1aa2440cd9c32b1b0027a390fd07"
+    },
+    {
+      "bytes": 456,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00.qpos.npy",
+      "sha256": "a83768f5f72c97f2e2a195b728039b301fe00606f26f62fc8e48f49b0634d165"
+    },
+    {
+      "bytes": 440,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00.qvel.npy",
+      "sha256": "546f49641f68ce6c994a8d78bac01bf41bbc65b7fbe529af21bfc190ba071eea"
+    },
+    {
+      "bytes": 1168968,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-shot-put-i00.xml",
+      "sha256": "1b4c177635e11a7f273fdc6d6085cbc6c8dcfe50c9adbf5af009021af9e79040"
+    },
+    {
+      "bytes": 1021881,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00-static-v8-0afbe56ff011.xml",
+      "sha256": "cb53064afb9a556cc1bc429056f4f7df7c292c0e31217a24801ecbb12e0e2500"
+    },
+    {
+      "bytes": 708,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00.meta.json",
+      "sha256": "89b94efaaf4aa28214f68fed66a3fc3f62c9995348af140e24702d0ff17f67a5"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00.qpos.npy",
+      "sha256": "0e7ab75b79c291b3bbb0c0af0d6ee5995af7b99eaa3bebc6549b3afae6544de0"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 1022796,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-shuttle-run-i00.xml",
+      "sha256": "0afbe56ff01114233cb8c359932fa15174dffa31b8cfe79df0480250616b7c42"
+    },
+    {
+      "bytes": 763536,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00-static-v8-e301c82c4f3f.xml",
+      "sha256": "1b8192951f6835cbea4a938e712917f6703aaad6e9e1e06eaf5e0b7d7e56610d"
+    },
+    {
+      "bytes": 723,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00.meta.json",
+      "sha256": "3a95a3e105d83102e74cb2ab7550b06f339ebfca3eac1ff00f90d0733867a80e"
+    },
+    {
+      "bytes": 520,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00.qpos.npy",
+      "sha256": "9ca26b5085ce0e2827c09f614cc2c542d4f80fb46020fe6e7cba115ee2ab4c32"
+    },
+    {
+      "bytes": 504,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00.qvel.npy",
+      "sha256": "088a49f6cb550ab2b9593a60abd3db54c9ef98f77175e7bde887624e42d8296e"
+    },
+    {
+      "bytes": 764470,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-skateboard-ollie-i00.xml",
+      "sha256": "e301c82c4f3f4cd2c872990749407ce7d28f9abb4f09a80839f1b96da1848e04"
+    },
+    {
+      "bytes": 873795,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00-static-v8-2c00e8809803.xml",
+      "sha256": "12637567321f9c4da3f335cbf39b2768495aaa32f712e1a420d8613d38cb54a6"
+    },
+    {
+      "bytes": 699,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.meta.json",
+      "sha256": "070bff1a93ec12b0c003eda2796bbf132171eadda5a475df154a1ec5ca0c2227"
+    },
+    {
+      "bytes": 864,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.qpos.npy",
+      "sha256": "0106e391d8e77122a41da4ae32aad2ceff3995ed8c0abf5b779f432fead74a73"
+    },
+    {
+      "bytes": 792,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.qvel.npy",
+      "sha256": "7d1c154d2ccdd8dc58e64ad88d4d0ddff8ca64c7edc4d6135742dfe9e80902f3"
+    },
+    {
+      "bytes": 874751,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-slalom-i00.xml",
+      "sha256": "2c00e8809803273604ad6361b04ca71a068116b6e8664afba7c1bc433c028a3d"
+    },
+    {
+      "bytes": 1038532,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00-static-v8-543a1d239256.xml",
+      "sha256": "397dcbfd49d0d557085c161ab2af43000d8b419499bfd364a651d6ae9d67275f"
+    },
+    {
+      "bytes": 730,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.meta.json",
+      "sha256": "4765fdefbd20b46992052011b8826d77757560960f1a8fdcb3a3552f58c27374"
+    },
+    {
+      "bytes": 456,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.qpos.npy",
+      "sha256": "346cc9219c5980d94843d4b2b25ba0affd74404ca7456ed6074ceca48f6afcd8"
+    },
+    {
+      "bytes": 440,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.qvel.npy",
+      "sha256": "546f49641f68ce6c994a8d78bac01bf41bbc65b7fbe529af21bfc190ba071eea"
+    },
+    {
+      "bytes": 1040004,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sled-push-i00.xml",
+      "sha256": "543a1d23925612cec96ea0ac80e46f146a0042951acb6156264a951a899003fb"
+    },
+    {
+      "bytes": 414750,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00-static-v8-968a0d1c6d9d.xml",
+      "sha256": "431feabcd89db7df1ad14198d27ca530a1d7c9ff88fcd081ab6b3f2591f0e13b"
+    },
+    {
+      "bytes": 712,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.meta.json",
+      "sha256": "080979c997b7e6dc8a3cf7c17becb8d5b7697782d2a97669724acb313661e4b2"
+    },
+    {
+      "bytes": 1048,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.qpos.npy",
+      "sha256": "db4146fdd2554553f0071a0ae435f6273bda2b74e2e5b1d17ef6b045a0dc7096"
+    },
+    {
+      "bytes": 1032,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.qvel.npy",
+      "sha256": "48b436cc3f3355753d78970421f9ac111c0bac8426abaa8430e27b2ec9a5a83a"
+    },
+    {
+      "bytes": 416390,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-snowboard-i00.xml",
+      "sha256": "968a0d1c6d9dbe3bdf8677ab2b0c46c245e6a346cc420edae4c7900f620d6b1c"
+    },
+    {
+      "bytes": 1118066,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00-static-v8-1aa73dd6536d.xml",
+      "sha256": "d356425229a8935b8ac3833c575e9928b7082d96803003eee5db6d1f761bdb7e"
+    },
+    {
+      "bytes": 749,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00.meta.json",
+      "sha256": "f6736e0d6d10ed20fa8c9f48e5334b0328dd41416b27a5ac29e69c10d38cf839"
+    },
+    {
+      "bytes": 480,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00.qpos.npy",
+      "sha256": "9f054ebe4b3db9b1ac703828ec188cc6423d414c31e93e5dc0eebf62f21465cb"
+    },
+    {
+      "bytes": 472,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00.qvel.npy",
+      "sha256": "e2bdd5a4ebc22891ea94946878161a0d0cfaddf1ad3bd1c8b7977c59a9c507fe"
+    },
+    {
+      "bytes": 1119030,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-springboard-3m-i00.xml",
+      "sha256": "1aa73dd6536d3b5fcb8df2f0dc8546256d1584cef5917ac0f848c4ae4320fd2b"
+    },
+    {
+      "bytes": 1989201,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00-static-v8-a0abf53b40c0.xml",
+      "sha256": "48c8ce9fab4037c22af4998ca40170c2c25a10d88b5f8212d52390ca5ea0a179"
+    },
+    {
+      "bytes": 682,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00.meta.json",
+      "sha256": "b14e69c29351e276c9c7162e7886576c011c25bfbd5706f8ce7cd8678206695e"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00.qpos.npy",
+      "sha256": "8585dd4bf70db9f20259e391b001dab7c1b9fafe840f4d5e4db60510f149e015"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 1990158,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sprint-i00.xml",
+      "sha256": "a0abf53b40c08daf3b90e7b328249c0f46082ef7e554d6fa559767d072848f51"
+    },
+    {
+      "bytes": 760340,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00-static-v8-30463010cb6a.xml",
+      "sha256": "103672a800f2265480efd42af478aea99ade262e68e726f5792417367f302ec9"
+    },
+    {
+      "bytes": 720,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.meta.json",
+      "sha256": "6cab848ee7a2ced472b51bc0c279d4460e0327e86069628187f1ca8a25fa5164"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.qpos.npy",
+      "sha256": "ae1da87346ff6d2b56ae21972784ada9fe714dc474b8b6e2df734a55e01b3715"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 761244,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-standing-long-jump-i00.xml",
+      "sha256": "30463010cb6ad33d499bba78a42f52285cc422a77bd24ed50d550448191a927a"
+    },
+    {
+      "bytes": 327502,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00-static-v8-e9a6125bbc80.xml",
+      "sha256": "bce7e4cb88da447b8c493b2598620b3895de180d164ffc53ab85600a0f95f2f8"
+    },
+    {
+      "bytes": 728,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.meta.json",
+      "sha256": "53a0d9d6c594cfa25ffa991351a2dffc7f20119220001b9d6c2037fa51c1e4e6"
+    },
+    {
+      "bytes": 400,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.qpos.npy",
+      "sha256": "74f46ef0fbedc4a9e47997c7edd8ce0a4428e38a3c4ece5ead76a2fe1293a421"
+    },
+    {
+      "bytes": 392,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.qvel.npy",
+      "sha256": "5419cec626a4a7fe1c9858b18e553daf44b141ffd98c7d01897616b5a750d952"
+    },
+    {
+      "bytes": 328874,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-steeplechase-i00.xml",
+      "sha256": "e9a6125bbc809a9e29f450525a789fcbd330361cc77212d01ff1b7be3e3c79b3"
+    },
+    {
+      "bytes": 794056,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00-static-v8-cce66c45b80f.xml",
+      "sha256": "61dd998c5c41d739d2351d27d86da824e576d50c5d812ffdd71439112de8f9a0"
+    },
+    {
+      "bytes": 724,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00.meta.json",
+      "sha256": "fba5e456ff6a726cd31d6a88cda7f894665fae3516a4b1f78d3ce5e526364ee3"
+    },
+    {
+      "bytes": 704,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00.qpos.npy",
+      "sha256": "6c04a6b183e3cb3fd1b978b0b7cfedee43a3a3937a9d531c69d5a5d958009c46"
+    },
+    {
+      "bytes": 688,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00.qvel.npy",
+      "sha256": "e486318eb62794be982f7698cb94ae583bc1ad8b5f6563b320695278ada9da7a"
+    },
+    {
+      "bytes": 794703,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sumo-i00.xml",
+      "sha256": "cce66c45b80fd9377a99652c4e05bf19cf95ea4558a50376b381d5b2054d4647"
+    },
+    {
+      "bytes": 733761,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00-static-v8-e2356a0dad06.xml",
+      "sha256": "5a5a7633dc6312734555ddda8ab01aa9ef80b5250d020be9f9cfbd4800ba9791"
+    },
+    {
+      "bytes": 753,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.meta.json",
+      "sha256": "27a3f2181c33dc13ed7ac9106edb5c9a93226d14ded9bdd1e6fcdce7aae140b9"
+    },
+    {
+      "bytes": 424,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.qpos.npy",
+      "sha256": "592a8a782b40dedd09c29f86394cf2f7a11cd76c73eee6f199c8e41c7beab368"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.qvel.npy",
+      "sha256": "600c22be0befda1614acc41afc3499413680ca0ffc0a30d7d734a36d3e4abe93"
+    },
+    {
+      "bytes": 734676,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-sweeper-jump-i00.xml",
+      "sha256": "e2356a0dad060f07a9f2a0448fa90ddeeb26c14804d045a6fa5a63c63b8b7bc7"
+    },
+    {
+      "bytes": 878751,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00-static-v8-ec7d5948d886.xml",
+      "sha256": "3980e26194133884a108bb20437476119538349c2ebde4d3c6d8520e78e4a507"
+    },
+    {
+      "bytes": 740,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.meta.json",
+      "sha256": "e1859af308b097b0496b77893ba4083233766c992db486d7206b3c59ef7e7a3e"
+    },
+    {
+      "bytes": 664,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.qpos.npy",
+      "sha256": "836434224b8654d56935913042c34326f5b996a4bb2c5745478cb3e5cac0fa1d"
+    },
+    {
+      "bytes": 640,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.qvel.npy",
+      "sha256": "3f0ec1a8f64d090983747b53611c6aa435516141c47af868a799c0c846921286"
+    },
+    {
+      "bytes": 880071,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-table-tennis-return-i00.xml",
+      "sha256": "ec7d5948d886888a1fbb83ef2dbbc8a602e5a6a05a0fe7e7600efb851e6fdbda"
+    },
+    {
+      "bytes": 760579,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00-static-v8-a06075e0ada7.xml",
+      "sha256": "aa56621adcacbf0eb63600c2ee3284dddbfe66dde02c2e65d929a2ad5c83379a"
+    },
+    {
+      "bytes": 753,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.meta.json",
+      "sha256": "75387173076cf493b96027a736525fdc4b2e3c6eb054fa09ef070f44fe74e4ed"
+    },
+    {
+      "bytes": 472,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.qpos.npy",
+      "sha256": "069304517a147419e149eeb423160ecd493586e779349a3ec7f2c6ae78629273"
+    },
+    {
+      "bytes": 456,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.qvel.npy",
+      "sha256": "dfc8eaf0337192581b0f7399e2a0dc7f073d63ef4d339d765b636117937f7fb3"
+    },
+    {
+      "bytes": 761487,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-taekwondo-kick-i00.xml",
+      "sha256": "a06075e0ada77426883ff4a0bf013b3e1ae297c814853a2fd31fa2f908eebfcd"
+    },
+    {
+      "bytes": 1318327,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00-static-v8-8024b67d24e3.xml",
+      "sha256": "79eebd012b7998ddb965c33623dfd022ae5a43f8fd4170ccb139db08465f1b91"
+    },
+    {
+      "bytes": 722,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.meta.json",
+      "sha256": "b0a5236680d3631fcaf2cf40387c899e787a8e6c709112bda1c60dbe26b260b8"
+    },
+    {
+      "bytes": 704,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.qpos.npy",
+      "sha256": "1536e78c950ea04965b033cb9cbe7b72f13fb7f5b8f4a0afee500dd01d09d3f5"
+    },
+    {
+      "bytes": 680,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.qvel.npy",
+      "sha256": "38ff3d10d1257883a9833519e47b7d49061f12f91e33201a5cc91e8f8c758287"
+    },
+    {
+      "bytes": 1319945,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-tennis-return-i00.xml",
+      "sha256": "8024b67d24e3bb1443c31c79119cf62ffb6d785264adaad88df80c101f8d29f6"
+    },
+    {
+      "bytes": 1381232,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00-static-v8-36eb7855b99f.xml",
+      "sha256": "da405f1d4758de6d3af3e31ac600de434ea189314abb5872c078619154ae78ac"
+    },
+    {
+      "bytes": 713,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00.meta.json",
+      "sha256": "8fc49a4c315e6c6c6132e2a98f41ed5ce1ca4a458b9fa7e383fcdcaa4e3b0633"
+    },
+    {
+      "bytes": 1400,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00.qpos.npy",
+      "sha256": "a43b21e80be42befb207ae234efba31b4a0aea1d0fe8facd0cc2b12be6981a02"
+    },
+    {
+      "bytes": 1368,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00.qvel.npy",
+      "sha256": "3e69790395275306a4d670f6e934c91302d4fe77c56485ab6264c327fe851922"
+    },
+    {
+      "bytes": 1383383,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-tennis-serve-i00.xml",
+      "sha256": "36eb7855b99f2b4bfbd0ba0528135d17343aab9899325a79c9ffbfb1865335d2"
+    },
+    {
+      "bytes": 981652,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00-static-v8-2c11e6f1f51a.xml",
+      "sha256": "db0888f36785acb4d317020681999a0aee91684f3bba152d0c6e184dd97cb3d9"
+    },
+    {
+      "bytes": 719,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00.meta.json",
+      "sha256": "79f5333e3072d6c6b10fc422fc9bd99d1ea9a86264363581f22b575f4d175947"
+    },
+    {
+      "bytes": 528,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00.qpos.npy",
+      "sha256": "b89894eebb1ddd17d0d47e3a619caeae8a5cd7a4cd572121dab0ac64095db4c5"
+    },
+    {
+      "bytes": 520,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00.qvel.npy",
+      "sha256": "416c17cdf2ebc6154ae2c9f8f27d546ab4a0761f7d74242ba03af7dcf668eb56"
+    },
+    {
+      "bytes": 983217,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-toes-to-bar-i00.xml",
+      "sha256": "2c11e6f1f51a969ff1875c9b4e5c086a40914e9a5a9073cc8d35fe9a739a32d3"
+    },
+    {
+      "bytes": 761454,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00-static-v8-15cff9d24a74.xml",
+      "sha256": "d87cd1a8d2d8327cb4971e659e9b32442784de97eaad3fc8f1a4a58dd73bc2a6"
+    },
+    {
+      "bytes": 726,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00.meta.json",
+      "sha256": "8398553cfce35a6f6ee4447b111b45a31dccec8280e0657630c82799039fdede"
+    },
+    {
+      "bytes": 424,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00.qpos.npy",
+      "sha256": "39ab25a0b12b8e9090e92ecc2d2220206413a3785fd5c5ea80f620e4ebd4e402"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00.qvel.npy",
+      "sha256": "4c9a322c117d29df185117ee720aa1191e9428419d2eab140f7076dad217c03c"
+    },
+    {
+      "bytes": 762404,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-trampoline-i00.xml",
+      "sha256": "15cff9d24a74e90c7161d977a84b60f0403cf3476869f9bd26635a462948e961"
+    },
+    {
+      "bytes": 1104725,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00-static-v8-333843bc1f03.xml",
+      "sha256": "0ee59535dda34c36ea76181d6f7ed56f2479401fbc5c21ed30b1e5a0d6ff5dab"
+    },
+    {
+      "bytes": 713,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00.meta.json",
+      "sha256": "4eea3648ed991046d5d145d20746c13e22e492cd38745f1af6c9ed1cf9d283e2"
+    },
+    {
+      "bytes": 488,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00.qpos.npy",
+      "sha256": "87df58415618be66c320bb011ea92d543dc0c5dcc46168b11e61d85b542f45f7"
+    },
+    {
+      "bytes": 472,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00.qvel.npy",
+      "sha256": "91db82166d2bf899eefde9350bf78faff72c4a188703c49c838cffc7b27a2810"
+    },
+    {
+      "bytes": 1106234,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-trap-ball-i00.xml",
+      "sha256": "333843bc1f03b24a33ae9682a6428aabe801c25c17002d736255e02f101c7a97"
+    },
+    {
+      "bytes": 192635,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00-static-v8-5dc7e2fe6b2b.xml",
+      "sha256": "cfe56c118fadd41fa2bd954304ef543bb5c45d59975452805879a32551194e08"
+    },
+    {
+      "bytes": 699,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.meta.json",
+      "sha256": "075787ff5b690612982f51f7c31c85981b80fef0a7f4bfa3e10ce5694d0da506"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.qpos.npy",
+      "sha256": "e1c841d9863c62dd12c8313e783052d417537236e83c31d9f34cd86f8900b905"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.qvel.npy",
+      "sha256": "f0a6eb01e977c06784047adc2f0a17a6bd6d14695cb8637f4b1a04a63844e87f"
+    },
+    {
+      "bytes": 193458,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-triple-jump-i00.xml",
+      "sha256": "5dc7e2fe6b2b0a59d5c6a53a54ac9db0a84f0bcbec25757848c38b7f9b6cb2a3"
+    },
+    {
+      "bytes": 1185488,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00-static-v8-88116ec26d7c.xml",
+      "sha256": "5c2a0c9aacc9c4ec2225f9239583b2f934ac1cdf8c03640232f01e1bd245c939"
+    },
+    {
+      "bytes": 691,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.meta.json",
+      "sha256": "d1aed6aa2aed847a315380ad171b67984e26902041192621038ae11af93dd971"
+    },
+    {
+      "bytes": 408,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.qpos.npy",
+      "sha256": "6015ac1e53c35fcc8a5d4afda55b544045f10872de5d7e33915b2a52abd69053"
+    },
+    {
+      "bytes": 400,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.qvel.npy",
+      "sha256": "48f3c1f4dbb556315dd384c34155637e3bc1fbded7557d512858af232c436119"
+    },
+    {
+      "bytes": 1186964,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-vault-i00.xml",
+      "sha256": "88116ec26d7cdffb01a0e28064d24e20e8fe30bfe8c70f6d0251bda6f91edc71"
+    },
+    {
+      "bytes": 760130,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00-static-v8-f5d7b4ff0c11.xml",
+      "sha256": "de826e6189aadfe20d5f04f273d4b4a6d6bd34f7e3896ceb37496cd4f89606c9"
+    },
+    {
+      "bytes": 722,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00.meta.json",
+      "sha256": "7ad939d7267a1eda46c9ca5ae43973b1e60496bcbecb5af32f68450b753dc11b"
+    },
+    {
+      "bytes": 424,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00.qpos.npy",
+      "sha256": "e172c9692089e508f1f85f5c8b9b4e052bccf48fac5d725ae9ba8e47e85488ed"
+    },
+    {
+      "bytes": 416,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00.qvel.npy",
+      "sha256": "4c9a322c117d29df185117ee720aa1191e9428419d2eab140f7076dad217c03c"
+    },
+    {
+      "bytes": 761035,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-vertical-jump-i00.xml",
+      "sha256": "f5d7b4ff0c11b425a0e47eecc2a63f9d2c2c4573919ffffd4aec4bd29823a7b9"
+    },
+    {
+      "bytes": 1659227,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00-static-v8-e87690b2a33c.xml",
+      "sha256": "8e395c61200832df6594719dbb2409355ddc7e53107deeed96fe491b39d87743"
+    },
+    {
+      "bytes": 717,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.meta.json",
+      "sha256": "a5fcdde0f6acf1fe80ece316c0be7f2a75f31f499401ba77e57b27a08d81ea60"
+    },
+    {
+      "bytes": 496,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.qpos.npy",
+      "sha256": "0f7bcfabadeaf169e34a576f5d95c2c5f138e7a6a422f7107ec6e8652d6dd11f"
+    },
+    {
+      "bytes": 480,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.qvel.npy",
+      "sha256": "647dc11ce38a7f9920959a6be157f10a78f0294a6ab416ad9c69e386f7a2edd3"
+    },
+    {
+      "bytes": 1660775,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volley-shot-i00.xml",
+      "sha256": "e87690b2a33c8bac3eacbbb21acdacf742a6ff4d579e65fb3b7b2b1220c9814a"
+    },
+    {
+      "bytes": 1180128,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00-static-v8-6870f23ff21d.xml",
+      "sha256": "8af5e60311540324aa375e0457a955d6e84c11bcae92ebd9802cf4bc725d856e"
+    },
+    {
+      "bytes": 729,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00.meta.json",
+      "sha256": "a0f6c7130c66b5435bd4c7390c1c6d28c25284f052f4c2baee4f80d1714578bc"
+    },
+    {
+      "bytes": 488,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00.qpos.npy",
+      "sha256": "1a2f608656f1cf172a0cad240ff14740691d9ec74da091500c8c3caaaa62987d"
+    },
+    {
+      "bytes": 472,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00.qvel.npy",
+      "sha256": "27daa085661a189ef5aa75d8245541aaf819ba3c94799304b8f743ba84b95091"
+    },
+    {
+      "bytes": 1181658,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-bump-i00.xml",
+      "sha256": "6870f23ff21d9dc281a28262ffc30e3095a4ec787c2dbfb358c506aa866bb31c"
+    },
+    {
+      "bytes": 1174781,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00-static-v8-815e3fd63bde.xml",
+      "sha256": "a0952600fa06a4c9791ab883794ee3d8bbbe2f9f0368262597f313a316130715"
+    },
+    {
+      "bytes": 723,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.meta.json",
+      "sha256": "234d0c9f12dd44596ff7665678e6f0d972eb1fa182b1c4d6fbd09ec19836cecd"
+    },
+    {
+      "bytes": 456,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.qpos.npy",
+      "sha256": "0b5290dc511fd524fba9f1bc60b038f7a4d6e8647b063f461f460d34d99e3c6b"
+    },
+    {
+      "bytes": 440,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.qvel.npy",
+      "sha256": "546f49641f68ce6c994a8d78bac01bf41bbc65b7fbe529af21bfc190ba071eea"
+    },
+    {
+      "bytes": 1176269,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-serve-i00.xml",
+      "sha256": "815e3fd63bde457a8f58faef3fa8fd9c6273680857d774cf3f5f0d13a2b2a8c6"
+    },
+    {
+      "bytes": 1181281,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00-static-v8-c7582b58120a.xml",
+      "sha256": "9decf0fb67a206e2592ac7b5154ce7df9236ecf562084b83ecc0c4d4419060ac"
+    },
+    {
+      "bytes": 717,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.meta.json",
+      "sha256": "7005c80cf9d13dc8bdaf369a28a3dfa6a8e0f26c09e8386c9235d0d8ae622f37"
+    },
+    {
+      "bytes": 488,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.qpos.npy",
+      "sha256": "da40775878445a7823611c934236fb9ac1d726349d8d96be09ecf87c8bc4e955"
+    },
+    {
+      "bytes": 472,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.qvel.npy",
+      "sha256": "86a9aa6effddee81b52bea4e765d6322606e01472ebb5a8f83f6d9b688a137cb"
+    },
+    {
+      "bytes": 1182811,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-set-i00.xml",
+      "sha256": "c7582b58120ae23d25a8cf6c1902d132e6c08de06cf1bb6abdc382dd637ae5a6"
+    },
+    {
+      "bytes": 1181194,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00-static-v8-8c959a6eba0b.xml",
+      "sha256": "b79c7d6ec20f9704801dfe8fdf5dc57df1c4f95ee6635312a141d352f978fa61"
+    },
+    {
+      "bytes": 723,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00.meta.json",
+      "sha256": "7f270e004ca3f47adb78badafdd2c2bcbd9482388115a9e875e78019d314d60b"
+    },
+    {
+      "bytes": 488,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00.qpos.npy",
+      "sha256": "14e46aad3306f08decf2d8c284fa3f25dc36daaa50cdebf9cdaa755978a1ac9a"
+    },
+    {
+      "bytes": 472,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00.qvel.npy",
+      "sha256": "5e33f65480e75fbd22ac4815f01fd1348619b9629197b39162d2647d4f9f07f1"
+    },
+    {
+      "bytes": 1182723,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-volleyball-spike-i00.xml",
+      "sha256": "8c959a6eba0b2feb10105b77d002dc84e14e019b1a1fc8fc43a2e6b43cac39b6"
+    },
+    {
+      "bytes": 893282,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00-static-v8-df06938f1583.xml",
+      "sha256": "df1ccae65e10b1660d98468a324e21a056eaa429d69da546c58db465875cecb4"
+    },
+    {
+      "bytes": 727,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00.meta.json",
+      "sha256": "9ebb57b1e228499c2411ccaa5572ea52efe3b4176b7c18c2b367795d13ac70d8"
+    },
+    {
+      "bytes": 648,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00.qpos.npy",
+      "sha256": "06f86edf68fd87cd2df5e152f62e6eaad094def25a34ee850e130dd6286c0aa4"
+    },
+    {
+      "bytes": 632,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00.qvel.npy",
+      "sha256": "7dc202332ba18ea36bb2ecd99a866256d0ab8a336446b146a5fbf07ad540db6c"
+    },
+    {
+      "bytes": 894713,
+      "path": "assets/olympics-fun/worlds/embodied-olympics-fun-wall-ball-i00.xml",
+      "sha256": "df06938f158360b891d6599b070364f892d3f5457594bc7dc66b6f99c97d2bfc"
+    }
+  ],
+  "packed_files": 485,
+  "schema": 1,
+  "tar": "efe_olympics-fun.tar.gz",
+  "tar_bytes": 30927258,
+  "tar_sha256": "0e7a6567e153eb56198450cec507f6f8391dba8fc4ebd1dbf45ba68da084b08c",
+  "total_bytes": 168248849,
+  "unit": "olympics-fun"
+}

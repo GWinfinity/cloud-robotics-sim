@@ -20,6 +20,6 @@ efe:
   core: 56
 project:
   tier: T1
-  status: planned
+  status: partial
   target: plugins/envs/humanoid_falling 同层新增
-  note: G1/H1-2 体育动作全家桶；项目已有 humanoid_falling 插件与桌球/羽毛球设施可参考。本体门通过（人形 G1/H1-2），见 data/efe/embodiment_gate.json
+  note: G1/H1-2 体育动作全家桶；项目已有 humanoid_falling 插件与桌球/羽毛球设施可参考。本体门通过（人形 G1/H1-2），见 data/efe/embodiment_gate.json。79/79 已编译（2026-11-22，spec 级；offline nop 门 + Genesis 引擎冒烟双层门，tests/efe/test_olympics_{nop,smoke}.py；判据表 data/efe/compile/embodied-olympics-fun.predicates.yaml）

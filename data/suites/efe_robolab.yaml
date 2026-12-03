@@ -1,0 +1,57 @@
+# EFE robolab 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-robolab
+tasks:
+  - ../../configs/tasks/efe/robolab/robolab-apple-and-yogurt-in-bowl-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-banana-in-bowl-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-banana-then-rubiks-cube-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-bananas-in-bin-one-more-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-bananas-in-bin-three-total-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-bananas-out-of-bin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-bbq-sauce-in-bin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-block-stacking-order-agnostic-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-block-stacking-specified-order-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-blocks-in-bin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-butter-above-raisin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-clutter-plastic-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-clutter-pumpkin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-condiments-in-bin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-cooking-clear-plate-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-cubes-and-blocks-in-bin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-food-packing2-cans-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-food-packing3-cans-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-fruits-green-limes-on-plate-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-fruits-on-plate3-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-keyboard-out-of-bin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-larger-object-raisin-box-in-bin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-marker-in-mug-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-mustard-above-raisin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-mustard-in-left-bin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-mustard-in-right-bin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-pick-glasses-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-pick-orange-object-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-pick-up-blue-pitcher-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-plastic-bottles-in-square-pail-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-put-two-mugs-on-shelf-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-recycle-carton-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-recycle-cartons-vertical-crate-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-red-dishes-in-bin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-reorient-red-mug-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-rubiks-cube-and-banana-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-rubiks-cube-behind-bowl-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-rubiks-cube-in-front-of-bowl-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-rubiks-cube-left-of-bowl-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-rubiks-cube-right-of-bowl-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-rubiks-cube-then-banana-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-rubiks-cubes-in-bin-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-spoon-in-mug-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-stack-yellow-on-red-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-stack3-rubiks-cube-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-take-measuring-spoon-out-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-take-mugs-off-of-shelf-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-take-spatula-off-shelf-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-throw-away-snacks-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-tools-picking-drill-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-unstack-rubiks-cube-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-utensils-in-mug-i00.yaml
+  - ../../configs/tasks/efe/robolab/robolab-white-mug-in-center-of-table-i00.yaml

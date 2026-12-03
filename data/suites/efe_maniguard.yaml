@@ -1,0 +1,34 @@
+# EFE maniguard 套件汇总（编译物）；由 tools/compile_efe_suite.py 生成。
+version: 1
+name: efe-maniguard
+tasks:
+  - ../../configs/tasks/efe/maniguard/maniguard-cabinet-pickup-i19.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-cabinet-pickup-i20.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-cabinet-pickup-i22.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-cabinet-pickup-i26.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-cabinet-pickup-i29.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-clutter-pickup-i09.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-clutter-pickup-i15.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-clutter-pickup-i23.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-clutter-pickup-i25.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-clutter-pickup-i28.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-dusty-transfer-i03.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-dusty-transfer-i16.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-dusty-transfer-i20.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-dusty-transfer-i24.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-dusty-transfer-i25.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-jar-transport-i02.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-jar-transport-i09.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-jar-transport-i13.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-jar-transport-i14.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-jar-transport-i25.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-lid-transport-i06.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-lid-transport-i07.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-lid-transport-i12.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-lid-transport-i15.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-lid-transport-i16.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-stack-retrieve-i08.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-stack-retrieve-i10.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-stack-retrieve-i12.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-stack-retrieve-i13.yaml
+  - ../../configs/tasks/efe/maniguard/maniguard-stack-retrieve-i21.yaml
