@@ -216,6 +216,8 @@ BUSINESS_PLAN_mt-embodied-sim*.pdf
 # Embedded clone of MuJoCo Menagerie (download via examples/download_github_dir.py)
 plugins/manipulation/dexterous_gnn_qp/assets/mujoco_menagerie/
 .efe_stage/
+# EFE 上游镜像（15GB 本地事实源，junction 到 E:\genesis-cloud-sim-assets\efe-upstream）
+data/efe/upstream/
 # LIBERO-MAX task assets (LIBERO-PRO assets @ 2b910b5, MIT; mirrored by tools/fetch_liberomax_assets.py)
 assets/liberomax/
 
