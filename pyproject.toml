@@ -236,6 +236,10 @@ ignore = [
 # qd_ik follows the same kernel notation as qd_rbd (B batch, P cost Hessian,
 # G/h constraint rows, J Jacobians) so the two solvers stay visually aligned.
 "plugins/solvers/qd_ik/**/*.py" = ["N803", "N806"]
+# sparse_mpm mirrors genesis's MPM formulation verbatim (F/F_tmp deformation
+# gradient, C affine field, J volume ratio, E Young's modulus, B/L/H pool
+# sizes) so the kernels stay diff-able against mpm_solver.py.
+"plugins/solvers/sparse_mpm/**/*.py" = ["N802", "N803", "N806"]
 # supermimic is a port of the supermimic-genesis algorithm core (Uni-SuperMimic
 # lineage, Apache-2.0): upstream keeps domain notation (T time, N envs, B batch,
 # q quaternions) and omits docstrings on short numerical helpers and test

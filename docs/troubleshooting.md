@@ -327,3 +327,39 @@ Isaac Sim/Lab 系套件（PhysX）迁 Genesis 的通用桥接知识。每条都�
 - 并行会话可能重构目录（tools→packages/efe-import）：动手前先
   `git status`+确认文件真实位置；shim 文件（如 tools/labutopia_worlds.py）
   只是入口，真身在 packages。
+
+## quadrants 1.4.0 每场景内存累积（2026-12-03，sparse_mpm 测试分目录的起因）
+
+症状：win32 上同一进程内反复 `gs.Scene()` + `build()` + `destroy()` 后，
+pyglet 建窗在 `CreateWindowExW` 里访问违例 / 0xc000001d，崩溃点不固定
+（14~35 个场景不等）。探针（psutil RSS + GetGuiResources）显示 GDI/USER
+句柄为 0，RSS 随场景数单调上涨不回落——不是 GL 句柄泄漏，是内存耗尽
+导致窗口创建失败。
+
+实测（GTX 1650 机，CPU 后端，f64）：
+
+- 裸 `gs.Scene`（无实体）create/destroy 循环：RSS 平稳（约 +0 MB/场景）。
+- genesis 自带 rigid 实体场景：平稳；genesis 密集 MPM 场景：约 +10 MB/场景。
+- thermal 插件（data_oriented 方法 kernel，kernel 较小）：约 +5 MB/场景。
+- sparse_mpm 插件（21 个含 SVD 内联的大型 data_oriented 方法 kernel）：
+  约 +85 MB/场景，与 `max_leaves_per_env` 无关（叶池 14.7 MB 降到 3.7 MB
+  泄漏不变）；`fastcache=True` 不能跨 solver 实例去重。
+- 纯 `qd.field` 分配（无场景）：`del` + `gc.collect()` 后 RSS 仍按字段
+  字节数精确上涨——quadrants 1.4.0 的字段内存不随对象回收。
+
+结论：每场景编译/字段内存在进程内累积，体量随 kernel 规模 × 实例数
+增长；genesis 的模块级 kernel + 冻结结构体参数（MPMState/MPMInfo）能跨
+实例共享编译产物，data_oriented 方法 kernel 不能。崩溃阈值约为进程 RSS
+2.5 GB 量级（随机器余量漂移）。
+
+应对（sparse_mpm 测试即按此组织）：
+
+- 每个测试目录的场景总数压到 ~15 个稀疏场景以下（RSS 预算 ~2 GB）；
+  场景数多的套件拆成多个白名单目录，分进程运行
+  （tests / tests_parity / tests_grad）。
+- 同一测试内的多次前向 rollout 复用同一场景（set_state -> step -> 读），
+  不要每次新建场景。
+- 测试场景的求解器字段按需取小（叶池、网格密度、MPMOptions 域收紧），
+  但注意这对 kernel 编译内存无效，只省字段部分。
+- 根治方向：sparse_mpm 的 kernel 迁移为 genesis MPM 的模块级 + 冻结
+  结构体参数架构（未做，见插件 README Roadmap）。

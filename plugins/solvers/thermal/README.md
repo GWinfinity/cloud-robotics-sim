@@ -36,6 +36,20 @@ tail (the per-step decay of the fundamental mode is ~`1 - r·(π/N)²`), so the
 benefit shows in long rollouts where most environments are near
 stationarity.
 
+## Large-batch index capacity
+
+quadrants 1.4 computes dense-field offsets in 32 bits: a buffer past 2**31
+elements draws only a warning at allocation and then wraps offsets inside
+kernels (segfault or silent corruption; verified on quadrants 1.4.0).
+`build()` therefore validates every per-env buffer (the framed temperature
+field, the routing partials, the source fields) and raises `ValueError`
+before allocating anything that would exceed the 32-bit index space — the
+same policy upstream Steel adopted in 0.3.0 ("raises a ValueError where a
+32-bit buffer would overflow", skild-ai/newton#47). Flattened `ndrange` trip
+counts past 2**31 already raise a `QuadrantsTypeError` at kernel compile.
+64-bit field indexing is not supported by quadrants yet, so shard oversized
+batches across processes instead.
+
 ## Usage
 
 ```python

@@ -21,6 +21,9 @@ plugins/scenes/wfc_scenes/tests
 plugins/scenes/art_scenes/tests
 plugins/solvers/qd_rbd/tests
 plugins/solvers/qd_ik/tests
+plugins/solvers/sparse_mpm/tests
+plugins/solvers/sparse_mpm/tests_parity
+plugins/solvers/sparse_mpm/tests_grad
 plugins/learn/supermimic/tests
 plugins/envs/maniskill/tests
 plugins/controllers/mpc_wbc/tests

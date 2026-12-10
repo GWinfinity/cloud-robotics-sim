@@ -68,6 +68,21 @@ fraction of the step the electric solve actually takes. Use a `tol` at the
 truncation-error scale (1e-4, not 1e-7) and a `max_iter` that lets the
 iterate reach it.
 
+## Large-batch index capacity
+
+quadrants 1.4 computes dense-field offsets in 32 bits: a buffer past 2**31
+elements draws only a warning at allocation and then wraps offsets inside
+kernels (segfault or silent corruption; verified on quadrants 1.4.0).
+`build()` therefore validates every per-env buffer (the framed V/Q/T fields,
+the batched grid fields, the vec3 current-density field, the routing
+partials) and raises `ValueError` before allocating anything that would
+exceed the 32-bit index space — the same policy upstream Steel adopted in
+0.3.0 ("raises a ValueError where a 32-bit buffer would overflow",
+skild-ai/newton#47). Flattened `ndrange` trip counts past 2**31 already
+raise a `QuadrantsTypeError` at kernel compile. 64-bit field indexing is not
+supported by quadrants yet, so shard oversized batches across processes
+instead.
+
 ## Installation
 
 Install before `scene.build()`:

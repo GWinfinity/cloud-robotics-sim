@@ -1,0 +1,25 @@
+name: sparse_mpm
+version: 0.1.0
+description: Sparse-grid MPM solver with fixed-capacity device-side topology (forward-only v1)
+
+category: solvers
+source_project: genesis-cloud-sim
+
+author:
+  name: Genesis Cloud Sim Team
+  email: team@example.com
+
+dependencies:
+  - numpy>=1.20
+  - genesis-world>=1.4.7
+
+exports:
+  - SparseMPMSolver
+  - SparseMPMOptions
+  - install
+
+tags:
+  - solver
+  - mpm
+  - sparse-voxel
+  - multiphysics

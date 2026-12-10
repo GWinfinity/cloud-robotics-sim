@@ -3,6 +3,7 @@
 # mypy: ignore-errors
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
@@ -16,6 +17,27 @@ from genesis.grad.bridge import custom_backward, no_grad
 from genesis.utils.data import ArrayItem, DataKind
 
 from .options import ThermalOptions
+
+# quadrants 1.4 computes dense-field offsets in 32 bits: a field past 2**31
+# elements draws only a QuadrantsWarning at allocation, then wraps offsets
+# inside kernels (segfault or silent corruption; verified on quadrants 1.4.0).
+# Flattened ndrange trip counts past 2**31 already raise at kernel compile, so
+# field sizes are the only gap. Fail loudly at build instead — the policy
+# upstream Steel adopted in 0.3.0 ("raises a ValueError where a 32-bit buffer
+# would overflow", skild-ai/newton#47).
+_INT32_INDEX_LIMIT = 2**31 - 1
+
+
+def _check_index_capacity(buffers: dict[str, tuple[int, ...]]) -> None:
+    """Raise ``ValueError`` if any buffer exceeds the 32-bit index space."""
+    for name, shape in buffers.items():
+        n = math.prod(shape)
+        if n > _INT32_INDEX_LIMIT:
+            raise ValueError(
+                f"{name} would hold {n} elements (shape {shape}), exceeding "
+                f"the 32-bit index space ({_INT32_INDEX_LIMIT}) of quadrants "
+                "dense-field offsets; reduce n_envs or the grid resolution"
+            )
 
 
 class _ThermalEntityMarker:
@@ -253,6 +275,18 @@ class ThermalSolver(Solver):
         # substep in two frames (see 'Solver.has_frames').
         self._n_frames = self._sim.substeps + 1 if self._sim.requires_grad else 2
         full_shape = (self._n_frames, *self._shape, self._B)
+        # Fail before the first oversized allocation, not after (see the note
+        # at '_check_index_capacity'). The vec3 source-position field is
+        # counted in scalar slots; every other per-env buffer is smaller than
+        # the framed field and needs no entry of its own.
+        _check_index_capacity(
+            {
+                "the temperature field": full_shape,
+                "the routing partials": (self._B, *self._shape[:-1]),
+                "the source position field": (self._max_sources, self._B, 3),
+                "the per-source scalar fields": (self._max_sources, self._B),
+            }
+        )
         self._T = qd.field(
             dtype=gs.qd_float,
             shape=full_shape,
