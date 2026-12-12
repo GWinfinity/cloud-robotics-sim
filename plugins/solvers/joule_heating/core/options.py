@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from typing import Callable
 
 import numpy as np
 
 
-@dataclass
 class JouleHeatingOptions:
     """Options for the Joule-heating (electric-current + heat-source) solver.
 
@@ -65,23 +63,46 @@ class JouleHeatingOptions:
         scenes and with ``solver_type="direct"``.
     """
 
-    dt: float | None = None
-    dim: int = 2
-    resolution: tuple[int, ...] = (64, 64)
-    dx: float = 0.01
-    sigma: float | np.ndarray = 5.8e7
-    rho: float = 8960.0
-    cp: float = 385.0
-    k: float = 400.0
-    initial_temperature: float | np.ndarray | Callable | None = 300.0
-    voltage_boundary_value: float = 0.0
-    max_iter: int = 1000
-    tol: float = 1e-6
-    couple_to_thermal: bool = False
-    solver_type: str = "jacobi"
-    dynamic_routing: bool = False
+    # NOTE: deliberately a plain class, not a dataclass — quadrants 1.5.0
+    # flattens dataclass attributes of @qd.data_oriented instances into
+    # kernel scalar arguments; Optional/ndarray/callable fields are valid
+    # config but cannot be cooked to a kernel scalar dtype.
+    def __init__(
+        self,
+        dt: float | None = None,
+        dim: int = 2,
+        resolution: tuple[int, ...] = (64, 64),
+        dx: float = 0.01,
+        sigma: float | np.ndarray = 5.8e7,
+        rho: float = 8960.0,
+        cp: float = 385.0,
+        k: float = 400.0,
+        initial_temperature: float | np.ndarray | Callable | None = 300.0,
+        voltage_boundary_value: float = 0.0,
+        max_iter: int = 1000,
+        tol: float = 1e-6,
+        couple_to_thermal: bool = False,
+        solver_type: str = "jacobi",
+        dynamic_routing: bool = False,
+    ) -> None:
+        self.dt = dt
+        self.dim = dim
+        self.resolution = resolution
+        self.dx = dx
+        self.sigma = sigma
+        self.rho = rho
+        self.cp = cp
+        self.k = k
+        self.initial_temperature = initial_temperature
+        self.voltage_boundary_value = voltage_boundary_value
+        self.max_iter = max_iter
+        self.tol = tol
+        self.couple_to_thermal = couple_to_thermal
+        self.solver_type = solver_type
+        self.dynamic_routing = dynamic_routing
+        self._validate()
 
-    def __post_init__(self) -> None:
+    def _validate(self) -> None:
         """Validate options."""
         if self.dim not in (2, 3):
             raise ValueError(f"dim must be 2 or 3, got {self.dim}")

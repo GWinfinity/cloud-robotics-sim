@@ -34,10 +34,11 @@ if not gs._initialized:
     # f64 so the finite-difference gradcheck is meaningful
     gs.init(backend=gs.cpu, precision="64")
 
-# Every gs.Scene builds an offscreen GL context (the rasterizer is
-# unconditional) and scene <-> sim reference cycles defer its release to a
-# later gc pass; a dozen accumulated contexts crash pyglet's win32 window
-# creation natively (0xc000001d). Destroy each test's scenes explicitly.
+# Every gs.Scene allocates solver state, and scene <-> sim reference cycles
+# defer its release to a later gc pass. Destroy each test's scenes
+# explicitly and force the collection, so quadrants arrays and compiled
+# kernels do not accumulate across tests (the offscreen GL context itself
+# is stubbed out process-wide, see plugins/solvers/conftest.py).
 _scenes_to_destroy = []
 
 
@@ -50,10 +51,9 @@ def _destroy_scenes_after_test():
             scene.destroy()
         except Exception:
             pass
-    # destroy() defers the GL-context release to the collection of the
-    # scene <-> sim reference cycle; force that collection now, or the
-    # deferred contexts accumulate across tests until pyglet's win32 window
-    # creation crashes natively (access violation in _create)
+    # destroy() defers the release of the scene <-> sim reference cycle to a
+    # later gc pass; force that collection now so solver state does not
+    # accumulate across tests.
     gc.collect()
 
 

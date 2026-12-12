@@ -18,8 +18,6 @@ Single-instance solver (no batch dimension) like the torch backend.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 import numpy as np
 
 import genesis as gs
@@ -28,31 +26,53 @@ import quadrants as qd
 from plugins.solvers.cfd_coupling.core.cfd3d import G, build_poisson_csr
 
 
-@dataclass
 class QDCFDOptions:
-    """Options for the quadrants CFD backend (mirrors ``CFDOptions``)."""
+    """Options for the quadrants CFD backend (mirrors ``CFDOptions``).
 
-    domain: tuple[float, float, float] = (1.0, 0.5, 0.5)
-    cells: tuple[int, int, int] = (48, 24, 24)
-    viscosity: float = 1.0e-6
-    density: float = 1000.0
-    inlet_patch: tuple[tuple[float, float], tuple[float, float]] = (
-        (0.25, 0.75),
-        (0.25, 0.75),
-    )
-    outlet_patch: tuple[tuple[float, float], tuple[float, float]] = (
-        (0.0, 1.0),
-        (0.0, 1.0),
-    )
-    inlet_temperature: float = 300.0
-    initial_temperature: float = 300.0
-    thermal_diffusivity: float = 1.4e-7
-    advect_temperature: bool = True
-    pressure_solver: str = "auto"  # 'auto' | 'direct' (sparse LU) | 'cg'
-    direct_precision: str = "float64"  # LU precision: 'float64' (default, also
-    # faster here than 'float32' through SuperLU) | 'float32'
-    cg_tol: float = 1e-6
-    cg_max_iters: int = 800
+    NOTE: deliberately a plain class, not a dataclass — quadrants 1.5.0
+    flattens dataclass attributes of @qd.data_oriented instances into kernel
+    scalar arguments, and the tuple/str fields here cannot be cooked to a
+    kernel scalar dtype. Host code only; kernels never touch ``self.o``.
+    """
+
+    def __init__(
+        self,
+        domain: tuple[float, float, float] = (1.0, 0.5, 0.5),
+        cells: tuple[int, int, int] = (48, 24, 24),
+        viscosity: float = 1.0e-6,
+        density: float = 1000.0,
+        inlet_patch: tuple[tuple[float, float], tuple[float, float]] = (
+            (0.25, 0.75),
+            (0.25, 0.75),
+        ),
+        outlet_patch: tuple[tuple[float, float], tuple[float, float]] = (
+            (0.0, 1.0),
+            (0.0, 1.0),
+        ),
+        inlet_temperature: float = 300.0,
+        initial_temperature: float = 300.0,
+        thermal_diffusivity: float = 1.4e-7,
+        advect_temperature: bool = True,
+        pressure_solver: str = "auto",  # 'auto' | 'direct' (sparse LU) | 'cg'
+        direct_precision: str = "float64",  # LU precision: 'float64' (default, also
+        # faster here than 'float32' through SuperLU) | 'float32'
+        cg_tol: float = 1e-6,
+        cg_max_iters: int = 800,
+    ) -> None:
+        self.domain = domain
+        self.cells = cells
+        self.viscosity = viscosity
+        self.density = density
+        self.inlet_patch = inlet_patch
+        self.outlet_patch = outlet_patch
+        self.inlet_temperature = inlet_temperature
+        self.initial_temperature = initial_temperature
+        self.thermal_diffusivity = thermal_diffusivity
+        self.advect_temperature = advect_temperature
+        self.pressure_solver = pressure_solver
+        self.direct_precision = direct_precision
+        self.cg_tol = cg_tol
+        self.cg_max_iters = cg_max_iters
 
 
 @qd.data_oriented

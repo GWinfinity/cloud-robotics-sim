@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 
 def _next_pow2(n: int) -> int:
     """Smallest power of two >= n."""
@@ -13,7 +11,6 @@ def _next_pow2(n: int) -> int:
     return p
 
 
-@dataclass
 class SparseMPMOptions:
     """Options for the sparse-grid MPM solver.
 
@@ -50,17 +47,34 @@ class SparseMPMOptions:
         ``SimOptions.gravity`` is used at build time.
     """
 
-    dt: float | None = None
-    dx: float = 1.0 / 64.0
-    lower_bound: tuple[float, float, float] = (0.0, 0.0, 0.0)
-    upper_bound: tuple[float, float, float] = (1.0, 1.0, 1.0)
-    boundary_restitution: float = 0.0
-    leaf_log2: int = 3
-    max_leaves_per_env: int = 1024
-    hash_capacity: int | None = None
-    gravity: tuple[float, float, float] | None = None
+    # NOTE: deliberately a plain class, not a dataclass — quadrants 1.5.0
+    # flattens dataclass attributes of @qd.data_oriented instances into
+    # kernel scalar arguments; tuple/Optional fields are valid config but
+    # cannot be cooked to a kernel scalar dtype.
+    def __init__(
+        self,
+        dt: float | None = None,
+        dx: float = 1.0 / 64.0,
+        lower_bound: tuple[float, float, float] = (0.0, 0.0, 0.0),
+        upper_bound: tuple[float, float, float] = (1.0, 1.0, 1.0),
+        boundary_restitution: float = 0.0,
+        leaf_log2: int = 3,
+        max_leaves_per_env: int = 1024,
+        hash_capacity: int | None = None,
+        gravity: tuple[float, float, float] | None = None,
+    ) -> None:
+        self.dt = dt
+        self.dx = dx
+        self.lower_bound = lower_bound
+        self.upper_bound = upper_bound
+        self.boundary_restitution = boundary_restitution
+        self.leaf_log2 = leaf_log2
+        self.max_leaves_per_env = max_leaves_per_env
+        self.hash_capacity = hash_capacity
+        self.gravity = gravity
+        self._validate()
 
-    def __post_init__(self) -> None:
+    def _validate(self) -> None:
         """Validate options and derive the hash capacity."""
         if self.dx <= 0:
             raise ValueError(f"dx must be positive, got {self.dx}")

@@ -32,10 +32,10 @@ from plugins.solvers.sparse_mpm import SparseMPMOptions, install
 if not gs._initialized:
     gs.init(backend=gs.cpu, precision="64")
 
-# Every gs.Scene builds an offscreen GL context (the rasterizer is
-# unconditional) and scene <-> sim reference cycles defer its release to a
-# later gc pass; accumulated contexts crash pyglet's win32 window creation
-# natively. Destroy each test's scenes explicitly and force the collection.
+# Every gs.Scene allocates solver state, and scene <-> sim reference cycles
+# defer its release to a later gc pass. Destroy each test's scenes
+# explicitly and force the collection (the offscreen GL context itself is
+# stubbed out process-wide, see plugins/solvers/conftest.py).
 _scenes_to_destroy = []
 
 

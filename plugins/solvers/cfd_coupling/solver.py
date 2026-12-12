@@ -28,7 +28,6 @@ Genesis 1.4.6 quirks handled here (same as the other solver plugins):
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -66,10 +65,16 @@ def _make_cfd_core(cfd_options, backend: str):
             if isinstance(cfd_options, QDCFDOptions):
                 qd_opts = cfd_options
             else:
+                # Mirror CFDOptions onto QDCFDOptions by attribute name,
+                # falling back to the QDCFD defaults. vars() on a template
+                # instance replaces the former __dataclass_fields__ walk
+                # (QDCFDOptions is a plain class since quadrants 1.5.0, which
+                # flattens dataclass attributes of data-oriented classes).
+                template = QDCFDOptions()
                 qd_opts = QDCFDOptions(
                     **{
-                        f.name: getattr(cfd_options, f.name, f.default)
-                        for f in QDCFDOptions.__dataclass_fields__.values()
+                        name: getattr(cfd_options, name, getattr(template, name))
+                        for name in vars(template)
                     }
                 )
             return QDCFD3D(qd_opts)
@@ -376,7 +381,6 @@ class _PluginSolverBase:
         pass
 
 
-@dataclass
 class CoupledSolverOptions:
     """Options for the coupled 1D-3D CFD plugin solver.
 
@@ -394,29 +398,51 @@ class CoupledSolverOptions:
         ``@qd.kernel`` s), ``"torch"`` (genesis-free), or ``"auto"``.
     """
 
-    dt: float | None = None
-    pipe: PipeOptions = field(default_factory=PipeOptions)
-    cfd: CFDOptions = field(default_factory=CFDOptions)
-    coupling: CouplingOptions = field(default_factory=CouplingOptions)
-    backend: str = "quadrants"
+    # NOTE: deliberately plain classes, not dataclasses — quadrants 1.5.0
+    # flattens dataclass attributes of @qd.data_oriented instances into
+    # kernel scalar arguments; the nested core options hold tuple/str fields
+    # that cannot be cooked to a kernel scalar dtype.
+    def __init__(
+        self,
+        dt: float | None = None,
+        pipe: PipeOptions | None = None,
+        cfd: CFDOptions | None = None,
+        coupling: CouplingOptions | None = None,
+        backend: str = "quadrants",
+    ) -> None:
+        self.dt = dt
+        self.pipe = pipe if pipe is not None else PipeOptions()
+        self.cfd = cfd if cfd is not None else CFDOptions()
+        self.coupling = coupling if coupling is not None else CouplingOptions()
+        self.backend = backend
 
 
-@dataclass
 class PipeSolverOptions:
     """Options for the standalone 1D MOC pipe plugin solver."""
 
-    dt: float | None = None
-    pipe: PipeOptions = field(default_factory=PipeOptions)
+    def __init__(
+        self,
+        dt: float | None = None,
+        pipe: PipeOptions | None = None,
+    ) -> None:
+        self.dt = dt
+        self.pipe = pipe if pipe is not None else PipeOptions()
 
 
-@dataclass
 class CFDSolverOptions:
     """Options for the standalone 3D CFD plugin solver."""
 
-    dt: float | None = None
-    cfd: CFDOptions = field(default_factory=CFDOptions)
-    inlet_velocity: float = 0.0  # prescribed inlet velocity [m/s]
-    backend: str = "quadrants"  # CFD core backend (see _make_cfd_core)
+    def __init__(
+        self,
+        dt: float | None = None,
+        cfd: CFDOptions | None = None,
+        inlet_velocity: float = 0.0,  # prescribed inlet velocity [m/s]
+        backend: str = "quadrants",  # CFD core backend (see _make_cfd_core)
+    ) -> None:
+        self.dt = dt
+        self.cfd = cfd if cfd is not None else CFDOptions()
+        self.inlet_velocity = inlet_velocity
+        self.backend = backend
 
 
 # --------------------------------------------------------------------- #

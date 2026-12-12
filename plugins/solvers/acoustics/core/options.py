@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from typing import Callable
 
 import numpy as np
 
 
-@dataclass
 class AcousticsOptions:
     """Options for the grid-based time-domain acoustics solver.
 
@@ -56,21 +54,42 @@ class AcousticsOptions:
         Maximum number of virtual microphones.
     """
 
-    dt: float | None = None
-    dim: int = 2
-    resolution: tuple[int, ...] = (128, 128)
-    dx: float = 0.01
-    c: float = 343.0
-    rho: float = 1.225
-    boundary_mode: str = "absorbing"
-    sponge_layers: int = 12
-    sponge_max_damping: float = 3000.0
-    initial_pressure: float | np.ndarray | Callable | None = 0.0
-    max_sources: int = 16
-    max_bodies: int = 16
-    max_probes: int = 16
+    # NOTE: deliberately a plain class, not a dataclass — quadrants 1.5.0
+    # flattens dataclass attributes of @qd.data_oriented instances into
+    # kernel scalar arguments; Optional/ndarray/callable fields are valid
+    # config but cannot be cooked to a kernel scalar dtype.
+    def __init__(
+        self,
+        dt: float | None = None,
+        dim: int = 2,
+        resolution: tuple[int, ...] = (128, 128),
+        dx: float = 0.01,
+        c: float = 343.0,
+        rho: float = 1.225,
+        boundary_mode: str = "absorbing",
+        sponge_layers: int = 12,
+        sponge_max_damping: float = 3000.0,
+        initial_pressure: float | np.ndarray | Callable | None = 0.0,
+        max_sources: int = 16,
+        max_bodies: int = 16,
+        max_probes: int = 16,
+    ) -> None:
+        self.dt = dt
+        self.dim = dim
+        self.resolution = resolution
+        self.dx = dx
+        self.c = c
+        self.rho = rho
+        self.boundary_mode = boundary_mode
+        self.sponge_layers = sponge_layers
+        self.sponge_max_damping = sponge_max_damping
+        self.initial_pressure = initial_pressure
+        self.max_sources = max_sources
+        self.max_bodies = max_bodies
+        self.max_probes = max_probes
+        self._validate()
 
-    def __post_init__(self) -> None:
+    def _validate(self) -> None:
         """Validate options."""
         if self.dim not in (2, 3):
             raise ValueError(f"dim must be 2 or 3, got {self.dim}")

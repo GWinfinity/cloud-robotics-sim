@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from typing import Callable
 
 import numpy as np
 
 
-@dataclass
 class ThermalOptions:
     """Options for the grid-based thermal conduction solver.
 
@@ -70,25 +68,50 @@ class ThermalOptions:
         Stationarity threshold: max |ΔT| below which an environment freezes.
     """
 
-    dt: float | None = None
-    dim: int = 2
-    resolution: tuple[int, ...] = (64, 64)
-    dx: float = 0.01
-    alpha: float | None = None
-    k: float | None = None
-    rho: float | None = None
-    cp: float | None = None
-    boundary_mode: str = "dirichlet"
-    boundary_value: float = 0.0
-    grid_rho: float = 1.0
-    grid_cp: float = 1.0
-    solver_type: str = "transient"
-    initial_temperature: float | np.ndarray | Callable | None = 0.0
-    max_sources: int = 16
-    dynamic_routing: bool = False
-    routing_tol: float = 1e-6
+    # NOTE: deliberately a plain class, not a dataclass. quadrants 1.5.0
+    # flattens every dataclass reachable from a @qd.data_oriented instance
+    # into kernel arguments and cooks each field annotation as a scalar dtype;
+    # Optional/tuple/callable fields (valid config here) fail that cooking.
+    def __init__(
+        self,
+        dt: float | None = None,
+        dim: int = 2,
+        resolution: tuple[int, ...] = (64, 64),
+        dx: float = 0.01,
+        alpha: float | None = None,
+        k: float | None = None,
+        rho: float | None = None,
+        cp: float | None = None,
+        boundary_mode: str = "dirichlet",
+        boundary_value: float = 0.0,
+        grid_rho: float = 1.0,
+        grid_cp: float = 1.0,
+        solver_type: str = "transient",
+        initial_temperature: float | np.ndarray | Callable | None = 0.0,
+        max_sources: int = 16,
+        dynamic_routing: bool = False,
+        routing_tol: float = 1e-6,
+    ) -> None:
+        self.dt = dt
+        self.dim = dim
+        self.resolution = resolution
+        self.dx = dx
+        self.alpha = alpha
+        self.k = k
+        self.rho = rho
+        self.cp = cp
+        self.boundary_mode = boundary_mode
+        self.boundary_value = boundary_value
+        self.grid_rho = grid_rho
+        self.grid_cp = grid_cp
+        self.solver_type = solver_type
+        self.initial_temperature = initial_temperature
+        self.max_sources = max_sources
+        self.dynamic_routing = dynamic_routing
+        self.routing_tol = routing_tol
+        self._validate()
 
-    def __post_init__(self) -> None:
+    def _validate(self) -> None:
         """Validate options and derive alpha from k/rho/cp when needed."""
         if self.dim not in (2, 3):
             raise ValueError(f"dim must be 2 or 3, got {self.dim}")
