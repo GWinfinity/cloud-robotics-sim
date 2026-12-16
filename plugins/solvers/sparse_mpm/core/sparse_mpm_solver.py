@@ -471,6 +471,11 @@ class SparseMPMSolver(Solver):
             self._S = qd.field(mat3, shape=(n_p, B), needs_grad=True)
             self._V = qd.field(mat3, shape=(n_p, B), needs_grad=True)
             self._stress = qd.field(mat3, shape=(n_p, B), needs_grad=True)
+            # Pre-substep position snapshot for the hand-written adjoints:
+            # the backward replay runs the commit (pos = pos_next) before
+            # reversing the kernels, so reading _pos in the adjoints would
+            # rebuild the stencils at the post-substep position
+            self._pos_stencil = qd.field(gs.qd_vec3, shape=(n_p, B), needs_grad=False)
         # Per-particle constants
         self._p_mass = qd.field(f32, shape=(n_p,), needs_grad=ng)
         self._p_vol = qd.field(f32, shape=(n_p,), needs_grad=ng)
@@ -733,6 +738,7 @@ class SparseMPMSolver(Solver):
             # and the scatter carry hand-written adjoints (genesis's grad
             # path does the same split); G2P splits into gather -> advect ->
             # commit for the same reason
+            self._kernel_snapshot_pos()
             self._kernel_compute_F_tmp()
             if self._svd_needed:
                 self._kernel_svd()
@@ -1195,6 +1201,12 @@ class SparseMPMSolver(Solver):
     # ------------------------------------------------------------------
 
     @qd.kernel
+    def _kernel_snapshot_pos(self):
+        """Snapshot the pre-substep position for the hand-written adjoints."""
+        for i_p, i_b in qd.ndrange(self._n_p, self._B):
+            self._pos_stencil[i_p, i_b] = self._pos[i_p, i_b]
+
+    @qd.kernel
     def _kernel_compute_F_tmp(self):
         """Advect the deformation gradient over the substep (autodiffed).
 
@@ -1377,7 +1389,7 @@ class SparseMPMSolver(Solver):
             pg = self._pos_next.grad[i_p, i_b]
             vg = self._vel_next.grad[i_p, i_b]
             vel_tmp = self._vel_tmp[i_p, i_b]
-            pos_raw = self._pos[i_p, i_b] + self._dt * vel_tmp
+            pos_raw = self._pos_stencil[i_p, i_b] + self._dt * vel_tmp
             inside = (pos_raw > lower) & (pos_raw < upper)
             pos_g = qd.select(inside, pg, qd.Vector.zero(gs.qd_float, 3))
             bounce = ((pos_raw >= upper) & (vel_tmp >= 0)) | (
@@ -1399,7 +1411,7 @@ class SparseMPMSolver(Solver):
         for i_p, i_b in qd.ndrange(self._n_p, self._B):
             vel_g = self._vel_tmp.grad[i_p, i_b]
             C_g = self._C_next.grad[i_p, i_b]
-            base, fx, w = self._stencil(self._pos[i_p, i_b])
+            base, fx, w = self._stencil(self._pos_stencil[i_p, i_b])
             dw = qd.Matrix.rows([fx - 1.5, -2.0 * (fx - 1.0), fx - 0.5])
             fx_g = qd.Vector.zero(gs.qd_float, 3)
             cached_key = qd.i64(-1)
@@ -1511,7 +1523,7 @@ class SparseMPMSolver(Solver):
         vel_in / mass adjoints.
         """
         for i_p, i_b in qd.ndrange(self._n_p, self._B):
-            pos = self._pos[i_p, i_b]
+            pos = self._pos_stencil[i_p, i_b]
             vel = self._vel[i_p, i_b]
             C = self._C[i_p, i_b]
             mass = self._p_mass[i_p]
@@ -1704,6 +1716,7 @@ def _func_backward_svd(grad_U, grad_S, grad_V, U, S, V, eps):
 no_grad(SparseMPMSolver._kernel_reset_topology)
 no_grad(SparseMPMSolver._kernel_mark_leaves)
 no_grad(SparseMPMSolver._kernel_work_offsets)
+no_grad(SparseMPMSolver._kernel_snapshot_pos)
 register_custom_backward(SparseMPMSolver._kernel_svd_grad)(SparseMPMSolver._kernel_svd)
 register_custom_backward(SparseMPMSolver._kernel_scatter_grad)(
     SparseMPMSolver._kernel_scatter
