@@ -1,0 +1,5 @@
+# freefall_genesis 套件汇总（评测语料；非 EFE 论文迁移）。
+version: 1
+name: efe-freefall
+tasks:
+  - ../../configs/tasks/efe/freefall/freefall-pick-place-i00.yaml

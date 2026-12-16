@@ -1844,6 +1844,131 @@ def _make_efe_ese(**kwargs: Any) -> EfeEseTask:
     )
 
 
+def _unwrap_entity(entity: Any) -> Any:
+    """剥开 EntityBackend 包装（如 GenesisEntityBackend.gs_entity）。"""
+    return getattr(entity, "gs_entity", entity)
+
+
+def _aabb_of(entity: Any) -> tuple[np.ndarray, np.ndarray]:
+    """(lo, hi) world AABB，genesis 1.5.x 的 (B, 2, 3) 返回压平到 (3,) 包络。"""
+    arr = np.asarray(_unwrap_entity(entity).get_AABB(), dtype=np.float64).reshape(
+        -1, 2, 3
+    )
+    return arr[:, 0, :].min(axis=0), arr[:, 1, :].max(axis=0)
+
+
+def freefall_pick_place_verdict(
+    cup: Any,
+    tray: Any,
+    *,
+    height_tol: float = 0.03,
+    xy_tol: float = 0.06,
+    max_speed: float = 0.1,
+) -> bool:
+    """杯在盘上的终态判据（freefall 套件的唯一事实源）。
+
+    cup 中心水平投影落在 tray  footprints 内（xy_tol 容差）、cup 底面
+    不高于 tray 顶面 + height_tol（坐上去了）、不悬空过低（底面 ≥
+    tray 顶面 - height_tol），且 cup 线速度低于 max_speed（稳定，非抛掷
+    中）。tray 为 static 资产，其 AABB 即支撑面。
+    """
+    cup_lo, cup_hi = _aabb_of(cup)
+    tray_lo, tray_hi = _aabb_of(tray)
+    center_xy = (cup_lo[:2] + cup_hi[:2]) / 2.0
+    if np.any(center_xy < tray_lo[:2] - xy_tol) or np.any(
+        center_xy > tray_hi[:2] + xy_tol
+    ):
+        return False
+    if cup_lo[2] > tray_hi[2] + height_tol:  # 悬在盘上方，未落座
+        return False
+    if cup_lo[2] < tray_lo[2] - height_tol:  # 掉到盘底下去了
+        return False
+    get_vel = getattr(_unwrap_entity(cup), "get_vel", None)
+    if callable(get_vel):
+        speed = float(
+            np.linalg.norm(np.asarray(get_vel(), dtype=np.float64).reshape(-1)[:3])
+        )
+        if speed > max_speed:
+            return False
+    return True
+
+
+class EfeFreefallTask(EfePredicateTask):
+    """freefall_genesis VLM agent 评测任务（桌面放杯）。
+
+    世界 = efe_tabletop + 任务 YAML 声明的杯/盘静态布局（无镜像资产，
+    全程序化，适合 VLM agent 闭环首跑）。判据 =
+    :func:`freefall_pick_place_verdict` 连续 ``hold_steps`` 步成立，经
+    ``info['freefall_verdict_pass']`` 发布（nop-safe，接
+    :class:`EfeVerdictCondition`）。同一判据函数供
+    ``tools/run_freefall_vlm_eval.py`` 独立 harness 使用（判据抽样对齐：
+    标准 runner 与 agent harness 两条路径共享唯一事实源）。
+    """
+
+    verdict_keys = ("freefall_verdict_pass",)
+
+    def __init__(self, config: TaskConfig, freefall: dict | None = None):
+        super().__init__(config)
+        if freefall is not None and not isinstance(freefall, dict):
+            raise TypeError("efe_freefall freefall must be a mapping or None")
+        self._ff = freefall or {}
+
+    def _opts(self) -> dict:
+        return {
+            "height_tol": float(self._ff.get("height_tol", 0.03)),
+            "xy_tol": float(self._ff.get("xy_tol", 0.06)),
+            "max_speed": float(self._ff.get("max_speed", 0.1)),
+        }
+
+    def _entities(self, scene: Any) -> tuple[Any, Any]:
+        entities = getattr(scene, "entities", None) or {}
+        cup_name = str(self._ff.get("cup", "cup"))
+        tray_name = str(self._ff.get("tray", "tray"))
+        missing = [n for n in (cup_name, tray_name) if n not in entities]
+        if missing:
+            raise KeyError(
+                f"efe_freefall expects assets {sorted({cup_name, tray_name})} in "
+                f"scene.entities; missing {missing}, available: {sorted(entities)}"
+            )
+        return entities[cup_name], entities[tray_name]
+
+    def _reset_predicate(self, scene: Any, robot: Any, info: dict) -> None:
+        self._hold = 0
+        self._entities(scene)  # reset 期即校验资产，缺资产趁早炸
+        info["freefall_verdict_pass"] = False
+
+    def _after_step(
+        self,
+        scene: Any,
+        robot: Any,
+        action: np.ndarray,
+        info: dict,
+        terminated: bool,
+        truncated: bool,
+    ) -> bool:
+        info["freefall_verdict_pass"] = False  # nop-safe：每步先按 False 发布
+        cup, tray = self._entities(scene)
+        if freefall_pick_place_verdict(cup, tray, **self._opts()):
+            self._hold += 1
+        else:
+            self._hold = 0
+        if self._hold >= int(self._ff.get("hold_steps", 10)):
+            info["freefall_verdict_pass"] = True
+        return terminated
+
+
+@register_task("efe_freefall")
+def _make_efe_freefall(**kwargs: Any) -> EfeFreefallTask:
+    """freefall_genesis 评测任务 with freefall YAML block."""
+    kwargs.pop("type", None)
+    max_steps = int(kwargs.pop("max_episode_steps", 300))
+    freefall = kwargs.pop("freefall", None)
+    return EfeFreefallTask(
+        TaskConfig(name="efe", max_episode_steps=max_steps),
+        freefall=freefall,
+    )
+
+
 @register_robot("ur5e_2f85")
 def _make_ur5e_2f85(**kwargs: Any) -> Any:
     """UR5e arm + Robotiq 2F-85 (Embodied Safety Exam, world-embedded)."""

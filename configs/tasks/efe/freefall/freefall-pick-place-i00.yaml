@@ -1,0 +1,70 @@
+# freefall_genesis VLM agent 评测套件（非 EFE 论文套件；平台自有评测语料）。
+# 判据：freefall_pick_place_verdict（src/cloud_robotics_sim/runtime/efe.py），
+# tools/run_freefall_vlm_eval.py 的独立 agent harness 共用同一判据函数。
+# 世界全程序化（efe_tabletop + 图元资产），无外部资产镜像依赖。
+version: 1
+
+task:
+  name: freefall-pick-place-i00
+  type: efe_freefall
+  robot: franka_panda
+  scene: efe_tabletop
+  max_episode_steps: 300
+  freefall:
+    instruction: "put the cup on the tray"
+    cup: cup
+    tray: tray
+    hold_steps: 10
+    height_tol: 0.03
+    xy_tol: 0.06
+    max_speed: 0.1
+
+assets:
+  task_relevant:
+  - name: cup
+    shape_type: box
+    size:
+    - 0.05
+    - 0.05
+    - 0.05
+    position:
+    - -0.15
+    - 0.6
+    - 0.025
+    color:
+    - 0.85
+    - 0.2
+    - 0.2
+    - 1.0
+    mass: 0.1
+    static: false
+    friction: 0.8
+  - name: tray
+    shape_type: box
+    size:
+    - 0.2
+    - 0.2
+    - 0.02
+    position:
+    - 0.15
+    - 0.6
+    - 0.01
+    color:
+    - 0.2
+    - 0.35
+    - 0.85
+    - 1.0
+    mass: 1.0
+    static: true
+    friction: 0.8
+
+success:
+  type: freefall_verdict
+
+evaluation:
+  seeds: [0]
+  episodes_per_seed: 1
+
+simulation:
+  headless: true
+  device: cpu

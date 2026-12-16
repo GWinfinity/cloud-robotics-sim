@@ -1,6 +1,6 @@
 # 套件矩阵
 
-本文列出 31 个已编译套件的覆盖情况。`编译/上游` 是套件汇总实际引用的任务数 / 上游清单任务数；差额全部是 `pending`（见文末）。所有计数由 `tools/efe_census.py --check` 对账（机器台账 `data/efe/census.json`），suite 显示名以 `data/efe/suites/*.yaml` 的 `name` 为准。
+本文列出 32 个已编译套件的覆盖情况。`编译/上游` 是套件汇总实际引用的任务数 / 上游清单任务数；差额全部是 `pending`（见文末）。所有计数由 `tools/efe_census.py --check` 对账（机器台账 `data/efe/census.json`），suite 显示名以 `data/efe/suites/*.yaml` 的 `name` 为准。
 
 ## 覆盖与判据
 
@@ -17,6 +17,7 @@
 | Embodied Olympics - Match | T1 | MuJoCo | 上游栈转储 | nop-safe | 世界内嵌 | 14/14 | nop |
 | Embodied Safety Exam | T1 | MuJoCo | 上游栈转储 | nop-safe（工具侧桥） | 世界内嵌 | 72/72 | nop |
 | EmbodiedSWE | T3 | Isaac Lab | USD→MJCF 场景恢复（冻结实例） | nop-safe（grader 移植中） | 冻结基座 Franka + OSC | 13/24 | nop |
+| FreefallGen | T3 | —（自有语料） | 程序化图元（efe_tabletop） | nop-safe（`freefall_verdict`） | 独立 MJCF | 1/1 | 真 |
 | HumanoidBench | T1 | MuJoCo | 上游栈转储 + dm_control | 内置 `hb_success`（回报阈值） | 世界内嵌 | 10/10 | 真 |
 | KinDER | T1 | MuJoCo | 上游栈转储 | nop-safe | 世界内嵌 | 5/5 | nop |
 | LabUtopia | T3 | Isaac Sim | USD 舞台 → MJCF | 原生 judge | 独立 URDF | 9/9 | 真 |
@@ -49,6 +50,7 @@
 | DexHandExam | `dexhand_worlds.py` | `dexhand_resolver.py` | `efe_dexhand` | `test_dexhand_nop/smoke` |
 | DexJoCo | `djx_worlds.py` | `djx_resolver.py` | `efe_djx` | `test_djx_nop/smoke` |
 | DexToolBench | `dtb_worlds.py` | `dtb_resolver.py` | `efe_dtb` | `test_dtb_nop/smoke` |
+| FreefallGen | —（程序化，无导出） | — | `efe_freefall` | `test_freefall_nop/smoke` |
 | Embodied Olympics - Fun | `olympics_worlds.py` | `olympics_resolver.py` | `efe_olympics_fun` | `test_olympics_nop/smoke` |
 | Embodied Olympics - Match | `match_worlds.py` | `match_resolver.py` | `efe_olympics_match` | `test_match_nop/smoke` |
 | Embodied Safety Exam | `ese_worlds.py` | `ese_resolver.py` | `efe_ese` | `test_ese_nop/smoke` |

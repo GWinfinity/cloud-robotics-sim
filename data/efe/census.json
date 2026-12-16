@@ -3,7 +3,7 @@
  "measures": {
   "judge_mechanism": {
    "dsl": 391,
-   "verdict": 522
+   "verdict": 523
   },
   "robots": {
    "aloha_2": 4,
@@ -19,7 +19,7 @@
    "franka_allegro": 6,
    "franka_allegro_bimanual": 5,
    "franka_droid": 6,
-   "franka_panda": 147,
+   "franka_panda": 148,
    "franka_panda_embedded": 2,
    "franka_panda_omron": 79,
    "franka_panda_osc": 13,
@@ -63,6 +63,7 @@
    "efe_dtb": 21,
    "efe_embodiedswe": 13,
    "efe_ese": 72,
+   "efe_freefall": 1,
    "efe_hb": 10,
    "efe_kinder": 5,
    "efe_labutopia": 9,
@@ -87,7 +88,7 @@
    "frozen_full": 705,
    "frozen_novel": 9,
    "frozen_xml": 52,
-   "primitives": 147
+   "primitives": 148
   }
  },
  "suites": {
@@ -335,6 +336,29 @@
    ],
    "world_shapes": {
     "frozen_xml": 13
+   }
+  },
+  "freefall": {
+   "judge_mechanism": {
+    "dsl": 0,
+    "verdict": 1
+   },
+   "robots": [
+    "franka_panda"
+   ],
+   "suite_blocks": [
+    "freefall"
+   ],
+   "task_types": [
+    "efe_freefall"
+   ],
+   "tasks": 1,
+   "tests": [
+    "test_freefall_nop",
+    "test_freefall_smoke"
+   ],
+   "world_shapes": {
+    "primitives": 1
    }
   },
   "humanoidbench": {
@@ -769,8 +793,8 @@
   }
  },
  "totals": {
-  "suites": 31,
-  "tasks": 913,
+  "suites": 32,
+  "tasks": 914,
   "world_refs": 3134
  }
 }

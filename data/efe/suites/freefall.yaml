@@ -1,0 +1,26 @@
+# freefall_genesis —— 平台自有 VLM agent 评测套件（非 EFE 论文套件，不入
+# 论文 1211 台账对账；census 仅按编译配置与测试登记）。
+suite: freefall
+name: FreefallGen
+efe:
+  origin: new
+  in_paper: false
+  source: null
+  simulator: genesis
+  kinds:
+  - arm
+  robots:
+  - franka-panda
+  tasks: 1
+  tests: 1
+  core: 1
+project:
+  tier: T3
+  status: partial
+  target: src/cloud_robotics_sim/runtime registry 新 task 族（efe_freefall）
+  note: freefall_genesis 插件（plugins/agents/freefall_genesis）的评测对接面：VLM
+    agent 闭环（流式一行一命令 + 四层安全门）在 efe_tabletop 桌面放杯任务上的
+    判据对齐。判据=freefall_pick_place_verdict（cup 坐盘 + 稳定窗口），经
+    freefall_verdict 走统一 EfeVerdictCondition；标准 runner 与
+    tools/run_freefall_vlm_eval.py 共享同一判据函数。世界全程序化无资产镜像。
+    P2（2026-12-16）：任务族 + 编译配置 + nop 门/引擎冒烟落地。

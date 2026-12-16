@@ -1,0 +1,43 @@
+name: freefall_genesis
+version: 0.1.0
+description: freefall 式流式 VLM agent 闭环的 Genesis 移植——相机帧进、一行一命令出、安全门过、dry-run 默认，provider 无关
+
+category: agents
+source_project: genesis-cloud-sim
+
+author:
+  name: Cloud Robotics Team
+  email: contact@cloudrobotics.dev
+
+dependencies:
+  - genesis-world>=1.5.1
+  - numpy>=2.0
+  - Pillow>=10.0
+
+exports:
+  - RobotLineParser
+  - SafetyGate
+  - BrainLoop
+  - GenesisFrameSource
+  - DryRunSink
+  - EpisodeHost
+  - GenesisArmSink
+  - ArmError
+  - OpenAICompatibleProvider
+
+tags:
+  - agent
+  - llm
+  - vlm
+  - streaming
+  - safety-gate
+  - genesis
+
+notes: >
+  架构移植自 walidboulanouar/freefall（MIT，Phase 0 vendor 其领域无关
+  Tier-1 组件于 core/vendor/，详见 vendor/ORIGIN.md）。命令语汇、安全规则、
+  观察与执行端全部为机器人语义重写。LLM/VLM 访问只经 provider 协议注入，
+  插件自带 fake provider，测试完全离线（与 robowits_gen 的 LLMClient 注入
+  约定一致）；真实模型经 openai-compatible 端点（Qwen-VL / Kimi vision 等）
+  在 Phase 1 接入。默认 dry-run，不驱动任何真实机器人；live 执行端必须显式
+  开启且动作全部经安全边界下发。

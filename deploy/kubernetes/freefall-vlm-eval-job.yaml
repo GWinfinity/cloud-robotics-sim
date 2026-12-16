@@ -1,0 +1,57 @@
+# freefall_genesis VLM 评测 job（CPU；真实渲染闭环在 Linux 节点运行）。
+#
+# 一次性评测任务：build 镜像后提交：
+#   kubectl apply -f deploy/kubernetes/freefall-vlm-eval-job.yaml
+# 密钥经 Secret 注入（不得明文写进 manifest）：
+#   kubectl create secret generic freefall-vlm-keys \
+#     --from-literal=DEEPSEEK_API_KEY=... -n genesis-sim
+# 查看结果：
+#   kubectl logs job/freefall-vlm-eval -n genesis-sim
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: freefall-vlm-eval
+  namespace: genesis-sim
+  labels:
+    app: freefall-vlm-eval
+spec:
+  completions: 1
+  parallelism: 1
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: freefall-vlm-eval
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: eval
+          image: genesis-cloud-sim:cpu # replace with your registry/image:tag
+          args:
+            - tools/run_freefall_vlm_eval.py
+            - --provider
+            - deepseek
+            - --live
+          env:
+            - name: DEEPSEEK_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: freefall-vlm-keys
+                  key: DEEPSEEK_API_KEY
+                  optional: false
+          resources:
+            requests:
+              cpu: "2"
+              memory: 4Gi
+            limits:
+              cpu: "4"
+              memory: 8Gi
+          # 遥测 JSONL 如需保留，挂 PVC 到 /runs 并传 --runs-dir /runs
