@@ -19,14 +19,14 @@
 | `.abcvenv` | 3.12 | 0.08 GB | mujoco 3.6.0 / numpy 2.5.5 / trimesh 5.2.1 | 通用 MuJoCo 探针：ABC probe、RoboWits/RoboARC/Playground/DexToolBench 世界导出 | 仅重导世界时 |
 | `.abvenv` | 3.11 | 0.70 GB | mujoco 3.3.0 / numpy 2.4.6 / scipy 1.17.1 / trimesh 5.1.1 | AutoBio 世界导出 | 仅重导世界时 |
 | `.bgvenv` | 3.12 | 0.24 GB | mujoco 3.8.1 / numpy 2.2.6 / scipy 1.17.1 / onnxruntime 1.28 | BiGym 2.0 世界导出 | 仅重导世界时 |
-| `.dhxvenv` | 3.12 | 0.18 GB | mujoco 3.4.0 / numpy 2.3.5 / scipy 1.16.3 | DexHand 世界导出 + **Phase 2 官方裁判** | 保留可保住 29 条真判据 |
+| `.dhxvenv` | 3.12 | 0.18 GB | mujoco 3.4.0 / numpy 2.3.5 / scipy 1.16.3 | DexHand 世界导出 + **Phase 2 官方裁判** | **可选**：仅官方裁判/重导时需要（29 条真判据；缺失回退 nop-safe） |
 | `.djxvenv` | 3.12 | 0.44 GB | mujoco 3.4.0 / numpy 1.26.4 / gymnasium 1.4.0 | DexJoCo 世界导出 | 仅重导世界时 |
-| `.esevenv` | 3.12 | 0.76 GB | mujoco 3.8.1 / numpy 2.2.6 / embodied_safety_exam 0.5.6 | ESE 世界导出 + 工具/测试侧官方裁判 | 仅用 ESE 工具桥时 |
+| `.esevenv` | 3.12 | 0.76 GB | mujoco 3.8.1 / numpy 2.2.6 / embodied_safety_exam 0.5.6 | ESE 世界导出 + 工具/测试侧官方裁判 | **可选**：仅用 ESE 工具桥时 |
 | `.hbvenv` | 3.11 | 0.42 GB | mujoco 3.3.7 / dm_control 1.0.34 / humanoid_bench 0.2 / numpy 1.26.4 / gymnasium 0.29.1 | HumanoidBench 世界导出 | 仅重导世界时 |
 | `.kgvenv` | 3.12 | 0.49 GB | mujoco 3.3.7 / numpy 1.26.4 / gymnasium / opencv-headless | KinDER 世界导出 | 仅重导世界时 |
 | `.lmxvenv` | 3.10 | 1.19 GB | mujoco 3.2.6 / robosuite 1.4.0 / numpy 1.22.4 / scipy 1.10.1 / gym 0.25.2 | LIBERO-MAX 编译期 BDDL/初态探针 | 仅重跑 probe 时 |
 | `.msvenv` | 3.11 | 1.35 GB | mujoco 3.5.0 / torch 2.15.0 / numpy 2.4.6 | MoLMoSpaces 世界导出 | 仅重导世界时 |
-| `.ofovenv` | 3.12 | 1.32 GB | mujoco 3.3.7 / torch 2.8.0 / numpy 2.2.6 | Olympics-Fun 世界导出 + **Phase 2 官方裁判** | 保留可保住 79 条真判据 |
+| `.ofovenv` | 3.12 | 1.32 GB | mujoco 3.3.7 / torch 2.8.0 / numpy 2.2.6 | Olympics-Fun 世界导出 + **Phase 2 官方裁判** | **可选**：仅官方裁判/重导时需要（79 条真判据；缺失回退 nop-safe） |
 | `.pdvenv` | 3.12 | 1.72 GB | mani_skill 3.0.1 / sapien 3.0.3 / mujoco 3.5.0 / torch 2.15.0 / numpy 2.0.2 | PandaDyn 场景转储 | 仅重导世界时 |
 | `.rwvenv` | 3.11 | 1.31 GB | sapien 3.0.0b1 / torch 2.15.0 / numpy 2.0.2 | RoboTwin-2 场景转储 | 仅重导世界时 |
 | `.usdvenv` | 3.12 | 0.25 GB | usd-core 26.11 / numpy 2.5.5 / scipy 1.18.1 / trimesh 5.2.2 | USD 解析：LabUtopia / ManiGuard / RoboLab / RoboDojo / YAMLab | 仅重导世界/补 USD 资产时 |
@@ -71,15 +71,16 @@
 
 - **运行编译后的 EFE 任务**：只需要 `.venv`。世界包已经是 MJCF + qpos/qvel + meta，运行时不需要任何上游探针。
 - **重导世界 / 重跑上游 probe**：按套件临时建一个 pin 住的探针 venv，导出完就删；这是“构建工具”，不是“运行依赖”。
-- **想要官方裁判**：保留 `.ofovenv` / `.dhxvenv`；这两个是运行时会由 `runtime/efe_judge.py` 拉起的 venv。`.esevenv` 只服务 ESE 工具/测试侧，不影响运行时任务。
+- **想要官方裁判**：按需保留或重建 `.ofovenv` / `.dhxvenv`（可选）；这两个是运行时会由 `runtime/efe_judge.py` 拉起的 venv。`.esevenv` 只服务 ESE 工具/测试侧，不影响运行时任务。
 
 如果只是嫌目录多，推荐保留：
 
-1. `.venv`（必需）；
-2. `.ofovenv` + `.dhxvenv`（108 条 Phase 2 真判据；不保留则这些任务在桥接模式下也无法给出官方 verdict）；
-3. 其余 11 个纯导出探针按需重建，不长期保留。
+1. `.venv`（唯一必需）；
+2. `.ofovenv` + `.dhxvenv`（**可选**：仅当需要 108 条 Phase 2 官方 verdict 时保留；删除后任务自动回退 nop-safe False 并在每进程首次 reset 告警一次，不会报错，需要时按 §4 重建）；
+3. `.esevenv`（**可选**：仅 ESE 工具/测试桥需要）；
+4. 其余纯导出探针（含 `.usdvenv`）按需重建，不长期保留。
 
-当前已按这个方案执行：11 个纯导出探针已删除，`.ofovenv` / `.dhxvenv` / `.esevenv` 保留。
+2026-11-27 已删除 11 个纯导出探针；2026-12-16 起 `.ofovenv` / `.dhxvenv` 也明确降为可选：`tests/efe/test_judge_phase2.py` 按套件独立 skip（互不连带），缺失回退由 `tests/efe/test_frozen_state_unit.py` 锁定。
 
 `.esevenv` 只影响 ESE 工具/测试侧（`judge_strategy` / `verify_record`），不影响运行时 72 条 ESE 任务——它们本来就是 nop-safe。若不做 ESE 工具桥，可以一并删除。
 
@@ -141,7 +142,7 @@ uv pip install --python .abcvenv\Scripts\python.exe mujoco==3.6.0 numpy==2.5.5 t
 ## 5. 归档结论
 
 - 迁移已完成：**运行侧只需要 `.venv`**，探针 venv 不再是完成任务的必要条件。
-- 想要保留 Phase 2 官方 verdict：保留 `.ofovenv`（79）和 `.dhxvenv`（29）；`.esevenv` 只服务工具/测试侧。
+- Phase 2 官方 verdict 所需的 `.ofovenv`（79）和 `.dhxvenv`（29）也是**可选环境**：需要官方裁判时保留或按 §4 重建，不需要时可删除（运行时自动回退 nop-safe）；`.esevenv` 只服务工具/测试侧。
 - 其余 11 个纯导出探针可以删除，约回收 8.2 GB；世界包已经在 `assets/`，nop/smoke 不依赖它们。
 - 不建议合并成一个环境；如果未来需要重导某个套件，按本文的 pin 和入口临时重建，导出完再删。
 - 删除后已复跑 `tests/efe -m 'not slow'`：146 个测试通过；`.venv` 的 genesis-world 1.5.0 / mujoco 3.10.0 导入正常。

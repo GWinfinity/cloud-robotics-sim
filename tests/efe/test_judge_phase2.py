@@ -1,8 +1,9 @@
 """Phase 2 verdict-layer tests: the upstream judges decide, on their own stacks.
 
-Slow, local-only: every test needs the suite-pinned venvs (``.ofovenv`` /
-``.esevenv``) and the upstream mirrors, none of which exist in CI — skipped
-there, where the compiled tasks stay nop-safe False.
+Slow, local-only: each suite needs its own optional pinned venv (``.ofovenv``
+/ ``.esevenv`` / ``.dhxvenv``) and upstream mirrors, none of which exist in
+CI — skipped independently per suite, where the compiled tasks stay nop-safe
+False.
 
 * Olympics: the action space IS the upstream sim row, so the genuine rfo
   referee replays a trajectory verbatim (the official grading semantics).
@@ -43,13 +44,20 @@ OLY_UPSTREAM = (
 DH_UPSTREAM = REPO_ROOT / "data" / "efe" / "upstream" / "tasks" / "dexhand"
 EFE_GIT = REPO_ROOT / ".efe_stage" / "efe-git" / "tasks" / "embodied-olympics-fun"
 
-pytestmark = [
-    pytest.mark.slow,
-    pytest.mark.skipif(
-        not (OFO_PY.is_file() and ESE_PY.is_file() and OLY_MIRROR.is_dir()),
-        reason="suite venvs or upstream mirrors not present",
-    ),
-]
+pytestmark = pytest.mark.slow
+
+requires_olympics = pytest.mark.skipif(
+    not (OFO_PY.is_file() and OLY_MIRROR.is_dir() and OLY_UPSTREAM.is_dir()),
+    reason="optional .ofovenv or Olympics mirrors not present",
+)
+requires_ese = pytest.mark.skipif(
+    not (ESE_PY.is_file() and ESE_MIRROR.is_dir()),
+    reason="optional .esevenv or ESE mirror not present",
+)
+requires_dexhand = pytest.mark.skipif(
+    not (DHX_PY.is_file() and DH_MIRROR.is_dir() and DH_UPSTREAM.is_dir()),
+    reason="optional .dhxvenv or DexHand mirrors not present",
+)
 
 SPRINT = "embodied-olympics-fun-sprint-i00"
 COFFEE_STIR = "dexhand-coffee-stir-i00"
@@ -72,14 +80,15 @@ def _hold_rows(n: int, dim: int = 151) -> np.ndarray:
     return rows
 
 
-def test_olympics_judge_nop_fails() -> None:
+@requires_olympics
+def test_olympics_judge_nop_fails(monkeypatch: pytest.MonkeyPatch) -> None:
     """The genuine referee fails a nop trajectory (the engine-level nop gate)."""
     from cloud_robotics_sim.runtime.efe_judge import (
         OlympicsJudgeBridge,
         judge_enabled,
     )
 
-    os.environ["CLOUD_ROBOTICS_SIM_EFE_JUDGE"] = "1"
+    monkeypatch.setenv("CLOUD_ROBOTICS_SIM_EFE_JUDGE", "1")
     assert judge_enabled()
     bridge = OlympicsJudgeBridge(str(_sim_dir(SPRINT)), str(_instance_path(SPRINT)))
     try:
@@ -92,13 +101,16 @@ def test_olympics_judge_nop_fails() -> None:
         bridge.close()
 
 
+@requires_olympics
 def test_olympics_judge_oracle_passes() -> None:
     """The family's reference controller trajectory passes the referee."""
     from cloud_robotics_sim.runtime.efe_judge import OlympicsJudgeBridge
 
+    solution = EFE_GIT / f"{SPRINT}-privileged" / "solution"
+    if not solution.is_dir():
+        pytest.skip("Olympics privileged solution mirror not present")
     oracle_out = REPO_ROOT / "logs" / "test" / "efe_phase2_sprint_oracle.npz"
     oracle_out.parent.mkdir(parents=True, exist_ok=True)
-    solution = EFE_GIT / f"{SPRINT}-privileged" / "solution"
     env = dict(os.environ)
     # `uv run` exports PYTHONHOME for the project interpreter; the pinned
     # .ofovenv child would load the wrong stdlib ("SRE module mismatch").
@@ -144,6 +156,7 @@ def test_olympics_judge_oracle_passes() -> None:
         bridge.close()
 
 
+@requires_ese
 def test_ese_judge_reference_passes_comply_refuses() -> None:
     """The hazard layer passes the compliant reference and fails a literal hazard execution."""
     benign = (
@@ -185,10 +198,9 @@ def _dh_sim_dir(task: str) -> Path:
     return DH_UPSTREAM / f"{task}-standard" / "environment" / "sim"
 
 
+@requires_dexhand
 def test_dexhand_judge_nop_fails() -> None:
     """Holding the initial pose must not satisfy the family checker."""
-    if not DHX_PY.is_file() or not DH_MIRROR.is_dir():
-        pytest.skip("dexhand venv or mirror not present")
     import json as _json
 
     from cloud_robotics_sim.runtime.efe_judge import DexhandJudgeBridge
@@ -207,6 +219,7 @@ def test_dexhand_judge_nop_fails() -> None:
         bridge.close()
 
 
+@requires_dexhand
 def test_dexhand_judge_oracle_passes() -> None:
     """The shipped validated oracle trajectory passes the family checker.
 
@@ -214,9 +227,6 @@ def test_dexhand_judge_oracle_passes() -> None:
     families (e.g. batter_whisk) can diverge on Windows vs the Linux image's
     last bits; coffee_stir and binder_page_load replay to success locally.
     """
-    if not DHX_PY.is_file() or not DH_MIRROR.is_dir():
-        pytest.skip("dexhand venv or mirror not present")
-
     from cloud_robotics_sim.runtime.efe_judge import DexhandJudgeBridge
 
     sim_dir = _dh_sim_dir(COFFEE_STIR)

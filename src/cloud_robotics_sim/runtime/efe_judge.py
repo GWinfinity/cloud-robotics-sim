@@ -13,8 +13,11 @@ commands over stdio JSON lines, and surfaces the verdicts:
   and judge the records); the runtime task stays nop-safe False until an
   ESE-skill agent speaks the tool protocol.
 
-Everything is opt-in (``CLOUD_ROBOTICS_SIM_EFE_JUDGE=1``) and the venvs are
-absent in CI, so compiled-task behavior off-bridge is unchanged.
+Everything is opt-in (``CLOUD_ROBOTICS_SIM_EFE_JUDGE=1``) and the suite venvs
+(``.ofovenv`` / ``.dhxvenv`` / ``.esevenv``) are optional local mirrors: when a
+venv is absent the runtime tasks stay nop-safe False (logging a one-time
+warning if the bridge was explicitly enabled). Rebuild pins live in
+``docs/efe/environments.md``.
 """
 
 from __future__ import annotations
@@ -22,6 +25,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import logging
 import os
 import subprocess
 from pathlib import Path
@@ -29,10 +33,12 @@ from typing import Any
 
 import numpy as np
 
+logger = logging.getLogger(__name__)
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 JUDGE_DIR = REPO_ROOT / "tools" / "efe_judge"
 
-#: Suite venvs (local mirrors; absent in CI — the bridges disable themselves).
+#: Optional suite venvs (local mirrors; absent in CI — the bridges disable themselves).
 VENV_PYTHON = {
     "olympics": REPO_ROOT / ".ofovenv" / "Scripts" / "python.exe",
     "ese": REPO_ROOT / ".esevenv" / "Scripts" / "python.exe",
@@ -42,10 +48,39 @@ VENV_PYTHON = {
 #: env var that enables the bridge (tests set it; CI never does).
 ENABLE_ENV = "CLOUD_ROBOTICS_SIM_EFE_JUDGE"
 
+_WARNED_MISSING: set[str] = set()
+
 
 def judge_enabled() -> bool:
-    """The bridge is opt-in and needs the suite venv present."""
+    """The bridge is opt-in via ``CLOUD_ROBOTICS_SIM_EFE_JUDGE=1``."""
     return os.environ.get(ENABLE_ENV, "") == "1"
+
+
+def judge_venv_path(suite: str) -> Path | None:
+    """Return the suite's judge interpreter if the optional venv is installed."""
+    python = VENV_PYTHON.get(suite)
+    return python if python is not None and python.is_file() else None
+
+
+def judge_available(suite: str) -> bool:
+    """Both the opt-in flag and the suite's optional judge venv are present."""
+    return judge_enabled() and judge_venv_path(suite) is not None
+
+
+def warn_missing_venv_once(suite: str) -> None:
+    """Warn once per process when opted in but the optional venv is absent."""
+    if not judge_enabled() or judge_venv_path(suite) is not None:
+        return
+    if suite not in _WARNED_MISSING:
+        _WARNED_MISSING.add(suite)
+        logger.warning(
+            "%s=1 but optional judge venv for %r is missing (%s); "
+            "falling back to nop-safe verdict False. See docs/efe/environments.md "
+            "to rebuild it.",
+            ENABLE_ENV,
+            suite,
+            VENV_PYTHON.get(suite),
+        )
 
 
 class JudgeBridge:

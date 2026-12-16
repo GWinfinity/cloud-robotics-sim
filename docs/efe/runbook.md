@@ -194,10 +194,10 @@ $env:CLOUD_ROBOTICS_SIM_EFE_JUDGE = '1'
 uv run python -m pytest tests/efe/test_judge_phase2.py -q
 ```
 
-- Olympics-Fun 需要 `.ofovenv` 和 `assets/olympics-fun`；DexHand 需要 `.dhxvenv` 和 `assets/dexhand`。
+- `.ofovenv` / `.dhxvenv` 均为**可选环境**：Olympics-Fun 官方裁判需要 `.ofovenv` 和 `assets/olympics-fun`；DexHand 需要 `.dhxvenv` 和 `assets/dexhand`。不需要官方 verdict 时可删除，重导/复评时按 [environments.md](environments.md) 重建。
 - ESE 的 `.esevenv` 只服务 `judge_strategy` / `verify_record` 工具；运行时 ESE 任务仍是 nop-safe。
 - 子进程会清掉 `PYTHONHOME` / `PYTHONPATH` / `PYTHONEXECUTABLE` / `UV_INTERNAL__PYTHONHOME`；手工起 server 时也要清，否则跨 Python 版本会报 `SRE module mismatch`。
-- venv 缺失时 bridge 会自己禁用，任务回到 `False`；CI 不设这个变量，也不带 venv，所以行为不变。
+- venv 缺失时 bridge 会自己禁用（若显式设了 `CLOUD_ROBOTICS_SIM_EFE_JUDGE=1`，每个套件每进程告警一次），任务回到 `False`；CI 不设这个变量，也不带 venv，所以行为不变。`test_judge_phase2.py` 各套件按自身 venv/镜像独立 skip，互不连带。
 
 ## 10. 常见问题
 

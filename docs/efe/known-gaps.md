@@ -7,7 +7,7 @@
 | 状态 | 套件 | 任务 | 说明 |
 |---|---:|---:|---|
 | 真判据（进程内） | 19 | 556 | YAML DSL / 套件 condition / 原生 judge / vendor judge |
-| 子进程桥 | 2 | 108 | Olympics-Fun 79 + DexHand 29；需要 `CLOUD_ROBOTICS_SIM_EFE_JUDGE=1` 和本机 venv |
+| 子进程桥 | 2 | 108 | Olympics-Fun 79 + DexHand 29；需要 `CLOUD_ROBOTICS_SIM_EFE_JUDGE=1` 和本机可选 venv（`.ofovenv` / `.dhxvenv`，缺失时回退 nop-safe，可按 `environments.md` 重建） |
 | nop-safe 占位 | 10 | 249 | 世界/配置已就绪，判据恒 `False`，等 Phase 2 |
 | 合计 | 31 | 913 | 与 `data/suites/efe_*.yaml` 的 913 条引用一致（2026-12-03） |
 

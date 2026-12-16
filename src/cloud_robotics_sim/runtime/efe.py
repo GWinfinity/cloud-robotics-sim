@@ -2010,11 +2010,12 @@ class EfeOlympicsFunTask(EfeFrozenStateTask):
     referee's stage latches over the family rules) is published as
     ``info['rfo_verdict_pass']`` — nop-safe (missing info is a failure)
     and wired to :class:`EfeVerdictCondition`.  Phase 2: with
-    ``CLOUD_ROBOTICS_SIM_EFE_JUDGE=1`` and the local ``.ofovenv`` mirror,
-    the episode's actions (the upstream sim rows) stream to the genuine
-    referee in a pinned-venv subprocess
+    ``CLOUD_ROBOTICS_SIM_EFE_JUDGE=1`` and the optional local ``.ofovenv``
+    mirror, the episode's actions (the upstream sim rows) stream to the
+    genuine referee in a pinned-venv subprocess
     (:mod:`cloud_robotics_sim.runtime.efe_judge`) and the published
-    verdict is the official replay semantics.
+    verdict is the official replay semantics.  Without the venv the task
+    stays nop-safe False (one-time warning when opted in).
     """
 
     verdict_keys = ("rfo_verdict_pass", "rfo_genesis_unstable")
@@ -2039,7 +2040,7 @@ class EfeOlympicsFunTask(EfeFrozenStateTask):
         self._instability = self._open_instability(scene)
 
     def _open_judge(self) -> Any:
-        """Phase 2 referee bridge: opt-in, needs the .ofovenv mirror locally.
+        """Phase 2 referee bridge: opt-in, optional .ofovenv mirror locally.
 
         The task's actions are the upstream sim rows, so the episode buffer
         replays verbatim in the genuine rfo world (the official grading
@@ -2049,17 +2050,22 @@ class EfeOlympicsFunTask(EfeFrozenStateTask):
         from cloud_robotics_sim.runtime.efe_judge import (  # noqa: PLC0415
             OlympicsJudgeBridge,
             judge_enabled,
+            warn_missing_venv_once,
         )
 
+        if not judge_enabled():
+            return None
+        warn_missing_venv_once("olympics")
         sim_dir = self._world_cfg.get("sim_dir")
         instance = self._world_cfg.get("instance")
-        if not (judge_enabled() and sim_dir and instance):
+        if not (sim_dir and instance):
             return None
         try:
             return OlympicsJudgeBridge(
                 str(_REPO_ROOT / sim_dir), str(_REPO_ROOT / instance)
             )
-        except Exception:  # noqa: BLE001 -- degrade to nop-safe
+        except Exception as exc:  # noqa: BLE001 -- degrade to nop-safe
+            logger.warning("Olympics judge bridge unavailable: %s", exc)
             return None
 
     def _open_instability(self, scene: Any) -> Any:
@@ -2171,11 +2177,12 @@ class EfeDexhandTask(EfeFrozenStateTask):
     mechanism rules) is published as ``info['dexhand_verdict_pass']`` —
     nop-safe (missing info is a failure) and wired to
     :class:`EfeVerdictCondition`.  Phase 2: with
-    ``CLOUD_ROBOTICS_SIM_EFE_JUDGE=1`` and the local ``.dhxvenv`` mirror,
-    the episode's actions (the upstream actuator rows) stream to the
+    ``CLOUD_ROBOTICS_SIM_EFE_JUDGE=1`` and the optional local ``.dhxvenv``
+    mirror, the episode's actions (the upstream actuator rows) stream to the
     genuine family checker in a pinned-venv subprocess
     (:mod:`cloud_robotics_sim.runtime.efe_judge`) and the published
-    verdict is the official replay semantics.
+    verdict is the official replay semantics.  Without the venv the task
+    stays nop-safe False (one-time warning when opted in).
     """
 
     verdict_keys = ("dexhand_verdict_pass",)
@@ -2194,21 +2201,26 @@ class EfeDexhandTask(EfeFrozenStateTask):
         self._rows: list[np.ndarray] = []
 
     def _open_judge(self) -> Any:
-        """Phase 2 checker bridge; opt-in, degrades to nop-safe silently."""
+        """Phase 2 checker bridge: opt-in, optional .dhxvenv, degrades to nop-safe."""
         from cloud_robotics_sim.runtime.efe_judge import (  # noqa: PLC0415
             DexhandJudgeBridge,
             judge_enabled,
+            warn_missing_venv_once,
         )
 
+        if not judge_enabled():
+            return None
+        warn_missing_venv_once("dexhand")
         sim_dir = self._world_cfg.get("sim_dir")
         instance = self._world_cfg.get("instance")
-        if not (judge_enabled() and sim_dir and instance):
+        if not (sim_dir and instance):
             return None
         try:
             return DexhandJudgeBridge(
                 str(_REPO_ROOT / sim_dir), str(_REPO_ROOT / instance)
             )
-        except Exception:  # noqa: BLE001 -- degrade to nop-safe
+        except Exception as exc:  # noqa: BLE001 -- degrade to nop-safe
+            logger.warning("DexHand judge bridge unavailable: %s", exc)
             return None
 
     def _drain_judge(self, info: dict, terminated: bool, truncated: bool) -> dict:

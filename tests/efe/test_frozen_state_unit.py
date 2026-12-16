@@ -9,20 +9,23 @@ from __future__ import annotations
 
 import inspect
 import json
+import logging
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
 from cloud_robotics_sim.core.task import TaskConfig
-from cloud_robotics_sim.runtime import efe
+from cloud_robotics_sim.runtime import efe, efe_judge
 from cloud_robotics_sim.runtime.efe import (
+    EfeDexhandTask,
     EfeDjxTask,
     EfeDtbTask,
     EfeFrozenStateTask,
     EfeHbTask,
     EfeKinderTask,
     EfeLiberoMaxTask,
+    EfeOlympicsFunTask,
     EfePredicateTask,
     EfeRobocasaTask,
     EfeRobotwin2Task,
@@ -328,3 +331,117 @@ def test_hb_step_reward_hook_forwards_dense_reward() -> None:
     assert reward == pytest.approx(0.5)
     assert info["hb"]["reward_sum"] == pytest.approx(1.0)
     assert info["hb"]["success"] is True
+
+
+_JUDGE_CASES = [
+    (EfeOlympicsFunTask, "olympics", "rfo_verdict_pass", "OlympicsJudgeBridge"),
+    (EfeDexhandTask, "dexhand", "dexhand_verdict_pass", "DexhandJudgeBridge"),
+]
+
+
+class _FakeJudgeBridge:
+    """Stand-in judge bridge recording construction without spawning a process."""
+
+    instances: list[tuple[str, str]] = []
+
+    def __init__(self, sim_dir: str, instance: str) -> None:
+        type(self).instances.append((sim_dir, instance))
+
+
+@pytest.mark.parametrize(
+    ("task_cls", "suite", "verdict_key", "bridge_attr"), _JUDGE_CASES
+)
+def test_optional_judge_missing_venv_warns_once_and_stays_nop_safe(
+    tmp_path, monkeypatch, caplog, task_cls, suite, verdict_key, bridge_attr
+) -> None:
+    """Opted in without the optional venv: warn once, never spawn, stay False."""
+    missing = tmp_path / "missing-venv" / "python.exe"
+    monkeypatch.setenv(efe_judge.ENABLE_ENV, "1")
+    monkeypatch.setitem(efe_judge.VENV_PYTHON, suite, missing)
+    monkeypatch.setattr(efe_judge, "_WARNED_MISSING", set())
+
+    def _forbid_popen(*args, **kwargs):
+        raise AssertionError("missing optional venv must not spawn a subprocess")
+
+    monkeypatch.setattr(efe_judge.subprocess, "Popen", _forbid_popen)
+    scene = SimpleNamespace(entities={"world": _World()})
+
+    with caplog.at_level(logging.WARNING, logger=efe_judge.__name__):
+        for _ in range(2):
+            task = task_cls(
+                _config(),
+                world={
+                    "sim_dir": "assets/x/sim",
+                    "instance": "assets/x/instance.json",
+                },
+            )
+            info = task.reset(scene, None, seed=0)
+            assert info[verdict_key] is False
+            _, terminated, _, step_info = task.step(scene, None, np.zeros(3))
+            assert terminated is False
+            assert step_info[verdict_key] is False
+
+    assert efe_judge.judge_enabled()
+    assert not efe_judge.judge_available(suite)
+    records = [r for r in caplog.records if r.name == efe_judge.__name__]
+    assert len(records) == 1
+    assert suite in records[0].getMessage()
+    assert str(missing) in records[0].getMessage()
+
+
+@pytest.mark.parametrize(
+    ("task_cls", "suite", "verdict_key", "bridge_attr"), _JUDGE_CASES
+)
+def test_optional_judge_disabled_by_default_is_silent(
+    tmp_path, monkeypatch, caplog, task_cls, suite, verdict_key, bridge_attr
+) -> None:
+    """Without the opt-in flag, a missing venv stays silent and nop-safe."""
+    monkeypatch.delenv(efe_judge.ENABLE_ENV, raising=False)
+    monkeypatch.setitem(
+        efe_judge.VENV_PYTHON, suite, tmp_path / "missing-venv" / "python.exe"
+    )
+    monkeypatch.setattr(efe_judge, "_WARNED_MISSING", set())
+    scene = SimpleNamespace(entities={"world": _World()})
+
+    with caplog.at_level(logging.WARNING, logger=efe_judge.__name__):
+        task = task_cls(
+            _config(),
+            world={"sim_dir": "assets/x/sim", "instance": "assets/x/instance.json"},
+        )
+        info = task.reset(scene, None, seed=0)
+        _, terminated, _, step_info = task.step(scene, None, np.zeros(3))
+
+    assert info[verdict_key] is False
+    assert terminated is False
+    assert step_info[verdict_key] is False
+    assert task._judge is None
+    assert not efe_judge.judge_available(suite)
+    assert [r for r in caplog.records if r.name == efe_judge.__name__] == []
+
+
+@pytest.mark.parametrize(
+    ("task_cls", "suite", "verdict_key", "bridge_attr"), _JUDGE_CASES
+)
+def test_optional_judge_present_venv_opens_bridge(
+    tmp_path, monkeypatch, task_cls, suite, verdict_key, bridge_attr
+) -> None:
+    """With the opt-in flag and venv present, the task opens the suite bridge."""
+    fake_python = tmp_path / "python.exe"
+    fake_python.touch()
+    monkeypatch.setenv(efe_judge.ENABLE_ENV, "1")
+    monkeypatch.setitem(efe_judge.VENV_PYTHON, suite, fake_python)
+    monkeypatch.setattr(efe_judge, "_WARNED_MISSING", set())
+    _FakeJudgeBridge.instances = []
+    monkeypatch.setattr(efe_judge, bridge_attr, _FakeJudgeBridge)
+    scene = SimpleNamespace(entities={"world": _World()})
+
+    task = task_cls(
+        _config(),
+        world={"sim_dir": "assets/x/sim", "instance": "assets/x/instance.json"},
+    )
+    info = task.reset(scene, None, seed=0)
+
+    assert efe_judge.judge_available(suite)
+    assert isinstance(task._judge, _FakeJudgeBridge)
+    assert info[verdict_key] is False
+    assert len(_FakeJudgeBridge.instances) == 1
