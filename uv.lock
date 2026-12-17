@@ -645,7 +645,7 @@ requires-dist = [
     { name = "black", marker = "extra == 'dev'", specifier = ">=24.0.0" },
     { name = "cadquery", marker = "extra == 'cad'", specifier = ">=2.4" },
     { name = "cloud-robotics-sim", extras = ["dev", "docs", "k8s", "cad", "xuvdb", "fracture", "deploy", "agent"], marker = "extra == 'all'" },
-    { name = "genesis-world", specifier = "==1.5.1" },
+    { name = "genesis-world", specifier = "==1.6.0" },
     { name = "gymnasium", specifier = ">=1.0.0" },
     { name = "h5py", specifier = ">=3.8" },
     { name = "imageio-ffmpeg", specifier = ">=0.4.9" },
@@ -1362,7 +1362,7 @@ wheels = [
 
 [[package]]
 name = "genesis-world"
-version = "1.5.1"
+version = "1.6.0"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple" }
 dependencies = [
     { name = "av" },
@@ -1398,7 +1398,7 @@ dependencies = [
     { name = "zstandard" },
 ]
 wheels = [
-    { url = "https://mirrors.aliyun.com/pypi/packages/5b/58/a9ac06cda6888982410d229065a4d27bb64e92dfea2b3c4dca33816d40e0/genesis_world-1.5.1-py3-none-any.whl", hash = "sha256:98dc537070033e6efeee71fc2abfe1e05d1b4e438adbe54ee7e7a5203b97e6da" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/66/26/2671d68c150443dfd3700eeaf0b83495c346670f1bda5366f6e4c4545266/genesis_world-1.6.0-py3-none-any.whl", hash = "sha256:6fa91155306e14d7c1db0d5b329047e410c80ccaf117937708ca820b1106ea00" },
 ]
 
 [[package]]

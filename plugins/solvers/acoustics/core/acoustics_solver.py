@@ -17,6 +17,7 @@ like ``plugins.solvers.thermal`` and ``plugins.solvers.joule_heating``.
 # mypy: ignore-errors
 from __future__ import annotations
 
+import contextlib
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Callable
 
@@ -25,8 +26,9 @@ import numpy as np
 import quadrants as qd
 import torch
 from genesis.engine.solvers.base_solver import Solver
-from genesis.grad.bridge import custom_backward
+from genesis.grad.bridge import LaunchRecorder
 from genesis.utils.data import ArrayItem, DataKind
+from quadrants.lang import impl
 
 from .options import AcousticsOptions
 
@@ -197,7 +199,7 @@ class AcousticsSolver(Solver):
     # guarded by the step clock.
     # Gradients flow through the leapfrog and boundary kernels; source/body
     # injection and probe recording are grouped into one gradient-free
-    # recorded entry (see 'custom_backward' in substep_pre_coupling), matching
+    # recorded entry (see 'LaunchRecorder.entry' in substep_pre_coupling), matching
     # the forward-only coupling this plugin has always documented.
     is_differentiable = True
     # 1.4.7 CheckpointMixin: the solver declares its whole state through
@@ -602,7 +604,12 @@ class AcousticsSolver(Solver):
         # their launches into one recorded entry with no backward keeps the
         # autodiff tape from trying to reverse them, and the recorder still
         # restores what they overwrote.
-        with custom_backward(None):
+        recorder = impl.get_runtime().target_tape
+        with (
+            recorder.entry(None)
+            if isinstance(recorder, LaunchRecorder)
+            else contextlib.nullcontext()
+        ):
             if self._dim == 2:
                 self._inject_sources_2d(f)
                 self._inject_bodies_2d(f)

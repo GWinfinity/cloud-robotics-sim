@@ -84,11 +84,11 @@ body coupling, 3D).
 
 ## Notes on genesis compatibility
 
-`plugins/solvers/{thermal,joule_heating,acoustics}` were adapted to
-genesis-world 1.4.6 (`Solver` does not mix in `TimeBasedMixin`; install
-defaults `dt` from `scene._sim.dt`; quadrants rejects field aliases inside
-kernels). The 1.4.6 lifecycle is framed-state based: `has_frames` exposes
-the per-substep frame buffers, `data` feeds the generic checkpoint
-protocol, and differentiable scenes reverse the recorded kernel launches
-automatically (source/body coupling is grouped into one gradient-free
-entry via `custom_backward`). All three plugins' tests pass on CPU.
+`plugins/solvers/{thermal,joule_heating,acoustics}` target genesis-world 1.6.0
+(`Solver` does not mix in `TimeBasedMixin`; install defaults `dt` from
+`scene._sim.dt`; quadrants rejects field aliases inside kernels). Solvers
+manage their own substep frame buffers (rolled in `substep_post_coupling`),
+`data` feeds the generic checkpoint protocol, and differentiable scenes
+reverse the recorded kernel launches automatically (source/body coupling is
+grouped into one gradient-free entry via `LaunchRecorder.entry(None)`). All
+three plugins' tests pass on CPU.

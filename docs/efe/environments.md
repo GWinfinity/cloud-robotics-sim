@@ -8,14 +8,14 @@
 
 仓库里有两类环境：
 
-- 运行时/构建环境：`.venv`，Python 3.13，`genesis-world==1.5.1`、`quadrants==1.5.0`、`mujoco==3.10.0`。这是唯一需要长期保留的项目环境。
+- 运行时/构建环境：`.venv`，Python 3.13，`genesis-world==1.6.0`、`quadrants==1.5.0`、`mujoco==3.10.0`。这是唯一需要长期保留的项目环境。
 - 迁移探针环境：14 个，合计约 **10.5 GB**。它们在编译期复现上游栈、导出世界包，或在 Phase 2 跑官方裁判；运行编译后的任务不需要它们。
 
 另有 `.pdfvenv`（约 0.10 GB，文档 PDF 构建，和 EFE 无关）。
 
 | venv | Python | 大小 | 关键 pin | 用途 | 现在是否必需 |
 |---|---:|---:|---|---|---|
-| `.venv` | 3.13 | — | genesis-world 1.5.1 / quadrants 1.5.0 / mujoco 3.10.0 | 项目运行时、测试、编译工具 | **必需** |
+| `.venv` | 3.13 | — | genesis-world 1.6.0 / quadrants 1.5.0 / mujoco 3.10.0 | 项目运行时、测试、编译工具 | **必需** |
 | `.abcvenv` | 3.12 | 0.08 GB | mujoco 3.6.0 / numpy 2.5.5 / trimesh 5.2.1 | 通用 MuJoCo 探针：ABC probe、RoboWits/RoboARC/Playground/DexToolBench 世界导出 | 仅重导世界时 |
 | `.abvenv` | 3.11 | 0.70 GB | mujoco 3.3.0 / numpy 2.4.6 / scipy 1.17.1 / trimesh 5.1.1 | AutoBio 世界导出 | 仅重导世界时 |
 | `.bgvenv` | 3.12 | 0.24 GB | mujoco 3.8.1 / numpy 2.2.6 / scipy 1.17.1 / onnxruntime 1.28 | BiGym 2.0 世界导出 | 仅重导世界时 |
@@ -36,7 +36,7 @@
 不是“每个环境都有”，而是“每个 **MuJoCo 系上游探针**都有”：
 
 - 12 个迁移 venv 带 `mujoco`，版本从 3.2.6 到 3.8.1 不等；`.rwvenv`、`.usdvenv` 没有 MuJoCo（前者是 SAPIEN，后者只做 USD）。
-- 主 `.venv` 的 `mujoco==3.10.0` 是 `genesis-world==1.5.1` 的依赖，和探针版本不是一回事，不能删。
+- 主 `.venv` 的 `mujoco==3.10.0` 是 `genesis-world==1.6.0` 的依赖，和探针版本不是一回事，不能删。
 - 上游套件把 MuJoCo 版本当作事实源的一部分：状态哈希、`MjModel` 数组布局、执行器参数、`MjSpec` 行为都会随版本变化。探针 venv 的目的就是“用上游当时的 MuJoCo 复现上游当时的模型”。
 - MuJoCo 轮本身不是主要磁盘开销；大的是 `torch`、SAPIEN、USD、onnxruntime。`.abcvenv` 只有 80 MB，`.pdvenv`/`.rwvenv` 才是 1.3–1.7 GB。
 

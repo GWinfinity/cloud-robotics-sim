@@ -3,6 +3,7 @@
 # mypy: ignore-errors
 from __future__ import annotations
 
+import contextlib
 import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
@@ -13,8 +14,9 @@ import quadrants as qd
 import torch
 from genesis.engine.entities.base_entity import Entity
 from genesis.engine.solvers.base_solver import Solver
-from genesis.grad.bridge import custom_backward, no_grad
+from genesis.grad.bridge import LaunchRecorder, no_grad
 from genesis.utils.data import ArrayItem, DataKind
+from quadrants.lang import impl
 
 from .options import ThermalOptions
 
@@ -811,7 +813,12 @@ class ThermalSolver(Solver):
         # no backward keeps the autodiff tape from trying to reverse the
         # internal fill kernels, and the recorder still restores what the
         # launches overwrote.
-        with custom_backward(None):
+        recorder = impl.get_runtime().target_tape
+        with (
+            recorder.entry(None)
+            if isinstance(recorder, LaunchRecorder)
+            else contextlib.nullcontext()
+        ):
             self._apply_sources()
         # Refresh the per-env route flags from this update's stationarity, for
         # the next substep to consume. Runs after the source coupling so the
