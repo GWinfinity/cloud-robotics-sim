@@ -23,6 +23,9 @@ from typing import Any
 from cloud_robotics_sim.vdb.core.vdb_torch import TorchSparseVolume
 
 __all__ = [
+    "DeviceSdfVolume",
+    "SdfContactBridge",
+    "SdfContactResult",
     "SdfRayCaster",
     "SdfField",
     "TorchSparseVolume",
@@ -108,12 +111,24 @@ _GENESIS_CONTACT_EXPORTS = {
     "register_mesh_sdf",
 }
 
+# sdf_bridge pulls in quadrants kernels at module level; load on first use so
+# importing cloud_robotics_sim.vdb does not initialize Quadrants.
+_SDF_BRIDGE_EXPORTS = {
+    "DeviceSdfVolume",
+    "SdfContactBridge",
+    "SdfContactResult",
+}
+
 
 def __getattr__(name: str) -> Any:
     if name in _GENESIS_CONTACT_EXPORTS:
         from cloud_robotics_sim.vdb.core import genesis_contact
 
         return getattr(genesis_contact, name)
+    if name in _SDF_BRIDGE_EXPORTS:
+        from cloud_robotics_sim.vdb import sdf_bridge
+
+        return getattr(sdf_bridge, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 

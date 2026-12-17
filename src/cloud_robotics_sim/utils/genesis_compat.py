@@ -339,6 +339,49 @@ def apply_entity_force(entity: Any, force: Any, pos: Any = None) -> bool:
     return False
 
 
+def apply_entity_links_wrench(
+    entity: Any,
+    force: Any,
+    torque: Any = None,
+    *,
+    pos: Any = None,
+    links_idx_local: Any = None,
+    envs_idx: Any = None,
+) -> bool:
+    """Apply world-frame wrenches to rigid links for one simulation step.
+
+    Device-preserving counterpart of :func:`apply_entity_force` for batched
+    articulations: ``force`` / ``torque`` / ``pos`` are forwarded as-is to
+    ``RigidEntity.apply_links_external_wrench`` (genesis-world >= 1.4) so CUDA
+    tensors are not staged through host numpy arrays.
+
+    Args:
+        entity: A Genesis rigid entity.
+        force: Linear force, shape ``(n_links, 3)`` (unbatched) or
+            ``(n_envs, n_links, 3)`` (batched), in world coordinates.
+        torque: Optional couple about each link origin, same shape as ``force``.
+        pos: Optional world-frame application point of ``force``, same shape.
+        links_idx_local: Optional local link indices (defaults to all links).
+        envs_idx: Optional environment indices (defaults to all environments).
+
+    Returns:
+        True if the wrench was applied, False if unsupported.
+    """
+    apply_wrench = getattr(entity, "apply_links_external_wrench", None)
+    if apply_wrench is None:
+        logger.debug("Genesis entity does not support batched link wrenches")
+        return False
+    kwargs: dict[str, Any] = {"force": force, "torque": torque}
+    if pos is not None:
+        kwargs["pos"] = pos
+    if links_idx_local is not None:
+        kwargs["links_idx_local"] = links_idx_local
+    if envs_idx is not None:
+        kwargs["envs_idx"] = envs_idx
+    apply_wrench(**kwargs)
+    return True
+
+
 # =============================================================================
 # Type Aliases
 # =============================================================================
