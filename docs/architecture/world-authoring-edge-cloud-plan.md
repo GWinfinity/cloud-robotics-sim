@@ -1,7 +1,7 @@
 # 可交互世界构建与端云协同实施计划
 
 > 制定日期：2026-12-19
-> 状态：实施中（PR-1 已提交推送；PR-2 已在工作区实现；PR-3～PR-5 及后续阶段尚未实施）
+> 状态：实施中（PR-1、PR-2、PR-3 已提交；PR-4、PR-5 及后续阶段尚未实施）
 > 对标对象：[NeoWorld-3 项目页 `#scene-demo`](https://neoworldproject.github.io/Studio/#scene-demo)、[论文 v2（arXiv:2610.27690v2）](https://arxiv.org/html/2610.27690v2)、[NeoWorldStudio 仓库（当前仅文档）](https://github.com/NeoWorldProject/NeoWorldStudio)、[NeoWorld-10K ModelScope 数据页](https://modelscope.cn/datasets/Doxi-AI/NeoWorld-10K)
 > 北极星约束（继承 `AGENTS.md` 2026-12-03 定调）：**世界构建与端云协同是为平台的云端并行训练、评测判据、任务生态与 sim2real 服务的上游供给与下游落地能力，不替代平台本体，不做无底洞式单场景攻坚。**
 
@@ -159,10 +159,13 @@ NeoWorld-3 领先的六点并不是六个互不相干的功能，而是一条首
 src/cloud_robotics_sim/
   world_authoring/
     __init__.py
-    schema.py            # pydantic v2 模型：参数来源、相机、关节、场景实例、预算、验证报告
-    expr.py              # 纯解释器算术表达式（无 exec/eval；深度/节点/数值范围上限）
-    ast.py               # ProgramAST：几何原语、变换、布尔/组合、part/link、joint、参数共享引用
-    geometry.py          # AST -> 确定性三角网格/凸部件网格（numpy/trimesh；纯 CPU 可测）
+    errors.py            # WorldAuthoringError：全包异常基类（MCP 信封等工具边界统一捕获）
+    expr.py              # 纯解释器算术表达式（无 exec/eval；长度/深度/节点/数值范围上限；维度推断；规范化）
+    transforms.py        # 纯 numpy SE(3)/SO(3)：a_from_b 命名约定、四元数 wxyz、rpy/轴角、定序矩阵乘
+    schema.py            # pydantic v2 契约模型：参数来源与 receipt、JointType、RigidTransform、CameraCalibration
+                         # （场景实例、预算、验证报告随 WS2/WS3/WS4 各自阶段落地，不预先猜字段）
+    ast.py               # ProgramAST：几何原语、变换、布尔/组合、part/link、joint、参数共享引用；树/单位/数值校验
+    geometry.py          # AST -> 确定性三角网格/凸部件网格 + numpy 参考 FK（纯 numpy；trimesh 仅在测试中作独立参照）
     urdf_io.py           # AST/AssetBundle <-> URDF 导入导出、路径安全、完整惯量与 effort/velocity
     physics_props.py     # 重叠感知 union 体积/COM/惯量（体素占用积分基线；可选 manifold3d 精确 CSG 交叉核对）
     collision.py         # 凸分解适配（内置 coacd，显式 seed/上限）、闭合/流形/法向检查、凸包交集检测
@@ -219,16 +222,16 @@ tests/
 
 节点类型（v1 最小闭集）：
 
-- 几何原语：`Box(size)`、`Cylinder(radius, height, segments)`、`Sphere(radius, segments)`、`ExtrudedPolygon(points_2d, depth)`、`ConvexPart(mesh_ref, frame)`（引用包内已验证凸包 mesh 资源，按资产哈希寻址）。
-- 组合与变换：`Translate` / `Rotate` / `Scale`（优先只允许 uniform scale 或在原语层参数化尺寸，避免非均匀缩放破坏法向和关节半径语义）、`UnionParts`（语义组合成同一 link 的多个凸碰撞体，**不在 AST 层默认做昂贵三角网格布尔并集**，渲染视觉网格可分组保留，碰撞直接采用子凸体集合）。
+- 几何原语：`Box(size)`、`Cylinder(radius, height, segments)`、`Sphere(radius, segments)`、`ExtrudedPolygon(points_2d, depth)`、`ConvexPart(mesh_ref)`（引用包内已验证凸包 mesh 资源，按内容哈希 `sha256:<64 位十六进制>` 寻址；节点自身不带位姿字段，由外层 `Transform` 摆放）。
+- 组合与变换：`Transform(geometry, translate, rotation, scale)` 按 scale → rotate → translate 的顺序组合（`rotation` 是 `AxisAngleRotation(axis, angle)` / `RpyRotation(rpy)` 的判别联合，`rpy` 沿用 URDF 的 `Rz(yaw)Ry(pitch)Rx(roll)`）；**只允许正的 uniform scale**，避免非均匀缩放破坏法向和关节半径语义。绕枢轴 `p` 旋转须嵌套三层 `p → R → -p`：单个节点的 `translate + rotation` 是先绕原点旋转再平移，不是绕枢轴旋转。`UnionParts`（语义组合成同一 link 的多个凸碰撞体，**不在 AST 层默认做昂贵三角网格布尔并集**，渲染视觉网格可分组保留，碰撞直接采用子凸体集合）。
 - 装配层级：`Part`（`part_id`、局部视觉体列表、局部凸碰撞体列表、`material_ref`、可选 `density_kg_m3`）→ `Joint`（`joint_id`、`parent`、`child`、`joint_type` ∈ `fixed | revolute | prismatic`、`origin_xyz`/`origin_rpy`、`axis`、`lower`/`upper`/`q0`/`effort`/`velocity`/`damping`/`stiffness` 可选）→ 单根运动树校验（无环、每 child 唯一父节点）。
-- 参数表达式 `Expr`：只允许 `ParamRef(name)`、有限数值常量、`+ - * /`、一元 `±`、`min`/`max`/`clamp`/`abs`/`sin`/`cos`。`expr.py` 用纯 Python AST 白名单解析后**递归解释执行**，禁止 `eval`/`exec`、禁止属性访问、限制表达式树深度（如 ≤32）和节点数（如 ≤256）、限制幂运算禁用以防 `9**9**9` 级 DoS。每次求值拒绝除零、NaN/Inf、超界中间值和引用环；`sin`/`cos` 只接受弧度无量纲角参数，尺寸/角度/质量单位由 schema 做维度检查。共享参数（如 `cab_w` 同时决定柜体宽、门板宽减缝、拉手偏移）天然通过表达式引用同一 `ParamRef` 表达。
+- 参数表达式 `Expr`：只允许 `ParamRef(name)`、有限数值常量、`+ - * /`、一元 `±`、`min`/`max`/`clamp`/`abs`/`sin`/`cos`。`expr.py` 用纯 Python AST 白名单解析后**递归解释执行**，禁止 `eval`/`exec`、禁止属性访问、限制表达式树深度（如 ≤32）和节点数（如 ≤256）、限制幂运算禁用以防 `9**9**9` 级 DoS。每次求值拒绝除零、NaN/Inf、超界中间值和引用环；`sin`/`cos` 只接受弧度或无量纲参数；角度是独立维度，纯常量按所在字段的单位解释，含参数的表达式必须与字段单位一致（由 schema 做维度检查）。共享参数（如 `cab_w` 同时决定柜体宽、门板宽减缝、拉手偏移）天然通过表达式引用同一 `ParamRef` 表达。
 
 参数来源与可信度（`ParamValue`）：
 
 - `source` ∈ `{"measured", "fitted", "assumed", "catalog"}`，外加 `unit`、`value`、`bounds`、`prior_sigma`（可选）、`provenance_ref`。
-- **不变量由 schema validator 强制**：`source == "measured"` 时 `provenance_ref` 必须指向一次 `measurement` 工具产生的 measurement receipt（含观测 ID、算法版本、有效点数/掩码覆盖率、残差）；LLM patch 里直接写 `source="measured"` 一律拒绝。
-- `fitted` 参数必须附拟合 receipt（优化器版本、初始值、接受值、各视角 loss 分量前后值、准入报告引用）。
+- **schema validator 强制的结构与数值一致性（PR-3 已实现）**：`source == "measured"` 时必须内嵌 `MeasurementReceipt`（含观测 ID、算法与版本、`measured_value`、有效点数/掩码覆盖率、残差），且 `value` 必须是可求值的常量表达式并与 `measured_value` 一致（容差 `rel_tol=1e-9, abs_tol=1e-12`）；`source == "fitted"` 必须内嵌 `FitReceipt`（优化器版本、初始值、接受值 `accepted_value`、各视角 loss 分量前后值、准入报告引用），`value` 为常量且等于 `accepted_value`。派生表达式（如 `cab_w - 2*gap`）不得挂 `measured`/`fitted` 标签，只能作为无观测/拟合值回执的来源（如 `assumed`）。
+- **patch 边界的来源真实性（防 LLM 自签 receipt，随 WS3 `workspace.py` 落地并纳入 G3 验收）**：内嵌 receipt 是自包含 JSON，schema 只能校验结构与数值一致性，**无法证明它真由 measurement 工具或优化器产生**。因此不可信提案（LLM agent、外部调用方）的 typed patch schema **一律不开放 `source`/`provenance_ref` 字段**：LLM patch JSON 里直接写 `source="measured"` 或自带 receipt 一律拒绝。`source` 与 receipt 只能由 harness/coordinator 按可信 receipt store（以 `receipt_id` 索引，由 `measurement.py` 或 CEM 原生准入工具直接写入）查真后挂载；参数被改成脱离原回执的值或派生表达式时，只能去掉旧 receipt 转 `assumed`，或重新测量/拟合并挂接新 receipt。
 - `catalog` 参数默认冻结并附目录/厂商资料版本与页码或条目 ID；只能由显式目录版本修订、重新测量或转入带 receipt 的拟合流程改变，**不因枚举里多了第四类就静默进入 CEM**。
 - `assumed` 参数在 viewer 和报告里默认高亮黄色标签展示，提醒用户这是先验假设（如微波炉内壁颜色、隐藏配重），不伪装成观测事实。
 
@@ -462,7 +465,7 @@ tests/
    - `OwnerGrant`：`agent_id` → 允许写的 `node_id` 集合（own nodes）+ 允许申请的共享参数修改权。读权限默认放开整棵树（保持全局上下文），写权限严格按 grant。
    - Agent 不直接拿 filesystem 路径写文件，只能拿到 `ScopedWorkspace` 句柄（Python API / MCP 工具）调用 `propose_patch(grant_token, base_revision, ops, evidence_view_ids, rationale)`。
    - 支持的 typed patch ops（pydantic 严格校验，`extra="forbid"`）：
-     - `SetParam`（`param_id`, `new_expr_or_value`）——只能改 `fitted`/`assumed` 对应权限参数，`θ_meas` 不可由此写；
+     - `SetParam`（`param_id`, `new_expr_or_value`）——只能改 `fitted`/`assumed` 对应权限参数，`θ_meas` 不可由此写；所有 typed patch op 的 schema 均**不含 `source`/`provenance_ref` 字段**（`extra="forbid"` 直接拒收 agent 自带 receipt），修改导致参数值或依赖关系偏离原 receipt 时，由 coordinator 去掉旧 receipt 转 `assumed`，或挂接经可信 receipt store 按 `receipt_id` 核验的新测量/新准入 receipt；
      - `AddPart` / `RemovePart` / `ReplacePartPrimitive` / `SetPartTransform`（在指定 `part_id` 所属 prototype 下）；
      - `SetJointSpec`（`joint_id`, `joint_type/axis/limits` 更新，重算后必须过树拓扑和限位合法检查）；
      - `AddJoint` / `RemoveJoint`；
@@ -1056,3 +1059,21 @@ Phase 5（WS6 交互 Web / 两个 Hero Demo / 规模与 KEDA 压测报告，G5�
   - PR-2 全部新增/相关测试与整个 `tests/runtime` 目录通过（`-m "not slow"`；默认仅可选 `redis`/`mcp`/`fakeredis+lupa` 测试按 marker 跳过）。临时 `fakeredis+lupa` 下同一批生产 Lua 脚本真实执行 7 项全过（验证中修掉了子秒 `EX 0` 与非标准 `redis.sha1hex` 两处只在真实 Lua 才暴露的问题）；真实 `boto3` 客户端 `generate_presigned_url` 测试通过。
   - 按“当前已跟踪 Python 文件 + PR-2 新增文件”的入库文件集运行 ruff（411 文件）、black（411 文件）与 mypy（187 源文件）均退出码 0；`tools/check_doc_imports.py` 为 102 文件、0 忽略、0 违规；`uv lock --check` 与 `git diff --check` 通过；Dockerfile 所有 `RUN` 块 `bash -n` 与 `uv sync --dry-run` 参数组合通过。Sphinx HTML 构建成功（50 条 warning 均为原有 toctree/旧链接位置，新改指南无新增 warning）。
   - **未执行项**：本机无 `docker`、`kubectl`、`kustomize`，所以未做真实 Docker build（含干净镜像内 `uv pip check`）、真 K8s/KEDA e2e；本机现有 `.venv` 直接 `uv pip check` 还会报环境原有的 `pymeshlab` 缺 `msvc-runtime`（不在 PR-2 变更内）。工作区在 PR-2 期间另有外部并行进程写入未跟踪 `src/cloud_robotics_sim/world_authoring/`，当前它的 ruff/black/mypy 有自身报错；本机不带排除的全量四门会被该外部目录卡住，未修改或掩盖。
+
+### 10.6 PR-3 实施记录（2026-12-19）
+
+已实现并随 PR-3 提交推送（本节随 PR-3 一并入库）。纯 CPU、零 Genesis。§10.5 末条提到的“外部并行进程写入未跟踪 `src/cloud_robotics_sim/world_authoring/`、有自身报错”即本 PR 当时的半成品，现已通过全部四门。提交前另经一轮独立只读代码审查，审查发现的 3 项问题已在本 PR 内修掉（见下方验证结果前的“审查修正”条）。
+
+- **包结构**：新增 `src/cloud_robotics_sim/world_authoring/{__init__,errors,expr,transforms,schema,ast,geometry}.py`（7 个文件、3289 行）与 `tests/world_authoring/`（8 个文件、2741 行；`programs.py` 为 JSON 字典形态的柜体/抽屉样例程序与参数来源助手）。§4.1 布局与 §4.2 的 `ConvexPart`、`Transform`、维度检查条目已按实现对齐。
+- **表达式（`expr.py`）**：`Expr` 是以规范化源码为值的 `str` 子类，相等、哈希与 JSON 序列化都是规范化文本；裸 `int`/`float` 可作常量表达式（严格类型，直接构造与 pydantic 校验均拒绝 `bool`/NaN/Inf）。源码经 `ast.parse` 成 Python AST 后按白名单校验并递归求值，只开放 `ParamRef`、有限常量、`+ - * /`、一元 `±`、`min/max/clamp/abs/sin/cos`，全包无 `eval`/`exec`/`compile`/`__import__`（卫生测试静态守卫）。上限为源码 4096 字符、树深 32、节点 256、中间值绝对值 ≤ 1e9；除零、NaN/Inf、超界、未知参数分别报 `ExprEvalError`/`UnknownParameterError`。规范化渲染只保留必要括号，400 棵随机树“渲染→再解析”逐节点一致且为不动点。参数值可写成其他参数的表达式（派生参数，如 `door_w = cab_w - 2 * gap`），共享参数即由此表达。编译结果按规范化文本 `lru_cache`；过程中修掉一个真实缺陷——`True` 与 `1.0` 相等且同哈希，以原值为键的缓存会让 `Expr(True)` 拿到数字而绕过布尔检查，现改为先转文本再入缓存，并有回归测试。
+- **参数来源（`schema.py`）**：`ParamValue{value, unit, source, bounds, prior_sigma, provenance_ref}`；`measured`/`fitted`/`catalog` 必须内嵌对应 receipt（`MeasurementReceipt`/`FitReceipt`/`CatalogRef`，按 `kind` 判别），`assumed` 不得携带。schema 强制 `measured`/`fitted` 的 `value` 为可求值常量且分别等于 receipt 的 `measured_value`/`accepted_value`（容差 `rel_tol=1e-9, abs_tol=1e-12`）；内嵌 receipt 是自包含 JSON，schema 只保证结构与数值一致性，**不单独承担防伪来源**——禁止 LLM patch 自签 `source='measured'`/自带 receipt 由 WS3 typed patch schema（不开放 `source`/`provenance_ref`）+ 可信 receipt store 按 `receipt_id` 查真落实（见 §4.2 与 WS3 `SetParam` 条目，G3“伪 measured”对抗测试覆盖）。`resolve_parameters` 用显式栈按依赖顺序求解，检测引用环、未知参数、派生表达式单位不符与越界。单位元数据 `UnitOf` 挂在**字段级**：pydantic 会丢弃元素级元数据，`Annotated[Expr, Unit] | None` 也会丢，故可选表达式字段用 `None` 在 `Annotated` 内部的 `OptionalVec3Meters`/`OptionalUnitless`，并由结构性测试遍历全部模型确保每个表达式字段都声明了单位。
+- **坐标与相机（`transforms.py`、`CameraCalibration`）**：统一 `a_from_b` 命名、四元数 `(w, x, y, z)`；矩阵乘、求逆与四元数互转都是显式定序的逐元素算术（不调 BLAS），保证跨平台内容哈希稳定；`invert_transform` 互逆测试、`rpy_to_matrix`（URDF 约定）与 `axis_angle_to_matrix`。`CameraCalibration(width, height, K, world_from_cam)` 提供 `cam_from_world`、`project_points`、`unproject_pixels`（像素 `(u, v)` 对应 `z_cam > 0`），带投影/反投影互逆测试，投影与反投影均拒绝非有限输入坐标与非法深度。
+- **AST（`ast.py`）**：契约模型基类 `ContractModel`（pydantic v2：`extra="forbid"`、frozen、默认值也校验），几何 `Geometry` 为按 `kind` 判别的递归联合。与计划的两处取舍：① `Translate/Rotate/Scale` 合为一个 TRS `Transform` 节点（仅正 uniform scale），绕枢轴旋转需三层嵌套，已用反例测试钉住“两层嵌套不是绕枢轴旋转”；② `ConvexPart(mesh_ref)` 不带 `frame` 字段、由外层 `Transform` 摆放，几何节点因此只有一种放置方式。`ProgramAST(schema_version=1, params, parts, joints)` 构造即校验：`part_id`/`joint_id` 唯一、单根运动树（无环、每 child 唯一父节点、无孤立 part）、表达式单位、解析后数值（尺寸为正、多边形严格凸且逆时针、`lower <= upper`、`q0` 在限位内、可动关节轴为单位向量）；fixed 关节不得声明限位/`q0`/`effort`/`velocity`/`axis`。
+- **几何（`geometry.py`）**：AST → 确定性三角网格（显式定序逐元素算术、外法向逆时针绕序）；`Mesh.content_hash` 为顶点/面片的小端 sha256，另有 `same_as`/`bounds`/`volume`/`transformed`；`build_part_geometry` 经 `mesh_resolver` 回调按内容哈希取凸包网格，包内不解析任何路径；`forward_kinematics` 为纯 numpy 参考 FK（返回 `root_from_part`），供 WS4 L1 Sobol sweep 复用。
+- **审查修正（提交前完成）**：独立代码审查发现并已在本 PR 修复三处问题：① `canonical_source` 直接接收 `float('nan')/float('inf')` 时 `repr` 会变成 `'nan'/'inf'` 参数名节点（pydantic 路径有 `allow_inf_nan=False` 未暴露），现先查 `math.isfinite` 抛 `ExprLimitError`，补直接构造与 `canonical_source` 回归测试；② `CameraCalibration.unproject_pixels` 原先只查 `depth` 有限性、不查像素 `uv`，现拒绝非有限 `pixels` 抛 `CameraGeometryError`；③ provenance 原先只校验 receipt 类型，伪造 receipt 或 `value != accepted_value` 也能过 schema，现补 `MeasurementReceipt.measured_value` 字段，强制 `measured`/`fitted` 的 `value` 为可求值常量并与 receipt 记录值一致，同时把 schema docstring、§4.2 与 WS3 `SetParam` 的来源防伪边界改为真实可兑现的分工（patch schema 禁带 `source`/`provenance_ref` + 可信 receipt store，随 WS3 落地并纳入 G3 验收）。
+- 验证结果：
+  - `tests/world_authoring` **397 个测试全过**（expr 152 / ast 91 / schema 88 / geometry 29 / transforms 22 / hygiene 15），含 52 个越界/防逃逸源码用例（属性访问、`__import__`、`eval`、下标、`**`、`9**9**9`、walrus 等）。行覆盖率经 stdlib `trace` 官方汇总口径复核为 **1676/1676 = 100%**（含本次审查修正新增分支）。
+  - 四门：`ruff check src/ tests/` 全过；`black --check src/ tests/` 431 个文件无需改动；`mypy src/cloud_robotics_sim` 200 个源文件无问题；`tools/check_doc_imports.py` 102 文件、0 违规。
+  - 全量回归（`pytest tests/ -q`，Windows 本机、E: 盘未挂载，审查修正前运行）：**2250 通过 / 8 失败 / 129 跳过**，共 2387（pytest 汇总行因退出期日志写入已关闭的流而丢失，数字取自进度标记）。失败集与 PR-3 之前的基线（1829 / 8 / 128）**逐项相同**：7 个 `tests/tools/test_build_efe_registry.py` 的 `KeyError: '_inventory'`（§10.4 已记录的 `freefall.json` 缺失），以及 `tests/robotwin/test_genesis_aloha_demo.py::TestGenesisRealIntegration::test_full_pipeline`（`slow`；Genesis 1.6.0 的 `path_planning.get_exclude_geom_pairs` 在 `scene_contact_info=None` 时下标报错，不在 `-m "not slow"` 基线内）。审查修正仅改 `world_authoring` 内部与其测试（无包外代码导入 `world_authoring`），修正后 397 项本包测试与四门全部重跑通过，未再重跑全量 2387 项。首轮全量复跑曾在 `tests/patents/test_edison_lamp.py::test_edison_lamp_render` 遭本机 pyglet `CreateWindowExW 0xc000001d` 原生崩溃（AGENTS.md 已记录的已知问题，崩溃点早于任何 `world_authoring` 导入），不并行跑其他任务重跑后全程无崩溃。插件白名单目录未重跑：PR-3 不新增插件目录、不改动任何已跟踪插件文件，结果沿用 §10.4 与 PR-3 之前的复跑（24/25，`sparse_mpm/tests_grad` 为已知有限差分失败）。
+  - **本机限制**：`pytest-cov` 在本机启动 tracer 即崩溃（退出码 127），覆盖率改用 stdlib `sys.settrace` 驱动器测得，CI 的 `--cov-fail-under=70` 需在 CI 上确认（本机无 `gh`）。`import cloud_robotics_sim` 约 9 秒，成本来自父包急切导入 core（加载 genesis/torch）；契约模块本身只依赖 NumPy/pydantic/stdlib，卫生测试在子进程里断言导入 `world_authoring` 不新增任何重型模块。
+- **未做与遗留**：`Budget`/`SceneInstance`/`VerificationReport` 契约随 WS2/WS3/WS4 落地、不预猜字段；builder 代码渲染（WS6）、C12 环境栅格助手（Phase 2）与相机畸变未做。PR-3 之外仍未解决：6 个未跟踪的 `src/cloud_robotics_sim/core/{asset_annotation,eval_protocol,metric_gen,reasoning_task,task_mutation,validity}.py` 与 `plugins/agents/robowits_gen/` 被已跟踪的 6 个 `tests/core/test_*.py`、`tools/compile_reasoning_tasks.py` 和 `scripts/plugin_test_dirs.txt` 引用，干净检出时 CI 会失败；ALOHA 的 slow 用例失败见上条，未在本 PR 内处理。
