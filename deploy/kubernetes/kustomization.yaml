@@ -8,6 +8,7 @@ resources:
   - namespace.yaml
   - redis.yaml
   - networkpolicy.yaml
+  - artifact-store-config.yaml
   - sim-worker-cpu.yaml
   - sim-worker-gpu.yaml
   - keda-scaledobjects.yaml

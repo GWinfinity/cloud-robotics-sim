@@ -1,19 +1,6 @@
 # GPU simulation worker.
-#
-# Requires the NVIDIA device plugin (and GPU nodes) in the cluster:
-#   https://github.com/NVIDIA/k8s-device-plugin
-#
-# Replicas are managed by the KEDA ScaledObject in
-# keda-scaledobjects.yaml.
-#
-# Build/push the image first (see docs/guides/kubernetes.md):
-#   docker build --build-arg BASE_IMAGE=nvidia/cuda:12.1.0-runtime-ubuntu22.04 \
-#                --build-arg TORCH_BACKEND=cuda \
-#                -t <registry>/genesis-cloud-sim:gpu .
-#   docker push <registry>/genesis-cloud-sim:gpu
-#
-# NOTE: adjust the nodeSelector to match your cluster's GPU node labels
-# (the label below is the common one applied by the NVIDIA GPU Operator).
+# Replicas are managed by KEDA ready + processing triggers. Build/push the
+# worker-gpu image (BASE_IMAGE with CUDA 12.8 runtime + BUILD_TARGET=worker-gpu).
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -34,9 +21,10 @@ spec:
         app: sim-worker
         tier: gpu
     spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 90
       nodeSelector:
         nvidia.com/gpu.present: "true"
-      automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -61,9 +49,11 @@ spec:
             - worker
             - --queue
             - sim-tasks-gpu
+          envFrom:
+            - secretRef:
+                name: artifact-s3-credentials
+                optional: true
           env:
-            # Connection string (incl. password) from the Secret created from
-            # secret.example.yaml; both keys must carry the same password.
             - name: REDIS_URL
               valueFrom:
                 secretKeyRef:
@@ -73,8 +63,36 @@ spec:
               value: sim-tasks-gpu
             - name: GENESIS_BACKEND
               value: cuda
-            - name: TAICHI_ARCH
-              value: cuda
+            - name: CRS_ARTIFACT_STORE
+              valueFrom:
+                configMapKeyRef:
+                  name: artifact-store-config
+                  key: store
+            - name: CRS_S3_BUCKET
+              valueFrom:
+                configMapKeyRef:
+                  name: artifact-store-config
+                  key: bucket
+            - name: CRS_S3_PREFIX
+              valueFrom:
+                configMapKeyRef:
+                  name: artifact-store-config
+                  key: prefix
+            - name: CRS_S3_ENDPOINT_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: artifact-store-config
+                  key: endpoint
+            - name: CRS_S3_REGION
+              valueFrom:
+                configMapKeyRef:
+                  name: artifact-store-config
+                  key: region
+            - name: CRS_S3_ADDRESSING_STYLE
+              valueFrom:
+                configMapKeyRef:
+                  name: artifact-store-config
+                  key: addressing_style
             - name: PYTHONUNBUFFERED
               value: "1"
           resources:
@@ -87,15 +105,14 @@ spec:
               memory: 16Gi
               nvidia.com/gpu: "1"
           volumeMounts:
-            # The root filesystem is read-only: the Genesis cache and the
-            # worker's record output need explicit writable mounts.
             - name: genesis-cache
               mountPath: /home/dev/.cache
             - name: records
               mountPath: /tmp/records
       volumes:
         - name: genesis-cache
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 4Gi
         - name: records
           emptyDir:
             sizeLimit: 4Gi

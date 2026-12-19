@@ -1,0 +1,17 @@
+# Artifact storage configuration shared by CPU/GPU workers.
+# Before running jobs, set `bucket` to your bucket (and `endpoint` for MinIO or
+# COS S3 endpoint). Workers refuse pod-local emptyDir defaults in Kubernetes.
+# Credentials come from `artifact-s3-credentials` (optional Secret, env keys
+# AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY / AWS_SESSION_TOKEN) or workload identity.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: artifact-store-config
+  namespace: genesis-sim
+data:
+  store: "s3"
+  bucket: "replace-with-artifact-bucket"
+  prefix: "queue-results"
+  endpoint: ""
+  region: ""
+  addressing_style: "auto"

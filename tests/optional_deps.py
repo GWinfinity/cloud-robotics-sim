@@ -35,7 +35,11 @@ HAS_ONNX = has_module("onnx")
 HAS_ONNXRUNTIME = has_module("onnxruntime")
 HAS_ONNXCONVERTER_COMMON = has_module("onnxconverter_common")
 HAS_UNI_ROBOT_AGENT = has_module("uni_robot_agent")
+HAS_FAKEREDIS_LUA = has_module("fakeredis") and has_module("lupa")
 
+fakeredis_lua_only = pytest.mark.skipif(
+    not HAS_FAKEREDIS_LUA, reason="fakeredis + lupa not installed"
+)
 mcp_only = pytest.mark.skipif(not HAS_MCP, reason="mcp extra not installed")
 redis_only = pytest.mark.skipif(not HAS_REDIS, reason="k8s extra not installed (redis)")
 genesis_only = pytest.mark.skipif(not HAS_GENESIS, reason="genesis-world not installed")

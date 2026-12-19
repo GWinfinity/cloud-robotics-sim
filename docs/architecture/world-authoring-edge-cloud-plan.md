@@ -1,7 +1,7 @@
 # 可交互世界构建与端云协同实施计划
 
 > 制定日期：2026-12-19
-> 状态：实施中（PR-1 门面、导入与工具表守护已在工作区实现；PR-2～PR-5 及后续阶段尚未实施）
+> 状态：实施中（PR-1 已提交推送；PR-2 已在工作区实现；PR-3～PR-5 及后续阶段尚未实施）
 > 对标对象：[NeoWorld-3 项目页 `#scene-demo`](https://neoworldproject.github.io/Studio/#scene-demo)、[论文 v2（arXiv:2610.27690v2）](https://arxiv.org/html/2610.27690v2)、[NeoWorldStudio 仓库（当前仅文档）](https://github.com/NeoWorldProject/NeoWorldStudio)、[NeoWorld-10K ModelScope 数据页](https://modelscope.cn/datasets/Doxi-AI/NeoWorld-10K)
 > 北极星约束（继承 `AGENTS.md` 2026-12-03 定调）：**世界构建与端云协同是为平台的云端并行训练、评测判据、任务生态与 sim2real 服务的上游供给与下游落地能力，不替代平台本体，不做无底洞式单场景攻坚。**
 
@@ -785,7 +785,7 @@ tests/
   - 新增任务类型集中放在 `world_authoring/jobs.py`（或 `runtime/job_handlers.py` 注册转发），按能力标签投递到不同 Redis 队列：worker 启动时声明自己支持的任务类型集合，若弹出消息类型不在本 worker 支持集合内，**不能报错丢弃，应重新入队到对应队列（或按队列名路由而非盲弹）**——最简单可靠的做法是**严格按队列消费**：`sim-tasks-cpu` 只放 CPU sim 任务、`world-build-cpu` 只放构建任务、`world-fit-gpu` 只放 GPU 拟合任务，worker 只订阅自己类型的队列并校验 handler 已注册；未注册类型直接返回明确 `error` 结果（与现有行为一致）。
 - **大结果外置 `ArtifactStore`**：
   - 定义 `ArtifactStore` Protocol：`put_bytes(key, data, sha256=None) -> ArtifactRef`、`put_file(key, path) -> ArtifactRef`、`get_bytes(ref, max_bytes=...) -> bytes`、`get_file(ref, dest, sha256=...) -> Path`、`exists(key)`、`presign_get(key, ttl_s)`（仅云 API 网关侧用）。
-  - CI 与本地开发默认实现为 `LocalDirArtifactStore(root)`（纯文件系统、原子写临时文件后 rename、sha256 校验，零网络）。生产实现适配团队已使用的 COS 包分发方式或 S3 兼容存储（生产凭证只给 worker 对应桶前缀权限；下载 HTTPS URL 复用 `asset_gen` 的 host allowlist / `validate_url` 机制——内网存储 endpoint 用显式主机 allowlist 配置放行，**不要打开仅限本地测试的 `ALLOW_PRIVATE` 全局逃生开关**）。
+  - CI 与本地开发默认实现为 `LocalDirArtifactStore(root)`（纯文件系统、原子写临时文件后 rename、sha256 校验，零网络）。当前 PR-2 另提供通用 `S3ArtifactStore`（boto3，作为 `ArtifactStore` 接口的生产适配基线）；**阿里云 OSS 原生与腾讯云 COS 原生仅按第 6.4 节预留设计，尚未实现**。生产凭证只给 worker 对应桶前缀权限；端侧下载 URL 为短 TTL HTTPS presigned URL，不复用云端永久 AK/SK。
   - Redis `sim-results` 或新结果 key 中只写摘要指标、状态、`artifact_refs`（每个 artifact 的 key、sha256、size_bytes、content_type）与错误摘要（限制 `error` 字符串最大长度如 4000 字符，防长 traceback 刷屏撑大结果列表；完整日志写对象存储日志文件）。加测试断言塞进大文件结果时 Redis JSON 消息长度仍低于阈值（如 16 KB）。
 - **可靠消费与崩溃不丢任务（同时不破坏现有 `run_worker(once=True, client=FakeRedis)` 测试）**：
   - 引入可选的可靠模式，默认对新队列启用，并提供兼容适配器让只实现 `brpop`/`rpush` 的旧 `FakeRedis` 测试仍然跑原有用例（或者同步扩展 `FakeRedis` 实现新方法并保留全部原测试断言——推荐**扩展 `FakeRedis` 保持全部原测试运行**，再新增崩溃/重试测试，不通过跳过旧测试规避）；
@@ -824,7 +824,85 @@ tests/
 - **LLM/VLM 输出可复现性边界**：闭源 LLM API 即使设 `temperature=0` 也不保证跨时间字节一致，因此 harness 只保证：所有输入消息、模型 ID、API 响应原文、解析后的 AST/patch、确定性代码版本和快照哈希全部落盘存档；用录制回放模式（`ReplayLLMClient` 读存档响应）可以在 CI/本地**离线逐字节重放整个 harness 决策轨迹**（配合 `MockLLMClient` 处理单测，回放器处理长会话集成测试），从而把“agent 随机性”与“harness 确定性”分开验证。这是一个很强的工程能力，且完全离线。
 - **本机 E: junction 与云端 PVC 的统一路径抽象**：代码一律通过配置根（`CRS_WORLD_STORE`、`CRS_ASSET_STAGE` 或显式 CLI `--store`）访问资产库，不在业务模块里写死盘符或假定 `E:\`。开发机落 `.efe_stage/`（junction 存在时落 E:），云端挂 PVC/对象存储前缀，同一 manifest 中的相对路径和 sha256 在两侧完全一致。
 
----
+### 6.4 对象存储后端扩展：阿里云 OSS / 腾讯云 COS（仅设计预留）
+
+> **当前决定（2026-12-19 用户确认）**：团队目前**没有测试桶、云凭证或可用对象存储环境**。因此本节只做接口、配置与验收设计预留：现在不实现 `OssArtifactStore` / `CosArtifactStore` 类，不申请或创建云资源，不在 `pyproject.toml` / `uv.lock` 中引入 `alibabacloud-oss-v2` 或 `cos-python-sdk-v5`，也不把 OSS/COS S3 兼容网关写成“已验证支持”。现阶段保留的是 `ArtifactStore` Protocol、`LocalDirArtifactStore`（本地/CI）与通用 `S3ArtifactStore`（接口基线）；多副本生产 K8s 在没有真实对象存储或共享 RWX 卷时不部署运行。
+
+#### 1. 后端与依赖预留
+
+| backend 值 | 状态 | 预留 SDK / extra | 适用场景 | 备注 |
+|---|---|---|---|---|
+| `local` | 已有 | 无（核心依赖） | 单机开发、离线测试 | 本地原子写与 sha256；K8s 若显式用 `local` 必须挂共享 RWX PVC，禁止多副本共用 pod 私有 `emptyDir` |
+| `s3` | 已有接口基线 | `s3`（boto3） | 通用 S3、MinIO 或其他标准 S3 网关 | 需实测条件 PUT、签名与 presign 语义；不自动视为已验证某家国内云的 S3 兼容实现 |
+| `oss` | **仅预留，未实现** | 预留独立 extra `oss`，包名 **`alibabacloud-oss-v2`**（SDK V2，导入 `alibabacloud_oss_v2`） | 阿里云 ACK / OSS | **不要用 V1 的 `oss2` 包名去写 V2 代码**；V2 默认 V4 签名、必须给 `region` |
+| `cos` | **仅预留，未实现** | 预留独立 extra `cos`，包名 **`cos-python-sdk-v5`**（导入 `qcloud_cos`） | 腾讯云 TKE / COS | `Bucket` 参数为 `BucketName-APPID`；客户端复用连接池，按 region/域名配置复用 |
+
+所有可选依赖都在适配器函数内部惰性 import；缺失时抛带安装提示的错误，不影响核心 `ArtifactStore` 导入。`tests/optional_deps.py` 届时再加对应第三方 skip guard；mock 单测不加 skip。版本上下界在实施那一刻通过 `uv lock` 解析确定并提交 lock，本节不预写未解析版本号。
+
+#### 2. 预留配置契约（配置里不出现明文 Secret）
+
+未来配置 schema 按统一字段命名，不再用各云厂商混写的一堆环境变量：
+
+```yaml
+artifact_store:
+  backend: local | s3 | oss | cos   # 显式选择；多副本生产禁止缺省落到 local
+  local_dir: null                   # 仅 local backend 使用
+  bucket: "<bucket-or-bucket-appid>"
+  prefix: "crs/results"
+  upload:                           # 云端 worker 写数据用的连接（优先同地域内网）
+    endpoint: null                  # 内网 endpoint；空则按 region 默认域名
+    region: "cn-hangzhou"           # OSS V4 必填；COS 同样显式给
+  presign:                          # 给端侧签发下载 URL 用的独立连接配置
+    endpoint: "<公网或全局加速域名>"  # 必须与端侧最终请求 URL 的 host 一致
+    https: true                     # 强制 TLS
+    default_ttl_s: 300              # 默认 5 分钟
+    max_ttl_s: 900                  # 请求上限 15 分钟（可配置调低）
+  credentials:
+    source: workload_identity | sts | env_secret   # 只写来源与引用，不写密钥值
+    secret_ref: null                # K8s Secret 名称/外部密钥管理引用
+```
+
+- **双 endpoint（必须分开）**：`upload.endpoint` 供 worker 内网上传；`presign.endpoint` 供端侧公网下载。签发 presigned URL 用单独的 presign client，用 `presign.endpoint` 域名去签，**禁止先拿内网域名签完再字符串替换成公网域名**（COS 的 `SignHost=True`、OSS 签名 Host 都会因此失效）。
+- **凭证权限最小化**：云端 worker 的 RAM/CAM 策略只允许 `bucket/prefix/*` 的读写（删除权限可不给）；端侧永远不拿 AK/SK 或长期 Secret，只拿单对象、短 TTL 的 GET presign URL。`presign` 在代码中仍限制只能生成 GET 类型下载链接，上传接口若以后需要 presign PUT，另开独立权限与显式接口，不混用。
+- **密钥与临时凭证刷新**：`source=sts` 时保存凭证的 `expiration`；每次签名前计算：
+  `effective_ttl_s = min(requested_ttl_s, max_ttl_s, floor((credential_expiration - now - safety_margin_s)))`，其中 `safety_margin_s` 默认 60 秒。若结果 `< 30` 秒，先通过凭证 provider 刷新临时密钥再签；刷新失败则显式报错，不签一个即将失效的 URL。这点直接对应 COS 官方“临时密钥与 URL 任一过期即失效”的规则，OSS STS 同理处理。
+- **复用 client**：每个进程按 `(backend, region, endpoint, credential_generation)` 缓存一个客户端实例；COS 官方文档明确不建议每次操作新建 client。STS 刷新后仅当凭证代际变化才重建对应 client，旧 client 退出引用。
+
+#### 3. 预留方法与原生 API 映射
+
+| `ArtifactStore` 方法 | 阿里云 OSS（SDK V2 预留） | 腾讯云 COS（XML Python SDK 预留） |
+|---|---|---|
+| `put_bytes` | `client.put_object(oss.PutObjectRequest(...))`，附用户元数据 `sha256` 与 content_type | `client.put_object(Bucket, Key, Body=..., ...)`（自定义元数据 header 的传参方式以锁定时 SDK 签名为准） |
+| `put_file`（大文件） | `client.uploader()` 的 `upload_file` 分片管理，按阈值/分片大小配置 | `client.upload_file(Bucket, LocalFilePath, Key, PartSize, MAXThread)` |
+| `get_bytes` | `get_object` 流式读取，限量读取并本地重算 sha256 + size | `get_object` 的 Body 流读取，同样限量并核对 |
+| `get_file` | `downloader()` 或流式落临时文件、校验后原子 rename | 流式落临时文件、校验后原子 rename（或经 SDK 文件流接口） |
+| `exists` | `head_object`（404 为 False，403 等错误必须抛出，不得当 False 掩盖权限问题） | `head_object` / `object_exists`（以 SDK 对应方法为准，权限错误与不存在严格区分） |
+| `presign_get` | `client.presign(oss.GetObjectRequest(...), expires=timedelta(seconds=effective_ttl)).url` | `client.get_presigned_download_url(Bucket, Key, Expired=effective_ttl)` |
+
+完整性规则：
+
+- **ETag 不当 sha256**：分片或特定上传方式下 ETag 不代表全文件 MD5。用自定义元数据保存上传时的 sha256，下载后仍由本地流式重算 sha256 + 字节数核验；`ArtifactRef` 继续保存 sha256/size_bytes/content_type。
+- **不可覆盖**：结果 key 本身采用内容寻址或版本化路径（如 `<prefix>/results/<task_id>/<result_sha256>.json`），同 key 同 hash 幂等复用、同 key 不同 hash 报错。OSS 的 `x-oss-forbid-overwrite=true` 可作补充，但 Bucket 开启或暂停版本控制时该 header 无效（官方已注明），且高 QPS 有额外性能注意；COS 条件写在未实测前不假定与 AWS `IfNoneMatch="*"` 完全等价。
+- **错误脱敏**：捕获 SDK 异常时只提取厂商错误码（如 `FileAlreadyExists`、`NoSuchKey`、`AccessDenied`），错误字符串和日志绝不带 presigned URL query、Authorization header 或完整响应正文中的敏感字段。
+
+#### 4. NetworkPolicy 与内网访问预留
+
+- 原生 K8s NetworkPolicy 不支持 FQDN 规则，所以**不把云厂商公网域名硬编码进 `NetworkPolicy`，也不预先写死随时会变的云公网 IP 段**。没有内网环境前，`deploy/kubernetes/` 中的 `egress-gateway` 角色只是预留约定，不宣称已部署网关。
+- 真正落地时优先让 worker 走同地域 VPC **内网 endpoint**：由集群内 DNS（如 PrivateZone）解析到 VPC 内地址，再按该 VPC 的子网/CIDR 写精确 `ipBlock` 放行 443 端口（同时保留 DNS UDP/TCP 53 规则）。若跨公网给端侧下载，下载是端侧到公网对象存储的 HTTPS 请求，**不需要 worker 开放公网入站端口**；worker 本地只需要到内网存储和（如需要）STS 服务的出口。
+- STS 凭证端点只在 `source=sts` 时放行对应内部/VPC 可达地址；使用云厂商 workload identity 时按其官方 token/身份注入方式配置，不为了 STS 把 worker 变成能访问所有云 API 的网络权限。
+
+#### 5. 何时实现与验收门（触发条件未满足前不动工）
+
+满足以下前置条件后才把 `oss` 或 `cos` 从“仅预留”转为实现任务：
+
+1. 用户明确选定主用云厂商（OSS 或 COS，或两者优先级）、region、集群所在 VPC 与内网连通方式；
+2. 提供非生产测试桶（不与正式业务混用）与受控凭证注入方式（优先 STS/workload identity，测试环境允许临时子账号最小权限密钥经 Secret 注入，不入库）；
+3. 确认端侧实际网络（公网、专线还是同一 VPC），据此确定 `presign.endpoint` 是公网、加速域名还是内网域名。
+
+届时每个适配器分两步交付：
+
+- **离线单测（PR CI 必过，零网络）**：mock SDK client 覆盖上传/下载映射、大文件分片参数、双 endpoint 不复用错 host、sha256/size 校验、无覆盖冲突分支、STS `effective_ttl_s` 截断与刷新、403/404 区分、异常字符串不含 URL query/密钥；以及配置 schema 拒绝多副本 local `emptyDir`。
+- **显式 opt-in 真实桶 smoke（不进普通 CI）**：在测试桶专用前缀下验证：内网上传 → 生成公网 presign → 用外部 HTTPS 客户端下载并核对 sha256；确认 presign URL 不含内网 host、过期后返回 403/签名失效、STS 剩余时间小于请求 TTL 时按剩余时间截断、越权 prefix 写入被拒绝、大文件分片上传完整且进程内 client 被复用。测试结束只清理本工具创建的测试对象。
 
 ## 7. 分阶段路线图、价值前置与止损线
 
@@ -943,7 +1021,7 @@ Phase 5（WS6 交互 Web / 两个 Hero Demo / 规模与 KEDA 压测报告，G5�
 | Q2 | **目标真机本体与接口**（决定 Phase 4c 厂商驱动，不阻塞 Phase 4a/4b）：是否就是 NeoWorld 同款 **AgileX Piper 双臂**，还是 Franka / UR / 其他？控制走官方 SDK（USB/CAN）、CANopen、EtherCAT 还是 UDP/RTDE？ | 决定 `plugins/drivers/<vendor>/` 适配对象、重力/力矩补偿模型来源、状态读取频率与 E-stop 接口 | 在用户明确硬件型号与 SDK 文档之前，**只交付 `RobotIO` 协议 + DryRun + `GenesisRobotIO` HIL**；拿到具体型号和 SDK 后优先做一个单臂垂直小闭环再扩双臂 |
 | Q3 | **端侧传感器配置**：固定 RGB-D、腕部 RGB-D 各是什么型号（如 RealSense D405/D435/D455 或其他）？是否已有手眼标定流程？是否有腕部六维力/力矩传感器，还是只能靠电机电流估计接触力？ | 决定 `ForceEstimator` 默认实现（六维力传感器 vs 电流/动力学残差）、相机光学系转换适配与局部点云密度预算 | 支持 RGB-D 光学系标准接口；力估计默认同时提供接口，无六维力传感器时启用基于动力学补偿的电流/力矩残差估计并强制执行工具重力偏置标定 |
 | Q4 | **观测重建模态优先级与外部模型政策**：主要场景是机器人工作区局部桌面（可上标定 RGB-D），还是一定要对标网页 16 张纯 RGB 房间照片？允许云侧调用付费外部 LLM/VLM API，还是要求全部本地/私有化模型（如本地 vLLM）？ | 决定 Track B 先精做哪条测量链、需要下载/许可审查哪些权重、云侧 LLM worker 的 Secret 与 egress 配置 | **工程落地主线用标定 RGB-D（保米制精度）+ 云端私有化/可配置 OpenAI-compatible `LLMClient` 接口**；同时保留 RGB-only 估计 Protocol 供研究对标。测试一律 Mock/Replay，不绑死某一家闭源模型；如对标 NeoWorld 数值则需单独预算其使用的同级别前沿模型成本 |
-| Q5 | **云侧制品存储落地形态**：直接复用你们现在的腾讯云 COS 包 + manifest sha256 体系，还是用集群内 MinIO / S3，还是共享 NFS/PVC 目录？是否已有可供测试的 K8s 集群（还是先用本地 kind 验证）？ | 决定 `ArtifactStore` 的第一个生产适配器和 presigned URL / API 网关鉴权方式 | `ArtifactStore` Protocol 不变，CI/本地用 `LocalDirArtifactStore`，生产**优先接现有 COS 包分发约定（HTTPS presigned GET + 全文件 sha256 manifest）**；K8s e2e 先在有权限的测试命名空间或 kind + KEDA 环境手动 workflow 跑通 |
+| Q5 | **云侧制品存储落地形态**：目前团队尚无测试桶、云凭证或对象存储环境；未来倾向阿里云 OSS 还是腾讯云 COS，还是 MinIO / 共享 RWX PVC？是否有测试 K8s 集群？ | 决定后续启用 `oss` 或 `cos` 原生 extra、STS/工作负载身份和 `presign.endpoint` 域名策略 | **先预留设计、不绑定云厂商（2026-12-19 用户定）**：现阶段保留 `ArtifactStore` Protocol、本地/CI 用 `LocalDirArtifactStore`、通用 `S3ArtifactStore` 作为接口基线；按第 6.4 节预留 `oss`（`alibabacloud-oss-v2`）与 `cos`（`cos-python-sdk-v5`）原生适配、双 endpoint 和 STS TTL 规则，暂不加这两个 SDK、不接真实桶。多副本生产 K8s 在有真实对象存储或共享 RWX 卷前不部署；本地/接口验证不受阻 |
 
 ### 10.3 建议的第一批可独立合并 PR 切分（便于评审、避免巨型 PR）
 1. **PR-1（门面、导入与工具表守护）**：修 `README.md` 三处硬伤与 `art_scenes` README 导入；`scene_language` 和顶层核心包去静默 ImportError、修测试 skip；`agent_hub` 工具表统一；新增 `tools/check_doc_imports.py` 与 CI lint 步骤；本计划文档与 `index.rst`/`docs/README.md` 链接入库。只显式 add 本 PR 文件，不混入 C19 的未跟踪工作。
@@ -964,3 +1042,17 @@ Phase 5（WS6 交互 Web / 两个 Hero Demo / 规模与 KEDA 压测报告，G5�
 - 新增纯 stdlib `tools/check_doc_imports.py` 和测试，CI `lint` job 接入。扫描 `README.md`、`docs/**/*.md`、`plugins/**/README.md` 后为 **102 个文件、0 个忽略文件、0 违规**。对错误包前缀、错误导出和 `EventBus`/`ReplayEngine`/`AgentRuntime` 等不存在的文档接口做了实际修正，未靠文件豁免清零。
 - 文档工具验证：`tools/check_doc_imports.py` 与结构/测试通过；`mcp==2.3.0` 临时覆盖环境下真实 MCP server 的 `list_tools()` 与全部 7 个工具的 `call_tool()` 本地往返测试通过。Sphinx HTML 构建成功，51 条 warning 均来自原有 toctree/既有链接位置，本计划页和重写后的 `runtime.md` 无新增 warning。
 - 全量结果：PR-1 直接相关的 `tests/docs/test_readme_pr1.py`、`tests/tools/test_check_doc_imports.py`、`tests/runtime/test_agent_hub.py` 与相关核心/技能/插件 CLI 测试全部通过；默认环境下仅 `redis`、`mcp` 可选依赖测试按 marker 跳过，`mcp==2.3.0` 下真实往返通过。全量 `pytest tests/ -m "not slow"` 有 **7 个失败**，全部在 `tests/tools/test_build_efe_registry.py` 的 `KeyError: '_inventory'`（已提交的 `data/efe/suites/freefall.yaml` 缺少 `data/efe/tasks/freefall.json`）；用纯 HEAD 数据与工具做独立基线复现了相同 7 个失败，其余测试无新增失败，E: 资产或可选依赖缺失项按测试自身规则跳过。25 个插件白名单目录逐目录独立进程运行，**24 个目录 exit 0**；唯一失败为 `plugins/solvers/sparse_mpm/tests_grad` 中 `svd_materials` 与 `muscle` 两个 AGENTS.md 已注明的本机有限差分已知失败。
+
+### 10.5 PR-2 实施记录（2026-12-19）
+
+已在工作区实现（验证结论见下；Docker 与 K8s 真机工具在本机不可用，未伪造实测）：
+
+- **可靠队列与制品**：新增 `runtime/artifacts.py`（`ArtifactStore` Protocol、`LocalDirArtifactStore` 原子不可变写/路径与 sha256 校验、`S3ArtifactStore` 条件 PUT 防覆盖/流式下载/presign 与异常脱敏、`artifact_store_from_env`）。`queue_worker.py` 增加 handler 注册表与 `TaskContext`/`RetryableTaskError`、`TaskSpec` 可选幂等/制品/能力/超时字段；真实 Redis 默认 Lua claim/renew/ack/requeue/reap，原生毫秒 lease TTL + attempt token + inflight 锁 + watchdog 续租、合作取消超时、永久/重试错误分流、DLQ、TTL 幂等完成缓存、`sim-results` LTRIM 与结果 <16 KB 信封。K8s 未显式配置存储时拒绝落到 pod 私有 `emptyDir`。
+- **生产对象存储**：仓库原无 COS SDK，新增可选 `s3` extra（`boto3>=1.34,<2`，已运行 `uv lock`），同时服务 S3、MinIO 与腾讯 COS 的 S3 endpoint；K8s ConfigMap 默认 S3 并带占位桶名防误用，worker manifests 通过 `envFrom` 支持可选 `artifact-s3-credentials` Secret。凭证只走环境/标准链，不入配置明文。
+- **提交脚本与 K8s**：`k8s_submit_task.py` 支持 `--idempotency-key` 与可重复 `--artifact key=sha256:<hex>`（严格 hex 校验）；KEDA 改为 ready 与 processing 两条原生 Redis list trigger（HPA 多指标取最大值），worker manifests 清除 `TAICHI_ARCH`、加 `terminationGracePeriodSeconds: 90` 与 cache/records 容量上限；NetworkPolicy 放行 KEDA namespace、DNS UDP/TCP 53，并给 worker/producer/world-llm 分层 Egress（无 0.0.0.0/0，外部经固定角色网关，不依赖原生 FQDN）。
+- **Docker**：Python 由固定 `uv 0.11.26` 的 managed Python 提供（默认 3.12，解决 Ubuntu 22.04 apt 无 python3.12 与 CUDA base 兼容）；`uv sync --frozen` 排除 torch 本体后按锁文件基础版本用一次 `uv pip install --torch-backend` 安装 CPU/cu128 wheel（不再 `install_torch.py` overlay），随后 `uv pip check` 与 `tools/docker_smoke.py`。提供 `worker-cpu`/`worker-gpu`/`world-build`/`world-fit`/`edge`/`worker-musa` 六类 target；`CHINA_MIRROR=aliyun` 的 cu128 未给自定义 PEP503 索引时明确失败，避免 CPU wheel 冒充 GPU。默认非 editable，`tools/docker_entrypoint.sh` 只在未显式设置时注入 target 的 `GENESIS_BACKEND`。Compose 开发设置 editable 且只挂载子目录，不再把容器 `/workspace/.venv` 隐藏。`install_torch.py` 默认 CUDA tag 同步为 `cu128`。
+- 文档：`docs/guides/kubernetes.md` 与 `docs/guides/docker.md` 已按上述真实行为重写（含 at-least-once 外部副作用幂等说明）；K8s 测试覆盖 manifest/NetworkPolicy/KEDA 契约和提交 CLI。
+- 验证结果：
+  - PR-2 全部新增/相关测试与整个 `tests/runtime` 目录通过（`-m "not slow"`；默认仅可选 `redis`/`mcp`/`fakeredis+lupa` 测试按 marker 跳过）。临时 `fakeredis+lupa` 下同一批生产 Lua 脚本真实执行 7 项全过（验证中修掉了子秒 `EX 0` 与非标准 `redis.sha1hex` 两处只在真实 Lua 才暴露的问题）；真实 `boto3` 客户端 `generate_presigned_url` 测试通过。
+  - 按“当前已跟踪 Python 文件 + PR-2 新增文件”的入库文件集运行 ruff（411 文件）、black（411 文件）与 mypy（187 源文件）均退出码 0；`tools/check_doc_imports.py` 为 102 文件、0 忽略、0 违规；`uv lock --check` 与 `git diff --check` 通过；Dockerfile 所有 `RUN` 块 `bash -n` 与 `uv sync --dry-run` 参数组合通过。Sphinx HTML 构建成功（50 条 warning 均为原有 toctree/旧链接位置，新改指南无新增 warning）。
+  - **未执行项**：本机无 `docker`、`kubectl`、`kustomize`，所以未做真实 Docker build（含干净镜像内 `uv pip check`）、真 K8s/KEDA e2e；本机现有 `.venv` 直接 `uv pip check` 还会报环境原有的 `pymeshlab` 缺 `msvc-runtime`（不在 PR-2 变更内）。工作区在 PR-2 期间另有外部并行进程写入未跟踪 `src/cloud_robotics_sim/world_authoring/`，当前它的 ruff/black/mypy 有自身报错；本机不带排除的全量四门会被该外部目录卡住，未修改或掩盖。

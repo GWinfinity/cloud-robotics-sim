@@ -4,17 +4,22 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        BASE_IMAGE: ubuntu:22.04
+        BASE_IMAGE: ubuntu:24.04
+        BUILD_TARGET: worker-cpu
         TORCH_BACKEND: cpu
-        CHINA_MIRROR: auto
+        EXTRAS: dev,k8s
+        EDITABLE: "1"
     image: genesis-cloud-sim:cpu
     container_name: genesis-cloud-sim-cpu
     environment:
-      - GENESIS_BACKEND=cpu
-      - TAICHI_ARCH=cpu
-      - PYTHONUNBUFFERED=1
+      GENESIS_BACKEND: cpu
+      PYTHONPATH: /workspace/src
+      PYTHONUNBUFFERED: "1"
     volumes:
-      - .:/workspace
+      - ./src:/workspace/src
+      - ./tools:/workspace/tools
+      - ./plugins:/workspace/plugins
+      - ./configs:/workspace/configs
       - genesis-cache:/home/dev/.cache
     working_dir: /workspace
     stdin_open: true

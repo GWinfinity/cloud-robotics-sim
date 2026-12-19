@@ -139,3 +139,12 @@ def test_main_dry_run(monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "backend=cpu" in out and "mirror=aliyun" in out
     assert f"{ALIYUN_PYTORCH_INDEX}/cpu" in out
+
+
+def test_default_cuda_version_matches_project_cu128():
+    """Local installer default matches the project's cu128 wheel index."""
+    from tools.install_torch import DEFAULT_CUDA_VERSION
+
+    assert DEFAULT_CUDA_VERSION == "cu128"
+    cmd = build_install_command("cuda", "official", python="python")
+    assert cmd[cmd.index("--index-url") + 1].endswith("/cu128")

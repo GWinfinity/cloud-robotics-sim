@@ -4,19 +4,24 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        BASE_IMAGE: nvidia/cuda:12.1.0-runtime-ubuntu22.04
-        TORCH_BACKEND: cuda
-        CHINA_MIRROR: auto
+        BASE_IMAGE: nvidia/cuda:12.8.1-runtime-ubuntu22.04
+        BUILD_TARGET: worker-gpu
+        TORCH_BACKEND: cu128
+        EXTRAS: dev,k8s
+        EDITABLE: "1"
     image: genesis-cloud-sim:gpu
     container_name: genesis-cloud-sim-gpu
     runtime: nvidia
     environment:
-      - GENESIS_BACKEND=cuda
-      - TAICHI_ARCH=cuda
-      - NVIDIA_VISIBLE_DEVICES=all
-      - PYTHONUNBUFFERED=1
+      GENESIS_BACKEND: cuda
+      PYTHONPATH: /workspace/src
+      NVIDIA_VISIBLE_DEVICES: all
+      PYTHONUNBUFFERED: "1"
     volumes:
-      - .:/workspace
+      - ./src:/workspace/src
+      - ./tools:/workspace/tools
+      - ./plugins:/workspace/plugins
+      - ./configs:/workspace/configs
       - genesis-cache:/home/dev/.cache
     working_dir: /workspace
     stdin_open: true

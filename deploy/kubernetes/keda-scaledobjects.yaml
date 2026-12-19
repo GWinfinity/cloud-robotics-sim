@@ -1,20 +1,18 @@
-# KEDA ScaledObjects: scale the CPU/GPU worker Deployments based on the
-# length of their Redis task queues. Requires KEDA >= 2.9 installed in
-# the cluster (the bundled redis scaler is enabled by default):
-#   kubectl apply -f https://github.com/kedacore/keda/releases/latest/download/keda.yaml
+# KEDA ScaledObjects for CPU/GPU worker Deployments.
 #
-# Each queue is consumed by exactly one worker tier, so the queue length
-# maps 1:1 to the desired replica count (1 pending task -> 1 worker).
-# The CPU and GPU workers use SEPARATE queues (sim-tasks-cpu /
-# sim-tasks-gpu) so the same queue never scales both tiers at once.
+# Reliable workers atomically move tasks from the ready list into
+# `<queue>:processing` with expiring leases. Two native Redis list triggers are
+# configured per tier; Kubernetes HPA external metrics selects the maximum
+# requested replica count across metrics. Therefore:
+#   - ready tasks scale workers up;
+#   - a task in processing (ready length == 0, processing length == 1) still
+#     produces non-zero desired replicas, preventing scale-to-zero mid-task;
+#   - after ack/requeue removes the last processing entry, cooldown can scale
+#     the tier back to zero.
+# A task cannot be in ready and processing simultaneously because claim/reap
+# and ack/requeue transitions are atomic in Lua.
 #
-# maxReplicaCount is deliberately conservative: with listLength=1, N queued
-# messages = N pods, so a burst (or garbage messages) can otherwise fill the
-# cluster. Adjust to your actual node capacity.
-#
-# REDIS_URL (via connectionFromEnv) must include the Redis password now that
-# redis.yaml enables --requirepass; point it at the `url` key of the
-# sim-redis Secret (see secret.example.yaml).
+# REDIS_URL must include the Redis password (Secret `sim-redis`, key `url`).
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
@@ -22,12 +20,11 @@ metadata:
   namespace: genesis-sim
   labels:
     app: sim-worker
+    tier: cpu
 spec:
   scaleTargetRef:
     name: sim-worker-cpu
   minReplicaCount: 0
-  # Tune to your node capacity; listLength=1 means N queued messages -> N
-  # pods, so the cap is what keeps garbage messages from filling the cluster.
   maxReplicaCount: 8
   pollingInterval: 15
   cooldownPeriod: 120
@@ -37,6 +34,11 @@ spec:
         connectionFromEnv: REDIS_URL
         listName: sim-tasks-cpu
         listLength: "1"
+    - type: redis
+      metadata:
+        connectionFromEnv: REDIS_URL
+        listName: sim-tasks-cpu:processing
+        listLength: "1"
 ---
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
@@ -45,11 +47,11 @@ metadata:
   namespace: genesis-sim
   labels:
     app: sim-worker
+    tier: gpu
 spec:
   scaleTargetRef:
     name: sim-worker-gpu
   minReplicaCount: 0
-  # Tune to your node capacity; see the note above.
   maxReplicaCount: 4
   pollingInterval: 15
   cooldownPeriod: 120
@@ -58,4 +60,9 @@ spec:
       metadata:
         connectionFromEnv: REDIS_URL
         listName: sim-tasks-gpu
+        listLength: "1"
+    - type: redis
+      metadata:
+        connectionFromEnv: REDIS_URL
+        listName: sim-tasks-gpu:processing
         listLength: "1"

@@ -1,12 +1,6 @@
 # CPU simulation worker.
-#
-# Replicas are managed by the KEDA ScaledObject in
-# keda-scaledobjects.yaml: the deployment stays at 0 replicas while the
-# queue is empty and scales out when tasks arrive.
-#
-# Build/push the image first (see docs/guides/kubernetes.md):
-#   docker build -t <registry>/genesis-cloud-sim:cpu .
-#   docker push <registry>/genesis-cloud-sim:cpu
+# Replicas are managed by KEDA ready + processing triggers. Reliable worker
+# leases are in Redis and task output artifacts use the writable volume below.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -28,6 +22,7 @@ spec:
         tier: cpu
     spec:
       automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 90
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -52,9 +47,11 @@ spec:
             - worker
             - --queue
             - sim-tasks-cpu
+          envFrom:
+            - secretRef:
+                name: artifact-s3-credentials
+                optional: true
           env:
-            # Connection string (incl. password) from the Secret created from
-            # secret.example.yaml; both keys must carry the same password.
             - name: REDIS_URL
               valueFrom:
                 secretKeyRef:
@@ -64,8 +61,36 @@ spec:
               value: sim-tasks-cpu
             - name: GENESIS_BACKEND
               value: cpu
-            - name: TAICHI_ARCH
-              value: cpu
+            - name: CRS_ARTIFACT_STORE
+              valueFrom:
+                configMapKeyRef:
+                  name: artifact-store-config
+                  key: store
+            - name: CRS_S3_BUCKET
+              valueFrom:
+                configMapKeyRef:
+                  name: artifact-store-config
+                  key: bucket
+            - name: CRS_S3_PREFIX
+              valueFrom:
+                configMapKeyRef:
+                  name: artifact-store-config
+                  key: prefix
+            - name: CRS_S3_ENDPOINT_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: artifact-store-config
+                  key: endpoint
+            - name: CRS_S3_REGION
+              valueFrom:
+                configMapKeyRef:
+                  name: artifact-store-config
+                  key: region
+            - name: CRS_S3_ADDRESSING_STYLE
+              valueFrom:
+                configMapKeyRef:
+                  name: artifact-store-config
+                  key: addressing_style
             - name: PYTHONUNBUFFERED
               value: "1"
           resources:
@@ -76,15 +101,14 @@ spec:
               cpu: "4"
               memory: 8Gi
           volumeMounts:
-            # The root filesystem is read-only: the Genesis cache and the
-            # worker's record output need explicit writable mounts.
             - name: genesis-cache
               mountPath: /home/dev/.cache
             - name: records
               mountPath: /tmp/records
       volumes:
         - name: genesis-cache
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 4Gi
         - name: records
           emptyDir:
             sizeLimit: 4Gi

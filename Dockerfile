@@ -1,74 +1,53 @@
 # syntax=docker/dockerfile:1
+# Python 3.12+ and Quadrants-based Genesis image. Dependencies are baked at
+# build time from uv.lock; containers never run `uv sync` at startup.
 
-# Dockerfile for genesis-cloud-sim
-# Supports CPU, CUDA, and MUSA (Moore Threads) backends via build arguments.
-#
-# Build CPU image:
-#   docker build -t genesis-cloud-sim:cpu .
-#
-# Build GPU image:
-#   docker build --build-arg BASE_IMAGE=nvidia/cuda:12.1.0-runtime-ubuntu22.04 \
-#                --build-arg TORCH_BACKEND=cuda \
-#                -t genesis-cloud-sim:gpu .
-#
-# Build in mainland China (Aliyun mirrors for PyTorch wheels and PyPI):
-#   docker build --build-arg CHINA_MIRROR=aliyun -t genesis-cloud-sim:cpu .
-#
-# Build for Moore Threads MUSA (installs torch_musa):
-#   docker build --build-arg TORCH_BACKEND=musa -t genesis-cloud-sim:musa .
-#
-# Run:
-#   docker run -it --rm genesis-cloud-sim:cpu
-#   docker run -it --rm --gpus all genesis-cloud-sim:gpu
-
-ARG BASE_IMAGE=ubuntu:22.04
-ARG TORCH_BACKEND=auto
-ARG CHINA_MIRROR=auto
-ARG PYTORCH_INDEX_URL=
-ARG PYTHON_VERSION=3.11
+ARG BASE_IMAGE=ubuntu:24.04
+ARG PYTHON_VERSION=3.12
+ARG UV_VERSION=0.11.26
+ARG BUILD_TARGET=worker-cpu
 
 FROM ${BASE_IMAGE}
 
-ENV DEBIAN_FRONTEND=noninteractive
-ENV PYTHONUNBUFFERED=1
-ENV PIP_NO_CACHE_DIR=1
-ENV PIP_DISABLE_PIP_VERSION_CHECK=1
-ENV PYTHONDONTWRITEBYTECODE=1
-
-# Build arguments (must be re-declared after FROM)
-ARG TORCH_BACKEND
-ARG CHINA_MIRROR
-ARG PYTORCH_INDEX_URL
 ARG PYTHON_VERSION
+ARG UV_VERSION
+ARG BUILD_TARGET
+ARG TORCH_BACKEND=""
+ARG EXTRAS=""
+ARG CHINA_MIRROR=official
+ARG PYTORCH_INDEX_URL=""
+ARG EDITABLE=0
 
-# Install system dependencies required by Genesis, Taichi, OpenCV, and mesh processing
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    ca-certificates \
-    cmake \
-    curl \
-    git \
-    libegl1 \
-    libgl1-mesa-glx \
-    libgomp1 \
-    libopencv-dev \
-    libosmesa6-dev \
-    libtinfo5 \
-    python${PYTHON_VERSION} \
-    python${PYTHON_VERSION}-dev \
-    python${PYTHON_VERSION}-venv \
-    python3-pip \
-    && rm -rf /var/lib/apt/lists/*
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    UV_PYTHON_INSTALL_DIR=/opt/uv-python \
+    VIRTUAL_ENV=/workspace/.venv
 
-# Make the selected Python the default
-RUN update-alternatives --install /usr/bin/python python /usr/bin/python${PYTHON_VERSION} 1 \
-    && update-alternatives --install /usr/bin/python3 python3 /usr/bin/python${PYTHON_VERSION} 1
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# Upgrade pip tooling to avoid build failures with Taichi/Genesis wheels,
-# and install uv for lockfile-based (reproducible) dependency installation.
-RUN python -m pip install --upgrade pip wheel setuptools uv
+# Bootstrap with distro Python, then use uv-managed Python for all targets so
+# Ubuntu 22.04 CUDA bases also get a supported Python without deadsnakes.
+RUN set -eux; \
+    apt-get update; \
+    TINFO_PKG="libtinfo6"; \
+    if apt-cache show libtinfo5 >/dev/null 2>&1; then TINFO_PKG="libtinfo5"; fi; \
+    apt-get install -y --no-install-recommends \
+        bash build-essential ca-certificates cmake curl git \
+        libegl1 libgl1 libosmesa6 libglu1-mesa libgomp1 \
+        libopencv-dev ${TINFO_PKG} \
+        python3 python3-venv python3-pip; \
+    rm -rf /var/lib/apt/lists/*; \
+    python3 -m venv /opt/uv-bootstrap; \
+    /opt/uv-bootstrap/bin/pip install --no-cache-dir "uv==${UV_VERSION}"; \
+    uv() { /opt/uv-bootstrap/bin/uv "$@"; }; \
+    uv python install "${PYTHON_VERSION}"; \
+    chmod -R a+rX /opt/uv-bootstrap /opt/uv-python
 
-# Create a non-root user for development and runtime
+ENV PATH="/workspace/.venv/bin:/opt/uv-bootstrap/bin:${PATH}"
+
 ARG USERNAME=dev
 ARG USER_UID=1000
 ARG USER_GID=1000
@@ -76,41 +55,77 @@ RUN groupadd --gid ${USER_GID} ${USERNAME} \
     && useradd --uid ${USER_UID} --gid ${USER_GID} -m ${USERNAME}
 
 WORKDIR /workspace
+COPY . /workspace
 
-# Dependencies are installed from uv.lock (frozen, no re-resolution). This
-# layer is cached as long as pyproject.toml / uv.lock are unchanged. uv keeps
-# the environment in its own venv; the PATH below makes `python` resolve to
-# it at runtime.
-COPY pyproject.toml uv.lock /workspace/
-RUN uv sync --frozen --extra dev --no-install-project
+# One locked dependency sync (project installed non-editable by default), then
+# torch/torchvision from a single explicit backend source at lock base versions.
+# No post-sync pip overlay: `uv pip check` verifies the final environment.
+RUN set -eux; \
+    case "${BUILD_TARGET}" in \
+        worker-cpu) DEFAULT_TORCH="cpu"; DEFAULT_EXTRAS="k8s,s3"; GENESIS_BACKEND_VALUE="cpu" ;; \
+        worker-gpu|world-fit) DEFAULT_TORCH="cu128"; DEFAULT_EXTRAS="k8s,s3"; GENESIS_BACKEND_VALUE="cuda" ;; \
+        world-build) DEFAULT_TORCH="cpu"; DEFAULT_EXTRAS="k8s,s3,fracture"; GENESIS_BACKEND_VALUE="cpu" ;; \
+        edge) DEFAULT_TORCH="cpu"; DEFAULT_EXTRAS="deploy"; GENESIS_BACKEND_VALUE="cpu" ;; \
+        worker-musa) DEFAULT_TORCH="musa"; DEFAULT_EXTRAS="k8s,s3"; GENESIS_BACKEND_VALUE="cpu" ;; \
+        *) echo "unsupported BUILD_TARGET=${BUILD_TARGET}" >&2; exit 2 ;; \
+    esac; \
+    UV_TORCH_BACKEND="${TORCH_BACKEND:-${DEFAULT_TORCH}}"; \
+    case "${UV_TORCH_BACKEND}" in cuda) UV_TORCH_BACKEND="cu128" ;; esac; \
+    if [[ "${UV_TORCH_BACKEND}" == "musa" && "${BUILD_TARGET}" != "worker-musa" ]]; then \
+        echo "TORCH_BACKEND=musa requires BUILD_TARGET=worker-musa" >&2; exit 2; \
+    fi; \
+    SELECTED_EXTRAS="${EXTRAS:-${DEFAULT_EXTRAS}}"; \
+    printf '%s\n' "${BUILD_TARGET}" > /etc/crs-target; \
+    EXTRA_ARGS=(); \
+    IFS=',' read -ra EXTRA_LIST <<< "${SELECTED_EXTRAS}"; \
+    for extra in "${EXTRA_LIST[@]}"; do \
+        if [[ -n "${extra}" ]]; then EXTRA_ARGS+=(--extra "${extra}"); fi; \
+    done; \
+    SYNC_MODE=(--no-editable); \
+    if [[ "${EDITABLE}" == "1" ]]; then SYNC_MODE=(); fi; \
+    PY_BIN="$(uv python find "${PYTHON_VERSION}")"; \
+    uv sync --frozen --no-dev --python "${PY_BIN}" \
+        --no-install-package torch --no-install-package torchvision \
+        "${SYNC_MODE[@]}" "${EXTRA_ARGS[@]}"; \
+    readarray -t LOCK_TORCH < <("${PY_BIN}" -c 'import tomllib; d=tomllib.load(open("uv.lock","rb")); p={x["name"]: x["version"] for x in d["package"]}; print(p["torch"].split("+")[0]); print(p["torchvision"].split("+")[0])'); \
+    TORCH_VERSION="${LOCK_TORCH[0]}"; \
+    TORCHVISION_VERSION="${LOCK_TORCH[1]}"; \
+    INDEX_ARGS=(); \
+    if [[ "${UV_TORCH_BACKEND}" == "musa" ]]; then \
+        if [[ "${CHINA_MIRROR}" == "aliyun" ]]; then \
+            INDEX_ARGS=(--default-index "https://mirrors.aliyun.com/pypi/simple/"); \
+        else \
+            INDEX_ARGS=(--default-index "https://pypi.org/simple"); \
+        fi; \
+        uv pip install --python "${VIRTUAL_ENV}/bin/python" "${INDEX_ARGS[@]}" \
+            "torch==${TORCH_VERSION}" "torchvision==${TORCHVISION_VERSION}" torch_musa; \
+    else \
+        if [[ "${UV_TORCH_BACKEND}" == "cu128" && "${CHINA_MIRROR}" == "aliyun" && -z "${PYTORCH_INDEX_URL}" ]]; then \
+            echo "CHINA_MIRROR=aliyun for cu128 requires a verified PEP 503 wheel index in PYTORCH_INDEX_URL" >&2; \
+            exit 2; \
+        fi; \
+        if [[ -n "${PYTORCH_INDEX_URL}" ]]; then \
+            INDEX_ARGS=(--default-index "${PYTORCH_INDEX_URL}"); \
+        elif [[ "${CHINA_MIRROR}" == "aliyun" ]]; then \
+            INDEX_ARGS=(--default-index "https://mirrors.aliyun.com/pypi/simple/"); \
+        else \
+            INDEX_ARGS=(--torch-backend "${UV_TORCH_BACKEND}"); \
+        fi; \
+        uv pip install --python "${VIRTUAL_ENV}/bin/python" \
+            "${INDEX_ARGS[@]}" \
+            "torch==${TORCH_VERSION}" "torchvision==${TORCHVISION_VERSION}"; \
+    fi; \
+    uv pip check; \
+    python tools/docker_smoke.py --target "${BUILD_TARGET}" --python-version "${PYTHON_VERSION}"; \
+    printf 'export GENESIS_BACKEND=%s\n' "${GENESIS_BACKEND_VALUE}" > /etc/crs-genesis-env; \
+    rm -rf /root/.cache/uv /tmp/pip-*
 
-# Copy the project and finish the editable install from the lockfile.
-COPY --chown=${USERNAME}:${USERNAME} . /workspace
-RUN uv sync --frozen --extra dev
+COPY --chmod=0755 tools/docker_entrypoint.sh /usr/local/bin/crs-entrypoint
 
-# Make the uv-managed environment the default interpreter.
-ENV VIRTUAL_ENV=/workspace/.venv
-ENV PATH=/workspace/.venv/bin:$PATH
-
-# Overlay the backend-specific PyTorch wheels AFTER the uv sync — the same
-# convention as local development (see AGENTS.md): the lock pins plain
-# torch, so every `uv sync` must be followed by re-applying the overlay.
-# tools/install_torch.py auto-detects MUSA/CUDA hardware and switches to
-# Aliyun mirrors when the official PyTorch index is unreachable (mainland
-# China). Set PYTORCH_INDEX_URL to pin an explicit wheel index. The uv venv
-# ships without pip, so seed it first for the overlay step.
-COPY tools/install_torch.py /tmp/install_torch.py
-RUN python -m ensurepip --upgrade \
-    && python /tmp/install_torch.py \
-        --backend "${TORCH_BACKEND}" \
-        --mirror "${CHINA_MIRROR}" \
-        ${PYTORCH_INDEX_URL:+--index-url "${PYTORCH_INDEX_URL}"}
-
+# Keep package installation intact for non-root, read-only-root container runs.
+# Runtime caches and artifact writes go to explicit K8s volumes.
 USER ${USERNAME}
+ENTRYPOINT ["/usr/local/bin/crs-entrypoint"]
 
-# Default to CPU backend; override at runtime with -e GENESIS_BACKEND=cuda
-ENV GENESIS_BACKEND=cpu
-ENV TAICHI_ARCH=cpu
-
-# Verify import on container start
-CMD ["python", "-c", "import genesis as gs; gs.init(backend=gs.cpu); print('genesis-cloud-sim ready')"]
+# Default target read from /etc/crs-target; never runs gs.init at container start.
+CMD ["python", "tools/docker_smoke.py"]

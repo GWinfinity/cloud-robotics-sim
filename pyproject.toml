@@ -100,6 +100,11 @@ k8s = [
     "redis>=5.0",
 ]
 
+# S3-compatible object storage (S3, MinIO, Tencent COS S3 endpoint).
+s3 = [
+    "boto3>=1.34,<2",
+]
+
 # MCP server transport for cloud_robotics_sim.runtime.agent_hub.
 mcp = [
     "mcp>=2.0,<3",
@@ -164,7 +169,7 @@ agent = [
 ]
 
 all = [
-    "cloud-robotics-sim[dev,docs,k8s,mcp,cad,xuvdb,fracture,deploy,agent]",
+    "cloud-robotics-sim[dev,docs,k8s,s3,mcp,cad,xuvdb,fracture,deploy,agent]",
 ]
 
 [[tool.uv.index]]

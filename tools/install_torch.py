@@ -36,7 +36,7 @@ ALIYUN_PYTORCH_INDEX = "https://mirrors.aliyun.com/pytorch-wheels"
 OFFICIAL_PYPI_INDEX = "https://pypi.org/simple"
 ALIYUN_PYPI_INDEX = "https://mirrors.aliyun.com/pypi/simple/"
 
-DEFAULT_CUDA_VERSION = "cu121"
+DEFAULT_CUDA_VERSION = "cu128"
 PROBE_TIMEOUT = 5.0
 
 BACKENDS = ("auto", "cpu", "cuda", "musa")
@@ -159,7 +159,7 @@ def build_install_command(
     Args:
         backend: One of ``cpu``, ``cuda``, ``musa``.
         mirror: One of ``official``, ``aliyun``.
-        cuda_version: CUDA wheel tag (e.g. ``cu121``), used for ``cuda``.
+        cuda_version: CUDA wheel tag (e.g. ``cu128``), used for ``cuda``.
         index_url: Explicit wheel index override (skips mirror selection).
         python: Python interpreter whose pip should perform the install.
     """

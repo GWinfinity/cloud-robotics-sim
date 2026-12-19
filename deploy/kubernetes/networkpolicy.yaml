@@ -1,9 +1,8 @@
-# NetworkPolicy: only sim-worker pods and task producers may reach Redis.
-#
-# NOTE: the KEDA operator (usually in the `keda` namespace) also needs
-# 6379/TCP access to read the queue length; if scaling stops after applying
-# this policy, add a namespaceSelector for the KEDA namespace to the `from`
-# list below (or run KEDA in genesis-sim).
+# Redis ingress plus tier-scoped Egress policies.
+# Stock Kubernetes NetworkPolicy supports namespace/pod selectors, ipBlock and
+# ports — not FQDN hostnames. External HTTPS (presigned storage, LLM endpoints)
+# therefore goes through an explicit egress gateway/proxy with fixed identity,
+# rather than a broad 0.0.0.0/0 rule.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -23,6 +22,140 @@ spec:
         - podSelector:
             matchLabels:
               role: task-producer
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: keda
       ports:
         - protocol: TCP
           port: 6379
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sim-worker-egress
+  namespace: genesis-sim
+spec:
+  podSelector:
+    matchLabels:
+      app: sim-worker
+  policyTypes:
+    - Egress
+  egress:
+    # DNS is required before workers can resolve Redis and gateway names.
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - podSelector:
+            matchLabels:
+              app: redis
+      ports:
+        - protocol: TCP
+          port: 6379
+    # In-cluster S3/MinIO-compatible service (label pods accordingly if used).
+    - to:
+        - podSelector:
+            matchLabels:
+              app: object-storage
+      ports:
+        - protocol: TCP
+          port: 9000
+        - protocol: TCP
+          port: 443
+    # Controlled HTTPS path to external object storage; no direct LLM egress.
+    - to:
+        - podSelector:
+            matchLabels:
+              role: artifact-egress-gateway
+      ports:
+        - protocol: TCP
+          port: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: task-producer-egress
+  namespace: genesis-sim
+spec:
+  podSelector:
+    matchLabels:
+      role: task-producer
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - podSelector:
+            matchLabels:
+              app: redis
+      ports:
+        - protocol: TCP
+          port: 6379
+---
+# Reserved for world-llm pods (LLM Secret is mounted only on this tier).
+# They reach external LLM providers only through the approved egress gateway.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: world-llm-egress
+  namespace: genesis-sim
+spec:
+  podSelector:
+    matchLabels:
+      app: world-llm
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - podSelector:
+            matchLabels:
+              app: redis
+      ports:
+        - protocol: TCP
+          port: 6379
+    - to:
+        - podSelector:
+            matchLabels:
+              app: object-storage
+      ports:
+        - protocol: TCP
+          port: 443
+    - to:
+        - podSelector:
+            matchLabels:
+              role: egress-gateway
+      ports:
+        - protocol: TCP
+          port: 443

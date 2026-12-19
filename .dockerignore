@@ -44,10 +44,14 @@ htmlcov/
 *.log
 logs/
 
-# Generated outputs
+# Generated outputs and large local/junction asset stores
 outputs/
 runs/
 checkpoints/
+assets/
+.efe_stage/
+data/efe/upstream/
+.tmp/
 
 # OS
 .DS_Store
