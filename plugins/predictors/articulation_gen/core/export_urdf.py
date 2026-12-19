@@ -1,21 +1,40 @@
-"""把 ArticulationResult 导出为可加载的 URDF（stdlib，无依赖）。
+"""把 ArticulationResult 导出为可加载的 URDF。
+
+两条导出路径：
+
+- :func:`result_to_urdf`：只返回 URDF 字符串的旧接口。collision 恒为 AABB
+  ``<box>``，质量是占位值 ``link_mass``（COM 取 AABB 中心、惯量按盒的主轴
+  写、非对角项为 0），驱动上限固定 ``50`` / ``2``。它不写任何文件，行为与
+  升级前一致，留给"先能加载"的原型用途。
+- :func:`export_package`：交付用的高层接口，写出完整的 URDF 包
+  （``model.urdf`` + 凸包 OBJ）。collision 是每个部件点云的凸包；质量、COM
+  与完整惯量由凸包体积和密度算出；驱动上限按关节类别有界且非零；可写
+  ``<mimic>``。导出结果先过核心的 L0 静态门（``read_urdf``），过不了就
+  不落盘。
 
 约定（与估计器输出一致）：
 
-- 所有部件的 mesh/顶点以**世界坐标静止位姿**给出；
+- 所有部件的顶点以**世界坐标静止位姿**给出；
 - 关节 frame = 原点平移到 ``JointSpec.origin``、姿态与世界系一致
   （rpy = 0），因此 ``axis`` 直接写世界分量即可；
-- 子 link 的几何用 ``<origin xyz="部件中心 - 关节原点">`` 补偿；
+- 子 link 的几何用 ``<origin xyz="... - 关节原点">`` 补偿；嵌套关节的
+  ``<origin>`` 相对父 link 的 frame 写出；
 - base link 固定（``<joint type="fixed">`` 到 world 可选，这里省略，
   Genesis / MuJoCo / PyBullet 均允许单一根 link）。
 
 若部件提供 ``mesh_path``，visual 引用该 mesh（假定 mesh 文件本身已是
-世界坐标静止位姿）；collision 始终用包裹盒，保证物理加载不需要
+世界坐标静止位姿）。旧接口的 collision 始终用包裹盒，保证物理加载不需要
 convex decomposition。
 """
 
 from __future__ import annotations
 
+import re
+import shutil
+from collections.abc import Mapping
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any
 from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 
@@ -99,7 +118,7 @@ def result_to_urdf(
     object_name: str = "articulated_object",
     link_mass: float = 1.0,
 ) -> str:
-    """生成 URDF 字符串。
+    """生成 URDF 字符串（旧接口：包裹盒碰撞 + 占位质量，见模块说明）。
 
     Args:
         result: ``estimate_joints`` 的输出。
@@ -165,4 +184,370 @@ def validate_urdf(urdf_text: str) -> ET.Element:
     return root
 
 
-__all__ = ["result_to_urdf", "validate_urdf"]
+# ---------------------------------------------------------------------------
+# 交付用：凸包碰撞 + 真实质量属性 + 有界驱动上限的 URDF 包
+# ---------------------------------------------------------------------------
+
+
+class ExportError(ValueError):
+    """A URDF package cannot be exported from the given parts and joints."""
+
+
+#: Joint class of the core (``cloud_robotics_sim.world_authoring.JOINT_CLASSES``)
+#: by the semantic hint of the part a joint moves. A part without a hint, or
+#: with one that names no class, takes the default class of its joint type.
+_KIND_CLASS = {
+    "drawer": "drawer",
+    "door": "door",
+    "lid": "lid",
+    "knob": "knob",
+    "handle": "knob",
+}
+_TYPE_CLASS = {JointType.PRISMATIC: "drawer", JointType.REVOLUTE: "door"}
+
+#: Thickness, in metres, given to a part whose points all lie on one surface.
+FLAT_THICKNESS = 0.01
+
+_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
+
+
+@dataclass(frozen=True)
+class ExportedPackage:
+    """A URDF package on disk, with the numbers it was built from.
+
+    Attributes:
+        root: Package directory, holding ``model.urdf`` and the meshes.
+        urdf: The URDF file.
+        files: Mesh files written, as paths relative to ``root``.
+        limits: Actuator limits by joint name.
+        masses: Mass properties by link name, in the frame of the link.
+        joint_classes: Joint class by joint name.
+        flat_parts: Links whose points lie on one surface and were given
+            ``FLAT_THICKNESS`` of thickness.
+    """
+
+    root: Path
+    urdf: Path
+    files: tuple[str, ...]
+    limits: dict[str, Any]
+    masses: dict[str, Any]
+    joint_classes: dict[str, str]
+    flat_parts: tuple[str, ...]
+
+    def record(self) -> dict[str, Any]:
+        """The same information as plain data, for a results file."""
+        return {
+            "urdf": str(self.urdf),
+            "files": list(self.files),
+            "limits": {name: asdict(limits) for name, limits in self.limits.items()},
+            "masses": {name: mass.record() for name, mass in self.masses.items()},
+            "joint_classes": dict(self.joint_classes),
+            "flat_parts": list(self.flat_parts),
+        }
+
+
+def joint_class_of(joint_type: JointType, kind: str | None) -> str:
+    """Class of a joint from the semantic hint of the part it moves.
+
+    A hint that names a class for another joint type is ignored: the joint
+    takes the default class of its own type.
+    """
+    from cloud_robotics_sim.world_authoring.urdf_io import JOINT_CLASSES
+
+    hinted = _KIND_CLASS.get(kind or "")
+    if hinted is not None and JOINT_CLASSES[hinted].kind == joint_type.value:
+        return hinted
+    return _TYPE_CLASS[joint_type]
+
+
+def _frame_origins(result: ArticulationResult) -> dict[str, np.ndarray]:
+    """World position of every link frame.
+
+    The base frame sits at the world origin; the frame of a moved part sits at
+    the origin of its joint.
+    """
+    frames = {result.base: np.zeros(3)}
+    if any(joint.child == result.base for joint in result.joints):
+        raise ExportError("a joint may not move the base part")
+    pending = list(result.joints)
+    while pending:
+        blocked = [joint for joint in pending if joint.parent not in frames]
+        for joint in pending:
+            if joint.parent in frames:
+                frames.setdefault(
+                    joint.child, np.asarray(joint.origin, dtype=np.float64)
+                )
+        if len(blocked) == len(pending):
+            joint = blocked[0]
+            raise ExportError(
+                f"joint {joint.name!r}: parent {joint.parent!r} is neither the base "
+                "nor moved by a joint, so its frame is unknown"
+            )
+        pending = blocked
+    return frames
+
+
+def _flat_normal(points: np.ndarray) -> np.ndarray | None:
+    """Normal of the plane the points lie on, or ``None`` when they span a volume."""
+    centred = points - points.mean(axis=0)
+    _, _, directions = np.linalg.svd(centred, full_matrices=True)
+    along = centred @ directions[-1]
+    extent = float(np.linalg.norm(centred.max(axis=0) - centred.min(axis=0)))
+    if float(along.max() - along.min()) <= max(1e-12, 1e-9 * extent):
+        return directions[-1]
+    return None
+
+
+def _part_solid(part: ArticulatedPart, frame: np.ndarray) -> tuple[Any, bool]:
+    """Closed convex hull around the points of ``part``, in its link frame.
+
+    A part whose points lie on one surface gets ``FLAT_THICKNESS`` of
+    thickness, spread evenly to both sides of the surface.
+    """
+    from cloud_robotics_sim.world_authoring.collision import (
+        CollisionError,
+        convex_hull_of_points,
+    )
+
+    points = np.asarray(part.vertices, dtype=np.float64) - frame
+    normal = _flat_normal(points)
+    if normal is not None:
+        half = 0.5 * FLAT_THICKNESS * normal
+        points = np.vstack((points + half, points - half))
+    try:
+        return convex_hull_of_points(points), normal is not None
+    except CollisionError as exc:
+        raise ExportError(
+            f"part {part.name!r}: its points do not span a solid: {exc}"
+        ) from exc
+
+
+def _num(value: float) -> str:
+    """A number written so that it reads back to the same double."""
+    return repr(float(value))
+
+
+def _vec(values: np.ndarray) -> str:
+    return " ".join(_num(value) for value in values)
+
+
+def _package_link(
+    name: str,
+    mass: Any,
+    visual: str,
+    visual_origin: np.ndarray,
+    collision: str,
+) -> str:
+    """One link: full inertia about the centre of mass, a visual and a convex collision mesh."""
+    inertia = mass.urdf_inertia()
+    return (
+        f'  <link name="{escape(name)}">\n'
+        "    <inertial>\n"
+        f'      <origin xyz="{_vec(np.asarray(mass.center_of_mass))}" rpy="0 0 0"/>\n'
+        f'      <mass value="{_num(mass.mass)}"/>\n'
+        "      <inertia "
+        + " ".join(f'{key}="{_num(value)}"' for key, value in inertia.items())
+        + "/>\n"
+        "    </inertial>\n"
+        "    <visual>\n"
+        f'      <origin xyz="{_vec(visual_origin)}" rpy="0 0 0"/>\n'
+        f'      <geometry><mesh filename="{escape(visual)}" scale="1 1 1"/></geometry>\n'
+        "    </visual>\n"
+        "    <collision>\n"
+        '      <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>\n'
+        f'      <geometry><mesh filename="{escape(collision)}" scale="1 1 1"/></geometry>\n'
+        "    </collision>\n"
+        "  </link>\n"
+    )
+
+
+def _lever_arm(joint_origin: np.ndarray, axis: np.ndarray, centre: np.ndarray) -> float:
+    """Distance between the centre of mass and the joint axis, both in world coordinates."""
+    offset = centre - joint_origin
+    return float(np.linalg.norm(offset - float(offset @ axis) * axis))
+
+
+def export_package(
+    result: ArticulationResult,
+    parts: list[ArticulatedPart],
+    root: Path | str,
+    *,
+    object_name: str = "articulated_object",
+    density_kg_m3: float | None = None,
+    joint_classes: Mapping[str, str] | None = None,
+    mimics: Mapping[str, str] | None = None,
+) -> ExportedPackage:
+    """Write a deliverable URDF package: convex collision, real mass, bounded drives.
+
+    Every link gets the convex hull of its points as an OBJ collision mesh, and
+    the mass, centre of mass and full inertia of that hull at ``density_kg_m3``.
+    Every movable joint gets the effort and speed budget of its class, never
+    more than the platform ceilings and never zero, and the default damping of
+    its type. Nothing is written until the package passes the static gate of
+    the core (``read_urdf``).
+
+    Args:
+        result: ``estimate_joints`` 的输出。
+        parts: 参与估计的全部部件（含 base）。
+        root: Directory of the package; created when missing.
+        object_name: URDF robot 名。
+        density_kg_m3: Density of every part; ``None`` is the assumed density
+            of a generic polymer (1000 kg/m³).
+        joint_classes: Joint class by joint name, for joints that should not
+            take the class of the part they move.
+        mimics: Driver joint name by the name of the joint that follows it.
+
+    Raises:
+        KeyError: The base or a joint's child is not among ``parts``.
+        ExportError: A frame is unknown, a part has no solid, a mesh file is
+            missing, a class is unknown, or the package would fail the gate.
+    """
+    from cloud_robotics_sim.world_authoring import physics_props, urdf_io
+    from cloud_robotics_sim.world_authoring.errors import WorldAuthoringError
+
+    if not _NAME_RE.match(object_name) or len(object_name) > 64:
+        raise ExportError(f"robot name {object_name!r} is not a valid URDF name")
+    by_name = {p.name: p for p in parts}
+    if result.base not in by_name:
+        raise KeyError(f"base part {result.base!r} not in parts")
+    try:
+        density = physics_props.resolve_density(density_kg_m3=density_kg_m3)
+        frames = _frame_origins(result)
+        classes = dict(joint_classes or {})
+        following = dict(mimics or {})
+        names = {joint.name for joint in result.joints}
+        for follower, driver in following.items():
+            for role, joint_name in (("follower", follower), ("driver", driver)):
+                if joint_name not in names:
+                    raise ExportError(
+                        f"mimic {role} joint {joint_name!r} is not estimated"
+                    )
+
+        # every link first: a joint is sized from the mass of the part it moves
+        solids: dict[str, tuple[Any, str, np.ndarray, str]] = {}
+        flat_parts: list[str] = []
+        texts: dict[str, str] = {}
+        copies: dict[str, Path] = {}
+        for name in [result.base] + [joint.child for joint in result.joints]:
+            part = by_name.get(name)
+            if part is None:
+                missing = next(j for j in result.joints if j.child == name)
+                raise KeyError(f"joint {missing.name!r} child {name!r} not in parts")
+            hull, flat = _part_solid(part, frames[name])
+            try:
+                mass = physics_props.solid_mass_properties(hull, density)
+            except physics_props.MassPropertiesError as exc:
+                raise ExportError(f"part {name!r}: {exc}") from exc
+            collision = urdf_io.safe_relative_path(
+                "collision", f"{hull.content_hash}.obj"
+            )
+            texts.setdefault(collision, urdf_io.write_obj(hull))
+            if part.mesh_path:
+                source = Path(part.mesh_path)
+                if not source.is_file():
+                    raise ExportError(
+                        f"part {name!r}: mesh file {part.mesh_path!r} does not exist"
+                    )
+                # the mesh file is in world rest pose; bring it into the link frame
+                suffix = source.suffix.lower() or ".obj"
+                visual = urdf_io.safe_relative_path("visual", f"{name}{suffix}")
+                copies[visual] = source
+                visual_origin = -frames[name]
+            else:
+                visual, visual_origin = collision, np.zeros(3)
+            solids[name] = (mass, visual, visual_origin, collision)
+            if flat:
+                flat_parts.append(name)
+
+        body: list[str] = [_package_link(result.base, *solids[result.base])]
+        limits: dict[str, Any] = {}
+        used_classes: dict[str, str] = {}
+        for joint in result.joints:
+            kind = joint.joint_type.value
+            mass = solids[joint.child][0]
+            chosen = classes.get(joint.name)
+            if chosen in urdf_io.JOINT_CLASSES:
+                if urdf_io.JOINT_CLASSES[chosen].kind != kind:
+                    raise ExportError(
+                        f"joint {joint.name!r} is a {kind} joint, but class {chosen!r} "
+                        f"is for {urdf_io.JOINT_CLASSES[chosen].kind} joints"
+                    )
+                joint_class = chosen
+            else:
+                # an unknown class is refused by the core, with its name
+                joint_class = chosen or joint_class_of(
+                    joint.joint_type, by_name[joint.child].kind
+                )
+            lever = None
+            if joint.joint_type is JointType.REVOLUTE:
+                lever = _lever_arm(
+                    np.asarray(joint.origin, dtype=np.float64),
+                    np.asarray(joint.axis, dtype=np.float64),
+                    np.asarray(mass.center_of_mass) + frames[joint.child],
+                )
+            try:
+                limits[joint.name] = urdf_io.actuator_limits(joint_class, mass, lever)
+            except urdf_io.UrdfError as exc:
+                raise ExportError(f"joint {joint.name!r}: {exc}") from exc
+            used_classes[joint.name] = joint_class
+            origin = np.asarray(joint.origin, dtype=np.float64) - frames[joint.parent]
+            mimic = (
+                f'\n    <mimic joint="{escape(following[joint.name])}" multiplier="1" offset="0"/>'
+                if joint.name in following
+                else ""
+            )
+            body.append(
+                f'  <joint name="{escape(joint.name)}" type="{kind}">\n'
+                f'    <parent link="{escape(joint.parent)}"/>\n'
+                f'    <child link="{escape(joint.child)}"/>\n'
+                f'    <origin xyz="{_vec(origin)}" rpy="0 0 0"/>\n'
+                f'    <axis xyz="{_vec(np.asarray(joint.axis, dtype=np.float64))}"/>\n'
+                f'    <limit lower="{_num(joint.lower)}" upper="{_num(joint.upper)}" '
+                f'effort="{_num(limits[joint.name].effort)}" '
+                f'velocity="{_num(limits[joint.name].velocity)}"/>\n'
+                f'    <dynamics damping="{_num(urdf_io.DEFAULT_DAMPING[kind])}" friction="0"/>'
+                f"{mimic}\n"
+                f"  </joint>\n"
+            )
+            body.append(_package_link(joint.child, *solids[joint.child]))
+    except WorldAuthoringError as exc:
+        raise ExportError(str(exc)) from exc
+
+    text = _URDF_TEMPLATE.format(name=escape(object_name), body="".join(body))
+    try:
+        urdf_io.read_urdf(text)
+    except urdf_io.UrdfError as exc:
+        raise ExportError(f"the package would fail the static gate: {exc}") from exc
+
+    package = Path(root)
+    for relative, content in texts.items():
+        target = urdf_io.resolve_in_package(package, relative)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8", newline="\n")
+    for relative, source in copies.items():
+        target = urdf_io.resolve_in_package(package, relative)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if source.resolve() != target.resolve():  # a mesh already inside the package
+            shutil.copyfile(source, target)
+    model = package / "model.urdf"
+    model.write_text(text, encoding="utf-8", newline="\n")
+    return ExportedPackage(
+        root=package,
+        urdf=model,
+        files=tuple(sorted([*texts, *copies])),
+        limits=limits,
+        masses={name: solid[0] for name, solid in solids.items()},
+        joint_classes=used_classes,
+        flat_parts=tuple(flat_parts),
+    )
+
+
+__all__ = [
+    "ExportError",
+    "ExportedPackage",
+    "FLAT_THICKNESS",
+    "export_package",
+    "joint_class_of",
+    "result_to_urdf",
+    "validate_urdf",
+]

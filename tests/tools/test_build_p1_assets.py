@@ -82,6 +82,11 @@ def test_urdf_furniture(built_dir: Path) -> None:
         assert lib.class_kind(cls) == "urdf"
         inst = lib.get_instance(cls)
         assert inst.kind == "urdf"
+        # the builder numbers instances from zero, so the library finds them
+        # by number whether it goes by name or by position
+        assert lib.available_instance_indices(cls) == [0]
+        assert inst.index == 0 and inst.asset_path.parent.name == "0"
+        assert lib.get_instance(cls, index=0) is not None
         assert inst.scale == (1.0, 1.0, 1.0)
         xml = inst.asset_path.read_text(encoding="utf-8")
         assert xml.count('type="revolute"') == doors

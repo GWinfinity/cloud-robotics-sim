@@ -1,7 +1,7 @@
 # 可交互世界构建与端云协同实施计划
 
 > 制定日期：2026-12-19
-> 状态：实施中（PR-1、PR-2、PR-3 已提交；PR-4、PR-5 及后续阶段尚未实施）
+> 状态：实施中（PR-1、PR-2、PR-3 已提交；PR-4 已在工作区实施、待提交，见 §10.7；PR-5 及后续阶段尚未实施）
 > 对标对象：[NeoWorld-3 项目页 `#scene-demo`](https://neoworldproject.github.io/Studio/#scene-demo)、[论文 v2（arXiv:2610.27690v2）](https://arxiv.org/html/2610.27690v2)、[NeoWorldStudio 仓库（当前仅文档）](https://github.com/NeoWorldProject/NeoWorldStudio)、[NeoWorld-10K ModelScope 数据页](https://modelscope.cn/datasets/Doxi-AI/NeoWorld-10K)
 > 北极星约束（继承 `AGENTS.md` 2026-12-03 定调）：**世界构建与端云协同是为平台的云端并行训练、评测判据、任务生态与 sim2real 服务的上游供给与下游落地能力，不替代平台本体，不做无底洞式单场景攻坚。**
 
@@ -101,7 +101,7 @@ NeoWorld-3 领先的六点并不是六个互不相干的功能，而是一条首
 | C10 | 真机驱动全仓检索结果（`plugins/do_as_i_do/core/deployment_stub.py` 为导出 JSON 占位） | 仓库内**没有真实机械臂在线驱动**；`GenesisArmSink` 调用的是 Genesis entity 的 `control_dofs_position` | WS5 新建 `RobotIO` 协议 + `DryRunRobotIO` + `GenesisRobotIO` + 可选厂商驱动插件；硬件型号/SDK 未确认前不写死特定真机驱动（Phase 4） |
 | C11 | `plugins/solvers/qd_ik/README.md:25-27,75-81` | `qd_ik` 定位离线批量吞吐，ADMM 冷启动慢、单 clip 延迟非目标；无通用障碍物 CBF、无多起点全局 IK | 端侧实时跟踪不直接依赖重迭代 `qd_ik`；用本地热启动小步数值 IK/Genesis IK + 本地碰撞检查。`qd_ik` 只用于云端批量候选（Phase 2/4） |
 | C12 | `src/cloud_robotics_sim/backends/genesis_backend.py:1151-1157` vs `plugins/predictors/articulation_gen/core/pipeline.py:58-64` | 相机外参约定相反且批量坐标系有坑：`CameraBackend.get_camera_params()` 返回 **camera-to-world**（且 `n_envs>1` 时 `Camera.transform` 含 **env-grid 网格偏移**）；`articulation_gen.Camera.pose` 注释是 **world → camera** | 所有 schema 字段禁止裸叫 `pose`/`extrinsic`，统一命名 `world_from_cam` / `cam_from_world` 并写明方向、单位、坐标系；多视角基准生成显式扣除/转换 env-grid 偏移，配“已知 3D 点反投影与像素投影一致”单测（Phase 0 契约 + Phase 2 基准） |
-| C13 | `AGENTS.md`（Windows pyglet 崩溃、`gs-madrona` Linux-only）；`src/cloud_robotics_sim/core/vectorized.py:90-93,116-121`；`configs/render/rasterizer.yaml` | `gs-madrona` 仅 Linux x86_64，本机（Windows）未安装；`vectorized.load_render_config` 当前只接 `mode: batch`，不接受 `rasterizer`（尽管仓库有 `configs/render/rasterizer.yaml`）；Windows 上 Genesis 1.5.1+ 多离屏 GL context 累积有 `pyglet` 崩溃风险 | twin 拟合主路径用**纯 PyTorch 无 GL 三角形光栅化器**（CPU 也能确定性跑）；原生像素渲染与多 context 测试放在 Linux 云侧 worker 子进程里执行；不强行在 Windows CI 里做像素回归（Phase 2） |
+| C13 | `AGENTS.md`（Windows pyglet 崩溃、`gs-madrona` Linux-only）；`src/cloud_robotics_sim/core/vectorized.py:90-93,116-121`；`configs/render/rasterizer.yaml` | `gs-madrona` 仅 Linux x86_64，本机（Windows）未安装；`vectorized.load_render_config` 当前只接 `mode: batch`，不接受 `rasterizer`（尽管仓库有 `configs/render/rasterizer.yaml`）；Windows 上 Genesis 1.5.1+ 多离屏 GL context 累积有 `pyglet` 崩溃风险 | twin 拟合主路径用**无 GL 张量光栅化器**（PyTorch 基线后端 CPU 可确定性跑，Quadrants 后端经同口径基准实测择优后接入，同样不依赖 OpenGL 窗口）；原生像素渲染与多 context 测试放在 Linux 云侧 worker 子进程里执行；不强行在 Windows CI 里做像素回归（Phase 2） |
 | C14 | `mcp` 依赖来源；`src/cloud_robotics_sim/runtime/agent_hub.py:14-23,218-235` | `mcp` 不在核心依赖里，锁文件中由 `claude-agent-sdk`（`agent` extra 链）拉入，本机 `.venv` 未安装；`agent_hub.list_tools()` 宣称 7 个工具，但 `serve_stdio()` 只注册了 3 个（`sim.skills.list`、`sim.skill.run`、`sim.goal.run`） | Phase 0 让 `serve_stdio` 从统一工具表生成注册（或显式一致映射），加“声明工具集 == 注册工具集”测试；若核心 CLI 要直接提供 MCP server，在 `pyproject.toml` 增加显式 `mcp` extra 并按规运行 `uv lock`（不得靠 `uv add mcp` 临时改依赖） |
 | C15 | `plugins/predictors/scene_language/__init__.py:33-49`、`plugins/predictors/scene_language/tests/test_scene_language.py:35-36`；`plugins/scenes/art_scenes/README.md:26,34` | `scene_language` 导入不存在的项目内 `core/engine/scene_generator.py` 并吞 `ImportError` 使 `__all__=[]`；测试把**仓库内模块缺失**当“可选依赖缺失” skip；`art_scenes` README 用了不存在的 `genesis_cloud_sim.plugins...` 包前缀 | Phase 0 清理：不再吞 ImportError，改为 PEP 562 `__getattr__` 明确报“该端口未集成 `SceneGenerator`”；测试只按 `tests/optional_deps.py` 判断第三方包；修文档导入路径并加离线 doc-import 检查器（Phase 0） |
 | C16 | 本机 `assets/`、`.efe_stage`、`data/efe/upstream` junction 不可达（ripgrep 报路径不存在） | E: 资产盘在当前环境未挂载 | 所有 PR 必过的 CI 测试只用**仓库内纯程序化合成夹具**（`plugins/scenes/wfc_scenes/`、`tools/build_p1_assets.py`、`tools/build_p2_assets.py`、合成柜体/平面）或 tiny 内存数据；依赖 EFE 完整资产盘 / 外部模型权重的评测标 `slow` 或在显式开启的资产型云任务里跑（Phase 0 起全程遵守） |
@@ -166,15 +166,16 @@ src/cloud_robotics_sim/
                          # （场景实例、预算、验证报告随 WS2/WS3/WS4 各自阶段落地，不预先猜字段）
     ast.py               # ProgramAST：几何原语、变换、布尔/组合、part/link、joint、参数共享引用；树/单位/数值校验
     geometry.py          # AST -> 确定性三角网格/凸部件网格 + numpy 参考 FK（纯 numpy；trimesh 仅在测试中作独立参照）
-    urdf_io.py           # AST/AssetBundle <-> URDF 导入导出、路径安全、完整惯量与 effort/velocity
+    urdf_io.py           # AST/AssetBundle <-> URDF 导入导出、路径安全、完整惯量与 effort/velocity；L0 静态门（read_urdf）
     physics_props.py     # 重叠感知 union 体积/COM/惯量（体素占用积分基线；可选 manifold3d 精确 CSG 交叉核对）
     collision.py         # 凸分解适配（内置 coacd，显式 seed/上限）、闭合/流形/法向检查、凸包交集检测
+    isolation.py         # 子进程隔离执行 + 墙钟硬超时（给没有超时参数的原生库兜底；超时即杀子进程）
     assets.py            # AssetBundle 构建、打包/解包（tar.zst + sha256 manifest）、内容寻址存储
     registry.py          # canonical ArticulatedAssetRegistry + RoboTwin 兼容导出视图
     verification.py      # 静态准入、Sobol 多关节采样 FK sweep、GenesisVerifier v2（子进程隔离入口）
     capture.py           # CaptureBundle（RGB / 可选 depth / 显式 world_from_cam、K、时间戳、标定版本）
     measurement.py       # 深度反投影、体素自由空间雕刻、RANSAC 平面、OBB 初测 -> θ_meas + receipt
-    twin.py              # 纯 torch 张量 twin：参数化模板网格 + 批量关节 FK + 分块三角形 z-buffer 光栅化
+    twin.py              # 无 GL 张量 twin（torch 正确性基线后端 + 可选 Quadrants 后端，统一算子接口）：模板网格 + 批量 FK + 分块 z-buffer 光栅化
     fit_losses.py        # silhouette IoU/L1、EDT 轮廓距离、截断深度残差、先验正则与分量日志
     cem.py               # seeded CEM：bounds、冻结 mask、共享参数映射、方向门控、多起点与早停
     workspace.py         # 内容寻址快照 DAG、ScopedWorkspace、ACL、patch 校验、参数影响闭包分析
@@ -214,7 +215,7 @@ tests/
 - `manifold3d` 继续使用现有 `fracture` extra 与 `tests.optional_deps.fracture_only`（可另加语义别名 `manifold_only = fracture_only` 提高可读性，不新增重复依赖声明）。`mcp` 若供正式 `world.mcp_server` 使用，在 `pyproject.toml` 显式新增 `mcp = ["mcp>=2.0,<3"]`（或经验证的版本范围，实施时先 `uv lock` 看解析结果）并更新 `uv.lock`，`tests/optional_deps.py` 复用已有 `HAS_MCP`/`mcp_only`（`mcp_only` 已在 PR-1 补齐；其他新增 skip marker 同样统一放该文件）。
 - live bundle 发布签名拟采用 Ed25519：云侧发布者持私钥，端侧只内置公钥与 key ID，签名覆盖 canonical manifest。签名库当前不在核心依赖中；实施时在精简 `edge` extra 显式加入经审查的 `cryptography` 版本范围并运行 `uv lock`，密钥轮换支持多公钥与撤销列表。未完成签名链前只承诺 dry-run/HIL 的哈希完整性，不开启 live。
 - `plugins/` 下的厂商驱动和外部模型权重适配器遵循：可选依赖缺失时抛带安装提示的 `ImportError`（**项目内代码缺失绝不允许 `except ImportError: skip`**）、测试全 mock/录制回放、不得进 wheel 核心假设。
-- Quadrants 相关纪律（若后续把某个批量 kernel 用 Quadrants 加速）：遵守 `AGENTS.md`——插件 options 类不得用含非 float/int/bool 字段的 `@dataclass`；`@qd.func` 单出口；函数体内不写 `import`。第一版 twin 用纯 PyTorch tensor 算子即可，不急于写 Quadrants kernel。
+- Quadrants 相关纪律（若把某个批量 kernel 用 Quadrants 加速）：遵守 `AGENTS.md`——options 类不得用含非 float/int/bool 字段的 `@dataclass`（显式 `__init__` 普通类）；`@qd.func` 单出口；函数体内不写 `import`。twin 先用纯 PyTorch tensor 算子建立正确性基线与 CPU 确定性参考实现，**但 torch 与 Quadrants 谁的实际性能更好不作预设结论，也不以“先写 torch 所以默认永远是 torch”收尾，必须按 WS2 的同口径基准实测择优后决定默认后端**（2026-12-19 用户定调）。
 
 ### 4.2 `ProgramAST` 与参数来源模型
 
@@ -386,17 +387,25 @@ tests/
 1. **原型与实例表示**：
    - `prototype_id -> {ast, θ_shared, param_spec}`；`instance_id -> {prototype_id, θ_instance_overrides（默认仅允许白名单内可实例差异化参数）, world_from_object, q_joint}`。同类重复物体共享 `θ_shared` 与结构 AST，降低自由度并保持对称一致；确有个体尺寸差异的（非标准化物体）才开实例级 override 并在报告中注明数量。
    - 跨部件共享参数：例如柜门宽度 = `cab_w - 2*gap`、把手位置 = `door_w * 0.5 - handle_inset`，这些在 AST 表达式中显式引用命名参数 `cab_w` 等。优化器优化的坐标是**命名参数向量 θ 的选定子集**，而不是每个网格顶点独立坐标——天然保证几何相关性和低维搜索空间（这正是 NeoWorld §3.1/3.3 最有效的思想）。
-2. **纯 PyTorch 无 GL 张量 twin（`twin.py`）——主拟合引擎**：
+2. **无 GL 张量 twin（`twin.py`，PyTorch 为正确性基线后端，Quadrants 为对比候选后端）——主拟合引擎（后端可切换，性能实测择优）**：
    - 为避免 NeoWorld 那种“写 Python `bpy` 程序再翻译到 tensor twin，结果只覆盖 171/212 程序、57.7% 参数”的覆盖缺口，我们的 twin **直接解释执行 `ProgramAST`**：在 AST 定义域内，任何合法 AST 的网格顶点与 link 变换都是 `θ` 和张量算子的纯函数，覆盖率由 schema 编译期保证（不支持的构造在 AST 校验阶段直接报 `UnsupportedASTError`，不进入“跑到一半静默跳过”状态）。
-   - 几何批量化：
+   - 几何批量化（语义与后端无关，torch 基线与 Quadrants 后端共用同一份 AST 编译产物）：
      - 对参数化规则原语（box、圆柱、多边形拉伸），预先构建模板单位网格 `(V0, F)`，每个原语顶点是参数的分段线性函数或经解析顶点生成器生成 `V(θ)`（例如 box 8 顶点 = 半尺寸符号矩阵 × `(w/2, d/2, h/2)`，圆柱环顶点 = `(r cos α_k, r sin α_k, z)`），保证 `θ` 变化时顶点与面索引稳定；
-     - 每个 `Part` 内的几何体经各自局部变换矩阵合批为部件顶点/面，再按关节树做**批量 FK**（torch 张量矩阵链乘，支持 `(B, n_joints)` 关节角 `q` 同时批量变化）变换到世界系；运动 link 网格各自保持独立拓扑，永不为拟合而合并 link；
+     - 每个 `Part` 内的几何体经各自局部变换矩阵合批为部件顶点/面，再按关节树做**批量 FK**（torch 基线用张量矩阵链乘，支持 `(B, n_joints)` 关节角 `q` 同时批量变化；Quadrants 后端用同一定序矩阵链 kernel）变换到世界系；运动 link 网格各自保持独立拓扑，永不为拟合而合并 link；
      - 对导入的外部非参数网格 `ConvexPart(mesh_ref)`，twin 默认只优化刚体位姿与有限各向同性缩放；轴向缩放仅在资产 schema 显式声明可拟合轴与 bounds 时开启，并同步变换视觉/碰撞几何、重算法向与质量属性，禁止只拉视觉顶点。顶点数大时先离线预计算简化代理网格用于 CEM 内环（记录简化面数），Top-K 候选用原始精度网格在 Genesis 复核，避免“简化模型拟合好、原模型穿模”。
    - **无 GL、无 OpenCV GUI、无窗口的分块三角形 z-buffer 光栅化器**：
-     - 用纯 torch 实现透视投影（使用显式 `K` 与 `cam_from_world`）+ 视锥/近裁剪面处理（**跨近平面三角形必须先做多边形 clipping 再投影**，只剔除完全位于近平面后/无效的面；不得直接删掉跨面三角形造成轮廓空洞，剔除/裁剪比例写入诊断）+ 屏幕空间 tile/face chunk 重心坐标覆盖测试与 `scatter_reduce(reduce="amin")` 最近深度缓冲；
+     - torch 基线后端用纯 torch 实现透视投影（使用显式 `K` 与 `cam_from_world`）+ 视锥/近裁剪面处理（**跨近平面三角形必须先做多边形 clipping 再投影**，只剔除完全位于近平面后/无效的面；不得直接删掉跨面三角形造成轮廓空洞，剔除/裁剪比例写入诊断）+ 屏幕空间 tile/face chunk 重心坐标覆盖测试与 `scatter_reduce(reduce="amin")` 最近深度缓冲；Quadrants 候选后端实现时必须复用同一投影/clipping/分块语义与 tie-break 规则，不得为了提速偷换光栅定义；
      - 显存/内存控制：按 `(B_chunk, F_chunk, tile_pixels)` 分块计算，单块中间张量元素数设硬上限（如 ≤2e7 元素，超出自动细分 chunk），保证 batch=256/1024 时不会因一次性物化 `(B, F, H, W)` 四维大数组 OOM；
      - CPU 小图测试确定可重复（固定候选顺序与浮点累加顺序，z 值平局按固定 face index tie-break）；同一 `θ` 在同一 backend/device/dtype 下结果可重复。测试用解析可算的盒子投影面积、前后遮挡深度顺序做精确锚点断言，再与离线/CPU 参考光栅器抽样对比。
      - 这个光栅化器**只用于几何拟合打分与快速可视化预览**，不是物理碰撞引擎，也不是最终渲染画质承诺；报告里明确写清“twin 分数 = 几何观测一致性代理”。
+   - **后端抽象与 PyTorch vs Quadrants 性能实测择优（2026-12-19 用户定调：两者谁性能更好必须实际确认，不凭经验预设）**：
+     - **接口与依赖隔离**：twin 拆为“后端无关的 AST 编译产物（模板网格、面索引、关节树拓扑、共享参数表达式编译图）+ 后端算子接口（批量顶点生成与 FK、近平面 clipping 与 z-buffer 光栅化、silhouette/深度输出）”，通过 `backend="torch" | "quadrants"` 配置切换。`quadrants` 仅在选用 `quadrants` 后端时惰性导入，torch 路径不初始化 Quadrants；Quadrants kernel 遵守 `AGENTS.md` 编译约束（Options 显式 `__init__` 普通类、`@qd.func` 单出口、函数体内无 `import`），只加速几何/FK/光栅打分，不承担物理动力学。
+     - **同口径基准矩阵（同机、同 GPU 型号、同 dtype/精度口径、同 batch、同视角数、同分辨率）**：batch `B ∈ {32, 256, 1024}` × 分辨率 `{128×128, 256×256}` × 视角数 `{4, 16}` × 代表性 AST 四档（① 纯 box 小柜体；② 含圆柱/多边形拉伸的原语混合；③ 多 link 关节链 + 共享参数同时变 `q` 与 `θ`；④ 含 `ConvexPart` 中等面数简化代理网格）。
+     - **计时与吞吐口径（防“微基准赢、整代输”与冷启动盲区）**：分别报告：① JIT/编译与首次 warmup 耗时（Quadrants 内核编译冷启动 vs torch 首次算子加载，缓存目录冷/热两种状态分开报）；② 单次 twin 评估稳态 p50/p95 与每候选均摊 ms；③ **完整 CEM 一代端到端耗时**（含候选参数采样、共享参数映射、批量 FK/光栅、silhouette+深度+先验损失累加、elite 筛选与必要 host-device 同步，按真实 CEM 调用方式测，禁止只挑对某一方有利的子算子单独计时）；④ 峰值显存/RAM；⑤ 在 KEDA `min=0` 缩容到 0 后 worker 拉起场景下的**冷启动摊销吞吐**（含镜像内 kernel 预编译缓存预热选项的实测效果）。
+     - **数值一致性与可复现前置门**：对比性能前先过正确性——Quadrants 后端与 torch 基线（及 numpy/`trimesh` 参考）在相同 `θ, q` 下顶点与 FK 误差在声明精度容差内（float32 `< 1e-5`，float64 `< 1e-9`），近平面 clipping 用例不产生轮廓空洞差异，遮挡前后顺序与平局 tie-break 一致，渲染 silhouette IoU 与深度图误差在像素量化/浮点容差内（预登记具体容差，如平均 IoU 差 `< 1e-3`、最大深度差按分辨率量化步长给阈值），固定 seed 多次运行可复现。正确性不过关的后端直接淘汰，不参与速度排名。
+     - **选型决策规则（预登记阈值，测完按规则执行）**：先跑 torch 基线达到 G2 正确性门；再实现/接入 Quadrants 候选后端跑同一基准矩阵。**默认后端切换阈值建议预登记为：在目标 `world.fit` 典型负载区间（`B=256`、4–16 视角、128×128）上，Quadrants 相对 torch 的“完整 CEM 一代稳态端到端吞吐提升 ≥ 20%”（或峰值显存下降 ≥ 30% 且吞吐不降），且在计入冷启动摊销后的平均任务墙钟同样占优**（阈值数值在 G2 首周跑出 torch 基线分布后可一次性锁定进配置，之后不因结果不合预期而改动规则）。达到阈值则 `world.fit` 默认切到 `quadrants`、torch 保留为参考/降级后端；未达到则保持 `torch` 默认、Quadrants 代码作为可选后端保留或按维护成本裁剪（裁剪需记录实测依据）。无论选谁，都把完整对比原始数据（JSON/CSV）与结论表落盘进 `SceneReconBench`/性能报告并写回本计划，**不允许只用单次微基准或“理论上 CUDA kernel 更快”下结论**。
+     - **适用范围**：本选型针对**云端 `world.fit` 几何/位姿 CEM 内环**；端侧 pre-grasp 局部定位仍默认 torch/numpy 小 batch（32–64）冻结几何路径（避免端侧引入 JIT 冷启动与额外运行时依赖），端侧若要引入 Quadrants 须另做端侧硬件 profile 实测，不自动继承云端结论。
+     - **CI 与跨平台**：torch 基线测试保持 PR CPU CI 秒级无 GL；若保留 Quadrants 后端代码，其在 CPU 后端的小分辨率解析锚点与数值一致性测试进入 PR CI（Quadrants CPU 后端可在无 GPU 环境运行，若实测本机/CI 编译耗时超标则单独标记并说明），GPU 性能基准只在指定 Linux GPU 云任务里显式跑、结果落盘，不做 Windows PR CI 像素回归。
 3. **观测损失 `fit_losses.py`**（全部返回命名分量字典，便于诊断，不只给一个标量）：
    - 轮廓/掩码项：目标 mask 与渲染 silhouette 的 soft/连续覆盖 IoU 损失 + L1 像素差（splat/覆盖率可用局部盒滤波一次近似，但主指标用硬光栅 IoU 校验）；未观测视角权重显式配置（如遮挡严重视角降权）。
    - 轮廓距离项：目标轮廓的欧氏距离场（EDT）用 `scipy.ndimage.distance_transform_edt` 离线预计算；CEM 内环以 torch 批量采样渲染轮廓点并查目标 EDT。反向“目标点 → 渲染 EDT”的精确 SciPy 计算只跑 elite/Top-K，避免每个候选都做 CPU EDT 与 host-device 同步；若以后要进全批量内环，需另写有精度对照的 torch 批量近似 EDT 并标明近似。双向截断距离比单纯像素 L1 对细小边缘偏移更敏感。
@@ -412,7 +421,7 @@ tests/
    - 方向门控（direction gating）：正式采样前对每个待拟合维度做 ±小步探测（用 twin 批量评估，成本极低），若该方向所有视角 silhouette/深度变化都低于阈值（不可观测方向），本轮将其冻结，避免浪费种群多样性去改不可见参数（借鉴论文 §3.3 的有效技巧）。
    - 位姿搜索 `T`：
      - 场景级初始摆放：对桌面物体默认约束底面落在支撑平面 `z = z_support`（只允许平面 `x, y, yaw`，除非观测证明倾斜/悬空），粗搜索 yaw 多起点（如 0/90/180/270° 或按朝向初测）+ 平面位置网格/全局粗撒点 → CEM 局部细化；允许的全 6D 搜索仅限显式声明 `free_6dof=True` 的目标。
-     - **原生批量加速选项**：对于**几何固定、只搜位姿 `T`** 的子问题，Genesis `scene.build(n_envs=B)` 下每个 env 可以放一个候选位姿 `T_b`（`set_pos`/`set_quat` 或位姿 setter 支持 `envs_idx`），直接用 Genesis 原生批量渲染/碰撞回调评估一批位姿——因为同一批内几何 `θ` 相同、只有位姿不同，完美契合 Genesis“跨 env 共享 morphology、独立 pose/qpos”的机制。实现成可选 `NativePoseEvaluator`，在 GPU Linux worker 上与纯 torch twin 位姿评估对比速度和分数一致性后按场景规模选用；而**不同候选几何 `θ` 不同**时，Genesis 单 scene 的各 env 共享同一 mesh 尺寸，不能假装改 per-env 顶点，这种情况必须走纯 torch twin（或离线生成多 mesh 场景串行/多进程池准入）。
+     - **原生批量加速选项**：对于**几何固定、只搜位姿 `T`** 的子问题，Genesis `scene.build(n_envs=B)` 下每个 env 可以放一个候选位姿 `T_b`（`set_pos`/`set_quat` 或位姿 setter 支持 `envs_idx`），直接用 Genesis 原生批量渲染/碰撞回调评估一批位姿——因为同一批内几何 `θ` 相同、只有位姿不同，完美契合 Genesis“跨 env 共享 morphology、独立 pose/qpos”的机制。实现成可选 `NativePoseEvaluator`，在 GPU Linux worker 上与张量 twin（`torch`/`quadrants` 后端）位姿评估对比速度和分数一致性后按场景规模选用；而**不同候选几何 `θ` 不同**时，Genesis 单 scene 的各 env 共享同一 mesh 尺寸，不能假装改 per-env 顶点，这种情况必须走张量 twin（`torch` 或 `quadrants` 后端，或离线生成多 mesh 场景串行/多进程池准入）。
    - 异构原型打包（发挥你的批量 DNA，差异化于 NeoWorld 逐程序 twin）：把一批不同 `prototype_id` 的参数向量右零填充到 `(B, d_max)`，配合 `(B, d_max)` active mask 和按 AST 模板分组的指针表，使同一 kernel/矩阵链在一次前向里同时评估多种柜子/椅子/家电候选（第一版先按 AST 拓扑分组组内大 batch，再做跨拓扑 packing，降低工程复杂度）。云侧队列 `world.fit` 把多个物体的拟合请求打包成微批派给 GPU worker，提高 GPU 利用率。
 5. **Top-K 原生准入与多视角不退步门（“Search in twin, admit in Genesis”）**：
    - 每轮 CEM 选 top-K（如 K=8）候选送入原生 Genesis 准入：按候选几何/关节实例化（在独立 staging 场景或子进程池，避免并发改同一 scene），做关节 sweep/穿透检查、支撑落座 settle（一定步数重力沉降后位置不漂移超阈值、无 NaN、无异常反弹）以及原生 Genesis 相机渲染与输入视角 IoU/深度复核。
@@ -423,17 +432,18 @@ tests/
    - 参数/位姿接受历史以不可变快照保存（见 WS3），支持从任意历史 revision 一键重放并核对网格/位姿哈希。
 
 #### 端侧与云侧分工（WS2）
-- **云侧**：全部几何参数 `θ_fit` 的 CEM 拟合、初始全局位姿/布局搜索、大批量异构候选组批、Top-K 原生 Genesis 准入与多视角渲染对比图生成。运行在 GPU `world-fit-gpu` worker 池（KEDA 按该队列长度伸缩）；纯 torch twin 天然跨平台，同一镜像也可在离线工作站单卡运行。
+- **云侧**：全部几何参数 `θ_fit` 的 CEM 拟合、初始全局位姿/布局搜索、大批量异构候选组批、Top-K 原生 Genesis 准入与多视角渲染对比图生成。运行在 GPU `world-fit-gpu` worker 池（KEDA 按该队列长度伸缩）；张量 twin 的 torch 基线天然跨平台，Quadrants 后端亦支持 CPU/GPU，同一镜像也可在离线工作站运行（后端默认选择按 G2 实测择优结果写入配置）。
 - **端侧**：**只复用位姿局部拟合子集，且几何完全冻结**。端侧预抓局部定位调用同一 `twin.py` + `fit_losses.py` 位姿路径（小 batch 如 32–64 个 `ΔT` 候选，优化坐标仅局部 `Δx, Δy, Δz, Δroll, Δpitch, Δyaw` 的子集），输入仅为腕部当前 RGB-D ROI 与局部点云/深度，更新量限制在 `localization_policy.json` 的 trust region 内；端侧**永不执行** CEM 几何形状拟合或全房间布局搜索。
 
 #### 验收门禁 G2（核心指标，全部可复跑）
 - twin 正确性与性能：
   - AST → twin 网格与独立 `trimesh`/numpy 参考网格在相同解析参数下的顶点包围盒与采样顶点坐标一致（误差 `< 1e-6 m` 级容差）；批量关节 FK 与 numpy 参考 FK 在随机 `q` 下最大位姿误差 `< 1e-6`（若数值精度设 float32 则按 float32 合理容差如 `1e-5` 写明，不混用精度口径）；
-  - 纯 torch 光栅化器在解析正方形/前后遮挡盒用例上的 IoU 与深度与手算解析结果一致（离散像素误差边界内），CPU 测试完全无 OpenGL/Genesis 窗口依赖；
+  - 无 GL 光栅化器（torch 基线后端，以及若实现的 Quadrants 候选后端在各自 CPU 后端上）在解析正方形/前后遮挡盒用例上的 IoU 与深度与手算解析结果一致（离散像素误差边界内），CPU 测试完全无 OpenGL/Genesis 窗口依赖；
   - CEM 收敛测试：对隐藏真值 `θ*` 生成的合成多视图 mask+depth，从扰动初值出发能恢复 `θ`（如尺寸相对误差 `< 5%`、平面位姿误差 `< 1 cm`、yaw 误差 `< 3°`——作为合成可识别基准的目标断言，实施时按固定 seed 测试集验证，不放宽既有断言）；
   - 共享参数约束测试：拟合 `cab_w` 后依赖它的门板与把手间距同步更新且关系式残差为 0；`θ_asm` 在 CEM 前后完全不变；方向门控能冻结完全不可见参数维度。
 - 性能目标（Gate target，在指定云 GPU 型号上实测后锁定数值进配置）：
   - 单 prototype 一批 `B=256` 候选在 4–6 个视角、规定分辨率（如 128×128 拟合分辨率，原生准入再用高分辨率）下 twin 评估中位耗时进入**毫秒级/十毫秒级每批**量级（报告每候选均摊 ms 与显存峰值，与 NeoWorld 报的 batch=96 下 0.60 ms/候选放在相同口径或注明差异口径下比较）；
+  - **torch vs Quadrants 实测对比与后端定版（G2 必交付，不得以“未测/理论上更快”带过）**：在指定云 GPU 型号上按 WS2 第 2 项的工作负载矩阵输出两后端对比报告（冷启动含 JIT/预热、热启动稳态 p50/p95 单批与每候选 ms、完整 CEM 一代端到端耗时、峰值显存，附原始 JSON/CSV 与数值一致性核对表），按预登记的切换阈值（默认建议：典型负载整代稳态吞吐提升 ≥ 20% 或显存降 ≥ 30% 且吞吐不降，且冷启动摊销后占优）确定 `world.fit` 默认后端并写入配置与实施记录；若基准实测后某后端在某平台不可用，写明实测环境与原因，不用估算数字顶替；
   - 统计 twin top-K 与原生 Genesis 复核分数的相关性（Spearman rank correlation、top-1 一致率或 top-K 命中率）并设预登记门槛（例如 top-K 至少包含一个原生更优候选的比例下限，首周测基线后锁定），避免只在 twin 里自嗨。
 - 基准验收：`SceneReconBench`（生成与防刷分指标口径见 WS1 Track B 第 4 项）上必须跑出并公开四组消融：
   1. 无 CEM twin（仅测量初值 + LLM 直接改数值）vs 加 CEM twin；
@@ -442,7 +452,7 @@ tests/
   4. 仅几何拟合 vs 几何拟合 + 位姿 support 约束搜索。
   报告 OCD（cm，越低越好）、`Obj@25%`、`Pair@10cm`、Framed IoU、Chamfer/深度误差、`Closed`、关节 `Axis Error`（rad）/`Pivot Error`（**同时给米制 m 与相对物体对角线归一化两种单位**，避免 NeoWorld normalized pivot 与米制混淆）、端到端墙钟时间、模型调用次数与**包含 critic 在内的全部 input/output token 数**。只有在完全相同输入集/视角数/深度设置下才与外部公开数值并列对比；自造基准上的结果只与自己的消融和基线比。
 
-依赖与工作量估算：AST→twin 网格/批量 FK 与纯 torch 分块光栅器约 2–3 人周；CEM/共享参数/原生准入与异构打包约 2–3 人周；`SceneReconBench` mini/standard 约 2 人周（与 WS1 Track B 测量前端部分共享，合计 Phase 2 约 5–6.5 人周，可 2 人并行）。
+依赖与工作量估算：AST→twin 网格/批量 FK 与无 GL 分块光栅器（torch 基线 + Quadrants 候选后端实现与同口径基准对比）约 2.5–3.5 人周；CEM/共享参数/原生准入与异构打包约 2–3 人周；`SceneReconBench` mini/standard 约 2 人周（与 WS1 Track B 测量前端部分共享，合计 Phase 2 约 5.5–7 人周，可 2 人并行；含 Quadrants 候选后端实测工作量，是否保留其 kernel 由 G2 基准结果决定）。
 
 ---
 
@@ -809,7 +819,7 @@ tests/
 | `sim-tasks-gpu`（现有） | 现有 GPU 仿真/批量评估任务 | 1 GPU/pod | 同上；`maxReplicaCount` 按 GPU 节点配额调 | 同上 |
 | `world-build-cpu`（新） | `asset.audit`（L0 静态/许可证）、`asset.convexify`（CoACD）、`asset.sweep`（L1 运动学）、`world.measure`（点云/体素雕刻）、bundle 打包/哈希 | 2–4 CPU、8–16 GB RAM、0 GPU；CPU 密集型 CoACD 设进程内线程上限防超额订阅 | KEDA pending（ready+in-flight）scaler，`min=0`，`maxReplicaCount` 按 CPU 节点池上限；CoACD 按单任务内存峰值设 `maxReplicaCount` | 对象存储读写构建前缀；**无外网大模型访问**（拉外部原始资产只允许通过单独显式 fetch job 或内网镜像） |
 | `asset-verify-gpu`（新） | `asset.genesis_verify`（L2 Genesis rollout、drop/tilt/shake）、`world.native_admit`（Top-K 原生场景准入）、`rehearsal.batch`（批量物理预演） | 1 GPU/pod（或小场景共享 MIG/时间片可后调）、8–16 GB RAM | KEDA pending（ready+in-flight）scaler，`min=0`；`terminationGracePeriodSeconds` 匹配 chunk 大小 | 对象存储、Redis；无外网 LLM API 访问 |
-| `world-fit-gpu`（新） | `world.fit`（纯 torch twin CEM 批量拟合）、`scene.reconstruct.gpu`（需要深度/分割 GPU 模型的测量批次） | 1 GPU/pod、16–32 GB RAM | KEDA pending（ready+in-flight）scaler，`min=0`；微批打包减少碎任务 | 对象存储、模型权重缓存卷（只读挂载预下载权重，Pod 运行时不联网下载模型） |
+| `world-fit-gpu`（新） | `world.fit`（张量 twin CEM 批量拟合，torch/Quadrants 后端按 G2 实测选定）、`scene.reconstruct.gpu`（需要深度/分割 GPU 模型的测量批次） | 1 GPU/pod、16–32 GB RAM | KEDA pending（ready+in-flight）scaler，`min=0`；微批打包减少碎任务 | 对象存储、模型权重缓存卷（只读挂载预下载权重，Pod 运行时不联网下载模型） |
 | `world-llm`（新，**CPU pod**） | `world.plan`、`world.agent.propose`（coding agent 会话切片）、`world.critic` | 2–4 CPU、4–8 GB RAM、0 GPU（模型推理走外部 API 网关或独立 vLLM 服务） | **队列长度不能无上限扩容**（否则 200 个积压 LLM job 拉出 200 pod 打爆 API 配额触发 429）。KEDA 对 ready+in-flight pending 指标设保守 `maxReplicaCount`（与 LLM 网关 RPM/TPM 配额匹配）或叠加外部 scaler/全局令牌桶限速；Pod 内全局限速 client 重试 `429/5xx` 指数退避 | 挂载专用 LLM API Secret（仅此队列 pod 挂载！），Egress 只放行 DNS、Redis、对象存储与经固定 egress IP/FQDN-CNI 批准的 LLM API |
 
 共性 K8s 工程细节：
@@ -932,7 +942,7 @@ Phase 5（WS6 交互 Web / 两个 Hero Demo / 规模与 KEDA 压测报告，G5�
 |---|---|---|---|---|
 | **Phase 0 — 地基与门面止血** | 公共 schema/AST/expr 初版与坐标命名契约；C12 相机约定工具与测试；Dockerfile 可用的 Python 3.12 来源 + CUDA/uv 版本校准 + extras 烘入 + `uv pip check` 门；`queue_worker` 注册表/ArtifactStore/可靠 lease/结果保留/日志脱敏；KEDA in-flight 缩容口径、NetworkPolicy/Secret 分层与 KEDA namespace 放行；README 硬伤、`scene_language` 与顶层核心导入吞错、C14 MCP 一致性、`check_doc_imports.py` CI；C19 未跟踪文件只登记不混入；`GenesisArmSink` docstring 粘抓警示；`pyproject` 如需 `mcp`/`edge` extra 则 `uv lock` | 2–3 人周 | 无（立即开工） | **G0**：核心四门（ruff/black/mypy/pytest）全绿；plugin 白名单分进程测试全绿；doc-import 检查进 CI 且 0 违规；CPU/GPU target 真实 docker build、Python ≥3.12、含 `redis`、镜像内 `uv pip check` 通过；队列旧 `patent` 测试与新增可靠投递/ArtifactStore/脱敏测试全绿；KEDA 清单审查证明 ready=0 且 in-flight>0 不缩容；断网 Mock 环境 `CRS_ROBOTWIN_AUTO_DOWNLOAD=0` 跑测试无网络调用 |
 | **Phase 1 — 资产标准、物理准入与外部 URDF 入库** | WS4 主体 + WS1 Track A；修 C4/C5/C6/C7/C8；`coacd` 凸分解、重叠 union 质量/COM/完整惯量、非零按类别 effort/velocity、水平铰链初估、容器开口物理测试；L0/L1（SAT 碰撞基线）/L2 三级准入与独立子进程执行器；`ArticulatedAssetRegistry` 与 RoboTwin 兼容导出；NeoWorld-10K 显式拉取/署名/修改声明；云队列 `asset.audit`/`asset.genesis_verify` handler | 4–5 人周 | G0 | **G1**：入库 URDF 不缩水/固定与 quat 参数正确（回归测试断言）；smoke 空类必失败（反真空通过测试）；L0/L1 测试全绿；故意镜像铰链、相邻柜门穿柜体与封死容器被准入门抓住（测试断言）；导入样本 100% 过许可证 `--check`；产出锁定 revision 的分层抽样（≥200 实例，并尽量全量静态+sweep）真实通过率与拒绝原因报告；**每个正式 `admitted` 资产都有实际通过的 L2 报告**，未跑 L2 只作 candidate；入库资产能接入 `datagen`/Genesis 场景 spawn |
-| **Phase 2 — 程序 twin、CEM 与观测入口 + 基准考题** | WS2 主体 + WS1 Track B；纯 torch 无 GL 分块三角形光栅器、批量 FK twin、EDT/轮廓/深度损失、CEM（四类来源的优化权限/共享参数/方向门控/support 位姿约束）、异构微批打包、Top-K 原生 Genesis 准入与最差视角保护；`CaptureBundle`（标定 RGB-D 优先 + RGB-only Protocol）；`SceneReconBench` mini（CI 零资产）与 standard（云任务） | 5–6.5 人周 | G0；原生准入接口依赖 G1（WS1 Track B 测量前端可与 Phase 1 后半并行开发） | **G2**：twin 网格/FK/光栅解析单测精确通过；CEM 从扰动恢复合成真值参数达标（预登记容差）；`θ_asm` 不被 CEM 改动、参数 provenance 不变量成立；CPU 测试零 GL/零网络；产出 `SceneReconBench` 四组消融报告（CEM、原生准入/回滚、参数共享、位姿约束）及 twin↔原生 Top-K 一致性统计，锁定各基准耗时与成功率目标值进配置 |
+| **Phase 2 — 程序 twin、CEM 与观测入口 + 基准考题** | WS2 主体 + WS1 Track B；无 GL 分块三角形光栅器（torch 基线 + Quadrants 候选后端实测择优）、批量 FK twin、EDT/轮廓/深度损失、CEM（四类来源的优化权限/共享参数/方向门控/support 位姿约束）、异构微批打包、Top-K 原生 Genesis 准入与最差视角保护；`CaptureBundle`（标定 RGB-D 优先 + RGB-only Protocol）；`SceneReconBench` mini（CI 零资产）与 standard（云任务） | 5.5–7 人周 | G0；原生准入接口依赖 G1（WS1 Track B 测量前端可与 Phase 1 后半并行开发） | **G2**：twin 网格/FK/光栅解析单测精确通过；CEM 从扰动恢复合成真值参数达标（预登记容差）；`θ_asm` 不被 CEM 改动、参数 provenance 不变量成立；CPU 测试零 GL/零网络；产出 **torch vs Quadrants 同口径基准报告并按预登记阈值锁定 `world.fit` 默认后端**；产出 `SceneReconBench` 四组消融报告（CEM、原生准入/回滚、参数共享、位姿约束）及 twin↔原生 Top-K 一致性统计，锁定各基准耗时与成功率目标值进配置 |
 | **Phase 3 — 作用域多智能体 harness 与 MCP** | WS3 全部；Scene Program Tree、ScopedWorkspace、参数影响闭包 ACL、CAS/三方合并、内容寻址 revision DAG、跨 owner inbox 工单、证据筛选 critic、staging 局部/全局合并验收与回滚、原子预算预留与最佳已准入快照策略、异步 `world.*` MCP job | 4–5 人周 | 开发可在 G0/G1 后开始；**G3 出口依赖 G2** 的 SceneReconBench 与原生准入接口 | **G3**：对抗测试 100% 通过（越权写/共享参数旁路/伪 measured/恶意表达式全被拒；并发无丢更新；无证据 critic 不触发回滚；预算耗尽只交付已验收快照；历史 revision 几何哈希重放一致）；MCP `list_tools` == stdio 注册工具；`SceneReconBench` 同预算 single-agent vs scoped tree 消融报告（含 critic token 与墙钟） |
 | **Phase 4a — 物理预演与分布级任务验证（纯仿真）** | `TaskProgram` AST 与静态检查器、`PhysicsArmExecutor`（无 teleport 接触判据）、`success_spec` 真判据、规划与 `batched_seed_search`/`plan_with_fallback` 复用、DR 分布预演与失败分类；可选 specialist PPO + ONNX/`deploy_drift` 集成（按止损触发） | 3–4 人周 | **G1 后即可启动**（用 Phase 1 入库/程序化关节资产先做，不必等 G2/G3 观测重建！这是关键的价值前置并行线） | **G4a**：rollout 期间被操作物体外部 `set_qpos`/teleport 次数 == 0（插桩断言）；判分用独立 success predicate 且能抓住状态机误报；完成 `open_loop` 与云端固定轨迹/参数候选基线，任务级 DR 成功率与失败分布报告真实落盘；完整 realign/admittance 对照留给 G4b |
 | **Phase 4b — 端侧局部定位、柔顺与安全运行时 + HIL** | `edge/` 全部（bundle 下载缓存/last-known-good、live 发布签名验证、ROI ICP+twin 位姿重定位、admittance+重力/电流补偿接口、WritePrimitive 安全校验+独立 supervisor、`DryRunRobotIO`/`GenesisRobotIO` 含进程外 IPC HIL）、遥测本地 spool 与 HTTPS 回流接口、云端诊断回流触发新版本离线再验收 | 3–4 人周 | G0 + Phase 4a 的 TaskProgram 语义；ICP/安全/IPC 可并行，**G4b 出口还依赖 Phase 2 冻结的 twin/fit_losses 位姿子集**；live 还需独立驱动网关与签名公钥配置 | **G4b**：完整三组 RSR 扰动微基准报告；localizer 大偏移/空场景/陈旧时间戳全拒绝；导纳 anti-windup/力上限/卡死保护达标；Layer 1/Layer 2 故障注入 100% 拦截，edge↔plant 断连双侧 TTL 停机而云端断网仍可跑已缓存 bundle；坏哈希/坏签名包不污染 last-known-good；目标硬件（或指定基准机）延迟 p50/p95/p99 报告产出 |
@@ -944,7 +954,7 @@ Phase 5（WS6 交互 Web / 两个 Hero Demo / 规模与 KEDA 压测报告，G5�
 ### 7.2 预先写死的止损线（Stop-loss，不事后挪门）
 
 1. **资产准入不凑通过率**：任何资产只要 L0/L1/L2 不过或容器开口球测试失败，就标 `review_required` / `rejected`；尚未执行 L2 的只能是 `candidate/review_required`，不得以“本轮抽样没抽到”为由标 `admitted`。绝不靠放宽穿透容差、把动态卡死改判通过、或对失败样本从分母剔除来刷高自动接受率。外部报告同时给 `all_submitted` 分母口径和 `among_executed` 口径。
-2. **twin 拟合一致性止损**：若纯 torch twin 在某类复杂几何/材质任务上与原生 Genesis 复核的相关性长期低于预登记门槛（例如 top-K 命中率不达标），不无限手调 twin 近似渲染参数——对该类资产切换到 `NativePoseEvaluator`（位姿搜索直接走 Genesis `n_envs` 批量独立位姿）或缩小 twin 职责（twin 只出粗筛候选，原生 Genesis 评估决定 elite），并在界面把 twin 覆盖模式标成 `hybrid_native_pose` 而非宣称全 twin 拟合。
+2. **twin 拟合一致性止损**：若张量 twin（`twin.py`）在某类复杂几何/材质任务上与原生 Genesis 复核的相关性长期低于预登记门槛（例如 top-K 命中率不达标），不无限手调 twin 近似渲染参数——对该类资产切换到 `NativePoseEvaluator`（位姿搜索直接走 Genesis `n_envs` 批量独立位姿）或缩小 twin 职责（twin 只出粗筛候选，原生 Genesis 评估决定 elite），并在界面把 twin 覆盖模式标成 `hybrid_native_pose` 而非宣称全 twin 拟合。
 3. **AST 表达范围止损**：若某物体的有机/复杂曲面几何无法由 v1 AST 原语合理表达，允许走“外部位姿模板网格 + 显式 link 分割”资产路径（标记 `geometry_origin="mesh"`，只拟合实例位姿 `T` 和少量刚体尺度/关节参数，不强行走全参数 AST 拟合），或承认该物体超出当前重建范围进入 review；不为追求 AST 覆盖率让 LLM 硬拼几百个 box 导致碰撞爆炸。
 4. **多智能体成本止损**：单场景 LLM 输入/输出 token、模型调用次数和墙钟硬上限写进任务 config，超限立即停止派生新 LLM 调用并按 G3 规则交付最佳已验收快照或明确失败。禁止通过不断追加“再修一轮试试”绕过预算。默认不把 RSI 自修改工具库纳入主线排期。
 5. **接触控制学习/脚本止损**：对接触富集子原语，预设状态机/导纳最大调参预算（如最多若干轮参数候选批量评估）。预算内仍达不到预登记成功率下限时：若失败根因是连续接触控制且端侧观测足够，触发云端 PPO specialist 分支（见 WS5「A. 云侧物理预演与任务程序合成」第 4 项“学习策略补充原语”）；若根因是资产物理参数完全未知或不可观（如卡扣内部机构不可见），显式在 `SkillBundle` 报告中标 `unmodeled_contact_dynamics` limitation，把真机可行性交给导纳/力控与腕部视觉闭环验证，或如实判定该任务当前不可自动迁移——**绝不用粘抓 teleport 或放宽判据伪造通过**。
@@ -966,7 +976,7 @@ Phase 5（WS6 交互 Web / 两个 Hero Demo / 规模与 KEDA 压测报告，G5�
 - 新测试的 skip 标记统一放 `tests/optional_deps.py`：`mcp_only` 与 `redis_only` 已在 PR-1 增加；后续按需增加 `coacd_only`（可选，虽然 Genesis 1.6 硬依赖 `coacd`，加 guard 更安全）、`manifold_only`（复用 `HAS_MANIFOLD3D`）。**严禁把“本仓库某个预期存在的模块文件不存在”包装成 `except ImportError: pytest.skip`**——项目内模块缺失必须 FAIL。
 
 ### 8.2 Genesis 与渲染测试隔离策略
-- **单元层（占新测试绝大多数，PR CPU CI 秒级/分钟级跑）**：`ProgramAST`、`expr` 解释器、参数来源 validator、几何顶点生成、numpy FK、凸包几何交集/CoACD（CPU）、L0 静态检查、CEM（小 batch CPU torch）、纯 torch 光栅器（小分辨率 CPU）、workspace ACL/CAS/合并/回滚、TaskProgram 静态检查、导纳数值积分、ICP 局部配准（合成点云）、Layer 1 安全校验器与 supervisor 状态机逻辑（注入 fake clock/fake driver）——**全部不需要 `gs.init`、不需要 GPU、不联网、不读外部资产盘**。测试运行前设置 `CRS_ROBOTWIN_AUTO_DOWNLOAD=0`（可在 `tests/conftest.py` 对相关目录 `monkeypatch` 或 autouse fixture 设置，注意确认不干扰专门测下载开关的 `tests/robotwin/test_assets.py`——用 fixture 作用域限定在 `tests/world_authoring/`、`tests/edge/` 内设置即可）。
+- **单元层（占新测试绝大多数，PR CPU CI 秒级/分钟级跑）**：`ProgramAST`、`expr` 解释器、参数来源 validator、几何顶点生成、numpy FK、凸包几何交集/CoACD（CPU）、L0 静态检查、CEM（小 batch CPU torch）、无 GL 光栅器（torch 小分辨率 CPU + 若保留 Quadrants 后端则其 CPU 后端同锚点用例）、workspace ACL/CAS/合并/回滚、TaskProgram 静态检查、导纳数值积分、ICP 局部配准（合成点云）、Layer 1 安全校验器与 supervisor 状态机逻辑（注入 fake clock/fake driver）——**全部不需要 `gs.init`、不需要 GPU、不联网、不读外部资产盘**。测试运行前设置 `CRS_ROBOTWIN_AUTO_DOWNLOAD=0`（可在 `tests/conftest.py` 对相关目录 `monkeypatch` 或 autouse fixture 设置，注意确认不干扰专门测下载开关的 `tests/robotwin/test_assets.py`——用 fixture 作用域限定在 `tests/world_authoring/`、`tests/edge/` 内设置即可）。
 - **Genesis 集成层（标记清晰、进程隔离）**：
   - 需要 Genesis 的测试文件**整个文件共用一次初始化**（通过 `genesis_compat.genesis_init(...)`，遵守每进程一次 `gs.init`），文件内不要反复 `gs.init`；或者遵循 `scripts/smoke_imported_objects.py`/`expand_object_library.py` 模式起 `subprocess` 跑 worker 脚本并检查退出码与 JSON 输出（这也是测试 worker 隔离与超时重试逻辑本身的好办法）。
   - 在 Windows 本机跑物理集成测试时，按 `AGENTS.md` 与 `plugins/solvers/conftest.py` 的缓解措施，桩掉无需要的 `pyrender.OffscreenRenderer`（solver 测试只验物理不验像素），或避免创建相机 GL context；需要真实像素渲染的测试标 `@pytest.mark.slow` 和 `@pytest.mark.gpu`（两者都是 `pyproject.toml:314-317` 已注册的合法 marker，遵守 `--strict-markers`），放在 Linux GPU 手动/定时 workflow 中执行。
@@ -1077,3 +1087,51 @@ Phase 5（WS6 交互 Web / 两个 Hero Demo / 规模与 KEDA 压测报告，G5�
   - 全量回归（`pytest tests/ -q`，Windows 本机、E: 盘未挂载，审查修正前运行）：**2250 通过 / 8 失败 / 129 跳过**，共 2387（pytest 汇总行因退出期日志写入已关闭的流而丢失，数字取自进度标记）。失败集与 PR-3 之前的基线（1829 / 8 / 128）**逐项相同**：7 个 `tests/tools/test_build_efe_registry.py` 的 `KeyError: '_inventory'`（§10.4 已记录的 `freefall.json` 缺失），以及 `tests/robotwin/test_genesis_aloha_demo.py::TestGenesisRealIntegration::test_full_pipeline`（`slow`；Genesis 1.6.0 的 `path_planning.get_exclude_geom_pairs` 在 `scene_contact_info=None` 时下标报错，不在 `-m "not slow"` 基线内）。审查修正仅改 `world_authoring` 内部与其测试（无包外代码导入 `world_authoring`），修正后 397 项本包测试与四门全部重跑通过，未再重跑全量 2387 项。首轮全量复跑曾在 `tests/patents/test_edison_lamp.py::test_edison_lamp_render` 遭本机 pyglet `CreateWindowExW 0xc000001d` 原生崩溃（AGENTS.md 已记录的已知问题，崩溃点早于任何 `world_authoring` 导入），不并行跑其他任务重跑后全程无崩溃。插件白名单目录未重跑：PR-3 不新增插件目录、不改动任何已跟踪插件文件，结果沿用 §10.4 与 PR-3 之前的复跑（24/25，`sparse_mpm/tests_grad` 为已知有限差分失败）。
   - **本机限制**：`pytest-cov` 在本机启动 tracer 即崩溃（退出码 127），覆盖率改用 stdlib `sys.settrace` 驱动器测得，CI 的 `--cov-fail-under=70` 需在 CI 上确认（本机无 `gh`）。`import cloud_robotics_sim` 约 9 秒，成本来自父包急切导入 core（加载 genesis/torch）；契约模块本身只依赖 NumPy/pydantic/stdlib，卫生测试在子进程里断言导入 `world_authoring` 不新增任何重型模块。
 - **未做与遗留**：`Budget`/`SceneInstance`/`VerificationReport` 契约随 WS2/WS3/WS4 落地、不预猜字段；builder 代码渲染（WS6）、C12 环境栅格助手（Phase 2）与相机畸变未做。PR-3 之外仍未解决：6 个未跟踪的 `src/cloud_robotics_sim/core/{asset_annotation,eval_protocol,metric_gen,reasoning_task,task_mutation,validity}.py` 与 `plugins/agents/robowits_gen/` 被已跟踪的 6 个 `tests/core/test_*.py`、`tools/compile_reasoning_tasks.py` 和 `scripts/plugin_test_dirs.txt` 引用，干净检出时 CI 会失败；ALOHA 的 slow 用例失败见上条，未在本 PR 内处理。
+
+### 10.7 PR-4 实施与验证记录（2026-12-19）
+
+已在工作区实现、**尚未提交 git commit**。实现由并行 agent 编写；其全量回归于 20:25:04 结束后，后续三项收尾（受影响目录与插件目录重跑、四模块 settrace 覆盖率、本节记录）与一次独立代码审查由收尾 agent 接手完成，并在重跑中修掉 1 处补丁引入的真实回归缺陷。全程同一台 Windows 本机、E: 资产盘未挂载、严格串行（同一时刻最多一个 pytest 进程）。
+
+- **实施内容（对齐 §10.3 第 4 条 PR-4 切分，并超前覆盖部分 C7）**：
+  - 新增 `src/cloud_robotics_sim/world_authoring/` 四个模块并在包 `__init__.py` 导出：
+    - `collision.py`：`check_mesh`（边闭合 2-manifold、非流形边、绕序一致、退化面、正体积）、`weld_seams`（仅容差内接缝）、`check_convex`（顶点-面半空间容差）、SAT `convex_intersection`（两面法向 + 两边方向叉积全候选轴，精确最小平移距离而非重叠区间长，非估计值）、精确点到凸体距离 `distance_to_convex`；CoACD 适配 `decompose_convex`（`CoacdOptions` 显式 seed/顶点数/凸包数/面数上限与 `record()` 入 manifest；非闭合流形输入直接 `MeshIntegrityError` 拒跑防 CoACD remesh 卡死；超 `max_faces` 走体素顶点聚类简化并记录 `Decimation` 体积/bbox 比；默认经 `isolation.run_isolated` 子进程墙钟超时 120 s 强杀；逐块复检凸性、剔除零体积块并记录丢弃数）；容器开口几何预检 `check_opening`（开口短边比例球半径、腔内采样占用 ≤2%、路径凸距离净空）+ `OpeningDropTest` Protocol + `allow_containable`（几何预检与物理落球结果缺一或过一则拒写 `containable`）。
+    - `physics_props.py`：闭合实体精确积分 `solid_integrals`；`combined_mass_properties` 对无体积重叠凸体精确累加、对有 SAT 重叠的凸体走体素并集积分（重叠体积只计一次，记录 `method="voxel_union"`、`resolution`、`voxel_pitch_m` 与重叠对；非凸重叠未分解时走精确累加并在 `notes` 显式标 `overlap="unchecked"` 与非凸块名）；可选 `manifold3d` 精确 CSG 并集与 `cross_check_with_manifold`；`check_inertia` 查对称正定与主惯量三角不等式（薄板边界含容差）；平行移轴 `about()`；`Density`/`DensitySource`（`density_prior`/`measured`/`catalog`/`assumed`）与材料表/可选 `lookup` 回退（未知材料标 `assumed` 不伪装成手册值）。
+    - `urdf_io.py`：`safe_relative_path` / `resolve_in_package`（拒绝对路径、`..`、反斜杠、盘符与逃逸出包的符号链接）；确定性 OBJ 读写（round-trip 顶点一致）；`export_urdf`（AST → 每凸碰撞块一个 `<collision>` mesh、按内容哈希复用文件、`<origin>` COM + 完整非对角惯量、关节显式有界非零 `effort`/`velocity`/默认 `damping`、按关节类别预算与被驱动件质量/力臂推导 `actuator_limits`）；`read_urdf` 静态门（XML 合法性、名称与唯一性、link/joint 引用完整、单根无环树、`lower<=upper`、单位轴、`check_actuator_limits` 非零正有限且不超类别天花板、惯量正定且满足三角不等式、mimic 驱动存在/非 fixed/无环）；`to_program` 将 URDF 重建为 `ProgramAST`（primitive 原语 + `ConvexPart` loader，校验碰撞凸性，mimic 明确报错不静默丢约束）。
+    - `isolation.py`：`run_isolated` 用自包含 worker 脚本在子进程执行，数据走 `job_dir` 文件交换，墙钟超时抛 `IsolationTimeoutError`、非零退出/启动失败抛 `IsolationError`（带 stderr 尾部诊断），包内本身不加载 Genesis。
+  - **C4 `object_library.py`**：保留 `instance_indices()` 的 GLB 旧语义，新增 `urdf_instance_indices()` / `available_instance_indices()`；`instance_count()` 返回两种布局可加载实例总数；`_get_urdf_instance` 按数字子目录名而非位置匹配 `index`（非数字子目录告警并跳过，与许可证审计口径一致）；`spawn_in_scene` 支持 `quat`、显式 `fixed`、非均匀 `scale` 抛 `ValueError`（`gs.morphs.URDF` 只收 uniform scale）、默认保持原 `normalize_scale` 缩小逻辑但 `metadata.keep_scale` 可跳过（与 §10.3 C4 修正口径一致）。自有 `tools/build_p1_assets.py:write_urdf_class` 实例目录由硬编码 `"900001"` 改为 `<class>/0/`（纯数字、零起始，与库按数值索引一致）。
+  - **C5 `smoke_imported_objects.py` 与 `expand_object_library.py`**：遍历 `available_instance_indices()`；类无实例抛 `SmokeError`、单实例 spawn 失败记为该实例 `ok=False` 而不中断或漏出分母、以 `n_tested == n_found` 与全 `ok` 决定退出码（绝不零测试报 SUCCESS）；URDF 默认固定基座生成并检查基座位置漂移 ≤ `BASE_DRIFT_TOLERANCE`（5 mm）且 `qpos`/基座位置全有限，`--urdf-free-base` 才按静置高度区间检查。`expand_object_library.parse_smoke_output` 正则重写以兼容 `z=...` 与 `fixed base drift=...` 两种行格式并解析 `limit`。
+  - **C7（导出侧部分）**：`plugins/predictors/articulation_gen/core/export_urdf.py` 新增 `export_package`（每 link 凸碰撞 OBJ mesh、由 `solid_mass_properties` 算的真实质量/COM/完整惯量、按 `joint_classes` 类别有界非零 `effort`/`velocity`/`damping`、平面薄片部件给显式 `FLAT_THICKNESS=0.01` 厚度并记入 `flat_parts`、可选 `<mimic>`，**写盘前先过核心 `read_urdf`**，不过则不落盘）；旧 `result_to_urdf` 原样保留；`articulation_gen` 包导出同步更新，`README.md` 与 `docs/troubleshooting.md` 已补 CoACD 非流形 remesh 风险与 `decompose_convex` 子进程超时说明。
+  - 其他契约/测试基础设施：`tests/optional_deps.py` 新增 `HAS_COACD`/`coacd_only` 与 `manifold_only` 别名（对齐 §4.1）；`ast.py` fixed 关节默认轴改为按数值比较（`(0,0,1)` 与 `(0.0,0.0,1.0)` 等价）；`test_hygiene.py` 按 §4.1 第 213 行规则精确化为“重库禁止模块顶层 import、允许函数内惰性 import；网络/进程 import 全模块禁用”，并单列 `PROCESS_MODULES=["isolation"]` 仅放行 `subprocess`，动态代码函数禁令不变。
+- **验证结果**：
+  - **全量回归（回归窗口内仍有后续补丁，非最终代码快照）**：`/tmp/pr4_full.log`（20:07:47–20:25:04）按进度字符精确计数为 **2703 项 = 2564 通过 / 131 跳过 / 8 失败**（本机 pytest 汇总计数行同样在 Genesis 退出向已关闭日志流输出时被吞）；`short test summary` 的 8 个失败与 PR-3 基线逐项相同（7 个 `test_build_efe_registry.py` 的 `freefall.json` 缺失 `KeyError: '_inventory'` + 1 个 ALOHA `test_full_pipeline` slow 用例）。**但该回归 20:07:47 启动后，20:12–20:14 写入了 `expand_object_library.py`/`smoke_imported_objects.py`/`build_p1_assets.py` 及其测试（补丁一），20:19:24 写入了 `articulation_gen/core/export_urdf.py`（补丁二），故不能单独拿全量回归证明最终代码通过**，遂做下面的定向重跑与插件目录重跑。
+  - **受影响目录定向重跑与缺陷修复**（严格串行独立 pytest 进程，`-p no:cacheprovider`）：
+    - 首轮定向重跑抓到补丁一引入的真实失败：`tests/scripts/test_smoke_imported_objects.py::test_urdf_instances_are_pinned_and_stay_put`（22 项中 21 过 1 失败）——`_report` 用 `:.2f` 打印 `limit`，把真实 5 mm 门限 `0.005` 四舍五入显示成 `0.01`，既与同行 `drift` 判据不符，也使测试内打印串断言（`limit 0.01`）与解析结果断言（`limit == 0.005`）自相矛盾。
+    - 收尾修复：`_report` 的 `limit` 改为 `.4f`（输出 `0.0050`，与同行 `drift` 小数位一致；`nan` 仍输出 `nan`），同步更新两个测试文件的字符串断言与 `expand_object_library.py` 注释样例；修复后重跑 `pytest tests/scripts` **22/22 全部通过（exit 0）**（`test_expand_object_library.py` 8 项 + `test_smoke_imported_objects.py` 14 项）。
+    - 其余定向组（均在最终代码上完成）：`test_build_p1/p2/p3_assets.py` 16/16 通过；`test_object_library.py` 28 通过 / 1 跳过（`real assets not present`，E: 盘资产未挂载）；`test_import_generated_objects.py` 10 通过 / 1 跳过（同因）；`tests/world_authoring` **672 项 = 670 通过 / 2 跳过 / 0 失败**（2 跳过均为 `test_physics_props.py` 的 `manifold3d` fracture extra 未安装标记跳过；PR-3 原 397 项与 PR-4 新增用例一起全过，PR-3 契约无回归）。
+  - **插件白名单（最终代码上全量重跑）**：`scripts/plugin_test_dirs.txt` 全部 **25 个目录**逐个独立子进程跑 `-m "not slow"`（单目录 600 s 超时，`PYGLET_SHADOW_WINDOW=0`、`CRS_ROBOT_DESC_AUTO_DOWNLOAD=0`、`CRS_ROBOTWIN_AUTO_DOWNLOAD=0`），结果 **24/25 目录 exit 0**：唯一失败目录为 `plugins/solvers/sparse_mpm/tests_grad` 的 `test_gradients_match_finite_differences_svd_materials` 与 `..._muscle`（4 项中 2 过 2 失败），即 `AGENTS.md` 已注明的本机有限差分已知失败，与 PR-1/PR-3 的 24/25 基线一致；其中 `plugins/predictors/articulation_gen/tests` **34/34 全过**（含 `test_exported_package_loads_in_genesis` 对补丁二的 Genesis 1.6.0 实测加载、mesh geom 与 effort 上限核对），全程未发生 pyglet `CreateWindowExW` 原生崩溃。
+  - **四个新模块行覆盖率（stdlib `settrace` 实测 + `trace` 官方分母交叉核对）**：本机 `pytest-cov` 启动 tracer 即崩，使用 `/tmp/crs_cover_driver.py`（`sys.settrace`）在 `tests/world_authoring` 全目录上运行（670 通过 / 2 跳过，exit 0），并用 stdlib `trace` 官方汇总口径核对可执行行分母（驱动 `co_lines()` 多带入 4 个第 0 行伪行已剔除，两套分子 `covered` 一致）：
+
+    | 模块 | 覆盖/可执行行 | 行覆盖率 | 未覆盖构成（已逐行查看源码核对） |
+    |---|---|---|---|
+    | `collision.py` | 622 / 648 | 95.99% | 防御性异常分支（CoACD 空/退化/非凸返回、`IsolationError` 包装、减面重试失败日志）、空边退化回退与缺 scipy 分支；含 3 行已标 `# pragma: no cover` 的行（本驱动不排除 pragma，CI pytest-cov 会剔除） |
+    | `physics_props.py` | 360 / 399 | 90.23% | 39 行未覆盖中 **33 行是 `manifold3d` 布尔并集与交叉核对实现**（L685–764，对应本机缺 `manifold3d` 而跳过的 2 个可选测试），其余 6 行为零散输入防御分支 |
+    | `urdf_io.py` | 674 / 686 | 98.25% | 12 行均为 `read_urdf`/`_shape`/`_joint_text` 的个别畸形 XML 输入错误分支（缺 `<geometry>`、缺 `<inertia>`、圆柱非正尺寸、非法 joint 名/缺 parent-child、树环分支等） |
+    | `isolation.py` | 53 / 55 | 96.36% | 仅 L101–102 子进程启动 `OSError` 包装分支；超时强杀与非零退出包装分支均已覆盖 |
+    | **合计** | **1709 / 1788** | **95.58%** | 远高于 CI `--cov-fail-under=70`；装上 `manifold3d` 并排除 pragma 行后还会更高 |
+
+  - **四门与文档检查（收尾修复后实测）**：`ruff check src/ tests/` 全过；`black --check src/ tests/` **440** 个文件无需改动；`mypy src/cloud_robotics_sim` **204** 个源文件无问题；`tools/check_doc_imports.py` 102 文件、0 忽略、0 违规（本节写入后复跑确认仍为 0 违规）。测试运行未在仓库内遗留新的临时产物（日志与覆盖率 JSON 均在系统临时目录）。
+- **PR-4 完成情况判定（独立代码审查结论）**：
+  - **按 §10.3 第 4 条的 PR-4 切分定义：已完成，测试与四门全绿**（四模块 + C4 + C5 + 回归测试齐，且超前交付了 C7 的 `export_package` 导出路径）。但 **Phase 1 / WS4 整体 G1 目标未完成**，不能把 PR-4 等同为 G1 达成。分 C 项：C4 完成；C5 完成（含本次 `limit` 格式修复）；C6 完成其兼容布局部分（纯数字实例目录、`<id>/0/` 导出、非数字目录告警口径一致，长期 canonical `AssetRegistry` 归 PR-5）；C7 **部分完成**（碰撞/质量/惯量/effort 的 URDF 交付与 Genesis 加载验证已做；C7 要求的穿透检查由 AABB 升级为凸包交集检查与驱动力矩检查属 `GenesisVerifier` v2，按计划归 PR-5）；C8 **未动**（`verify.py` 未改，精确 dof 映射按 §10.3 归 PR-5）。
+  - **已知限制与后续项（须在进入 G1 验收前或 PR-5 中处理，不静默带过）**：
+    1. `export_package` 每 link 只取**一个**点集凸包（`_part_solid` → `convex_hull_of_points`），未调用 `decompose_convex` 多凸包分解或 `check_opening`；对带内腔的凹形 base（如柜体外壳）单凸包可能把内腔封实。现有 Genesis 测试只验证静态加载、geom 为 MESH、effort 上限和 20 步静置，**未做开门扫掠**（核心 `urdf_io.export_urdf` 本身支持每 link 多凸包）。建议 PR-5 给 `export_package` 接多凸包分解与开口预检，并补“门在 Genesis 中开合不撞 base”的断言。
+    2. 容器物理落球执行器（`OpeningDropTest` 的 Genesis 实现）未写：当前交付的是 Protocol 接口 + 几何预检 + `allow_containable` 双门（缺物理结果必拒 `containable`），Genesis 落球归入 PR-5 L2。
+    3. 完整 L0 包级门未单点收拢：`read_urdf` 只做 XML/模型拓扑与数值静态校验，不含 mesh 文件凸性/闭合、manifest sha256、许可证字段与预算上限；`to_program` 对 collision mesh 只调 `check_convex` 未调 `check_mesh` 闭合检查；`export_urdf` 信任传入 `part.collision` 已为凸体。需随 `verification.py` 在 PR-5 补齐统一 L0。
+    4. WS4 其余全量条目未在 PR-4 落地：碰撞/自碰撞矩阵与邻接豁免写入 `articulation.json`（§4/WS4 规定 revolute/prismatic 邻接默认保留碰撞与“柜门反向穿柜必被抓”反例）、`limit_source` 三来源（`collision_clearance`/`prior`/`measured`）与 `joint_spec` 字段扩展、水平铰链初估与轴优化、`physics.json` 的 link 摩擦/`robomat` 映射与材料映射版本（当前 `Density.record()` 字段为 `value_kg_m3`/`source`/`material`，体素 `notes` 有 `resolution`/`voxel_pitch_m` 未单列误差带字段）、非凸重叠未分解时的精确布尔兜底、L1 Sobol sweep（含 `qd_rbd` 交叉核对与 >63 关节策略）、L2 drop/incline/shake profile 与 `GenesisVerifier` v2 力矩/卡死检查及子进程 chunk 封装、`AssetBundle`/`physics.json`/`articulation.json` 完整打包与 `candidate`/`admitted`/`review_required`/`rejected` 状态机报告、NeoWorld-10K 拉取/许可证 manifest 与 `ArticulatedAssetRegistry`。
+    5. 小瑕疵（非阻塞，记录备修）：`to_program` 对 URDF 未给惯量的 link 不填 `masses`；对有惯量 link 构造 `MassProperties` 时 URDF 不含体积故填 `volume=math.nan`（`MassProperties.__post_init__` 只校验 mass 与 inertia 不拦 volume），若直接对该 `MassProperties` 调 `.record()` 会把 `NaN` 带进 JSON（非标准 JSON）。建议后续将 `MassProperties.volume` 改为 `float | None` 或在 `record()` 省略未知 volume。
+- **提交隔离与干净检出风险（重要，提交 PR-4 前必读）**：
+  - PR-4 工作区文件（可显式暂存范围）：`src/cloud_robotics_sim/world_authoring/` 下新增四模块与改动的 `__init__.py`、`ast.py`；`tests/world_authoring/` 下新增 `meshes.py` 与四个新测试文件及改动的 `test_ast.py`、`test_hygiene.py`；`src/cloud_robotics_sim/robotwin/object_library.py` 与 `tests/robotwin/test_object_library.py`；`scripts/expand_object_library.py`、`scripts/smoke_imported_objects.py`；`tools/build_p1_assets.py`、`tests/tools/test_build_p1_assets.py`；`tests/scripts/test_expand_object_library.py` 与新增 `tests/scripts/test_smoke_imported_objects.py`；`plugins/predictors/articulation_gen/`（`README.md`、`__init__.py`、`core/__init__.py`、`core/export_urdf.py`、`tests/test_articulation_gen.py`、`tests/test_genesis_verification.py`）；`tests/optional_deps.py`、`docs/troubleshooting.md`，以及 `docs/architecture/world-authoring-edge-cloud-plan.md`（见下条同文件共享提示）。
+  - **不要 `git add .` 混入的非 PR-4 改动**：
+    - 3 个仅被顺手 black 换行格式化、无行为变化的无关脚本：`scripts/check_and_fix_ci.py`、`scripts/run_improvement_loop_stub.py`、`scripts/test_env_create.py`（建议 `git checkout --` 还原或单独成 commit，不混进 PR-4）；
+    - 其他并行工作文件：`docs/efe/environments.md`、`data/efe/compile/*.checks.json`、`docs/guides/genesis-scene-rules.md`、6 个未跟踪 `src/cloud_robotics_sim/core/{asset_annotation,eval_protocol,metric_gen,reasoning_task,task_mutation,validity}.py`、未跟踪的 `plugins/agents/robowits_gen/`；
+    - **同文件共享提示**：`docs/architecture/world-authoring-edge-cloud-plan.md` 里除了 §10.7 与 PR-4 的 §4.1 布局/状态行更新，还含用户单独要求写入但尚未提交的“twin 后端 torch vs Quadrants 同口径实测择优”段落（§4 Quadrants 纪律、§4.1 `twin.py` 注释、WS2 第 2 项、G2 门禁、K8s `world-fit-gpu` 表、Phase 2/G2 行等）。提交计划文档即会一并带入该改动，如需分开发版须先说明归属。
+  - **干净检出 CI 仍会红的外部遗留（本次复核确认仍在，非 PR-4 引入）**：`HEAD` 中已跟踪的 `tests/core/` 多个测试文件（`test_asset_annotation.py`、`test_eval_protocol.py`、`test_metric_gen.py`、`test_reasoning_task.py`、`test_task_mutation.py`、`test_validity.py` 等）与 `tools/compile_reasoning_tasks.py` 引用了上述未跟踪的 6 个 `core/*.py`；且 `HEAD` 中已提交的 `scripts/plugin_test_dirs.txt:35` 引用了未跟踪的 `plugins/agents/robowits_gen/tests`（本机因目录存在于工作区而 15/15 通过，干净检出无此目录会使 `plugin-tests` CI job 直接失败）。PR-4 单独推送前，需与对应并行工作的所有者确认把这部分代码一并入库或从已跟踪引用中撤出，否则 CI 在干净 checkout 下无法全绿。ALOHA slow 失败与 7 个 `freefall.json` 基线失败同前，未在 PR-4 内处理。

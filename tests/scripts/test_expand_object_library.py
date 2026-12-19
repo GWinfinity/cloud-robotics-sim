@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -68,6 +69,14 @@ def test_discover_staging_errors(tmp_path: Path) -> None:
         discover_staging(empty)
 
 
+def _numbers(
+    result: dict[str, object],
+) -> tuple[float | None, float | None, float | None]:
+    """``(z, drift, limit)`` of a parsed result, with an unmeasured value as ``None``."""
+    values = tuple(float(result[key]) for key in ("z", "drift", "limit"))
+    return tuple(None if math.isnan(value) else value for value in values)
+
+
 def test_parse_smoke_output() -> None:
     """Smoke stdout lines parse into per-instance results."""
     text = (
@@ -77,9 +86,29 @@ def test_parse_smoke_output() -> None:
         "SUCCESS\n"
     )
     out = parse_smoke_output(text)
-    assert out[0] == {"z": 0.0359, "finite": True, "ok": True}
+    assert _numbers(out[0]) == (0.0359, None, None)
+    assert out[0]["finite"] is True and out[0]["ok"] is True
     assert out[1]["ok"] is False
     assert parse_smoke_output("no matching lines") == {}
+
+
+def test_parse_smoke_output_reads_what_the_script_prints() -> None:
+    """The script lines carry the reading and its limit between the index and ``finite``:
+    the resting height of a free instance, the drift of a pinned one.
+    """
+    text = (
+        "class 009_kettle: instances [102730, 102738]\n"
+        "instance 102730: fixed base drift=0.0000 (limit 0.0050) finite=True -> OK\n"
+        "instance 102738: z=nan (limit nan) finite=False -> FAIL (spawn failed)\n"
+        "FAILURE\n"
+    )
+    out = parse_smoke_output(text)
+    assert _numbers(out[102730]) == (None, 0.0, 0.005)
+    assert out[102730]["finite"] is True and out[102730]["ok"] is True
+    assert _numbers(out[102738]) == (None, None, None)
+    assert out[102738]["finite"] is False and out[102738]["ok"] is False
+    free = parse_smoke_output("instance 4: z=0.9000 (limit 2.5000) finite=True -> OK\n")
+    assert _numbers(free[4]) == (0.9, None, 2.5) and free[4]["ok"] is True
 
 
 def test_run_import_stage(tmp_path: Path) -> None:

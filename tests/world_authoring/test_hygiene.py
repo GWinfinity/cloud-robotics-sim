@@ -26,8 +26,14 @@ CONTRACT_MODULES = [
     "schema",
     "ast",
     "geometry",
+    "collision",
+    "physics_props",
+    "urdf_io",
     "__init__",
 ]
+#: Modules allowed to start a child process. Everything else in the package
+#: stays free of process and network imports.
+PROCESS_MODULES = ["isolation"]
 
 HEAVY_MODULES = {
     "genesis",
@@ -64,10 +70,10 @@ def _module_tree(name: str) -> ast.Module:
     return ast.parse((PACKAGE / f"{name}.py").read_text(encoding="utf-8"))
 
 
-def _imported_roots(tree: ast.Module) -> set[str]:
-    """Return the top-level name of every module imported anywhere in ``tree``."""
+def _roots(statements: list[ast.stmt]) -> set[str]:
+    """Return the top-level name of every module imported by ``statements``."""
     roots: set[str] = set()
-    for node in ast.walk(tree):
+    for node in statements:
         if isinstance(node, ast.Import):
             roots.update(alias.name.split(".")[0] for alias in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module:
@@ -75,18 +81,45 @@ def _imported_roots(tree: ast.Module) -> set[str]:
     return roots
 
 
+def _imported_roots(tree: ast.Module) -> set[str]:
+    """Return the top-level name of every module imported anywhere in ``tree``."""
+    return _roots(
+        [
+            node
+            for node in ast.walk(tree)
+            if isinstance(node, (ast.Import, ast.ImportFrom))
+        ]
+    )
+
+
 @pytest.mark.parametrize("name", CONTRACT_MODULES)
-def test_no_contract_module_imports_a_heavy_or_process_module(name):
-    """Import only NumPy, pydantic and the standard library, anywhere in the module."""
-    imported = _imported_roots(_module_tree(name))
+def test_no_contract_module_imports_a_heavy_module_at_import_time(name):
+    """A heavy library may only be imported inside the function that uses it."""
+    imported = _roots(_module_tree(name).body)
     assert not imported & HEAVY_MODULES, sorted(imported & HEAVY_MODULES)
+
+
+@pytest.mark.parametrize("name", CONTRACT_MODULES)
+def test_no_contract_module_imports_a_process_or_network_module(name):
+    """Contract modules never start processes or open connections, anywhere."""
+    imported = _imported_roots(_module_tree(name))
     assert not imported & NETWORK_OR_PROCESS_MODULES, sorted(
         imported & NETWORK_OR_PROCESS_MODULES
     )
 
 
-@pytest.mark.parametrize("name", CONTRACT_MODULES)
-def test_no_contract_module_calls_a_dynamic_code_function(name):
+@pytest.mark.parametrize("name", PROCESS_MODULES)
+def test_process_helpers_import_nothing_heavy(name):
+    """The process helpers stay as light as the contract modules."""
+    imported = _imported_roots(_module_tree(name))
+    assert not imported & HEAVY_MODULES, sorted(imported & HEAVY_MODULES)
+    assert not imported & NETWORK_OR_PROCESS_MODULES - {"subprocess"}, sorted(
+        imported & NETWORK_OR_PROCESS_MODULES
+    )
+
+
+@pytest.mark.parametrize("name", CONTRACT_MODULES + PROCESS_MODULES)
+def test_no_module_calls_a_dynamic_code_function(name):
     """Never call ``eval``, ``exec``, ``compile`` or ``__import__``."""
     tree = _module_tree(name)
     called = {

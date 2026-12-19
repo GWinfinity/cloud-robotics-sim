@@ -426,6 +426,32 @@ def test_fixed_joints_carry_no_motion_fields():
     assert wa_ast.joint_rest_position(fixed.joints[0], {}) == 0.0
 
 
+def _bare_fixed_with_axis(axis: list[str]) -> dict:
+    def mutate(program: dict) -> None:
+        program["joints"][0].update(joint_type="fixed", axis=axis)
+        for field in ("lower", "upper", "q0", "effort", "velocity"):
+            del program["joints"][0][field]
+
+    return programs.edited(programs.cabinet_program(), mutate)
+
+
+@pytest.mark.parametrize(
+    "axis", [["0.0", "0.0", "1.0"], ["0", "0.0", "1.000"], ["0 + 0.0", "0.0", "1.0"]]
+)
+def test_a_fixed_joint_takes_the_default_axis_in_any_spelling(axis):
+    """A URDF import hands a fixed joint the default axis; its spelling is not an error."""
+    fixed = wa_ast.ProgramAST.model_validate(_bare_fixed_with_axis(axis))
+    assert fixed.joints[0].joint_type is schema.JointType.FIXED
+
+
+@pytest.mark.parametrize(
+    "axis", [["1.0", "0.0", "0.0"], ["0.0", "0.0", "-1.0"], ["cab_w", "0.0", "1.0"]]
+)
+def test_a_fixed_joint_still_refuses_another_axis(axis):
+    """Any other axis, constant or parametric, is still refused."""
+    _rejects(_bare_fixed_with_axis(axis), "a fixed joint must not declare an axis")
+
+
 @pytest.mark.parametrize(
     ("patch", "message"),
     [

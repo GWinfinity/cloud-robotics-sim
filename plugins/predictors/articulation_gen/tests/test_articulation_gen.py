@@ -1,4 +1,4 @@
-"""articulation_gen 离线测试（numpy-only，无网络、无 GPU、无 genesis）。
+"""articulation_gen 离线测试（numpy + scipy 凸包 + 核心 world_authoring；无网络、无 GPU、无 genesis）。
 
 构造合成家具顶点云（基座柜体 + 抽屉 + 柜门），覆盖：
 - 基座识别（最大体积）
@@ -6,6 +6,7 @@
 - 柜门 → revolute（竖直铰链、限位 = 碰撞扫描自由角）
 - 置信度/复核队列（嵌套部件 → review）
 - URDF 导出与结构校验
+- 交付用 URDF 包：凸包碰撞、真实质量属性、有界驱动上限、mimic
 - batch_annotate 落盘
 """
 
@@ -18,11 +19,24 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from cloud_robotics_sim.world_authoring import (
+    JOINT_CLASSES,
+    UrdfError,
+    check_convex,
+    check_mesh,
+    read_obj,
+    read_urdf,
+    to_program,
+)
 from plugins.predictors.articulation_gen import (
     ArticulatedPart,
+    ArticulationResult,
+    ExportError,
+    JointSpec,
     JointType,
     batch_annotate,
     estimate_joints,
+    export_package,
     result_to_urdf,
     validate_urdf,
 )
@@ -160,6 +174,365 @@ class TestUrdfExport:
         result = estimate_joints(cabinet_parts)
         urdf = result_to_urdf(result, cabinet_parts)
         ET.fromstring(urdf)  # 不抛异常即可
+
+    def test_legacy_export_keeps_its_placeholder_shape(self, cabinet_parts):
+        """旧接口原样保留：包裹盒碰撞与固定的 ``50`` / ``2``，交付请用 export_package。"""
+        result = estimate_joints(cabinet_parts)
+        root = ET.fromstring(result_to_urdf(result, cabinet_parts))
+        collisions = root.findall("link/collision/geometry/box")
+        assert len(collisions) == 4
+        assert {limit.get("effort") for limit in root.findall("joint/limit")} == {"50"}
+        assert {limit.get("velocity") for limit in root.findall("joint/limit")} == {"2"}
+
+
+def _asset(
+    child_points: np.ndarray,
+    *,
+    joint_type: JointType = JointType.REVOLUTE,
+    origin: tuple[float, float, float] = (0.0, 0.0, 0.0),
+    axis: tuple[float, float, float] = (0.0, 0.0, 1.0),
+    kind: str | None = "door",
+    mesh_path: str | None = None,
+) -> tuple[ArticulationResult, list[ArticulatedPart]]:
+    """A base plate at the origin and one part it moves, with a hand-made joint."""
+    base = ArticulatedPart(
+        "body", box_vertices(0, 0, -0.05, 1.0, 1.0, 0.1), kind="base"
+    )
+    child = ArticulatedPart("flap", child_points, kind=kind, mesh_path=mesh_path)
+    bounds = (0.0, 0.3) if joint_type is JointType.PRISMATIC else (0.0, 1.0)
+    joint = JointSpec(
+        name="hinge",
+        parent="body",
+        child="flap",
+        joint_type=joint_type,
+        axis=axis,
+        origin=origin,
+        lower=bounds[0],
+        upper=bounds[1],
+    )
+    return ArticulationResult(base="body", joints=[joint]), [base, child]
+
+
+class TestExportPackage:
+    """交付用 URDF 包：凸包碰撞、真实质量属性、有界驱动上限。"""
+
+    def test_cabinet_package(self, tmp_path, cabinet_parts):
+        result = estimate_joints(cabinet_parts)
+        package = export_package(result, cabinet_parts, tmp_path, object_name="cabinet")
+        text = package.urdf.read_text(encoding="utf-8")
+        model = read_urdf(text)  # the static gate of the core accepts it
+        assert model.root_link == "cabinet_body"
+        assert {link.name for link in model.links} == {
+            "cabinet_body",
+            "drawer_top",
+            "drawer_mid",
+            "door_left",
+        }
+        # every file the package names is inside it, and nothing else was written
+        written = {
+            path.relative_to(tmp_path).as_posix()
+            for path in tmp_path.rglob("*")
+            if path.is_file()
+        }
+        assert written == set(package.files) | {"model.urdf"}
+        for link in model.links:
+            (collision,) = link.collisions
+            assert collision.kind == "mesh" and collision.mesh in package.files
+            piece = read_obj((tmp_path / collision.mesh).read_text(encoding="utf-8"))
+            assert check_mesh(piece).ok and check_convex(piece).is_convex
+        # no box is left as collision geometry
+        assert "<box" not in text
+
+    def test_mass_comes_from_the_hull_volume(self, tmp_path, cabinet_parts):
+        """Each link weighs its box volume at 1000 kg/m³; the jittered points add a little."""
+        result = estimate_joints(cabinet_parts)
+        package = export_package(result, cabinet_parts, tmp_path)
+        expected = {
+            "cabinet_body": 0.8 * 0.5 * 1.0,
+            "drawer_top": 0.36 * 0.06 * 0.18,
+            "drawer_mid": 0.36 * 0.06 * 0.18,
+            "door_left": 0.30 * 0.04 * 0.40,
+        }
+        for name, volume in expected.items():
+            assert package.masses[name].mass == pytest.approx(1000.0 * volume, rel=0.05)
+            assert package.masses[name].notes["density"]["source"] == "assumed"
+        # the centre of mass sits where the part is, in world coordinates
+        joint = next(j for j in result.joints if j.child == "door_left")
+        centre = np.asarray(package.masses["door_left"].center_of_mass) + np.asarray(
+            joint.origin
+        )
+        assert centre == pytest.approx((0.0, 0.27, 0.22), abs=1e-2)
+
+    def test_drives_are_bounded_by_the_class_of_the_part(self, tmp_path, cabinet_parts):
+        """A drawer gets the drawer budget, a door the door budget; none gets the old 50."""
+        result = estimate_joints(cabinet_parts)
+        package = export_package(result, cabinet_parts, tmp_path)
+        kinds = {part.name: part.kind for part in cabinet_parts}
+        for joint in result.joints:
+            budget = JOINT_CLASSES[kinds[joint.child]]
+            limits = package.limits[joint.name]
+            assert package.joint_classes[joint.name] == kinds[joint.child]
+            assert 0.0 < limits.effort <= budget.effort_max
+            assert limits.velocity == budget.velocity
+            assert limits.source == "derived"
+        drawer = package.limits["cabinet_body_to_drawer_top"]
+        assert drawer.effort == pytest.approx(
+            package.masses["drawer_top"].mass * (0.3 * 9.81 + 1.0)
+        )
+        assert max(limits.effort for limits in package.limits.values()) < 50.0
+        root = ET.fromstring(package.urdf.read_text(encoding="utf-8"))
+        damping = {
+            joint.get("name"): joint.find("dynamics").get("damping")
+            for joint in root.findall("joint")
+        }
+        assert damping == {
+            "cabinet_body_to_drawer_top": "0.5",
+            "cabinet_body_to_drawer_mid": "0.5",
+            "cabinet_body_to_door_left": "0.05",
+        }
+
+    def test_density_scales_mass_and_force(self, tmp_path, cabinet_parts):
+        result = estimate_joints(cabinet_parts)
+        light = export_package(
+            result, cabinet_parts, tmp_path / "light", density_kg_m3=500.0
+        )
+        heavy = export_package(result, cabinet_parts, tmp_path / "heavy")
+        for name, mass in light.masses.items():
+            assert mass.mass == pytest.approx(0.5 * heavy.masses[name].mass)
+            assert mass.notes["density"]["source"] == "density_prior"
+        name = "cabinet_body_to_drawer_top"
+        assert light.limits[name].effort == pytest.approx(
+            0.5 * heavy.limits[name].effort
+        )
+
+    def test_a_class_can_be_chosen_and_an_unknown_one_is_refused(
+        self, tmp_path, cabinet_parts
+    ):
+        result = estimate_joints(cabinet_parts)
+        door = "cabinet_body_to_door_left"
+        package = export_package(
+            result, cabinet_parts, tmp_path, joint_classes={door: "heavy_door"}
+        )
+        assert package.limits[door].velocity == JOINT_CLASSES["heavy_door"].velocity
+        root = tmp_path / "refused"
+        with pytest.raises(ExportError, match="unknown joint class"):
+            export_package(
+                result, cabinet_parts, root, joint_classes={door: "revolving"}
+            )
+        assert not root.exists()  # nothing is written for a refused package
+
+    def test_off_centre_mass_and_full_inertia(self, tmp_path):
+        """An L-shaped part gets its own centre of mass and inertia, not those of its box."""
+        corner = box_vertices(0.0, 0.0, 0.05, 0.4, 0.1, 0.1)
+        upright = box_vertices(0.15, 0.0, 0.15, 0.1, 0.1, 0.2)
+        result, parts = _asset(np.vstack((corner, upright)), origin=(-0.2, 0.0, 0.0))
+        package = export_package(result, parts, tmp_path)
+        mass = package.masses["flap"]
+        cloud = parts[1].vertices - np.asarray([-0.2, 0.0, 0.0])
+        box_centre = (cloud.min(axis=0) + cloud.max(axis=0)) / 2.0
+        assert np.linalg.norm(np.asarray(mass.center_of_mass) - box_centre) > 1e-3
+        inertia = mass.urdf_inertia()
+        assert max(abs(inertia[key]) for key in ("ixy", "ixz", "iyz")) > 1e-6
+        root = ET.fromstring(package.urdf.read_text(encoding="utf-8"))
+        link = next(link for link in root.findall("link") if link.get("name") == "flap")
+        written = link.find("inertial/inertia").attrib
+        assert {key: float(value) for key, value in written.items()} == pytest.approx(
+            inertia
+        )
+        assert [float(v) for v in link.find("inertial/origin").get("xyz").split()] == (
+            pytest.approx(list(mass.center_of_mass))
+        )
+
+    def test_a_flat_part_gets_a_thickness(self, tmp_path):
+        """Points on one surface span no volume; the part becomes a thin slab."""
+        rectangle = np.array(
+            [[x, y, 0.3] for x in (0.0, 0.3, 0.3, 0.0, 0.15) for y in (0.0, 0.2)]
+        )
+        result, parts = _asset(
+            rectangle, joint_type=JointType.PRISMATIC, axis=(0.0, 0.0, 1.0), kind=None
+        )
+        package = export_package(result, parts, tmp_path)
+        assert package.flat_parts == ("flap",)
+        model = read_urdf(package.urdf.read_text(encoding="utf-8"))
+        piece = read_obj((tmp_path / model.links[1].collisions[0].mesh).read_text())
+        low, high = piece.bounds()
+        assert high[2] - low[2] == pytest.approx(0.01, abs=1e-9)
+        assert package.masses["flap"].mass == pytest.approx(0.3 * 0.2 * 0.01 * 1000.0)
+
+    def test_a_class_must_fit_the_joint_type(self, tmp_path):
+        """A hint that names a class of another joint type is ignored; a chosen one is refused."""
+        points = box_vertices(0.15, 0.1, 0.2, 0.3, 0.2, 0.4)
+        hinted, parts = _asset(points, joint_type=JointType.PRISMATIC, kind="lid")
+        package = export_package(hinted, parts, tmp_path)
+        assert package.joint_classes == {"hinge": "drawer"}
+        with pytest.raises(ExportError, match="is for revolute joints"):
+            export_package(
+                hinted, parts, tmp_path / "refused", joint_classes={"hinge": "lid"}
+            )
+
+    def test_a_visual_mesh_is_copied_into_the_package(self, tmp_path):
+        mesh = tmp_path / "source" / "flap.obj"
+        mesh.parent.mkdir()
+        mesh.write_text(
+            "v 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 1\nf 1 3 2\nf 1 2 4\nf 2 3 4\nf 1 4 3\n"
+        )
+        result, parts = _asset(
+            box_vertices(0.15, 0.1, 0.2, 0.3, 0.2, 0.4),
+            origin=(0.0, 0.1, 0.0),
+            mesh_path=str(mesh),
+        )
+        package = export_package(result, parts, tmp_path / "package")
+        copied = tmp_path / "package" / "visual" / "flap.obj"
+        assert copied.read_bytes() == mesh.read_bytes()
+        assert "visual/flap.obj" in package.files
+        model = read_urdf(package.urdf.read_text(encoding="utf-8"))
+        flap = model.links[1]
+        # the mesh file is in world rest pose; its origin brings it into the link frame
+        assert flap.visuals[0].mesh == "visual/flap.obj"
+        assert flap.visuals[0].origin_xyz == pytest.approx((0.0, -0.1, 0.0))
+        assert flap.collisions[0].mesh.startswith("collision/")
+
+    def test_a_missing_mesh_file_writes_nothing(self, tmp_path):
+        result, parts = _asset(
+            box_vertices(0.15, 0.1, 0.2, 0.3, 0.2, 0.4),
+            mesh_path=str(tmp_path / "nowhere" / "flap.obj"),
+        )
+        with pytest.raises(ExportError, match="does not exist"):
+            export_package(result, parts, tmp_path / "package")
+        assert not (tmp_path / "package").exists()
+
+    def test_mimic_joints(self, tmp_path, cabinet_parts):
+        result = estimate_joints(cabinet_parts)
+        drawers = sorted(
+            joint.name
+            for joint in result.joints
+            if joint.joint_type is JointType.PRISMATIC
+        )
+        package = export_package(
+            result, cabinet_parts, tmp_path, mimics={drawers[1]: drawers[0]}
+        )
+        model = read_urdf(package.urdf.read_text(encoding="utf-8"))
+        follower = next(joint for joint in model.joints if joint.name == drawers[1])
+        assert (follower.mimic, follower.mimic_multiplier, follower.mimic_offset) == (
+            drawers[0],
+            1.0,
+            0.0,
+        )
+        assert (
+            f'<mimic joint="{drawers[0]}" multiplier="1" offset="0"/>'
+            in package.urdf.read_text(encoding="utf-8")
+        )
+        # the relation is a constraint the program cannot hold, so the program refuses it
+        with pytest.raises(UrdfError, match="mimics another joint"):
+            to_program(model)
+        with pytest.raises(ExportError, match="is not estimated"):
+            export_package(
+                result,
+                cabinet_parts,
+                tmp_path / "unknown",
+                mimics={"ghost": drawers[0]},
+            )
+        with pytest.raises(ExportError, match="mimic cycle"):
+            export_package(
+                result,
+                cabinet_parts,
+                tmp_path / "cycle",
+                mimics={drawers[0]: drawers[1], drawers[1]: drawers[0]},
+            )
+
+    def test_a_nested_joint_is_placed_relative_to_its_parent(self, tmp_path):
+        base = ArticulatedPart(
+            "body", box_vertices(0, 0, -0.05, 1.0, 1.0, 0.1), kind="base"
+        )
+        arm = ArticulatedPart(
+            "arm", box_vertices(1.0, 0.0, 0.1, 0.4, 0.1, 0.1), kind="drawer"
+        )
+        tip = ArticulatedPart(
+            "tip", box_vertices(1.0, 0.0, 0.5, 0.1, 0.1, 0.4), kind="door"
+        )
+        slide = JointSpec(
+            "slide",
+            "body",
+            "arm",
+            JointType.PRISMATIC,
+            (1.0, 0.0, 0.0),
+            (1.0, 0.0, 0.0),
+            0.0,
+            0.3,
+        )
+        hinge = JointSpec(
+            "hinge",
+            "arm",
+            "tip",
+            JointType.REVOLUTE,
+            (0.0, 0.0, 1.0),
+            (1.0, 0.0, 0.3),
+            0.0,
+            1.0,
+        )
+        result = ArticulationResult(
+            base="body", joints=[hinge, slide]
+        )  # child first on purpose
+        package = export_package(result, [base, arm, tip], tmp_path)
+        model = read_urdf(package.urdf.read_text(encoding="utf-8"))
+        by_name = {joint.name: joint for joint in model.joints}
+        assert by_name["slide"].origin_xyz == pytest.approx((1.0, 0.0, 0.0))
+        assert by_name["hinge"].origin_xyz == pytest.approx((0.0, 0.0, 0.3))
+        assert by_name["hinge"].parent == "arm"
+
+    def test_broken_inputs_are_refused(self, tmp_path):
+        points = box_vertices(0.15, 0.1, 0.2, 0.3, 0.2, 0.4)
+        result, parts = _asset(points)
+        with pytest.raises(KeyError, match="base part"):
+            export_package(result, [], tmp_path)
+        with pytest.raises(KeyError, match="child 'flap'"):
+            export_package(result, parts[:1], tmp_path)
+        with pytest.raises(ExportError, match="not a valid URDF name"):
+            export_package(result, parts, tmp_path, object_name='a"b')
+        with pytest.raises(ExportError, match="finite and positive"):
+            export_package(result, parts, tmp_path, density_kg_m3=-1.0)
+        line = np.array([[x, 0.0, 0.0] for x in np.linspace(0.0, 0.3, 6)])
+        flat_line, line_parts = _asset(line, joint_type=JointType.PRISMATIC)
+        with pytest.raises(ExportError, match="do not span a solid"):
+            export_package(flat_line, line_parts, tmp_path)
+        loop = JointSpec(
+            "loop",
+            "flap",
+            "body",
+            JointType.REVOLUTE,
+            (0.0, 0.0, 1.0),
+            (0.0, 0.0, 0.0),
+            0.0,
+            1.0,
+        )
+        with pytest.raises(ExportError, match="may not move the base"):
+            export_package(
+                ArticulationResult(base="body", joints=[loop]), parts, tmp_path
+            )
+        orphan = JointSpec(
+            "orphan",
+            "ghost",
+            "flap",
+            JointType.REVOLUTE,
+            (0.0, 0.0, 1.0),
+            (0.0, 0.0, 0.0),
+            0.0,
+            1.0,
+        )
+        with pytest.raises(ExportError, match="frame is unknown"):
+            export_package(
+                ArticulationResult(base="body", joints=[orphan]), parts, tmp_path
+            )
+        assert list(tmp_path.iterdir()) == []
+
+    def test_record_is_plain_data(self, tmp_path):
+        result, parts = _asset(box_vertices(0.15, 0.1, 0.2, 0.3, 0.2, 0.4))
+        package = export_package(result, parts, tmp_path)
+        record = json.loads(json.dumps(package.record()))
+        assert record["joint_classes"] == {"hinge": "door"}
+        assert record["limits"]["hinge"]["source"] == "derived"
+        assert record["masses"]["flap"]["density"]["source"] == "assumed"
+        assert record["flat_parts"] == [] and "model.urdf" not in record["files"]
 
 
 class TestBatch:

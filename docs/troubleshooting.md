@@ -175,7 +175,8 @@ CUDA 慢于 CPU 的原因：每步 ~700 个小 kernel 发射、GTX 1650 + WDDM �
 - SharpaHand 的 vendored URDF 需要先将 `package://` mesh path 改写为绝对路径。
 - Genesis 合并后，指尖 link 位于 `*_DP` distal-phalanx link，不再使用原独立 fingertip 名称。
 - Articulation 自动标注中，低置信度、验证失败和 verifier 异常分别进入 review/quarantine，不能静默接受。Genesis 相邻 link 默认无 self-collision，因此镜像 hinge-side 错误需要显式几何穿透检查才能发现。
-- `result_to_urdf` 输出 placeholder masses，需在 `scene.build()` 后调用 `set_mass()`。
+- `result_to_urdf` 输出 placeholder masses，需在 `scene.build()` 后调用 `set_mass()`；要交付进对象库改用 `export_package`（凸包碰撞 + 凸包体积×密度的真实 COM/完整惯量 + 按关节类别有界的非零 effort/velocity，写盘前自检过核心 `read_urdf` 静态门）。
+- CoACD（coacd 1.0.14）拿到非流形/非闭合网格会先 remesh（实测一个杯子被拆到 16 万三角形，跑数分钟不出结果且无超时参数）：调用前必须过 `check_mesh`，并经 `world_authoring.isolation.run_isolated` 放到子进程加墙钟硬超时（`decompose_convex` 默认 120 s，超时杀子进程并抛 `DecompositionError`）。
 
 ## 非凸 mesh 接触排查（2026-10-20）
 

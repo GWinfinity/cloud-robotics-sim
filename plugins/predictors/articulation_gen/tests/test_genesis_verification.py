@@ -1,14 +1,17 @@
 """Genesis 闭环验证测试（需要 genesis-world；缺失时整模块跳过）。
 
 进程内一次 gs.init（GenesisVerifier 懒初始化保证）；每个用例独立
-gs.Scene。两个用例：
+gs.Scene。三个用例：
 - 干净合成柜体（2 抽屉 + 1 柜门）：所有关节开合到位 → 全部通过；
 - 人为把柜门铰链镜像到错误的棱（几何上必然撞柜体）：闭环验证应判失败
-  ——这正是闭环相对纯几何估计多拦下的那类错误。
+  ——这正是闭环相对纯几何估计多拦下的那类错误；
+- ``export_package`` 写出的凸包 URDF 包被 Genesis 原样加载：每个 link 一个
+  网格碰撞体，关节数与估计一致，驱动力上限就是 URDF 里写的有界值。
 """
 
 from __future__ import annotations
 
+import numpy as np
 import pytest
 
 gs = pytest.importorskip("genesis", reason="genesis-world not installed")  # noqa: E402
@@ -19,6 +22,7 @@ from plugins.predictors.articulation_gen import (  # noqa: E402
     JointSpec,
     JointType,
     estimate_joints,
+    export_package,
 )
 from plugins.predictors.articulation_gen.core.verify import (  # noqa: E402
     GenesisVerifier,
@@ -92,3 +96,37 @@ def test_wrong_hinge_side_fails_closed_loop(verifier, cabinet):
     door_check = next(c for c in report.checks if c.child == "door_left")
     assert not door_check.passed
     assert "穿透" in door_check.reason
+
+
+def test_exported_package_loads_in_genesis(tmp_path, verifier, cabinet):
+    """凸包 URDF 包能被 Genesis 加载：碰撞体是网格而不是盒，驱动力上限有界。"""
+    parts, result = cabinet
+    package = export_package(result, parts, tmp_path)
+    scene = gs.Scene(show_viewer=False)
+    entity = scene.add_entity(gs.morphs.URDF(file=str(package.urdf), fixed=True))
+    scene.build()
+    assert int(entity.n_dofs) == len(result.joints)
+    for link in entity.links:
+        assert link.n_geoms >= 1
+        assert all(geom.type == gs.GEOM_TYPE.MESH for geom in link.geoms)
+    # Genesis clamps each joint to the effort written in the URDF, not to the old 50
+    force_range = entity.get_dofs_force_range()
+    force_range = (
+        force_range.cpu().numpy()
+        if hasattr(force_range, "cpu")
+        else np.asarray(force_range)
+    )
+    # one row of lower bounds and one row of upper bounds, a column per joint
+    clamped = sorted(
+        abs(float(value)) for value in np.asarray(force_range).reshape(2, -1)[1]
+    )
+    written = sorted(limits.effort for limits in package.limits.values())
+    assert np.allclose(clamped, written, rtol=1e-5)
+    assert max(written) < 50.0
+    for _ in range(20):
+        scene.step()
+    q = entity.get_dofs_position()
+    q = q.cpu().numpy() if hasattr(q, "cpu") else np.asarray(q)
+    assert np.all(np.isfinite(q)) and float(np.abs(q).max()) < 1e-3
+    if hasattr(scene, "_destroy"):
+        scene._destroy()

@@ -1,7 +1,9 @@
 """World-authoring data contract: schemas, expressions, AST and geometry.
 
 The modules in this package import only NumPy and pydantic at module level, so
-schema and AST work never initializes Genesis or opens a GL context.
+schema and AST work never initializes Genesis or opens a GL context. The
+optional tools behind the admission gates (SciPy, coacd, manifold3d) are
+imported when they are used.
 
 Frame convention: right-handed, +Z up, metres, radians. A transform named
 ``a_from_b`` maps coordinates from frame ``b`` to frame ``a``.
@@ -39,6 +41,34 @@ from cloud_robotics_sim.world_authoring.ast import (
     require_positive,
     resolve_vec3,
     validate_resolved_values,
+)
+
+# ---------------------------------------------------------------------------
+# Collision and convex decomposition
+# ---------------------------------------------------------------------------
+from cloud_robotics_sim.world_authoring.collision import (
+    CoacdOptions,
+    CollisionError,
+    ContainerSpec,
+    ConvexReport,
+    Decomposition,
+    DecompositionError,
+    DropTestResult,
+    IntersectionReport,
+    MeshIntegrityError,
+    MeshReport,
+    OpeningReport,
+    allow_containable,
+    ball_radius_for,
+    check_convex,
+    check_mesh,
+    check_opening,
+    convex_hull,
+    convex_hull_of_points,
+    convex_intersection,
+    decompose_convex,
+    distance_to_convex,
+    weld_seams,
 )
 from cloud_robotics_sim.world_authoring.errors import WorldAuthoringError
 
@@ -88,6 +118,38 @@ from cloud_robotics_sim.world_authoring.geometry import (
     build_part_geometry,
     concat_meshes,
     forward_kinematics,
+)
+
+# ---------------------------------------------------------------------------
+# Process isolation
+# ---------------------------------------------------------------------------
+from cloud_robotics_sim.world_authoring.isolation import (
+    IsolatedResult,
+    IsolationError,
+    IsolationTimeoutError,
+    run_isolated,
+)
+
+# ---------------------------------------------------------------------------
+# Mass properties
+# ---------------------------------------------------------------------------
+from cloud_robotics_sim.world_authoring.physics_props import (
+    DEFAULT_DENSITY,
+    MATERIAL_DENSITIES,
+    Density,
+    DensitySource,
+    InertiaError,
+    InertiaReport,
+    MassProperties,
+    MassPropertiesError,
+    SolidPiece,
+    check_inertia,
+    combined_mass_properties,
+    cross_check_with_manifold,
+    manifold_union_mass_properties,
+    part_mass_properties,
+    resolve_density,
+    solid_mass_properties,
 )
 
 # ---------------------------------------------------------------------------
@@ -143,6 +205,31 @@ from cloud_robotics_sim.world_authoring.transforms import (
     rpy_to_matrix,
     transform_points,
     translation_of,
+)
+
+# ---------------------------------------------------------------------------
+# URDF and OBJ files
+# ---------------------------------------------------------------------------
+from cloud_robotics_sim.world_authoring.urdf_io import (
+    DEFAULT_DAMPING,
+    EFFORT_CEILING,
+    JOINT_CLASSES,
+    VELOCITY_CEILING,
+    ActuatorLimits,
+    ImportedProgram,
+    JointClass,
+    UrdfError,
+    UrdfModel,
+    UrdfPackage,
+    actuator_limits,
+    check_actuator_limits,
+    export_urdf,
+    read_obj,
+    read_urdf,
+    resolve_in_package,
+    safe_relative_path,
+    to_program,
+    write_obj,
 )
 
 __all__ = [
@@ -258,4 +345,69 @@ __all__ = [
     "build_part_geometry",
     "concat_meshes",
     "forward_kinematics",
+    # collision
+    "CoacdOptions",
+    "CollisionError",
+    "ContainerSpec",
+    "ConvexReport",
+    "Decomposition",
+    "DecompositionError",
+    "DropTestResult",
+    "IntersectionReport",
+    "MeshIntegrityError",
+    "MeshReport",
+    "OpeningReport",
+    "allow_containable",
+    "ball_radius_for",
+    "check_convex",
+    "check_mesh",
+    "check_opening",
+    "convex_hull",
+    "convex_hull_of_points",
+    "convex_intersection",
+    "decompose_convex",
+    "distance_to_convex",
+    "weld_seams",
+    # mass properties
+    "DEFAULT_DENSITY",
+    "MATERIAL_DENSITIES",
+    "Density",
+    "DensitySource",
+    "InertiaError",
+    "InertiaReport",
+    "MassProperties",
+    "MassPropertiesError",
+    "SolidPiece",
+    "check_inertia",
+    "combined_mass_properties",
+    "cross_check_with_manifold",
+    "manifold_union_mass_properties",
+    "part_mass_properties",
+    "resolve_density",
+    "solid_mass_properties",
+    # process isolation
+    "IsolatedResult",
+    "IsolationError",
+    "IsolationTimeoutError",
+    "run_isolated",
+    # URDF and OBJ files
+    "DEFAULT_DAMPING",
+    "EFFORT_CEILING",
+    "JOINT_CLASSES",
+    "VELOCITY_CEILING",
+    "ActuatorLimits",
+    "ImportedProgram",
+    "JointClass",
+    "UrdfError",
+    "UrdfModel",
+    "UrdfPackage",
+    "actuator_limits",
+    "check_actuator_limits",
+    "export_urdf",
+    "read_obj",
+    "read_urdf",
+    "resolve_in_package",
+    "safe_relative_path",
+    "to_program",
+    "write_obj",
 ]

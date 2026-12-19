@@ -9,7 +9,7 @@ through the same library layout.
 
 Rigid classes are written in the RoboTwin-OD GLB layout
 (``collision/base<N>.glb`` + ``model_data<N>.json``); articulated furniture
-uses the PartNet-Mobility layout (``<id>/mobility.urdf`` + ``model_data.json``)
+uses the PartNet-Mobility layout (``<id>/<instance>/mobility.urdf`` + ``model_data.json``)
 with primitive box geometry only (no mesh files needed).
 
 Tall tools (mop / broom) set ``keep_scale: true`` in their metadata so
@@ -393,13 +393,18 @@ def write_urdf_class(
     force: bool,
     generator: str = GENERATOR,
 ) -> str:
-    """Write one articulated class (<id>/mobility.urdf + model_data.json)."""
+    """Write one articulated class (``<id>/0/mobility.urdf`` + ``model_data.json``).
+
+    The instance goes into the sub-directory ``0``. The library addresses a
+    URDF instance by the number of its sub-directory, and every builder writes
+    zero-based consecutive numbers, so the two can never disagree.
+    """
     resolved = resolve_class_name(class_name, objects_dir)
     class_dir = objects_dir / resolved
     if class_dir.exists() and not force:
         logger.info("skip existing class %s (use --force to rebuild)", resolved)
         return resolved
-    inst_dir = class_dir / "900001"
+    inst_dir = class_dir / "0"
     inst_dir.mkdir(parents=True, exist_ok=True)
     (inst_dir / "mobility.urdf").write_text(urdf, encoding="utf-8")
     (inst_dir / "model_data.json").write_text(

@@ -45,6 +45,44 @@ summary = batch_annotate(items, out_dir, verifier=verifier)
 角点（世界系）不与基座 AABB 穿透（2mm 容差）。每个关节单独驱动，避免
 门与抽屉同时打开互相碰撞造成假阴性。
 
+## 交付用 URDF 包（core/export_urdf.py）
+
+导出有两条路径。**旧的 `result_to_urdf` 原样保留**：只返回字符串，collision
+恒为 AABB `<box>`，质量是占位值（COM 取 AABB 中心、惯量只写主轴），驱动上限
+固定 `50` / `2`——供"先能加载"的原型与上面的闭环验证使用。要交付进对象库，
+用 `export_package`：
+
+```python
+from plugins.predictors.articulation_gen import export_package
+
+package = export_package(result, parts, "outputs/cabinet", density_kg_m3=700.0)
+package.urdf        # outputs/cabinet/model.urdf
+package.files       # 包内网格：collision/<内容哈希>.obj，以及拷进来的 visual/
+package.limits      # 每个关节的 effort / velocity / damping 及其来源
+package.masses      # 每个 link 的质量、COM、完整惯量（link 系）
+package.record()    # 以上各项的纯数据形式，可直接落 json
+```
+
+`export_package` 写出的包：
+
+- **collision**：每个部件点云的凸包，存成 OBJ（Genesis 按内容哈希去重）；
+  点云落在一个面上（跨度不出体积）的部件按 1 cm 厚的板处理，并记进
+  `package.flat_parts`；
+- **质量属性**：凸包体积 × 密度给出的质量、COM 与完整惯量张量（非对角项照写），
+  密度来源记在 `package.masses[...].notes["density"]`；
+- **驱动上限**：按关节类别有界且非零——类别取自部件的语义提示
+  （drawer / door / lid / knob），也可用 `joint_classes` 指定；`effort` 是
+  "托住该部件所需的力（矩）× 1.5"且不超过类别预算，`velocity` 取类别速度，
+  `damping` 取类型默认值。旧接口固定的 `50 N·m` 会把卡阻硬顶过去，这里不会；
+- **`<mimic>`**：`mimics={从动关节: 驱动关节}` 写出联动关系，Genesis 1.6 会把它
+  变成等式约束；驱动关节必须也是本包里的可动关节，且不能成环；
+- **准入自检**：写盘前先过核心的 L0 静态门
+  （`cloud_robotics_sim.world_authoring.read_urdf`），过不了抛 `ExportError`
+  且**不落盘**。
+
+嵌套关节的 `<origin>` 相对父 link 的 frame 写出；带 `mesh_path` 的部件，
+其 mesh 文件（世界坐标静止位姿）会被拷进包里作 visual。
+
 ## 三条输入路径
 
 ```python
@@ -52,7 +90,7 @@ from plugins.predictors.articulation_gen import (
     annotate_labeled_mesh,    # 路径 1: GLB/USD 命名节点（离线，推荐起点）
     annotate_from_images,     # 路径 2: YOLO + SAM 图像反投影（需微调权重）
     annotate_parts,           # 路径 3: 已有部件顶点（PartNet 式标签）
-    estimate_joints, result_to_urdf, validate_urdf,
+    estimate_joints, export_package, result_to_urdf, validate_urdf,
 )
 ```
 
@@ -104,8 +142,11 @@ summary = batch_annotate([("cab_a", parts_a), ("cab_b", parts_b)], "outputs/arti
   （水平轴）会进复核队列；
 - 几何启发式针对"方正"家具；圆润/有机造型的置信度会自然降低（这是特性）;
 - 合成部件（如两个同心盒）在几何上本就歧义，应靠语义标签而非放宽阈值；
-- 导出的 URDF link 质量为占位值，接入仿真前应按材质/体积换算
-  （参考 `replica_cad_scene.py` 在 `scene.build()` 后 `set_mass()` 的做法）。
+- 旧接口 `result_to_urdf` 导出的 URDF link 质量为占位值、collision 为包裹盒，
+  接入仿真前应按材质/体积换算（参考 `replica_cad_scene.py` 在 `scene.build()`
+  后 `set_mass()` 的做法）；交付请直接用 `export_package`（见上节）；
+- `GenesisVerifier` 目前仍走旧接口（包裹盒 + 固定 `50 N·m` 驱动），迁到
+  `export_package` 并改为真实凸包上的穿透与驱动力矩检查是后续工作。
 
 ## 测试
 
@@ -113,6 +154,10 @@ summary = batch_annotate([("cab_a", parts_a), ("cab_b", parts_b)], "outputs/arti
 uv run python -m pytest plugins/predictors/articulation_gen/tests/ -q
 ```
 
-15 个离线测试（numpy + trimesh，无网络/GPU/genesis）：合成柜体
-（2 抽屉 + 1 柜门）的关节类型/轴向/限位断言、复核队列、URDF 结构校验、
-GLB 往返、batch 落盘、可选依赖 guard。
+31 个离线测试（numpy + scipy 凸包 + 核心 `world_authoring`，无网络/GPU/genesis）：
+合成柜体（2 抽屉 + 1 柜门）的关节类型/轴向/限位断言、复核队列、URDF 结构
+校验、交付用 URDF 包（凸包碰撞闭合且凸、质量 = 体积 × 密度、驱动上限按类别
+有界、mimic、平面部件、嵌套关节、各类拒绝路径且不落盘）、GLB 往返、batch
+落盘、可选依赖 guard；另有 3 个需要 genesis-world 的用例（缺失时整文件跳过）：
+闭环验证通过/失败各一，以及 `export_package` 的包被 Genesis 原样加载
+（网格碰撞体、关节数、驱动力上限与 URDF 一致）。

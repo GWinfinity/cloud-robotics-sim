@@ -30,6 +30,7 @@ HAS_MCP = has_module("mcp")
 HAS_REDIS = has_module("redis")
 HAS_XUVDB = has_module("xuvdb")
 HAS_MANIFOLD3D = has_module("manifold3d")
+HAS_COACD = has_module("coacd")
 HAS_RSL_RL = has_module("rsl_rl")
 HAS_ONNX = has_module("onnx")
 HAS_ONNXRUNTIME = has_module("onnxruntime")
@@ -48,6 +49,10 @@ xuvdb_only = pytest.mark.skipif(not HAS_XUVDB, reason="xuvdb not installed")
 fracture_only = pytest.mark.skipif(
     not HAS_MANIFOLD3D, reason="fracture extra not installed (manifold3d)"
 )
+#: Same condition as ``fracture_only``, for tests that use manifold3d as an
+#: exact geometry cross-check rather than for fracture simulation.
+manifold_only = fracture_only
+coacd_only = pytest.mark.skipif(not HAS_COACD, reason="coacd not installed")
 rsl_rl_only = pytest.mark.skipif(not HAS_RSL_RL, reason="rsl-rl-lib not installed")
 deploy_only = pytest.mark.skipif(
     not (HAS_ONNX and HAS_ONNXRUNTIME and HAS_ONNXCONVERTER_COMMON),

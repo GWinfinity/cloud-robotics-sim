@@ -60,7 +60,14 @@ logger = logging.getLogger("expand_object_library")
 SMOKE_SCRIPT = REPO_ROOT / "scripts" / "smoke_imported_objects.py"
 GRASP_SCRIPT = REPO_ROOT / "examples" / "grasp" / "grasp_all_objects.py"
 
-_SMOKE_LINE_RE = re.compile(r"instance (\d+): z=(\S+) finite=(\w+) -> (OK|FAIL)")
+# The smoke script prints one reading per instance between its index and
+# ``finite``: the resting height of a free body, or how far the base of a
+# pinned one moved.
+# ``instance 0: z=0.0359 (limit 0.2000) finite=True -> OK``
+# ``instance 4: fixed base drift=0.0000 (limit 0.0050) finite=True -> OK``
+_SMOKE_LINE_RE = re.compile(
+    r"instance (\d+): (z|fixed base drift)=(\S+)(?: \(limit (\S+)\))? finite=(\w+) -> (OK|FAIL)"
+)
 
 
 @dataclass
@@ -109,17 +116,28 @@ def discover_staging(
 
 
 def parse_smoke_output(text: str) -> dict[int, dict[str, object]]:
-    """Parse ``smoke_imported_objects.py`` stdout into per-instance results."""
+    """Parse ``smoke_imported_objects.py`` stdout into per-instance results.
+
+    ``z`` holds the resting height of a free instance and ``drift`` how far
+    the base of a pinned one moved; the one that was not measured is ``nan``.
+    """
     results: dict[int, dict[str, object]] = {}
     for m in _SMOKE_LINE_RE.finditer(text):
         try:
-            z = float(m.group(2))
+            reading = float(m.group(3))
         except ValueError:
-            z = float("nan")
+            reading = float("nan")
+        try:
+            limit = float(m.group(4)) if m.group(4) else float("nan")
+        except ValueError:
+            limit = float("nan")
+        pinned = m.group(2) == "fixed base drift"
         results[int(m.group(1))] = {
-            "z": z,
-            "finite": m.group(3) == "True",
-            "ok": m.group(4) == "OK",
+            "z": float("nan") if pinned else reading,
+            "drift": reading if pinned else float("nan"),
+            "limit": limit,
+            "finite": m.group(5) == "True",
+            "ok": m.group(6) == "OK",
         }
     return results
 

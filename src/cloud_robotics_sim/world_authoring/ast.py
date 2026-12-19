@@ -75,6 +75,19 @@ _ZERO: tuple[Expr, Expr, Expr] = (Expr(0), Expr(0), Expr(0))
 _DEFAULT_AXIS: tuple[Expr, Expr, Expr] = (Expr(0), Expr(0), Expr(1))
 
 
+def _is_default_axis(axis: tuple[Expr, Expr, Expr]) -> bool:
+    """Whether ``axis`` is the default ``(0, 0, 1)``, however its numbers are written.
+
+    ``0`` and ``0.0`` name the same axis but are not the same text, so the
+    axis is compared by value. An axis that depends on a parameter is not the
+    default.
+    """
+    try:
+        return [float(value.evaluate({})) for value in axis] == [0.0, 0.0, 1.0]
+    except ExprError:
+        return False
+
+
 class ResolvedValueError(WorldAuthoringError):
     """A numeric constraint fails for a concrete parameter assignment."""
 
@@ -316,7 +329,7 @@ class Joint(ContractModel):
                 raise ValueError(
                     f"a fixed joint must not declare {', '.join(declared)}"
                 )
-            if self.axis != _DEFAULT_AXIS:
+            if not _is_default_axis(self.axis):
                 raise ValueError("a fixed joint must not declare an axis")
         return self
 
