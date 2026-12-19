@@ -1,0 +1,349 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubernetes 部署指南 &mdash; Cloud Robotics Simulation Platform 2.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://gwinfinity.github.io/cloud-robotics-sim/guides/kubernetes.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=51b770b3"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cloud Robotics Simulation Platform
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">README</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="asset_generation_apis.html">3D 资产生成 API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/overview.html">Architecture Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/core.html">Core Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/runtime.html">Runtime Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/learning.html">Learning Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/world-authoring-edge-cloud-plan.html">可交互世界构建与端云协同实施计划</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../efe/README.html">EFE Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/core.html">Core API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cloud Robotics Simulation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Kubernetes 部署指南</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guides/kubernetes.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="kubernetes">
+<h1>Kubernetes 部署指南<a class="headerlink" href="#kubernetes" title="Link to this heading"></a></h1>
+<p>本文介绍如何部署 Genesis 仿真 worker，并使用 KEDA 按 ready 与 processing 队列扩缩容。队列使用带租约的可靠消费、制品对象存储与输入幂等；真实 Redis 客户端默认走可靠模式，最小 <code class="docutils literal notranslate"><span class="pre">brpop</span></code>/<code class="docutils literal notranslate"><span class="pre">rpush</span></code> 测试替身保留 legacy 行为。</p>
+<section id="id1">
+<h2>架构与队列语义<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>scripts/k8s_submit_task.py
+  LPUSH ready 队列 (&lt;queue&gt;)
+        │  Lua 原子 claim + attempt token + lease TTL
+        ▼
+  processing 列表 (&lt;queue&gt;:processing)
+        │  执行成功 / 不可重试失败 / 达到最大尝试次数
+        ▼
+  ack Lua：LREM + 写完成标记 + 有界 sim-results（&lt;16 KB）
+  失败重试：原子放回 ready；最终失败进入 &lt;queue&gt;:dlq
+  崩溃：lease key 过期 → reaper 校验后放回 ready；旧 token 不能再 ack
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LPUSH</span></code> ready、从右端领取形成 FIFO；重试放回 ready 队首侧的规则保证不逆序丢失已有任务。</p></li>
+<li><p>claim/ack/requeue/reap 都在 Redis Lua 中原子执行，lease 与 inflight 锁带原生毫秒 TTL。worker 的 watchdog 每 <code class="docutils literal notranslate"><span class="pre">lease/3</span></code> 续租一次；只有持有当前 <code class="docutils literal notranslate"><span class="pre">attempt</span> <span class="pre">token</span></code> 的 delivery 能 ack。</p></li>
+<li><p>大结果 JSON 写入 <code class="docutils literal notranslate"><span class="pre">ArtifactStore</span></code>（结果 key 含内容 sha256），Redis 只存摘要、<code class="docutils literal notranslate"><span class="pre">artifact_refs</span></code>（key、sha256、size、content_type）、截断且脱敏的 error（≤4000 字符）。<code class="docutils literal notranslate"><span class="pre">sim-results</span></code> 默认只保留最近 1000 条，幂等完成缓存默认 TTL 7 天。</p></li>
+<li><p>SIGTERM/SIGINT 停止接新任务并设置当前 <code class="docutils literal notranslate"><span class="pre">TaskContext.cancel_event</span></code>；Pod <code class="docutils literal notranslate"><span class="pre">terminationGracePeriodSeconds=90</span></code>。handler 应在其合作取消检查点响应 <code class="docutils literal notranslate"><span class="pre">context.cancel_event</span></code>。即使 worker 被强杀，租约过期后也会由 reaper 重投。</p></li>
+<li><p>队列语义是 <strong>at-least-once</strong>：完成缓存能消除已 ack 结果的重复执行，但不能消除“外部副作用已发生、ack 前崩溃”的重放。有外部写入（数据库、对象存储路径、计费）的 handler 必须按 <code class="docutils literal notranslate"><span class="pre">task_id</span></code> / 幂等键自行保证幂等或先去重。</p></li>
+<li><p>handler 抛 <code class="docutils literal notranslate"><span class="pre">TaskError</span></code> 视为永久错误不重试；抛 <code class="docutils literal notranslate"><span class="pre">RetryableTaskError</span></code>、存储临时错误或超时默认可重试，最多 <code class="docutils literal notranslate"><span class="pre">max_attempts</span></code>（任务字段优先，默认 2）次。</p></li>
+</ul>
+<section id="keda">
+<h3>为什么 KEDA 不会把运行中的任务缩掉<a class="headerlink" href="#keda" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">keda-scaledobjects.yaml</span></code> 给每个 Deployment 配置两条原生 <code class="docutils literal notranslate"><span class="pre">redis</span></code> list trigger：</p>
+<ol class="arabic simple">
+<li><p>ready list：<code class="docutils literal notranslate"><span class="pre">sim-tasks-cpu</span></code> 或 <code class="docutils literal notranslate"><span class="pre">sim-tasks-gpu</span></code>；</p></li>
+<li><p>processing list：对应的 <code class="docutils literal notranslate"><span class="pre">sim-tasks-*:processing</span></code>。</p></li>
+</ol>
+<p>Kubernetes HPA 对多个 External Metrics 指标取所需副本数的最大值。因此当 <code class="docutils literal notranslate"><span class="pre">ready=0</span></code>、<code class="docutils literal notranslate"><span class="pre">processing=1</span></code> 时，processing trigger 仍请求至少 1 个副本，不会 scale-to-zero 杀掉正在运行的任务。claim 与 ack/requeue 用 Lua 原子移动条目，一个任务不会同时出现在两条列表中。租约过期的 processing 项在 reaper 重投前仍保留在 processing list，完成 ack 后才移除。</p>
+</section>
+<section id="id2">
+<h3>对象存储配置（多副本必须配置）<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>CI 和单进程本地开发可显式使用 <code class="docutils literal notranslate"><span class="pre">LocalDirArtifactStore</span></code>；Kubernetes 中如果未设置 <code class="docutils literal notranslate"><span class="pre">CRS_ARTIFACT_STORE</span></code>，worker 会<strong>拒绝启动</strong>，不会把结果写到 pod 私有 <code class="docutils literal notranslate"><span class="pre">emptyDir</span></code> 后让其他副本或消费者无法读取。</p>
+<blockquote>
+<div><p><strong>当前状态说明（2026-12-19）</strong>：团队目前还没有测试桶、云凭证或对象存储环境。因此下面的 <code class="docutils literal notranslate"><span class="pre">artifact-store-config.yaml</span></code> 只是配置模板，<strong>当前不用于部署真实集群</strong>。阿里云 OSS 原生与腾讯云 COS 原生适配器目前只做设计预留（见 <code class="docutils literal notranslate"><span class="pre">docs/architecture/world-authoring-edge-cloud-plan.md</span></code> §6.4），仓库尚未引入这两家的 SDK，也不宣称已验证它们 S3 兼容网关的条件写或预签名细节。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">artifact-store-config.yaml</span></code> 当前示例为通用 S3 兼容模式，包含占位 bucket。未来有可用存储环境时必须先改成真实桶名与对应权限。当前已实现的通用适配器为 <code class="docutils literal notranslate"><span class="pre">S3ArtifactStore</span></code>，基于可选 <code class="docutils literal notranslate"><span class="pre">s3</span></code> extra 的 <code class="docutils literal notranslate"><span class="pre">boto3</span></code>（worker 镜像已烘入），使用 <code class="docutils literal notranslate"><span class="pre">IfNoneMatch=&quot;*&quot;</span></code> 尝试条件创建并在对象 Metadata 记录 <code class="docutils literal notranslate"><span class="pre">sha256</span></code>；其预期使用对象为标准 S3 或已单独验证条件写行为的 S3 网关：</p>
+<ul class="simple">
+<li><p>标准 S3；</p></li>
+<li><p>集群内 MinIO 等通用 S3 实现（通常设置 <code class="docutils literal notranslate"><span class="pre">endpoint</span></code> 为集群内 URL，并把 <code class="docutils literal notranslate"><span class="pre">addressing_style</span></code> 改为 <code class="docutils literal notranslate"><span class="pre">path</span></code>）；</p></li>
+<li><p>其他云厂商 S3 兼容端点只有在做过专项实测后才启用（目前未实测）。</p></li>
+</ul>
+<p>编辑 <code class="docutils literal notranslate"><span class="pre">artifact-store-config.yaml</span></code> 后再应用，或用 <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">apply</span></code> 更新 ConfigMap。也可以配置可选 Secret <code class="docutils literal notranslate"><span class="pre">artifact-s3-credentials</span></code>，worker 通过 <code class="docutils literal notranslate"><span class="pre">envFrom</span></code> 读取（不存在时不会阻止 Pod 创建，但 S3 请求会因无凭证失败）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 请按密钥管理规范创建，不要把真实值提交到仓库。</span>
+kubectl<span class="w"> </span>-n<span class="w"> </span>genesis-sim<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>artifact-s3-credentials<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-literal<span class="o">=</span><span class="nv">AWS_ACCESS_KEY_ID</span><span class="o">=</span><span class="s1">'&lt;ACCESS_KEY_ID&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-literal<span class="o">=</span><span class="nv">AWS_SECRET_ACCESS_KEY</span><span class="o">=</span><span class="s1">'&lt;SECRET_ACCESS_KEY&gt;'</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">artifact-store-config</span></code> 字段：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>key</p></th>
+<th class="head"><p>说明</p></th>
+<th class="head"><p>默认值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">store</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">s3</span></code>；显式改为 <code class="docutils literal notranslate"><span class="pre">local</span></code> 时必须自行挂共享 RWX 卷并设置 <code class="docutils literal notranslate"><span class="pre">CRS_ARTIFACT_DIR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">s3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bucket</span></code></p></td>
+<td><p>桶名（占位值会让 worker 明确报错）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">replace-with-artifact-bucket</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prefix</span></code></p></td>
+<td><p>对象 key 前缀</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">queue-results</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">endpoint</span></code></p></td>
+<td><p>S3/COS 兼容 endpoint；原生 AWS S3 可留空</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">region</span></code></p></td>
+<td><p>区域名</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">addressing_style</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code> / <code class="docutils literal notranslate"><span class="pre">path</span></code> / <code class="docutils literal notranslate"><span class="pre">virtual</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>worker 的 <code class="docutils literal notranslate"><span class="pre">NetworkPolicy</span></code> 只放行 DNS、Redis、标签为 <code class="docutils literal notranslate"><span class="pre">app:</span> <span class="pre">object-storage</span></code> 的集群内对象存储和标签为 <code class="docutils literal notranslate"><span class="pre">role:</span> <span class="pre">artifact-egress-gateway</span></code> 的 HTTPS 网关。访问外部 COS/S3 endpoint 时，需要部署受控 HTTPS egress gateway（带该标签）并只对它放行桶前缀权限，或通过明确修改策略允许对象存储固定 IP。原生 Kubernetes <code class="docutils literal notranslate"><span class="pre">NetworkPolicy</span></code> 不支持按域名（FQDN）放行。</p>
+</section>
+</section>
+<section id="id3">
+<h2>前置条件<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Kubernetes ≥ 1.25。</p></li>
+<li><p>KEDA ≥ 2.9（默认带 redis scaler）。若 KEDA operator 的命名空间不叫 <code class="docutils literal notranslate"><span class="pre">keda</span></code>（或没有 <code class="docutils literal notranslate"><span class="pre">kubernetes.io/metadata.name:</span> <span class="pre">keda</span></code> 标签），修改 <code class="docutils literal notranslate"><span class="pre">networkpolicy.yaml</span></code> 中 <code class="docutils literal notranslate"><span class="pre">namespaceSelector</span></code> 匹配实际命名空间。</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>https://github.com/kedacore/keda/releases/latest/download/keda.yaml
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>GPU worker 需要 NVIDIA device plugin / GPU Operator 和带 <code class="docutils literal notranslate"><span class="pre">nvidia.com/gpu.present:</span> <span class="pre">&quot;true&quot;</span></code> 标签的节点（或自行调整 <code class="docutils literal notranslate"><span class="pre">nodeSelector</span></code>）。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>构建镜像<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> 使用 uv 管理的 Python（默认 3.12）和固定版本 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">0.11.26</span></code>，在构建时从 <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> 烘入依赖，默认非 editable 安装项目，不在容器启动时执行 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code>。镜像构建时会运行 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">check</span></code> 与 <code class="docutils literal notranslate"><span class="pre">tools/docker_smoke.py</span></code>。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># CPU worker（默认 BUILD_TARGET=worker-cpu，extras=k8s,s3，torch CPU wheel）</span>
+docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>&lt;registry&gt;/genesis-cloud-sim:cpu<span class="w"> </span>.
+
+<span class="c1"># GPU worker（CUDA 12.8 runtime，torch cu128）</span>
+docker<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--build-arg<span class="w"> </span><span class="nv">BASE_IMAGE</span><span class="o">=</span>nvidia/cuda:12.8.1-runtime-ubuntu22.04<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--build-arg<span class="w"> </span><span class="nv">BUILD_TARGET</span><span class="o">=</span>worker-gpu<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-t<span class="w"> </span>&lt;registry&gt;/genesis-cloud-sim:gpu<span class="w"> </span>.
+</pre></div>
+</div>
+<p>推送到仓库后修改 <code class="docutils literal notranslate"><span class="pre">deploy/kubernetes/sim-worker-{cpu,gpu}.yaml</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">image</span></code> 字段。worker 镜像默认包含 <code class="docutils literal notranslate"><span class="pre">redis</span></code> 客户端、<code class="docutils literal notranslate"><span class="pre">boto3</span></code>、<code class="docutils literal notranslate"><span class="pre">coacd</span></code> 和 <code class="docutils literal notranslate"><span class="pre">zstandard</span></code>，不需要手动进容器 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code>。</p>
+</section>
+<section id="id5">
+<h2>部署<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>Redis 密码与 worker <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> 必须一致：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>sim-redis<span class="w"> </span>-n<span class="w"> </span>genesis-sim<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-literal<span class="o">=</span><span class="nv">password</span><span class="o">=</span><span class="s1">'&lt;PASSWORD&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-literal<span class="o">=</span><span class="nv">url</span><span class="o">=</span><span class="s1">'redis://:&lt;PASSWORD&gt;@redis:6379/0'</span>
+
+<span class="c1"># 先改好 artifact-store-config.yaml 的 bucket/endpoint，再部署。</span>
+kubectl<span class="w"> </span>apply<span class="w"> </span>-k<span class="w"> </span>deploy/kubernetes/
+</pre></div>
+</div>
+<p>验证组件：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>genesis-sim<span class="w"> </span>get<span class="w"> </span>deploy,svc,cm,netpol
+kubectl<span class="w"> </span>-n<span class="w"> </span>genesis-sim<span class="w"> </span>get<span class="w"> </span>scaledobject
+kubectl<span class="w"> </span>-n<span class="w"> </span>genesis-sim<span class="w"> </span>get<span class="w"> </span>pods
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">networkpolicy.yaml</span></code> 在 <code class="docutils literal notranslate"><span class="pre">redis-allow-workers</span></code> 中已显式放行 <code class="docutils literal notranslate"><span class="pre">keda</span></code> 命名空间（带标准 namespace 名称标签）访问 Redis 6379，同时按标签提供 worker/producer/world-llm 的 Egress 规则，均包含 UDP/TCP 53 DNS。</p>
+</section>
+<section id="id6">
+<h2>提交任务<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>本地提交工具需要 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;cloud-robotics-sim[k8s]&quot;</span></code>。新参数：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--idempotency-key</span></code>：同一逻辑提交使用稳定 key；输入指纹（type、params、输入 artifact sha256）一致时直接返回已完成结果，不重复执行；同 key 不同输入指纹会明确报冲突并进入 DLQ。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--artifact</span> <span class="pre">KEY=sha256:&lt;64hex&gt;</span></code>（可重复）：声明输入制品与 sha256，由支持 <code class="docutils literal notranslate"><span class="pre">TaskContext.artifact_store</span></code> 的 handler 按需读取；worker 不会自动从不可信 URL 下载文件。</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/k8s_submit_task.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--redis-url<span class="w"> </span><span class="s1">'redis://:&lt;PASSWORD&gt;@localhost:6379/0'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--queue<span class="w"> </span>sim-tasks-cpu<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--type<span class="w"> </span>patent<span class="w"> </span>--param<span class="w"> </span><span class="nv">run</span><span class="o">=</span>US821393<span class="w"> </span>--param<span class="w"> </span><span class="nv">steps</span><span class="o">=</span><span class="m">500</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--idempotency-key<span class="w"> </span>patent-us821393-demo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--artifact<span class="w"> </span><span class="nv">config</span><span class="o">=</span>sha256:&lt;64位十六进制sha256&gt;
+</pre></div>
+</div>
+</section>
+<section id="dlq">
+<h2>查看结果与 DLQ<a class="headerlink" href="#dlq" title="Link to this heading"></a></h2>
+<p>Redis <code class="docutils literal notranslate"><span class="pre">sim-results</span></code> 保存小型 JSON 信封。大结果的 <code class="docutils literal notranslate"><span class="pre">result</span></code> 字段为 <code class="docutils literal notranslate"><span class="pre">null</span></code>，完整 JSON 位于 <code class="docutils literal notranslate"><span class="pre">artifact_refs</span></code> 指向的对象中。查询示例（避免密码出现在命令行参数中）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>genesis-sim<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/redis<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli LRANGE sim-results -5 -1'</span>
+kubectl<span class="w"> </span>-n<span class="w"> </span>genesis-sim<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/redis<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli LRANGE sim-tasks-cpu:dlq -5 -1'</span>
+</pre></div>
+</div>
+<p>队列内状态：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>键</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;queue&gt;</span></code></p></td>
+<td><p>ready 任务列表</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;queue&gt;:processing</span></code></p></td>
+<td><p>已领取未 ack 的 delivery wrapper</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;queue&gt;:dlq</span></code></p></td>
+<td><p>最终失败/永久错误的诊断记录（带保留上限）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;queue&gt;:lease:&lt;token&gt;</span></code></p></td>
+<td><p>当前 delivery 租约（带 TTL）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;queue&gt;:inflight:&lt;idem&gt;</span></code></p></td>
+<td><p>在途幂等锁（值等于当前 token，带 TTL）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;queue&gt;:attempts</span></code></p></td>
+<td><p>重试中的 task attempt 计数（完成/最终失败后清理）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="handler">
+<h2>任务格式与 handler 扩展<a class="headerlink" href="#handler" title="Link to this heading"></a></h2>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"task_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uuid（可选）"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"patent"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"run"</span><span class="p">:</span><span class="w"> </span><span class="s2">"US821393"</span><span class="p">,</span><span class="w"> </span><span class="nt">"steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"idempotency_key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"optional-stable-key"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"artifact_refs"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inputs/config.json"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;64hex&gt;"</span><span class="p">}],</span>
+<span class="w">  </span><span class="nt">"required_capabilities"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"cpu"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"timeout_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"max_attempts"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>现有内置 handler：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>type</p></th>
+<th class="head"><p>说明</p></th>
+<th class="head"><p>params</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">patent</span></code></p></td>
+<td><p>经典专利仿真（headless）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">run</span></code>（必填）、<code class="docutils literal notranslate"><span class="pre">steps</span></code>、<code class="docutils literal notranslate"><span class="pre">dt</span></code>、<code class="docutils literal notranslate"><span class="pre">substeps</span></code>、<code class="docutils literal notranslate"><span class="pre">resolution</span></code>、<code class="docutils literal notranslate"><span class="pre">device</span></code>、<code class="docutils literal notranslate"><span class="pre">seed</span></code>、<code class="docutils literal notranslate"><span class="pre">record_path</span></code>、<code class="docutils literal notranslate"><span class="pre">follow</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>注册扩展使用 <code class="docutils literal notranslate"><span class="pre">register_task_handler</span></code>（支持装饰器或直接调用），handler 为 <code class="docutils literal notranslate"><span class="pre">(params)</span> <span class="pre">-&gt;</span> <span class="pre">dict</span></code> 或 <code class="docutils literal notranslate"><span class="pre">(params,</span> <span class="pre">context)</span> <span class="pre">-&gt;</span> <span class="pre">dict</span></code>。元数据可声明 <code class="docutils literal notranslate"><span class="pre">requires_gpu</span></code>、<code class="docutils literal notranslate"><span class="pre">requires_network</span></code>、<code class="docutils literal notranslate"><span class="pre">needs_llm_secret</span></code>；声明这些标签只是元数据，不能替代队列隔离、Secret 挂载和 NetworkPolicy。</p>
+<p>worker 只订阅启动参数指定的单一队列。不要把未注册 handler 的任务投递到该队列，否则按未知类型进入永久失败/DLQ。</p>
+</section>
+<section id="id7">
+<h2>生产注意事项<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>示例 <code class="docutils literal notranslate"><span class="pre">redis.yaml</span></code> 是无持久化的单实例演示配置。生产应使用高可用/托管 Redis，并使用强密码 Secret。NetworkPolicy 已放行 KEDA namespace，若修改了 Redis service/pod 标签需同步更新规则。</p></li>
+<li><p>结果对象与幂等完成缓存有保留上限/TTL；对象存储侧的生命周期删除策略必须晚于任务结果消费与重放窗口。</p></li>
+<li><p>资源配额：CPU worker 默认 requests 1 CPU / 2Gi，GPU worker 独占 1 GPU。配合 Namespace <code class="docutils literal notranslate"><span class="pre">ResourceQuota</span></code> / <code class="docutils literal notranslate"><span class="pre">LimitRange</span></code>，并按节点 GPU 配额调 <code class="docutils literal notranslate"><span class="pre">maxReplicaCount</span></code>。</p></li>
+<li><p>集群 e2e（0→N 扩容、强杀 pod 重投、in-flight 不缩容、NetworkPolicy 与 KEDA 连通）必须在测试集群或 kind/K3s + KEDA 中实测；离线 YAML 测试不能替代集群验证。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Cloud Robotics Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

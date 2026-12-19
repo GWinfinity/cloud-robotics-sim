@@ -1,0 +1,367 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EFE 迁移工程总览 &mdash; Cloud Robotics Simulation Platform 2.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://gwinfinity.github.io/cloud-robotics-sim/efe/README.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=51b770b3"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Core API Reference" href="../api/core.html" />
+    <link rel="prev" title="可交互世界构建与端云协同实施计划" href="../architecture/world-authoring-edge-cloud-plan.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cloud Robotics Simulation Platform
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../README.html">README</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/quickstart.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/asset_generation_apis.html">3D 资产生成 API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/testing.html">Testing Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/overview.html">Architecture Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/core.html">Core Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/runtime.html">Runtime Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/learning.html">Learning Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/world-authoring-edge-cloud-plan.html">可交互世界构建与端云协同实施计划</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">EFE Migration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">现状快照</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">文档索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">数据流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">产物地图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">状态语言</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">快速命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">阅读顺序</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/core.html">Core API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cloud Robotics Simulation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">EFE 迁移工程总览</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/efe/README.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="efe">
+<h1>EFE 迁移工程总览<a class="headerlink" href="#efe" title="Link to this heading"></a></h1>
+<p>本目录系统归档 <strong>Embodied First Exam（EFE）</strong> 迁移到 Genesis 的工作。目标不是逐个复刻上游脚本，而是把每套基准编译成可审计、可复跑的端口：上游事实源 → 世界包 → 判据 → <code class="docutils literal notranslate"><span class="pre">schema</span> <span class="pre">v1</span></code> 任务配置 → 门禁。</p>
+<section id="id1">
+<h2>现状快照<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>项</p></th>
+<th class="head"><p>数值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>登记套件</p></td>
+<td><p>36（35 套论文套件 + HumanCLAW）</p></td>
+</tr>
+<tr class="row-odd"><td><p>论文任务 / 测试</p></td>
+<td><p>1,156 / 2,288</p></td>
+</tr>
+<tr class="row-even"><td><p>登记任务 / 测试</p></td>
+<td><p>1,211 / 2,398</p></td>
+</tr>
+<tr class="row-odd"><td><p>已编译套件</p></td>
+<td><p>31</p></td>
+</tr>
+<tr class="row-even"><td><p>套件汇总引用的任务配置</p></td>
+<td><p><strong>913</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>世界包文件引用</p></td>
+<td><p>2,951（缺失 0）</p></td>
+</tr>
+<tr class="row-even"><td><p>真判据（进程内）</p></td>
+<td><p>19 套 / 556 任务</p></td>
+</tr>
+<tr class="row-odd"><td><p>真判据（子进程桥）</p></td>
+<td><p>2 套 / 108 任务</p></td>
+</tr>
+<tr class="row-even"><td><p>nop-safe 占位</p></td>
+<td><p>10 套 / 249 任务</p></td>
+</tr>
+<tr class="row-odd"><td><p>永久排除</p></td>
+<td><p>MyoSuite、HumanCLAW</p></td>
+</tr>
+<tr class="row-even"><td><p>保真度标注</p></td>
+<td><p>全部 <code class="docutils literal notranslate"><span class="pre">spec</span></code>（无位精确 <code class="docutils literal notranslate"><span class="pre">frozen</span></code>）</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>913 = <code class="docutils literal notranslate"><span class="pre">data/suites/efe_*.yaml</span></code> 实际引用的任务数（2026-12-03：RoboCasa 水槽 2 + RoboCasa365 toaster 1 翻案落地，EmbodiedSWE 13 接入运行时）。历史生成目录里曾有 8 条 pending 任务的孤立配置，已于 2026-11-27 清理；详见 <a class="reference internal" href="known-gaps.html"><span class="std std-doc">known-gaps.md</span></a>。</p>
+</div></blockquote>
+</section>
+<section id="id2">
+<h2>文档索引<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>文档</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="suite-matrix.html"><span class="std std-doc">suite-matrix.md</span></a></p></td>
+<td><p>31 个已编译套件的覆盖矩阵、实现入口、pending 清单</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="paradigms.html"><span class="std std-doc">paradigms.md</span></a></p></td>
+<td><p>世界构造、判据移植、机器人接入、测试的范式</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="environments.html"><span class="std std-doc">environments.md</span></a></p></td>
+<td><p>14 个探针环境的用途、依赖、可否删除、重建方式</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="known-gaps.html"><span class="std std-doc">known-gaps.md</span></a></p></td>
+<td><p>未桥接判据、pending 任务、引擎阻塞、排除项、文档漂移</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="runbook.html"><span class="std std-doc">runbook.md</span></a></p></td>
+<td><p>跑评测、校验、重导世界、恢复资产、新增任务的操作手册</p></td>
+</tr>
+</tbody>
+</table>
+<p>上游总计划与套件登记仍以 <a class="reference internal" href="../EFE_MIGRATION_PLAN.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">../EFE_MIGRATION_PLAN.md</span></code></span></a> 与 <code class="docutils literal notranslate"><span class="pre">data/efe/registry.json</span></code> 为准；本目录是执行层的系统整理。</p>
+</section>
+<section id="id3">
+<h2>数据流<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>上游镜像 / 快照
+  data/efe/upstream/tasks/&lt;suite&gt;/
+        │
+        ├─ 世界导出（按上游栈 pin 的探针 venv）
+        │    tools/&lt;suite&gt;_worlds.py
+        │    → assets/&lt;suite&gt;/worlds/&lt;task&gt;.xml
+        │      assets/&lt;suite&gt;/worlds/&lt;task&gt;.qpos.npy / .qvel.npy
+        │      assets/&lt;suite&gt;/worlds/&lt;task&gt;.meta.json
+        │
+        ├─ 判据绑定
+        │    data/efe/compile/&lt;suite&gt;.predicates.yaml
+        │    tools/&lt;suite&gt;_resolver.py（或 compile_efe_suite.py 内联 resolver）
+        │    → data/efe/compile/&lt;suite&gt;.yaml
+        │
+        ├─ 编译
+        │    tools/compile_efe_suite.py
+        │    → configs/tasks/efe/&lt;suite&gt;/&lt;task&gt;.yaml
+        │      data/suites/efe_&lt;suite&gt;.yaml
+        │
+        └─ 运行
+             core/task_loader.py + core/success.py + runtime/efe.py
+             → Genesis（运行时不需要任何上游探针 venv）
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h2>产物地图<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>层</p></th>
+<th class="head"><p>路径</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>上游任务清单</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/efe/tasks/&lt;suite&gt;.json</span></code></p></td>
+<td><p>由 <code class="docutils literal notranslate"><span class="pre">task.toml</span></code> 快照解析，离线生成物</p></td>
+</tr>
+<tr class="row-odd"><td><p>策划记录</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/efe/suites/&lt;suite&gt;.yaml</span></code></p></td>
+<td><p>论文事实 + 项目映射（tier/status/note）</p></td>
+</tr>
+<tr class="row-even"><td><p>机器人来源</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/efe/robots.yaml</span></code></p></td>
+<td><p>47 台机器人 + 部件机的资产来源</p></td>
+</tr>
+<tr class="row-odd"><td><p>合并登记</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/efe/registry.json</span></code></p></td>
+<td><p>生成物；对账论文总数与上游清单</p></td>
+</tr>
+<tr class="row-even"><td><p>判据表</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/efe/compile/&lt;suite&gt;.predicates.yaml</span></code></p></td>
+<td><p>人工策划的唯一事实来源</p></td>
+</tr>
+<tr class="row-odd"><td><p>世界知识库</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/efe/compile/&lt;suite&gt;.yaml</span></code></p></td>
+<td><p>resolver 产出，含 pending/pending_reasons</p></td>
+</tr>
+<tr class="row-even"><td><p>判据生成物</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/efe/compile/*.checks.json</span></code>、<code class="docutils literal notranslate"><span class="pre">*.probe.json</span></code>、<code class="docutils literal notranslate"><span class="pre">*.specs.md</span></code></p></td>
+<td><p>离线跑上游得到的检查表/探针常量/规格摘编</p></td>
+</tr>
+<tr class="row-odd"><td><p>世界包</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">assets/&lt;suite&gt;/worlds/</span></code></p></td>
+<td><p>MJCF + 冻结 qpos/qvel + meta（E: junction）</p></td>
+</tr>
+<tr class="row-even"><td><p>任务配置</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">configs/tasks/efe/&lt;suite&gt;/&lt;task&gt;.yaml</span></code></p></td>
+<td><p>schema v1 编译物</p></td>
+</tr>
+<tr class="row-odd"><td><p>套件汇总</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/suites/efe_&lt;suite&gt;.yaml</span></code></p></td>
+<td><p>benchmark runner 的入口</p></td>
+</tr>
+<tr class="row-even"><td><p>运行时</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src/cloud_robotics_sim/runtime/efe.py</span></code></p></td>
+<td><p>全部 <code class="docutils literal notranslate"><span class="pre">Efe*Task</span></code> 与场景注册</p></td>
+</tr>
+<tr class="row-odd"><td><p>判据库</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src/cloud_robotics_sim/core/success.py</span></code></p></td>
+<td><p>通用谓词 + 套件 verdict condition</p></td>
+</tr>
+<tr class="row-even"><td><p>测试</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/efe/</span></code></p></td>
+<td><p>nop / smoke / unit / oracle / phase2</p></td>
+</tr>
+<tr class="row-odd"><td><p>资产包锚</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/efe/packs/*.manifest.json</span></code></p></td>
+<td><p>COS 包的全文件 sha256</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2>状态语言<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>状态</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>已编译</p></td>
+<td><p>有任务配置并进入 <code class="docutils literal notranslate"><span class="pre">data/suites/efe_*.yaml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>真判据</p></td>
+<td><p>运行时在进程内计算并发布 verdict</p></td>
+</tr>
+<tr class="row-even"><td><p>子进程桥</p></td>
+<td><p>verdict 由 pin 住的上游裁判进程给出；venv 缺失时退化为 nop-safe</p></td>
+</tr>
+<tr class="row-odd"><td><p>nop-safe</p></td>
+<td><p>世界/配置已就绪，判据恒 <code class="docutils literal notranslate"><span class="pre">False</span></code>，等待 Phase 2 桥接</p></td>
+</tr>
+<tr class="row-even"><td><p>pending</p></td>
+<td><p>有意不编译：引擎/资产/判据原因，记录在 <code class="docutils literal notranslate"><span class="pre">pending_reasons</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>excluded</p></td>
+<td><p>永久排除，只保留论文登记</p></td>
+</tr>
+<tr class="row-even"><td><p>planned</p></td>
+<td><p>尚未开始，登记册保留计数</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h2>快速命令<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 离线门禁（无需引擎/资产）</span>
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/efe<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not slow"</span><span class="w"> </span>-q
+
+<span class="c1"># 跑一个套件</span>
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/run_benchmark.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--suite<span class="w"> </span>data/suites/efe_robodojo.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>outputs/benchmarks/robodojo<span class="w"> </span>--policy<span class="w"> </span>zero<span class="w"> </span>--episodes-limit<span class="w"> </span><span class="m">1</span>
+
+<span class="c1"># 编译物同步检查</span>
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/compile_efe_suite.py<span class="w"> </span>--suite<span class="w"> </span>robodojo<span class="w"> </span>--check
+
+<span class="c1"># 登记册 / 本体门 / 执行范围门</span>
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/build_efe_registry.py<span class="w"> </span>--check
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/audit_efe_embodiments.py<span class="w"> </span>--check
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>tools/check_efe_execution_scope.py<span class="w"> </span>--check
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h2>阅读顺序<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>先看 <a class="reference internal" href="suite-matrix.html"><span class="std std-doc">suite-matrix.md</span></a> 了解 31 套的覆盖与判据状态。</p></li>
+<li><p>再看 <a class="reference internal" href="paradigms.html"><span class="std std-doc">paradigms.md</span></a> 理解为什么这样分层。</p></li>
+<li><p>需要删环境/省磁盘时看 <a class="reference internal" href="environments.html"><span class="std std-doc">environments.md</span></a>。</p></li>
+<li><p>需要补判据/解锁 pending 时看 <a class="reference internal" href="known-gaps.html"><span class="std std-doc">known-gaps.md</span></a>。</p></li>
+<li><p>需要实操时看 <a class="reference internal" href="runbook.html"><span class="std std-doc">runbook.md</span></a>。</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../architecture/world-authoring-edge-cloud-plan.html" class="btn btn-neutral float-left" title="可交互世界构建与端云协同实施计划" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../api/core.html" class="btn btn-neutral float-right" title="Core API Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Cloud Robotics Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

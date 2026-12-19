@@ -1,0 +1,699 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>套件矩阵 &mdash; Cloud Robotics Simulation Platform 2.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://gwinfinity.github.io/cloud-robotics-sim/efe/suite-matrix.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=51b770b3"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cloud Robotics Simulation Platform
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">README</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/quickstart.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/asset_generation_apis.html">3D 资产生成 API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/testing.html">Testing Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/overview.html">Architecture Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/core.html">Core Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/runtime.html">Runtime Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/learning.html">Learning Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/world-authoring-edge-cloud-plan.html">可交互世界构建与端云协同实施计划</a></li>
+<li class="toctree-l1"><a class="reference internal" href="README.html">EFE Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/core.html">Core API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cloud Robotics Simulation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">套件矩阵</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/efe/suite-matrix.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>套件矩阵<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本文列出 32 个已编译套件的覆盖情况。<code class="docutils literal notranslate"><span class="pre">编译/上游</span></code> 是套件汇总实际引用的任务数 / 上游清单任务数；差额全部是 <code class="docutils literal notranslate"><span class="pre">pending</span></code>（见文末）。所有计数由 <code class="docutils literal notranslate"><span class="pre">tools/efe_census.py</span> <span class="pre">--check</span></code> 对账（机器台账 <code class="docutils literal notranslate"><span class="pre">data/efe/census.json</span></code>），suite 显示名以 <code class="docutils literal notranslate"><span class="pre">data/efe/suites/*.yaml</span></code> 的 <code class="docutils literal notranslate"><span class="pre">name</span></code> 为准。</p>
+<section id="id2">
+<h2>覆盖与判据<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>套件</p></th>
+<th class="head"><p>Tier</p></th>
+<th class="head"><p>上游</p></th>
+<th class="head"><p>世界主路径</p></th>
+<th class="head"><p>判据机制</p></th>
+<th class="head"><p>机器人接入</p></th>
+<th class="head"><p>编译/上游</p></th>
+<th class="head"><p>判据</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ABC Sim</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>冻结直取</p></td>
+<td><p>内置 <code class="docutils literal notranslate"><span class="pre">abc_*</span></code> 谓词</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>29/29</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-odd"><td><p>AM-Bench</p></td>
+<td><p>T3</p></td>
+<td><p>Isaac Lab</p></td>
+<td><p>规格重建（oracle 反推）</p></td>
+<td><p>原生 judge</p></td>
+<td><p>独立 URDF</p></td>
+<td><p>9/9</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-even"><td><p>AutoBio</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>上游栈转储</p></td>
+<td><p>nop-safe</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>9/9</p></td>
+<td><p>nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>BiGym 2.0</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>上游栈转储</p></td>
+<td><p>nop-safe</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>13/13</p></td>
+<td><p>nop</p></td>
+</tr>
+<tr class="row-even"><td><p>DexHandExam</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>上游栈转储</p></td>
+<td><p>子进程桥</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>29/30</p></td>
+<td><p>桥</p></td>
+</tr>
+<tr class="row-odd"><td><p>DexJoCo</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>冻结直取（模型数组回放）</p></td>
+<td><p>内置 <code class="docutils literal notranslate"><span class="pre">djx_success</span></code></p></td>
+<td><p>世界内嵌</p></td>
+<td><p>11/11</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-even"><td><p>DexToolBench</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>规格重建（SimToolReal 配方）</p></td>
+<td><p>内置 <code class="docutils literal notranslate"><span class="pre">dtb_all_goals</span></code></p></td>
+<td><p>世界内嵌</p></td>
+<td><p>21/21</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-odd"><td><p>Embodied Olympics - Fun</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>上游栈转储</p></td>
+<td><p>子进程桥</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>79/79</p></td>
+<td><p>桥</p></td>
+</tr>
+<tr class="row-even"><td><p>Embodied Olympics - Match</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>上游栈转储</p></td>
+<td><p>nop-safe</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>14/14</p></td>
+<td><p>nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>Embodied Safety Exam</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>上游栈转储</p></td>
+<td><p>nop-safe（工具侧桥）</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>72/72</p></td>
+<td><p>nop</p></td>
+</tr>
+<tr class="row-even"><td><p>EmbodiedSWE</p></td>
+<td><p>T3</p></td>
+<td><p>Isaac Lab</p></td>
+<td><p>USD→MJCF 场景恢复（冻结实例）</p></td>
+<td><p>nop-safe（grader 移植中）</p></td>
+<td><p>冻结基座 Franka + OSC</p></td>
+<td><p>13/24</p></td>
+<td><p>nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>FreefallGen</p></td>
+<td><p>T3</p></td>
+<td><p>—（自有语料）</p></td>
+<td><p>程序化图元（efe_tabletop）</p></td>
+<td><p>nop-safe（<code class="docutils literal notranslate"><span class="pre">freefall_verdict</span></code>）</p></td>
+<td><p>独立 MJCF</p></td>
+<td><p>1/1</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-even"><td><p>HumanoidBench</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>上游栈转储 + dm_control</p></td>
+<td><p>内置 <code class="docutils literal notranslate"><span class="pre">hb_success</span></code>（回报阈值）</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>10/10</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-odd"><td><p>KinDER</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>上游栈转储</p></td>
+<td><p>nop-safe</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>5/5</p></td>
+<td><p>nop</p></td>
+</tr>
+<tr class="row-even"><td><p>LabUtopia</p></td>
+<td><p>T3</p></td>
+<td><p>Isaac Sim</p></td>
+<td><p>USD 舞台 → MJCF</p></td>
+<td><p>原生 judge</p></td>
+<td><p>独立 URDF</p></td>
+<td><p>9/9</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-odd"><td><p>LIBERO-MAX</p></td>
+<td><p>T1</p></td>
+<td><p>robosuite</p></td>
+<td><p>表top 原语 + probe KB</p></td>
+<td><p>通用 DSL（<code class="docutils literal notranslate"><span class="pre">libero_*</span></code>）</p></td>
+<td><p>独立 MJCF</p></td>
+<td><p>64/64</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-even"><td><p>ManiGuard</p></td>
+<td><p>T3</p></td>
+<td><p>OmniGibson</p></td>
+<td><p>状态恢复 + 类别原语</p></td>
+<td><p>原生 judge（LTLf）</p></td>
+<td><p>独立 USDA</p></td>
+<td><p>30/30</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-odd"><td><p>MetaWorld+</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>表top 原语</p></td>
+<td><p>通用 DSL</p></td>
+<td><p>独立 MJCF</p></td>
+<td><p>49/50</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-even"><td><p>MolmoSpaces</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>上游栈转储</p></td>
+<td><p>nop-safe</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>8/8</p></td>
+<td><p>nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>MuJoCo Playground</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>上游重建（rcb Session）</p></td>
+<td><p>内置 <code class="docutils literal notranslate"><span class="pre">pg_success</span></code></p></td>
+<td><p>世界内嵌</p></td>
+<td><p>13/13</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-even"><td><p>RoboDynamicExam</p></td>
+<td><p>T2</p></td>
+<td><p>ManiSkill</p></td>
+<td><p>SAPIEN 场景转储</p></td>
+<td><p>nop-safe</p></td>
+<td><p>烘焙</p></td>
+<td><p>25/25</p></td>
+<td><p>nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboARC</p></td>
+<td><p>T1</p></td>
+<td><p>MuJoCo</p></td>
+<td><p>冻结直取</p></td>
+<td><p>内置 <code class="docutils literal notranslate"><span class="pre">ra_success</span></code></p></td>
+<td><p>世界内嵌</p></td>
+<td><p>54/106</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-even"><td><p>RoboCasa</p></td>
+<td><p>T1</p></td>
+<td><p>robosuite</p></td>
+<td><p>冻结直取</p></td>
+<td><p>通用 DSL（<code class="docutils literal notranslate"><span class="pre">rc_*</span></code>）</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>29/29</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboCasa365</p></td>
+<td><p>T1</p></td>
+<td><p>robosuite</p></td>
+<td><p>冻结直取</p></td>
+<td><p>通用 DSL</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>50/50</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-even"><td><p>RoboCasa-GR1</p></td>
+<td><p>T1</p></td>
+<td><p>robosuite</p></td>
+<td><p>冻结直取</p></td>
+<td><p>通用 DSL</p></td>
+<td><p>世界内嵌</p></td>
+<td><p>24/24</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboDojo</p></td>
+<td><p>T3</p></td>
+<td><p>Isaac Lab</p></td>
+<td><p>资产组合 + USD 关节</p></td>
+<td><p>vendor judge</p></td>
+<td><p>烘焙 + PD</p></td>
+<td><p>54/54</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-even"><td><p>RoboLab</p></td>
+<td><p>T3</p></td>
+<td><p>Isaac Lab</p></td>
+<td><p>冻结状态恢复</p></td>
+<td><p>原生 judge（标量谓词）</p></td>
+<td><p>烘焙 + PD</p></td>
+<td><p>53/53</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboPaint</p></td>
+<td><p>T2</p></td>
+<td><p>ManiSkill</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">instance.json</span></code> 参数生成</p></td>
+<td><p>nop-safe</p></td>
+<td><p>独立 MJCF</p></td>
+<td><p>43/43</p></td>
+<td><p>nop</p></td>
+</tr>
+<tr class="row-even"><td><p>RoboTwin 2.0</p></td>
+<td><p>T2</p></td>
+<td><p>SAPIEN</p></td>
+<td><p>SAPIEN 场景转储</p></td>
+<td><p>nop-safe</p></td>
+<td><p>独立 URDF</p></td>
+<td><p>47/47</p></td>
+<td><p>nop</p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboWits</p></td>
+<td><p>T0</p></td>
+<td><p>Genesis</p></td>
+<td><p>URDF → MJCF 重建</p></td>
+<td><p>内置 <code class="docutils literal notranslate"><span class="pre">rw_success</span></code></p></td>
+<td><p>独立</p></td>
+<td><p>3/15</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-even"><td><p>VLABench</p></td>
+<td><p>T1</p></td>
+<td><p>dm_control</p></td>
+<td><p>表top 原语 + 类级合成</p></td>
+<td><p>通用 DSL</p></td>
+<td><p>独立 MJCF</p></td>
+<td><p>34/36</p></td>
+<td><p>真</p></td>
+</tr>
+<tr class="row-odd"><td><p>YAMLab</p></td>
+<td><p>T3</p></td>
+<td><p>Isaac Lab</p></td>
+<td><p>USD 资产组合</p></td>
+<td><p>原生 judge（分阶段）</p></td>
+<td><p>烘焙 + PD</p></td>
+<td><p>10/10</p></td>
+<td><p>真</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2>实现入口<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>套件</p></th>
+<th class="head"><p>世界导出 / 探针</p></th>
+<th class="head"><p>Resolver</p></th>
+<th class="head"><p>Task 类型</p></th>
+<th class="head"><p>测试</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ABC Sim</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/abc_worlds.py</span></code>, <code class="docutils literal notranslate"><span class="pre">abc_probe.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">abc_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_abc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_abc_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>AM-Bench</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ambench_layout.py</span></code>, <code class="docutils literal notranslate"><span class="pre">ambench_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ambench_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_ambench</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_ambench_nop/smoke/oracle</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>AutoBio</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">autobio_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">autobio_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_autobio</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_autobio_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>BiGym 2.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bigym2_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bigym2_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_bigym2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_bigym2_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>DexHandExam</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dexhand_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dexhand_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_dexhand</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_dexhand_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>DexJoCo</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">djx_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">djx_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_djx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_djx_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>DexToolBench</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dtb_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dtb_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_dtb</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_dtb_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>FreefallGen</p></td>
+<td><p>—（程序化，无导出）</p></td>
+<td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_freefall</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_freefall_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Embodied Olympics - Fun</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">olympics_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">olympics_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_olympics_fun</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_olympics_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Embodied Olympics - Match</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">match_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">match_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_olympics_match</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_match_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Embodied Safety Exam</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ese_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ese_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_ese</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_ese_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>HumanoidBench</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hb_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hb_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_hb</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_hb_nop/smoke/unit/unit2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>KinDER</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kinder_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kinder_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_kinder</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_kinder_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>LabUtopia</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">labutopia_usd.py</span></code>, <code class="docutils literal notranslate"><span class="pre">labutopia_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">labutopia_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_labutopia</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_labutopia_nop/smoke/oracle</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>LIBERO-MAX</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">liberomax_probe.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">compile_efe_suite.py</span></code> 内联</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_liberomax</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_liberomax_event/smoke</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>ManiGuard</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">maniguard_robot.py</span></code>, <code class="docutils literal notranslate"><span class="pre">maniguard_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">maniguard_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_maniguard</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_maniguard_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>MetaWorld+</p></td>
+<td><p>—（表top 原语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">compile_efe_suite.py</span></code> 内联</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_static</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_metaworldplus_smoke</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>MolmoSpaces</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">molmospaces_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">molmospaces_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_molmospaces</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_molmo_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>MuJoCo Playground</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pg_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pg_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_pg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_pg_nop/smoke/unit</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboDynamicExam</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pandadyn_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pandadyn_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_pandadyn</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_pandadyn_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RoboARC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ra_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ra_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_ra</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_ra_nop/smoke/unit</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboCasa</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robocasa_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robocasa_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_robocasa</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_robocasa_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RoboCasa365</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robocasa_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robocasa_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_robocasa</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_robocasa_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboCasa-GR1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robocasa_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robocasa_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_robocasa</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_robocasa_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RoboDojo</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robodojo_usd.py</span></code>, <code class="docutils literal notranslate"><span class="pre">robodojo_arm.py</span></code>, <code class="docutils literal notranslate"><span class="pre">robodojo_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robodojo_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_robodojo</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_robodojo_nop/smoke/judge</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboLab</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robolab_robot.py</span></code>, <code class="docutils literal notranslate"><span class="pre">robolab_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robolab_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_robolab</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_robolab_nop/smoke/judge</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RoboPaint</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robopaint_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robopaint_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_robopaint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_robopaint_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboTwin 2.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robotwin2_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robotwin2_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_robotwin2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_robotwin2_nop/smoke</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RoboWits</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rw_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rw_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_rw</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_rw_nop/smoke/unit</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>VLABench</p></td>
+<td><p>—（表top 原语 + 类级合成）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">compile_efe_suite.py</span></code> 内联</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_static</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_vlabench_smoke</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>YAMLab</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">yamlab_usd.py</span></code>, <code class="docutils literal notranslate"><span class="pre">yamlab_arm.py</span></code>, <code class="docutils literal notranslate"><span class="pre">yamlab_worlds.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">yamlab_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_yamlab</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_yamlab_nop/smoke/judge</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>EmbodiedSWE</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">embodiedswe_usd.py</span></code>（+<code class="docutils literal notranslate"><span class="pre">runtime/embodiedswe_osc.py</span></code>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">embodiedswe_resolver.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">efe_embodiedswe</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_embodiedswe_nop/smoke</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tier">
+<h2>Tier 分布<a class="headerlink" href="#tier" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tier</p></th>
+<th class="head"><p>套件数</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>T0</p></td>
+<td><p>1</p></td>
+<td><p>EFE 内已是 Genesis（RoboWits）</p></td>
+</tr>
+<tr class="row-odd"><td><p>T1</p></td>
+<td><p>20</p></td>
+<td><p>MuJoCo / robosuite / dm_control，MJCF 可直接迁移</p></td>
+</tr>
+<tr class="row-even"><td><p>T2</p></td>
+<td><p>3</p></td>
+<td><p>SAPIEN / ManiSkill，需要转储或参数重建</p></td>
+</tr>
+<tr class="row-odd"><td><p>T3</p></td>
+<td><p>9</p></td>
+<td><p>Isaac Lab / Isaac Sim / OmniGibson，USD + 复杂运行时</p></td>
+</tr>
+<tr class="row-even"><td><p>TX</p></td>
+<td><p>3</p></td>
+<td><p>决策项：MyoSuite、HumanCLAW（排除）与 RoboEngineer（planned）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pending-11">
+<h2>Pending 任务（11）<a class="headerlink" href="#pending-11" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>套件</p></th>
+<th class="head text-right"><p>数量</p></th>
+<th class="head"><p>原因</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RoboARC</p></td>
+<td class="text-right"><p>8</p></td>
+<td><p>IKEA 套件独立工具链（<code class="docutils literal notranslate"><span class="pre">rcb_ikea.py</span></code>），另行排期</p></td>
+</tr>
+<tr class="row-odd"><td><p>VLABench</p></td>
+<td class="text-right"><p>2</p></td>
+<td><p>上游冻结实例缺陷（2026-12-03 公式级核实：上游 <code class="docutils literal notranslate"><span class="pre">contain()</span></code>=keypoint AABB，目标物初始即在 bbox 外，nop 即成功），待上报上游</p></td>
+</tr>
+<tr class="row-even"><td><p>MetaWorld+</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p>button-press-topdown 几何结构性不可达（滑轨全行程距目标恒 3.4cm）</p></td>
+</tr>
+</tbody>
+</table>
+<p>已决策永久排除（2026-12-03，详见 known-gaps §3）：RoboARC 软体/引擎族 44 + DexHand 1（不做 flex/软体 solver）、RoboWits BlenderKit 族 12（不购买）、BEHAVIOR-1K 100 与 iSpatialGym 12（不拉 OmniGibson，两套件 status=excluded）。</p>
+</section>
+<section id="id4">
+<h2>登记册与实际产物的差异<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">labutopia</span></code> 在 <code class="docutils literal notranslate"><span class="pre">data/efe/registry.json</span></code> 中仍是 <code class="docutils literal notranslate"><span class="pre">planned</span></code>，但实际已 9/9 编译、有原生 judge 与 oracle 测试；应以实际产物为准并更新登记。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/efe/suites/robodojo.yaml</span></code> 的 note 仍写“49/54 已编译、Garment/Fluid 待 Phase 3”，但 <code class="docutils literal notranslate"><span class="pre">data/efe/compile/robodojo.yaml</span></code> 已是 54/54；Fluid 3 的 reset NaN 仍是已知 blocker。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/EFE_MIGRATION_PLAN.md</span></code> 的 P× 节仍写“Playground 四足永久排除”，但 <code class="docutils literal notranslate"><span class="pre">data/efe/exclusions.yaml</span></code> 记录 2026-11-20 已改为 27 全迁；实际 Playground 13/13 已编译。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tools/check_efe_execution_scope.py</span></code> 的模块 docstring 也仍保留旧的四足排除描述；判定以 <code class="docutils literal notranslate"><span class="pre">exclusions.yaml</span></code> 为准。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Cloud Robotics Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

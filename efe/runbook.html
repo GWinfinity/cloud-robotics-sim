@@ -1,0 +1,437 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EFE 操作手册 &mdash; Cloud Robotics Simulation Platform 2.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://gwinfinity.github.io/cloud-robotics-sim/efe/runbook.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=51b770b3"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cloud Robotics Simulation Platform
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">README</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/quickstart.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/asset_generation_apis.html">3D 资产生成 API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/testing.html">Testing Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/overview.html">Architecture Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/core.html">Core Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/runtime.html">Runtime Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/learning.html">Learning Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/world-authoring-edge-cloud-plan.html">可交互世界构建与端云协同实施计划</a></li>
+<li class="toctree-l1"><a class="reference internal" href="README.html">EFE Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/core.html">Core API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cloud Robotics Simulation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">EFE 操作手册</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/efe/runbook.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="efe">
+<h1>EFE 操作手册<a class="headerlink" href="#efe" title="Link to this heading"></a></h1>
+<p>本文是迁移完成后的日常操作入口：跑评测、校编译物、过三层门禁、拉资产包、重导世界、重建探针环境、开 Phase 2 裁判。命令默认在仓库根目录、Windows PowerShell 下执行。</p>
+<section id="id1">
+<h2>1. 前提<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<ul>
+<li><p>使用项目 <code class="docutils literal notranslate"><span class="pre">.venv</span></code>：<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">...</span></code> 或 <code class="docutils literal notranslate"><span class="pre">.venv\Scripts\python.exe</span> <span class="pre">...</span></code>，不要用系统 Python。</p></li>
+<li><p>大资产在 E: junction：<code class="docutils literal notranslate"><span class="pre">assets/</span></code>、<code class="docutils literal notranslate"><span class="pre">.efe_stage/</span></code> 透明指向 <code class="docutils literal notranslate"><span class="pre">E:\genesis-cloud-sim-assets\{assets,efe-stage}</span></code>；新生成物直接写 <code class="docutils literal notranslate"><span class="pre">.efe_stage/</span></code>。</p></li>
+<li><p>运行编译后的任务不需要任何探针 venv；只有重导世界、重跑 probe、开 Phase 2 裁判才需要。</p></li>
+<li><p>可选环境变量：</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:UV_CACHE_DIR</span> <span class="p">=</span> <span class="s1">'D:\uv-cache'</span>
+<span class="nv">$env:UV_LINK_MODE</span> <span class="p">=</span> <span class="s1">'hardlink'</span>
+<span class="nv">$env:CLOUD_ROBOTICS_SIM_EFE_JUDGE</span> <span class="p">=</span> <span class="s1">'1'</span>   <span class="c"># 只有要跑官方裁判时</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="id2">
+<h2>2. 健康检查<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">uv</span> <span class="n">sync</span> <span class="p">-</span><span class="n">-extra</span> <span class="n">dev</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">tests</span><span class="p">/</span><span class="n">efe</span> <span class="n">-m</span> <span class="s1">'not slow'</span> <span class="n">-q</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">compile_efe_suite</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-suite</span> <span class="n">robodojo</span> <span class="p">-</span><span class="n">-check</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">build_efe_registry</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-check</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">audit_efe_embodiments</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-check</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">check_efe_execution_scope</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-check</span>
+</pre></div>
+</div>
+<p>离线测试会解析全部 897 条配置；如果资产包缺失，带资产的 nop 测试会 skip，这是预期行为。要把它变成真检查，先按第 3 节拉包。</p>
+</section>
+<section id="cos">
+<h2>3. 资产包（COS）<a class="headerlink" href="#cos" title="Link to this heading"></a></h2>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="c"># 拉一个套件（幂等：本地完整时是 no-op）</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">fetch_suite_assets</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-suite</span> <span class="n">kinder</span>
+
+<span class="c"># 拉全部 EFE 资产</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">fetch_suite_assets</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-all-efe</span>
+
+<span class="c"># 打包并写 manifest（tarball 留在 .efe_stage/packs，manifest 入库）</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">pack_suite_assets</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-suite</span> <span class="n">kinder</span>
+
+<span class="c"># 发布到 COS（需要 COS_SECRET_ID / COS_SECRET_KEY）</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">pack_suite_assets</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-suite</span> <span class="n">kinder</span> <span class="p">-</span><span class="n">-upload</span>
+</pre></div>
+</div>
+<p>套件到资产单元的映射在 <code class="docutils literal notranslate"><span class="pre">tools/efe_packs.py:SUITE_UNITS</span></code>；三条 RoboCasa 线共享 <code class="docutils literal notranslate"><span class="pre">assets/robocasa/</span></code>。manifest 在 <code class="docutils literal notranslate"><span class="pre">data/efe/packs/*.manifest.json</span></code>，CI 用它判断缺什么、已有的是否完整。</p>
+</section>
+<section id="id3">
+<h2>4. 跑一个套件<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">run_benchmark</span><span class="p">.</span><span class="n">py</span> <span class="p">`</span>
+  <span class="p">-</span><span class="n">-suite</span> <span class="n">data</span><span class="p">/</span><span class="n">suites</span><span class="p">/</span><span class="n">efe_robodojo</span><span class="p">.</span><span class="n">yaml</span> <span class="p">`</span>
+  <span class="p">-</span><span class="n">-out</span> <span class="n">outputs</span><span class="p">/</span><span class="n">benchmarks</span><span class="p">/</span><span class="n">robodojo</span> <span class="p">`</span>
+  <span class="p">-</span><span class="n">-policy</span> <span class="n">zero</span> <span class="p">`</span>
+  <span class="p">-</span><span class="n">-episodes-limit</span> <span class="n">1</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--policy</span> <span class="pre">zero</span></code> 保持零动作；<code class="docutils literal notranslate"><span class="pre">random</span></code> 用 seeded 随机动作。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--episodes-limit</span> <span class="pre">1</span></code> 是冒烟；正式跑要去掉它，按 suite 的 <code class="docutils literal notranslate"><span class="pre">evaluation.seeds</span> <span class="pre">x</span> <span class="pre">episodes_per_seed</span></code> 跑完整网格。</p></li>
+<li><p>输出 <code class="docutils literal notranslate"><span class="pre">report.json</span></code> / <code class="docutils literal notranslate"><span class="pre">report.md</span></code> / <code class="docutils literal notranslate"><span class="pre">episodes.jsonl</span></code>；<code class="docutils literal notranslate"><span class="pre">--save-trajectories</span></code> 额外写动作轨迹。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>5. 编译物与三层门禁<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id5">
+<h3>5.1 单套件编译<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="c"># 从 predicates + 上游模型生成 compile KB（需要资产/镜像）</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">compile_efe_suite</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-suite</span> <span class="n">roboarc</span> <span class="p">-</span><span class="n">-resolve</span>
+
+<span class="c"># 重新渲染 configs/tasks 与 data/suites</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">compile_efe_suite</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-suite</span> <span class="n">roboarc</span>
+
+<span class="c"># CI 门禁：重渲染并 diff，不写文件</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">compile_efe_suite</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-suite</span> <span class="n">roboarc</span> <span class="p">-</span><span class="n">-check</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--suite</span></code> 用 compile 文件名（如 <code class="docutils literal notranslate"><span class="pre">embodied-olympics-fun</span></code>、<code class="docutils literal notranslate"><span class="pre">robotwin-2</span></code>），不是 manifest 名。<code class="docutils literal notranslate"><span class="pre">--resolve</span></code> 会覆盖 <code class="docutils literal notranslate"><span class="pre">data/efe/compile/&lt;suite&gt;.yaml</span></code> 的生成部分；持久标注应改 <code class="docutils literal notranslate"><span class="pre">*.predicates.yaml</span></code> 或 <code class="docutils literal notranslate"><span class="pre">data/efe/suites/&lt;suite&gt;.yaml</span></code>。</p>
+</section>
+<section id="id6">
+<h3>5.2 全量编译检查<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Get-ChildItem</span> <span class="n">data</span><span class="p">/</span><span class="n">efe</span><span class="p">/</span><span class="n">compile</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">yaml</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span> <span class="o">-notlike</span> <span class="s1">'*.predicates.yaml'</span> <span class="p">}</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+  <span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">compile_efe_suite</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-suite</span> <span class="nv">$_</span><span class="p">.</span><span class="n">BaseName</span> <span class="p">-</span><span class="n">-check</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>5.3 登记 / 本体 / 执行范围<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">build_efe_registry</span><span class="p">.</span><span class="n">py</span>            <span class="c"># 写 data/efe/registry.json</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">build_efe_registry</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-check</span>    <span class="c"># 只校验</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">audit_efe_embodiments</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-check</span> <span class="c"># 本体门 + robots.yaml</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">check_efe_execution_scope</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-check</span> <span class="c"># 排除清单不泄漏</span>
+</pre></div>
+</div>
+<p>三层门禁的关系：<code class="docutils literal notranslate"><span class="pre">data/efe/suites/*.yaml</span></code> 是论文事实与策划状态，<code class="docutils literal notranslate"><span class="pre">data/efe/tasks/*.json</span></code> 是上游清单，<code class="docutils literal notranslate"><span class="pre">data/efe/registry.json</span></code> 是对账生成物；<code class="docutils literal notranslate"><span class="pre">embodiment_gate.json</span></code> / <code class="docutils literal notranslate"><span class="pre">exclusions.yaml</span></code> 决定可执行边界。任何一层漂移，对应 <code class="docutils literal notranslate"><span class="pre">--check</span></code> 会失败。</p>
+</section>
+</section>
+<section id="id8">
+<h2>6. 重导世界<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>先确认镜像和资产在 <code class="docutils literal notranslate"><span class="pre">.efe_stage/</span></code> / <code class="docutils literal notranslate"><span class="pre">assets/</span></code>；导出器一般支持 <code class="docutils literal notranslate"><span class="pre">--task</span> <span class="pre">&lt;name&gt;</span></code> 单任务、<code class="docutils literal notranslate"><span class="pre">--all</span></code> 全量、<code class="docutils literal notranslate"><span class="pre">--check-assets</span></code> 只校验。建议先 <code class="docutils literal notranslate"><span class="pre">--check-assets</span></code>，再 <code class="docutils literal notranslate"><span class="pre">--all</span></code>，最后跑对应 <code class="docutils literal notranslate"><span class="pre">test_&lt;suite&gt;_nop.py</span></code>。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>套件</p></th>
+<th class="head"><p>导出 / 探针命令</p></th>
+<th class="head"><p>环境</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ABC Sim</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">tools/abc_worlds.py</span> <span class="pre">--all</span></code>；探针 <code class="docutils literal notranslate"><span class="pre">.abcvenv\Scripts\python.exe</span> <span class="pre">tools\abc_probe.py</span> <span class="pre">--all</span></code></p></td>
+<td><p>主 venv / <code class="docutils literal notranslate"><span class="pre">.abcvenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>AM-Bench</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">tools/ambench_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p>主 venv</p></td>
+</tr>
+<tr class="row-even"><td><p>AutoBio</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.abvenv\Scripts\python.exe</span> <span class="pre">tools\autobio_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.abvenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>BiGym 2.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.bgvenv\Scripts\python.exe</span> <span class="pre">tools\bigym2_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.bgvenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>DexHand</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.dhxvenv\Scripts\python.exe</span> <span class="pre">tools\dexhand_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.dhxvenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>DexJoCo</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.djxvenv\Scripts\python.exe</span> <span class="pre">tools\djx_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.djxvenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>DexToolBench</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.abcvenv\Scripts\python.exe</span> <span class="pre">tools\dtb_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.abcvenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Olympics - Fun</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.ofovenv\Scripts\python.exe</span> <span class="pre">tools\olympics_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Olympics - Match</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.ofovenv\Scripts\python.exe</span> <span class="pre">tools\match_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Safety Exam</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.esevenv\Scripts\python.exe</span> <span class="pre">tools\ese_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.esevenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>HumanoidBench</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.hbvenv\Scripts\python.exe</span> <span class="pre">tools\hb_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.hbvenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>KinDER</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.kgvenv\Scripts\python.exe</span> <span class="pre">tools\kinder_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.kgvenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>LabUtopia</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.usdvenv\Scripts\python.exe</span> <span class="pre">tools\labutopia_usd.py</span> <span class="pre">--all</span></code>，再 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">tools/labutopia_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.usdvenv</span></code> + 主 venv</p></td>
+</tr>
+<tr class="row-odd"><td><p>LIBERO-MAX</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.lmxvenv\Scripts\python.exe</span> <span class="pre">tools\liberomax_probe.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.lmxvenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>ManiGuard</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.usdvenv\Scripts\python.exe</span> <span class="pre">tools\maniguard_robot.py</span></code>，再 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">tools/maniguard_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.usdvenv</span></code> + 主 venv</p></td>
+</tr>
+<tr class="row-odd"><td><p>MetaWorld+</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">tools/compile_efe_suite.py</span> <span class="pre">--suite</span> <span class="pre">metaworldplus</span> <span class="pre">--resolve</span></code></p></td>
+<td><p>主 venv</p></td>
+</tr>
+<tr class="row-even"><td><p>MoLMoSpaces</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.msvenv\Scripts\python.exe</span> <span class="pre">tools\molmospaces_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.msvenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>MuJoCo Playground</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.abcvenv\Scripts\python.exe</span> <span class="pre">tools\pg_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.abcvenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>PandaDyn</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.pdvenv\Scripts\python.exe</span> <span class="pre">tools\pandadyn_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.pdvenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboARC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.abcvenv\Scripts\python.exe</span> <span class="pre">tools\ra_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.abcvenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RoboCasa 系</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">tools/robocasa_worlds.py</span> <span class="pre">--suite</span> <span class="pre">robocasa</span> <span class="pre">--all</span></code>（另两条用 <code class="docutils literal notranslate"><span class="pre">robocasa-gr1</span></code> / <code class="docutils literal notranslate"><span class="pre">robocasa365</span></code>）</p></td>
+<td><p>主 venv</p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboDojo</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.usdvenv\Scripts\python.exe</span> <span class="pre">tools\robodojo_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.usdvenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RoboLab</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.usdvenv\Scripts\python.exe</span> <span class="pre">tools/robolab_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.usdvenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboPaint</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">tools/robopaint_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p>主 venv</p></td>
+</tr>
+<tr class="row-even"><td><p>RoboTwin-2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.rwvenv\Scripts\python.exe</span> <span class="pre">tools\robotwin2_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.rwvenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboWits</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.abcvenv\Scripts\python.exe</span> <span class="pre">tools\rw_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.abcvenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>VLABench</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">tools/compile_efe_suite.py</span> <span class="pre">--suite</span> <span class="pre">vlabench</span> <span class="pre">--resolve</span></code></p></td>
+<td><p>主 venv</p></td>
+</tr>
+<tr class="row-odd"><td><p>YAMLab</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.usdvenv\Scripts\python.exe</span> <span class="pre">tools\yamlab_worlds.py</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.usdvenv</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>导出后必须重新编译该套件，否则 <code class="docutils literal notranslate"><span class="pre">configs/tasks/efe/&lt;suite&gt;/</span></code> 仍指向旧世界哈希：</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">compile_efe_suite</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-suite</span> <span class="p">&lt;</span><span class="n">suite</span><span class="p">&gt;</span> <span class="p">-</span><span class="n">-resolve</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">compile_efe_suite</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-suite</span> <span class="p">&lt;</span><span class="n">suite</span><span class="p">&gt;</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">/</span><span class="n">compile_efe_suite</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-suite</span> <span class="p">&lt;</span><span class="n">suite</span><span class="p">&gt;</span> <span class="p">-</span><span class="n">-check</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">tests</span><span class="p">/</span><span class="n">efe</span><span class="p">/</span><span class="n">test_</span><span class="p">&lt;</span><span class="n">suite</span><span class="p">&gt;</span><span class="n">_nop</span><span class="p">.</span><span class="n">py</span> <span class="n">-q</span>
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h2>7. 新增一个套件<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p>推荐按“数据优先、代码最少”的顺序落地：</p>
+<ol class="arabic simple">
+<li><p><strong>论文/清单</strong>：新增 <code class="docutils literal notranslate"><span class="pre">data/efe/suites/&lt;suite&gt;.yaml</span></code>（<code class="docutils literal notranslate"><span class="pre">efe.*</span></code> 计数、tier、status、robots、kinds），用 <code class="docutils literal notranslate"><span class="pre">tools/fetch_efe_inventory.py</span></code> 生成 <code class="docutils literal notranslate"><span class="pre">data/efe/tasks/&lt;suite&gt;.json</span></code>。</p></li>
+<li><p><strong>机器人</strong>：在 <code class="docutils literal notranslate"><span class="pre">data/efe/robots.yaml</span></code> 登记机器人来源；运行 <code class="docutils literal notranslate"><span class="pre">tools/audit_efe_embodiments.py</span> <span class="pre">--check</span></code>，确认 kind 在五类门允许集合内。</p></li>
+<li><p><strong>判据表</strong>：写 <code class="docutils literal notranslate"><span class="pre">data/efe/compile/&lt;suite&gt;.predicates.yaml</span></code>；每条任务只填上游明示的判据句/阈值，不凭记忆补。</p></li>
+<li><p><strong>世界导出</strong>：新增 <code class="docutils literal notranslate"><span class="pre">tools/&lt;suite&gt;_worlds.py</span></code>，输出 <code class="docutils literal notranslate"><span class="pre">assets/&lt;suite&gt;/worlds/&lt;task&gt;.xml</span></code> + <code class="docutils literal notranslate"><span class="pre">.qpos.npy</span></code> / <code class="docutils literal notranslate"><span class="pre">.qvel.npy</span></code> + <code class="docutils literal notranslate"><span class="pre">.meta.json</span></code>。优先复用现有四种世界范式，不要为单个任务写一次性脚本。</p></li>
+<li><p><strong>Resolver</strong>：新增 <code class="docutils literal notranslate"><span class="pre">tools/&lt;suite&gt;_resolver.py</span></code>，或在 <code class="docutils literal notranslate"><span class="pre">tools/compile_efe_suite.py</span></code> 内联；把 predicates + world meta 合成 <code class="docutils literal notranslate"><span class="pre">data/efe/compile/&lt;suite&gt;.yaml</span></code>。</p></li>
+<li><p><strong>编译</strong>：<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">tools/compile_efe_suite.py</span> <span class="pre">--suite</span> <span class="pre">&lt;suite&gt;</span> <span class="pre">--resolve</span></code>，再 <code class="docutils literal notranslate"><span class="pre">--check</span></code>。</p></li>
+<li><p><strong>运行时</strong>：在 <code class="docutils literal notranslate"><span class="pre">src/cloud_robotics_sim/runtime/efe.py</span></code> 注册 <code class="docutils literal notranslate"><span class="pre">efe_&lt;suite&gt;</span></code> task/scene；判据写在 <code class="docutils literal notranslate"><span class="pre">core/success.py</span></code> 或 <code class="docutils literal notranslate"><span class="pre">runtime/&lt;suite&gt;_judge/</span></code>。</p></li>
+<li><p><strong>测试</strong>：至少 <code class="docutils literal notranslate"><span class="pre">test_&lt;suite&gt;_nop.py</span></code> + <code class="docutils literal notranslate"><span class="pre">test_&lt;suite&gt;_smoke.py</span></code>；有判据状态机再加 <code class="docutils literal notranslate"><span class="pre">test_&lt;suite&gt;_judge.py</span></code> / <code class="docutils literal notranslate"><span class="pre">unit</span></code>。测试按 <code class="docutils literal notranslate"><span class="pre">tests/optional_deps.py</span></code> 的约定 skip 可选依赖。</p></li>
+<li><p><strong>门禁与资产包</strong>：跑 <code class="docutils literal notranslate"><span class="pre">build_efe_registry.py</span> <span class="pre">--check</span></code>、<code class="docutils literal notranslate"><span class="pre">audit_efe_embodiments.py</span> <span class="pre">--check</span></code>、<code class="docutils literal notranslate"><span class="pre">check_efe_execution_scope.py</span> <span class="pre">--check</span></code>；资产稳定后 <code class="docutils literal notranslate"><span class="pre">pack_suite_assets.py</span> <span class="pre">--suite</span> <span class="pre">&lt;suite&gt;</span></code> 并提交 manifest。</p></li>
+</ol>
+<p>新增任务时不要直接改 <code class="docutils literal notranslate"><span class="pre">data/efe/compile/&lt;suite&gt;.yaml</span></code> 的生成部分；持久信息写进 <code class="docutils literal notranslate"><span class="pre">predicates.yaml</span></code> 或 <code class="docutils literal notranslate"><span class="pre">data/efe/suites/&lt;suite&gt;.yaml</span></code>，下次 <code class="docutils literal notranslate"><span class="pre">--resolve</span></code> 才不会被覆盖。</p>
+</section>
+<section id="venv">
+<h2>8. 重建探针 venv<a class="headerlink" href="#venv" title="Link to this heading"></a></h2>
+<p>总原则：<strong>按套件临时重建，导出完就删</strong>。完整 pin 见 <a class="reference internal" href="environments.html"><span class="std std-doc">environments.md</span></a>；不要用 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">freeze</span></code> 还原，也不要把 14 个探针合成一个环境。</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:UV_CACHE_DIR</span> <span class="p">=</span> <span class="s1">'D:\uv-cache'</span>
+<span class="nv">$env:UV_LINK_MODE</span> <span class="p">=</span> <span class="s1">'hardlink'</span>
+
+<span class="n">uv</span> <span class="n">venv</span> <span class="p">-</span><span class="n">-python</span> <span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="p">.</span><span class="n">abcvenv</span>
+<span class="n">uv</span> <span class="n">pip</span> <span class="n">install</span> <span class="p">-</span><span class="n">-python</span> <span class="p">.</span><span class="n">abcvenv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">mujoco</span><span class="p">==</span><span class="n">3</span><span class="p">.</span><span class="n">6</span><span class="p">.</span><span class="n">0</span> <span class="n">numpy</span><span class="p">==</span><span class="n">2</span><span class="p">.</span><span class="n">5</span><span class="p">.</span><span class="n">5</span> <span class="n">trimesh</span><span class="p">==</span><span class="n">5</span><span class="p">.</span><span class="n">2</span><span class="p">.</span><span class="n">1</span>
+<span class="p">.\</span><span class="n">abcvenv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">tools</span><span class="p">\</span><span class="n">abc_probe</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-all</span>
+</pre></div>
+</div>
+<p>几个有额外步骤的：</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="c"># LIBERO-MAX：Python 3.10 + robosuite 1.4.0；必须跑 setup 脚本修 DLL/macros</span>
+<span class="n">uv</span> <span class="n">venv</span> <span class="p">-</span><span class="n">-python</span> <span class="n">3</span><span class="p">.</span><span class="n">10</span> <span class="p">.</span><span class="n">lmxvenv</span>
+<span class="n">uv</span> <span class="n">pip</span> <span class="n">install</span> <span class="p">-</span><span class="n">-python</span> <span class="p">.</span><span class="n">lmxvenv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-r</span> <span class="p">.</span><span class="n">efe_stage</span><span class="p">\</span><span class="n">mll-lab-nu_embodied-first-exam-git</span><span class="p">\</span><span class="n">images</span><span class="p">\</span><span class="n">libero-max</span><span class="p">\</span><span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">tools</span><span class="p">\</span><span class="n">setup_lmx_probe_venv</span><span class="p">.</span><span class="n">py</span>
+<span class="p">.\</span><span class="n">lmxvenv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">tools</span><span class="p">\</span><span class="n">liberomax_probe</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-all</span>
+
+<span class="c"># RoboTwin-2：SAPIEN 3.0.0b1；导出前设 OpenVR 覆盖，避免拉起 SteamVR</span>
+<span class="nv">$env:VR_PATHREG_OVERRIDE</span> <span class="p">=</span> <span class="s1">'C:\__no_vr__'</span>
+<span class="p">.\</span><span class="n">rwvenv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">tools</span><span class="p">\</span><span class="n">robotwin2_worlds</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-all</span>
+</pre></div>
+</div>
+<p>如果使用镜像 requirements，Windows 上常需替换 Linux-only 包（例如 <code class="docutils literal notranslate"><span class="pre">onnxruntime</span></code>、<code class="docutils literal notranslate"><span class="pre">opencv-python-headless</span></code>、<code class="docutils literal notranslate"><span class="pre">usd-core</span></code> 的 Windows 轮）；以各导出器头注释和 <code class="docutils literal notranslate"><span class="pre">environments.md</span></code> 的关键 pin 为准。</p>
+</section>
+<section id="phase-2">
+<h2>9. Phase 2 官方裁判<a class="headerlink" href="#phase-2" title="Link to this heading"></a></h2>
+<p>只有显式开启才会走子进程裁判；否则任务保持 nop-safe：</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:CLOUD_ROBOTICS_SIM_EFE_JUDGE</span> <span class="p">=</span> <span class="s1">'1'</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">tests</span><span class="p">/</span><span class="n">efe</span><span class="p">/</span><span class="n">test_judge_phase2</span><span class="p">.</span><span class="n">py</span> <span class="n">-q</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code> / <code class="docutils literal notranslate"><span class="pre">.dhxvenv</span></code> 均为<strong>可选环境</strong>：Olympics-Fun 官方裁判需要 <code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code> 和 <code class="docutils literal notranslate"><span class="pre">assets/olympics-fun</span></code>；DexHand 需要 <code class="docutils literal notranslate"><span class="pre">.dhxvenv</span></code> 和 <code class="docutils literal notranslate"><span class="pre">assets/dexhand</span></code>。不需要官方 verdict 时可删除，重导/复评时按 <a class="reference internal" href="environments.html"><span class="std std-doc">environments.md</span></a> 重建。</p></li>
+<li><p>ESE 的 <code class="docutils literal notranslate"><span class="pre">.esevenv</span></code> 只服务 <code class="docutils literal notranslate"><span class="pre">judge_strategy</span></code> / <code class="docutils literal notranslate"><span class="pre">verify_record</span></code> 工具；运行时 ESE 任务仍是 nop-safe。</p></li>
+<li><p>子进程会清掉 <code class="docutils literal notranslate"><span class="pre">PYTHONHOME</span></code> / <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code> / <code class="docutils literal notranslate"><span class="pre">PYTHONEXECUTABLE</span></code> / <code class="docutils literal notranslate"><span class="pre">UV_INTERNAL__PYTHONHOME</span></code>；手工起 server 时也要清，否则跨 Python 版本会报 <code class="docutils literal notranslate"><span class="pre">SRE</span> <span class="pre">module</span> <span class="pre">mismatch</span></code>。</p></li>
+<li><p>venv 缺失时 bridge 会自己禁用（若显式设了 <code class="docutils literal notranslate"><span class="pre">CLOUD_ROBOTICS_SIM_EFE_JUDGE=1</span></code>，每个套件每进程告警一次），任务回到 <code class="docutils literal notranslate"><span class="pre">False</span></code>；CI 不设这个变量，也不带 venv，所以行为不变。<code class="docutils literal notranslate"><span class="pre">test_judge_phase2.py</span></code> 各套件按自身 venv/镜像独立 skip，互不连带。</p></li>
+</ul>
+</section>
+<section id="id10">
+<h2>10. 常见问题<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>现象</p></th>
+<th class="head"><p>原因 / 处理</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SRE</span> <span class="pre">module</span> <span class="pre">mismatch</span></code></p></td>
+<td><p>子进程继承了项目解释器的 <code class="docutils literal notranslate"><span class="pre">PYTHONHOME</span></code>；用 <code class="docutils literal notranslate"><span class="pre">runtime/efe_judge.py</span></code> 的桥，或手工清掉这些变量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Invalid</span> <span class="pre">constraint</span> <span class="pre">forces</span></code> / NaN</p></td>
+<td><p>RoboDojo 3 个 pour 任务是已知 PBD 液体耦合 blocker；见 <a class="reference internal" href="known-gaps.html"><span class="std std-doc">known-gaps.md</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mujoco.dll</span> <span class="pre">not</span> <span class="pre">found</span></code>（<code class="docutils literal notranslate"><span class="pre">.lmxvenv</span></code>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/setup_lmx_probe_venv.py</span></code> 未跑；它会把 mujoco 的 DLL 复制到 robosuite</p></td>
+</tr>
+<tr class="row-odd"><td><p>批量导出弹出 <code class="docutils literal notranslate"><span class="pre">vrserver</span></code> / 看门狗</p></td>
+<td><p>设 <code class="docutils literal notranslate"><span class="pre">VR_PATHREG_OVERRIDE</span></code> 指向不存在路径；<code class="docutils literal notranslate"><span class="pre">robotwin2_worlds.py:boot()</span></code> 已内建</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compile</span> <span class="pre">--check</span></code> 报多余文件</p></td>
+<td><p>可能是 pending 任务的孤立配置；见 <a class="reference internal" href="known-gaps.html"><span class="std std-doc">known-gaps.md</span></a> 的 8 条清理记录</p></td>
+</tr>
+<tr class="row-odd"><td><p>nop 测试大量 skip</p></td>
+<td><p>资产包缺失；<code class="docutils literal notranslate"><span class="pre">tools/fetch_suite_assets.py</span> <span class="pre">--all-efe</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError:</span> <span class="pre">genesis</span></code></p></td>
+<td><p>用了错误解释器；统一 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span></code> 或 <code class="docutils literal notranslate"><span class="pre">.venv\Scripts\python.exe</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>导出后 <code class="docutils literal notranslate"><span class="pre">--check</span></code> 失败</p></td>
+<td><p>世界哈希/路径变了；重新 <code class="docutils literal notranslate"><span class="pre">--resolve</span></code> 并检查 <code class="docutils literal notranslate"><span class="pre">assets/&lt;suite&gt;/worlds/*.meta.json</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>更细的引擎/资产排障记录见 <code class="docutils literal notranslate"><span class="pre">docs/troubleshooting.md</span></code>；套件级状态见 <a class="reference internal" href="suite-matrix.html"><span class="std std-doc">suite-matrix.md</span></a>，缺口见 <a class="reference internal" href="known-gaps.html"><span class="std std-doc">known-gaps.md</span></a>。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Cloud Robotics Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

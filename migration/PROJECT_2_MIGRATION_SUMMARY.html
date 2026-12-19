@@ -1,0 +1,355 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 2: Badminton Environment Migration Summary &mdash; Cloud Robotics Simulation Platform 2.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://gwinfinity.github.io/cloud-robotics-sim/migration/PROJECT_2_MIGRATION_SUMMARY.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=51b770b3"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cloud Robotics Simulation Platform
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">README</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/quickstart.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/asset_generation_apis.html">3D 资产生成 API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/testing.html">Testing Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/overview.html">Architecture Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/core.html">Core Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/runtime.html">Runtime Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/learning.html">Learning Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/world-authoring-edge-cloud-plan.html">可交互世界构建与端云协同实施计划</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../efe/README.html">EFE Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/core.html">Core API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cloud Robotics Simulation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Project 2: Badminton Environment Migration Summary</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/migration/PROJECT_2_MIGRATION_SUMMARY.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="project-2-badminton-environment-migration-summary">
+<h1>Project 2: Badminton Environment Migration Summary<a class="headerlink" href="#project-2-badminton-environment-migration-summary" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>迁移完成 ✅<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>已将 <code class="docutils literal notranslate"><span class="pre">genesis-humanoid-badminton</span></code> 迁移为 Plugin: <code class="docutils literal notranslate"><span class="pre">plugins/envs/badminton/</span></code></p>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>迁移内容<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3>核心文件 (来自原项目)<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>文件</p></th>
+<th class="head"><p>原位置</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">badminton_env.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">envs/badminton_env.py</span></code></p></td>
+<td><p>主环境类</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shuttlecock.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">envs/shuttlecock.py</span></code></p></td>
+<td><p>羽毛球物理模型</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">curriculum.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">envs/curriculum.py</span></code></p></td>
+<td><p>课程学习系统</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ekf.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">utils/ekf.py</span></code></p></td>
+<td><p>EKF 轨迹预测器</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rewards.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">utils/rewards.py</span></code></p></td>
+<td><p>奖励函数</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="plugin">
+<h3>新增文件 (Plugin 规范)<a class="headerlink" href="#plugin" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>文件</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plugin.yaml</span></code></p></td>
+<td><p>Plugin 元信息</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">__init__.py</span></code></p></td>
+<td><p>插件入口，导出主要类</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">README.md</span></code></p></td>
+<td><p>知识文档</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">configs/stage1_footwork.yaml</span></code></p></td>
+<td><p>Stage 1 配置</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">configs/stage3_full.yaml</span></code></p></td>
+<td><p>Stage 3 配置</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/basic_usage.py</span></code></p></td>
+<td><p>使用示例</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/ab_test.py</span></code></p></td>
+<td><p>A/B 测试脚本</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>快速使用<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id5">
+<h3>1. 直接使用<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">plugins.envs.badminton</span><span class="w"> </span><span class="kn">import</span> <span class="n">BadmintonEnv</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">BadmintonEnv</span><span class="p">(</span><span class="n">curriculum_stage</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">obs</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="a-b">
+<h3>2. 运行 A/B 测试<a class="headerlink" href="#a-b" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>genesis-cloud-sim
+python<span class="w"> </span>plugins/envs/badminton/examples/ab_test.py
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>3. 运行示例<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>plugins/envs/badminton/examples/basic_usage.py
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id7">
+<h2>核心特性<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<section id="id8">
+<h3>三阶段课程学习<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Stage 1: 步法训练 (冻结上肢)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">set_curriculum_stage</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># Stage 2: 挥拍训练 (冻结下肢)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">set_curriculum_stage</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="c1"># Stage 3: 全身协调 (全部解冻)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">set_curriculum_stage</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h3>羽毛球物理模型<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>高速</strong>: 羽毛压缩，阻力小 (飞行远)</p></li>
+<li><p><strong>低速</strong>: 羽毛展开，阻力大 (减速快)</p></li>
+<li><p><strong>翻转</strong>: 低速时的翻转效应</p></li>
+</ul>
+</section>
+<section id="ekf">
+<h3>EKF 轨迹预测<a class="headerlink" href="#ekf" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">plugins.envs.badminton</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShuttlecockEKF</span>
+
+<span class="n">predictor</span> <span class="o">=</span> <span class="n">ShuttlecockEKF</span><span class="p">()</span>
+<span class="n">predictor</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">ball_position</span><span class="p">)</span>
+<span class="n">landing</span> <span class="o">=</span> <span class="n">predictor</span><span class="o">.</span><span class="n">predict_landing</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id10">
+<h2>与旧版对比<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>特性</p></th>
+<th class="head"><p>旧版 (genesis-humanoid-badminton)</p></th>
+<th class="head"><p>Plugin 版</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>导入</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">envs.badminton_env</span> <span class="pre">import</span> <span class="pre">*</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">plugins.envs.badminton</span> <span class="pre">import</span> <span class="pre">*</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>结构</p></td>
+<td><p>独立项目</p></td>
+<td><p>统一 Plugin 结构</p></td>
+</tr>
+<tr class="row-even"><td><p>文档</p></td>
+<td><p>分散</p></td>
+<td><p>集中 README.md</p></td>
+</tr>
+<tr class="row-odd"><td><p>配置</p></td>
+<td><p>硬编码</p></td>
+<td><p>YAML 配置文件</p></td>
+</tr>
+<tr class="row-even"><td><p>A/B 测试</p></td>
+<td><p>无</p></td>
+<td><p>内置测试脚本</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="id11">
+<h2>下一步：A/B 测试 &amp; 渐进上线<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<section id="id12">
+<h3>1. 运行 A/B 测试<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>plugins/envs/badminton/examples/ab_test.py
+</pre></div>
+</div>
+<p>检查指标:</p>
+<ul class="simple">
+<li><p>成功率对比</p></li>
+<li><p>延迟对比</p></li>
+<li><p>奖励一致性</p></li>
+</ul>
+</section>
+<section id="id13">
+<h3>2. 渐进上线<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cloud_robotics_sim.core.ab_test_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">GradualMigration</span>
+
+<span class="n">migration</span> <span class="o">=</span> <span class="n">GradualMigration</span><span class="p">(</span>
+    <span class="n">legacy_fn</span><span class="o">=</span><span class="n">LegacyBadmintonEnv</span><span class="p">,</span>
+    <span class="n">plugin_fn</span><span class="o">=</span><span class="n">BadmintonEnv</span><span class="p">,</span>
+    <span class="n">initial_plugin_ratio</span><span class="o">=</span><span class="mf">0.0</span>
+<span class="p">)</span>
+
+<span class="c1"># 0% → 10% → 25% → 50% → 100%</span>
+<span class="k">for</span> <span class="n">episode</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10000</span><span class="p">):</span>
+    <span class="n">controller</span> <span class="o">=</span> <span class="n">migration</span><span class="o">.</span><span class="n">select_implementation</span><span class="p">()</span>
+    <span class="c1"># ...</span>
+    <span class="n">migration</span><span class="o">.</span><span class="n">increase_plugin_ratio</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id14">
+<h3>3. 完成切换<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>当 Plugin 稳定运行后:</p>
+<ul class="simple">
+<li><p>删除原 <code class="docutils literal notranslate"><span class="pre">genesis-humanoid-badminton</span></code> 项目</p></li>
+<li><p>更新文档引用</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id15">
+<h2>已完成迁移项目总结<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>项目</p></th>
+<th class="head"><p>类别</p></th>
+<th class="head"><p>状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>mpc_wbc</p></td>
+<td><p>controllers</p></td>
+<td><p>✅ 完成</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>badminton</p></td>
+<td><p>envs</p></td>
+<td><p>✅ 完成</p></td>
+</tr>
+</tbody>
+</table>
+<hr class="docutils" />
+<p><em>下一步建议: 迁移 residual_rl (controllers) 或 table_tennis (envs)</em></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Cloud Robotics Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboWits-风格推理基准协议（本项目实现） &mdash; Cloud Robotics Simulation Platform 2.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://gwinfinity.github.io/cloud-robotics-sim/ROBOWITS_BENCHMARK.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=51b770b3"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Cloud Robotics Simulation Platform
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="README.html">README</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/quickstart.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/asset_generation_apis.html">3D 资产生成 API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/testing.html">Testing Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/overview.html">Architecture Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/core.html">Core Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/runtime.html">Runtime Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/learning.html">Learning Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/world-authoring-edge-cloud-plan.html">可交互世界构建与端云协同实施计划</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efe/README.html">EFE Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/core.html">Core API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Cloud Robotics Simulation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">RoboWits-风格推理基准协议（本项目实现）</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/ROBOWITS_BENCHMARK.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="robowits">
+<h1>RoboWits-风格推理基准协议（本项目实现）<a class="headerlink" href="#robowits" title="Link to this heading"></a></h1>
+<blockquote>
+<div><p>实现状态对应 <code class="docutils literal notranslate"><span class="pre">docs/ROBOWITS_GAP_ANALYSIS.md</span></code> 的 Phase 1–5。
+对标对象：<a class="reference external" href="https://umass-embodied-agi.github.io/RoboWits/">RoboWits</a>
+（arXiv 2605.30326，NeurIPS 2026）。本文档描述本仓库软件的基准协议：
+任务族结构、生成管线、metric 摊销、评测协议与效度门槛。</p>
+</div></blockquote>
+<section id="schema-v2-core-reasoning-task-py">
+<h2>1. 任务族结构（schema v2，<code class="docutils literal notranslate"><span class="pre">core/reasoning_task.py</span></code>）<a class="headerlink" href="#schema-v2-core-reasoning-task-py" title="Link to this heading"></a></h2>
+<p>任务 = <code class="docutils literal notranslate"><span class="pre">(id,</span> <span class="pre">instruction,</span> <span class="pre">category,</span> <span class="pre">objects[role],</span> <span class="pre">success,</span> <span class="pre">difficulty</span> <span class="pre">1-5,</span> <span class="pre">family_id,</span> <span class="pre">mutation)</span></code>。object role ∈ <code class="docutils literal notranslate"><span class="pre">target</span> <span class="pre">/</span> <span class="pre">tool</span> <span class="pre">/</span> <span class="pre">container</span> <span class="pre">/</span> <span class="pre">obstacle</span> <span class="pre">/</span> <span class="pre">trap</span> <span class="pre">/</span> <span class="pre">distractor</span> <span class="pre">/</span> <span class="pre">goal_region</span></code>；category ∈ <code class="docutils literal notranslate"><span class="pre">geometry</span> <span class="pre">/</span> <span class="pre">material</span> <span class="pre">/</span> <span class="pre">assembly</span></code>。</p>
+<p><strong>家族不变式</strong>（<code class="docutils literal notranslate"><span class="pre">check_family_metric_invariant</span></code> 强制）：</p>
+<ul class="simple">
+<li><p>种子任务 <code class="docutils literal notranslate"><span class="pre">family_id</span> <span class="pre">==</span> <span class="pre">id</span></code>、无 mutation 谱系；</p></li>
+<li><p>所有变异共享种子的 <code class="docutils literal notranslate"><span class="pre">instruction</span></code> 与 <code class="docutils literal notranslate"><span class="pre">success</span></code> 块——goal 不变、metric 摊销；</p></li>
+<li><p>变异带谱系记录 <code class="docutils literal notranslate"><span class="pre">(parent,</span> <span class="pre">type:</span> <span class="pre">pivot|trap|add,</span> <span class="pre">rationale)</span></code> 与
+blocked/enabled solutions 审计轨迹。</p></li>
+</ul>
+<p>编译执行：<code class="docutils literal notranslate"><span class="pre">ReasoningTaskSpec.to_task_config_dict()</span></code> 输出 schema v1 配置，
+直接走 <code class="docutils literal notranslate"><span class="pre">core/task_loader</span></code> + <code class="docutils literal notranslate"><span class="pre">core/benchmark</span></code> 现有执行栈；编译产物默认携带
+<code class="docutils literal notranslate"><span class="pre">simulation:</span> <span class="pre">{headless:</span> <span class="pre">true,</span> <span class="pre">device:</span> <span class="pre">cpu}</span></code>（确定性优先，GPU 用户可在 v2
+YAML 的 <code class="docutils literal notranslate"><span class="pre">simulation:</span></code> 块覆盖，键必须是 <code class="docutils literal notranslate"><span class="pre">ComposerConfig</span></code> 字段）。
+<code class="docutils literal notranslate"><span class="pre">tools/compile_reasoning_tasks.py</span></code> 批量编译整个 suite。</p>
+</section>
+<section id="plugins-agents-robowits-gen">
+<h2>2. 生成管线（<code class="docutils literal notranslate"><span class="pre">plugins/agents/robowits_gen</span></code>）<a class="headerlink" href="#plugins-agents-robowits-gen" title="Link to this heading"></a></h2>
+<p>5 个 agent 角色，LLM 经注入的 <code class="docutils literal notranslate"><span class="pre">LLMClient</span></code> 协议访问（插件<strong>不自带网络客户端</strong>）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Agent</p></th>
+<th class="head"><p>职责</p></th>
+<th class="head"><p>兜底/校验</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SeedTaskGenerator</p></td>
+<td><p>按 brief 产出种子任务 JSON</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">parse_reasoning_task</span></code> 结构校验，失败反馈重试</p></td>
+</tr>
+<tr class="row-odd"><td><p>TaskVerifier</p></td>
+<td><p>可行性/可仿真性/推理必要性 + 难度分</p></td>
+<td><p>≤3 轮修正（<code class="docutils literal notranslate"><span class="pre">MAX_REFINE_ROUNDS</span></code>），仍失败即 <code class="docutils literal notranslate"><span class="pre">SeedVerificationError</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>MetricGenerator</p></td>
+<td><p>生成 <code class="docutils literal notranslate"><span class="pre">success</span></code>/<code class="docutils literal notranslate"><span class="pre">progress</span></code> 两个函数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MetricSandbox</span></code> AST 白名单编译，恶意代码拦截</p></td>
+</tr>
+<tr class="row-odd"><td><p>SceneGenerator</p></td>
+<td><p>workspace 内物体布局</p></td>
+<td><p>越界即打回重提（≤3 轮）</p></td>
+</tr>
+<tr class="row-even"><td><p>TaskMutator</p></td>
+<td><p>提出 Pivot/Trap/Add 参数</p></td>
+<td><p>结构化算子执行，参数非法回退默认值</p></td>
+</tr>
+</tbody>
+</table>
+<p>变异算子（<code class="docutils literal notranslate"><span class="pre">core/task_mutation.py</span></code>）保证：goal/metric 不变、family 继承、
+难度只升（cap 5）、同一任务同一策略最多应用 2 次
+（<code class="docutils literal notranslate"><span class="pre">MutationTree.can_apply</span></code>）。资产语义来自标注层
+（<code class="docutils literal notranslate"><span class="pre">core/asset_annotation.py</span></code>：affordance 受控词表、功能部件、材料类别）。</p>
+</section>
+<section id="metric-core-metric-gen-py">
+<h2>3. Metric 摊销（<code class="docutils literal notranslate"><span class="pre">core/metric_gen.py</span></code>）<a class="headerlink" href="#metric-core-metric-gen-py" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>每个家族<strong>只生成一次</strong> metric（<code class="docutils literal notranslate"><span class="pre">MetricFamily</span></code>），全部成员共享；
+人工审核面 = 种子数，任务面 = 种子数 × (1 + 变异数)。</p></li>
+<li><p>metric 代码运行在受限沙箱：仅可调用预定义 <code class="docutils literal notranslate"><span class="pre">api</span></code> 状态查询方法
+（<code class="docutils literal notranslate"><span class="pre">get_pos</span> <span class="pre">/</span> <span class="pre">get_quat</span> <span class="pre">/</span> <span class="pre">is_fixed</span> <span class="pre">/</span> <span class="pre">is_in_region</span> <span class="pre">/</span> <span class="pre">distance</span> <span class="pre">/</span> <span class="pre">contact</span> <span class="pre">/</span> <span class="pre">above</span> <span class="pre">/</span> <span class="pre">upright</span></code>）与白名单数学函数；无 import / I/O / dunder。</p></li>
+<li><p>双指标：二值 <code class="docutils literal notranslate"><span class="pre">success(api)</span></code> + 连续 <code class="docutils literal notranslate"><span class="pre">progress(api)</span> <span class="pre">∈</span> <span class="pre">[0,1]</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">default_progress_metric()</span></code> 为 v1 <code class="docutils literal notranslate"><span class="pre">distance_threshold</span></code> 成功块提供
+通用进度分兜底，等待管线生成任务专用分数。</p></li>
+</ul>
+</section>
+<section id="core-eval-protocol-py">
+<h2>4. 评测协议（<code class="docutils literal notranslate"><span class="pre">core/eval_protocol.py</span></code>）<a class="headerlink" href="#core-eval-protocol-py" title="Link to this heading"></a></h2>
+<p>默认对齐 RoboWits：<code class="docutils literal notranslate"><span class="pre">EvalProtocol(seed_trials=50,</span> <span class="pre">mutation_trials=20,</span> <span class="pre">runs=3)</span></code>。</p>
+<ul class="simple">
+<li><p>评测 seed 由任务 id 的 FNV-1a 哈希派生（<code class="docutils literal notranslate"><span class="pre">episode_seeds</span></code>），无需中央
+注册即可复现；同一 seed 的布局采样走 <code class="docutils literal notranslate"><span class="pre">task_loader.sample_layout</span></code>。</p></li>
+<li><p>聚合报告：<code class="docutils literal notranslate"><span class="pre">SR</span> <span class="pre">±</span> <span class="pre">SE</span></code>（二项标准误）、<code class="docutils literal notranslate"><span class="pre">PS</span> <span class="pre">±</span> <span class="pre">SE</span></code>（均值标准误），按任务 /
+mutation 类型 / category / 难度分层；家族级 <code class="docutils literal notranslate"><span class="pre">seed_to_mutation_drop</span></code>
+量化鲁棒性；难度-SR Pearson 相关（RoboWits 报告 r=−0.55）。</p></li>
+<li><p>失败行为分类学（6 类）：<code class="docutils literal notranslate"><span class="pre">strategy_transfer_failure</span> <span class="pre">/</span> <span class="pre">trap_fall</span> <span class="pre">/</span> <span class="pre">distraction</span> <span class="pre">/</span> <span class="pre">stuck_loop</span> <span class="pre">/</span> <span class="pre">execution_error</span> <span class="pre">/</span> <span class="pre">timeout</span></code>；<code class="docutils literal notranslate"><span class="pre">FAIL_STAGE_TO_BEHAVIOR</span></code>
+提供从抓取流水线 <code class="docutils literal notranslate"><span class="pre">FAIL_STAGES</span></code> 的粗映射。</p></li>
+<li><p>轻量子集：<code class="docutils literal notranslate"><span class="pre">select_lite_subset</span></code>（RoboWits-10 风格）按 category 轮转
+选代表家族，每族取种子 + 优先不同策略的变异。</p></li>
+</ul>
+</section>
+<section id="core-validity-py">
+<h2>5. 效度门槛（<code class="docutils literal notranslate"><span class="pre">core/validity.py</span></code>）<a class="headerlink" href="#core-validity-py" title="Link to this heading"></a></h2>
+<p>发布闸门 <code class="docutils literal notranslate"><span class="pre">validate_suite</span></code>（对齐 RoboWits 的遥操作验证研究）：</p>
+<ul class="simple">
+<li><p><strong>可解性</strong>：每任务 100% 标注者可遥操作解出（<code class="docutils literal notranslate"><span class="pre">trials_to_solve</span> <span class="pre">≤</span> <span class="pre">attempt_limit</span></code>，None = 未解出）；</p></li>
+<li><p><strong>无捷径</strong>：标注者对 “task free of shortcuts” 的认同率 ≥ 2/3；</p></li>
+<li><p><strong>难度认同</strong>：难度分认同率 ≥ 1/2；</p></li>
+<li><p>无遥操作记录的任务直接判失败——未验证不发版。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">difficulty_calibration</span></code>：难度分 vs 实测 SR 的相关与分层 SR 表。</p></li>
+</ul>
+</section>
+<section id="id1">
+<h2>6. 快速开始<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 编译示例推理 suite 为可执行 v1 配置</span>
+python<span class="w"> </span>tools/compile_reasoning_tasks.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--suite<span class="w"> </span>data/suites/reasoning_smoke.yaml<span class="w"> </span>--out<span class="w"> </span>outputs/reasoning_smoke_v1
+
+<span class="c1"># 运行评测（现有 benchmark 栈，GPU 前置见 docs/ROBOWITS_GAP_ANALYSIS.md）</span>
+python<span class="w"> </span>-m<span class="w"> </span>cloud_robotics_sim<span class="w"> </span>--suite<span class="w"> </span>outputs/reasoning_smoke_v1/...
+
+<span class="c1"># 离线测试（全部无网络/GPU）</span>
+pytest<span class="w"> </span>tests/core/test_reasoning_task.py<span class="w"> </span>tests/core/test_asset_annotation.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>tests/core/test_task_mutation.py<span class="w"> </span>tests/core/test_metric_gen.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>tests/core/test_eval_protocol.py<span class="w"> </span>tests/core/test_validity.py
+pytest<span class="w"> </span>plugins/agents/robowits_gen/tests
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h2>7. 与 RoboWits 的差异说明<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>引擎：对方 Genesis 1.3.1，本实现 1.4.6（经 <code class="docutils literal notranslate"><span class="pre">genesis_compat</span></code>）。</p></li>
+<li><p>metric 本体：对方全部由 LLM 生成可执行代码；我们保留 v1 配置式
+success 块作为执行栈底座，代码 metric 叠加提供 progress score。</p></li>
+<li><p>效度研究：对方已做完人工研究；本实现提供研究数据聚合与发版闸门，
+研究执行（遥操作前端）依赖 <code class="docutils literal notranslate"><span class="pre">plugins/teleop</span></code>，属 GPU/硬件前置工作。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Cloud Robotics Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

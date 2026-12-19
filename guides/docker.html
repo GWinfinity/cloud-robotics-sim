@@ -1,0 +1,317 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docker Usage Guide &mdash; Cloud Robotics Simulation Platform 2.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://gwinfinity.github.io/cloud-robotics-sim/guides/docker.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=51b770b3"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cloud Robotics Simulation Platform
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">README</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="asset_generation_apis.html">3D 资产生成 API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/overview.html">Architecture Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/core.html">Core Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/runtime.html">Runtime Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/learning.html">Learning Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/world-authoring-edge-cloud-plan.html">可交互世界构建与端云协同实施计划</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../efe/README.html">EFE Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/core.html">Core API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cloud Robotics Simulation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Docker Usage Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guides/docker.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="docker-usage-guide">
+<h1>Docker Usage Guide<a class="headerlink" href="#docker-usage-guide" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> 基于 <strong>Quadrants + Genesis</strong>（Genesis 核心不再依赖 Taichi；仅 vendored sky 插件自行声明 taichi），在构建时从 <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> 烘入依赖。镜像默认非 editable 安装，启动时不执行 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code>。</p>
+<p>支持 target：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">BUILD_TARGET</span></code></p></th>
+<th class="head"><p>默认 torch backend</p></th>
+<th class="head"><p>默认 <code class="docutils literal notranslate"><span class="pre">EXTRAS</span></code></p></th>
+<th class="head"><p>Genesis 默认 backend</p></th>
+<th class="head"><p>关键检查</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">worker-cpu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">k8s,s3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">redis</span></code>、<code class="docutils literal notranslate"><span class="pre">boto3</span></code>、CPU torch（<code class="docutils literal notranslate"><span class="pre">torch.version.cuda</span> <span class="pre">is</span> <span class="pre">None</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">worker-gpu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cu128</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">k8s,s3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cuda</span></code>（由 entrypoint 注入）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">torch.version.cuda</span></code> 前缀 <code class="docutils literal notranslate"><span class="pre">12.8</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">world-build</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">k8s,s3,fracture</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code></p></td>
+<td><p>另需 <code class="docutils literal notranslate"><span class="pre">manifold3d</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">world-fit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cu128</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">k8s,s3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cuda</span></code>（由 entrypoint 注入）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">torch.version.cuda</span></code> 前缀 <code class="docutils literal notranslate"><span class="pre">12.8</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">edge</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deploy</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">onnxruntime</span></code>，不要求 <code class="docutils literal notranslate"><span class="pre">redis</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">worker-musa</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">musa</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">k8s,s3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">torch_musa</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>所有 target 都要求 Python 版本在 <code class="docutils literal notranslate"><span class="pre">&gt;=3.12,&lt;3.15</span></code> 内（构建参数 <code class="docutils literal notranslate"><span class="pre">PYTHON_VERSION</span></code> 指定 major.minor），并能 import <code class="docutils literal notranslate"><span class="pre">cloud_robotics_sim</span></code>（必须来自安装环境而非 <code class="docutils literal notranslate"><span class="pre">/workspace/src</span></code>）、<code class="docutils literal notranslate"><span class="pre">genesis</span></code>、<code class="docutils literal notranslate"><span class="pre">coacd</span></code> 和 <code class="docutils literal notranslate"><span class="pre">zstandard</span></code>。</p>
+<section id="compose">
+<h2>快速开始（Compose 开发环境）<a class="headerlink" href="#compose" title="Link to this heading"></a></h2>
+<p>Compose 明确设置 <code class="docutils literal notranslate"><span class="pre">EDITABLE=1</span></code>、<code class="docutils literal notranslate"><span class="pre">EXTRAS=dev,k8s</span></code>，只挂载 <code class="docutils literal notranslate"><span class="pre">src/</span></code>、<code class="docutils literal notranslate"><span class="pre">tools/</span></code>、<code class="docutils literal notranslate"><span class="pre">plugins/</span></code>、<code class="docutils literal notranslate"><span class="pre">configs/</span></code> 子目录，<strong>不挂载整个 <code class="docutils literal notranslate"><span class="pre">.</span></code> 覆盖容器 <code class="docutils literal notranslate"><span class="pre">/workspace/.venv</span></code></strong>：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>genesis-cloud-sim-cpu<span class="w"> </span>bash
+
+<span class="c1"># GPU（CUDA 12.8 runtime，需 NVIDIA Container Toolkit）</span>
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.gpu.yml<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>genesis-cloud-sim-gpu<span class="w"> </span>bash
+</pre></div>
+</div>
+<p>进入容器后可运行 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">torch;</span> <span class="pre">print(torch.__version__,</span> <span class="pre">torch.version.cuda)&quot;</span></code> 或项目测试命令。源码修改通过子目录挂载与 editable 安装生效。</p>
+</section>
+<section id="id1">
+<h2>手工构建<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># CPU worker 默认目标（生产非 editable）</span>
+docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>genesis-cloud-sim:cpu<span class="w"> </span>.
+
+<span class="c1"># GPU worker：基础镜像 CUDA runtime 与 cu128 wheel 对齐</span>
+docker<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--build-arg<span class="w"> </span><span class="nv">BASE_IMAGE</span><span class="o">=</span>nvidia/cuda:12.8.1-runtime-ubuntu22.04<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--build-arg<span class="w"> </span><span class="nv">BUILD_TARGET</span><span class="o">=</span>worker-gpu<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-t<span class="w"> </span>genesis-cloud-sim:gpu<span class="w"> </span>.
+
+<span class="c1"># 自定义构建目标</span>
+docker<span class="w"> </span>build<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">BUILD_TARGET</span><span class="o">=</span>world-build<span class="w"> </span>-t<span class="w"> </span>genesis-cloud-sim:world-build<span class="w"> </span>.
+docker<span class="w"> </span>build<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">BUILD_TARGET</span><span class="o">=</span>edge<span class="w"> </span>-t<span class="w"> </span>genesis-cloud-sim:edge<span class="w"> </span>.
+
+<span class="c1"># MUSA（只在 worker-musa target 中允许 musa 后端）</span>
+docker<span class="w"> </span>build<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">BUILD_TARGET</span><span class="o">=</span>worker-musa<span class="w"> </span>-t<span class="w"> </span>genesis-cloud-sim:musa<span class="w"> </span>.
+</pre></div>
+</div>
+<section id="id2">
+<h3>构建参数<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数</p></th>
+<th class="head"><p>默认值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BASE_IMAGE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ubuntu:24.04</span></code></p></td>
+<td><p>CPU 默认 Ubuntu 24.04；GPU 推荐 <code class="docutils literal notranslate"><span class="pre">nvidia/cuda:12.8.1-runtime-ubuntu22.04</span></code>。Python 统一由 uv managed Python 提供，避免 Ubuntu 22.04 apt 没有 <code class="docutils literal notranslate"><span class="pre">python3.12</span></code> 的问题</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYTHON_VERSION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.12</span></code></p></td>
+<td><p>uv 安装的 Python 版本，需在 <code class="docutils literal notranslate"><span class="pre">&gt;=3.12,&lt;3.15</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_VERSION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.11.26</span></code></p></td>
+<td><p>固定构建用 uv 版本，不用未锁定的最新 uv</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BUILD_TARGET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">worker-cpu</span></code></p></td>
+<td><p>上表六个 target 之一</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TORCH_BACKEND</span></code></p></td>
+<td><p>空（取 target 默认）</p></td>
+<td><p>可覆盖为 <code class="docutils literal notranslate"><span class="pre">cpu</span></code>、<code class="docutils literal notranslate"><span class="pre">cuda</span></code>/<code class="docutils literal notranslate"><span class="pre">cu128</span></code>；<code class="docutils literal notranslate"><span class="pre">musa</span></code> 仅允许 <code class="docutils literal notranslate"><span class="pre">BUILD_TARGET=worker-musa</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EXTRAS</span></code></p></td>
+<td><p>取 target 默认</p></td>
+<td><p>逗号分隔的可选依赖列表</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CHINA_MIRROR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">official</span></code></p></td>
+<td><p>CPU torch 可设 <code class="docutils literal notranslate"><span class="pre">aliyun</span></code> 使用 Aliyun PyPI simple 安装基础版本；<code class="docutils literal notranslate"><span class="pre">cu128</span></code> 下使用 <code class="docutils literal notranslate"><span class="pre">aliyun</span></code> 必须同时给经过验证的 <code class="docutils literal notranslate"><span class="pre">PYTORCH_INDEX_URL</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYTORCH_INDEX_URL</span></code></p></td>
+<td><p>空</p></td>
+<td><p>自定义 PEP 503 wheel 索引（例如内部 cu128 镜像）；直接传给 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--default-index</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EDITABLE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>生产为 <code class="docutils literal notranslate"><span class="pre">0</span></code>（非 editable）；Compose 开发设为 <code class="docutils literal notranslate"><span class="pre">&quot;1&quot;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="torch">
+<h3>torch 依赖一致性<a class="headerlink" href="#torch" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--frozen</span> <span class="pre">--no-dev</span></code> 从锁文件安装其余依赖与项目本身，排除 <code class="docutils literal notranslate"><span class="pre">torch</span></code>/<code class="docutils literal notranslate"><span class="pre">torchvision</span></code> 包本体。</p></li>
+<li><p>从 <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> 读取 <code class="docutils literal notranslate"><span class="pre">torch</span></code>/<code class="docutils literal notranslate"><span class="pre">torchvision</span></code> 的基础版本（如 <code class="docutils literal notranslate"><span class="pre">2.11.0</span></code>），通过一次 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--torch-backend</span> <span class="pre">cpu|cu128</span></code>（或显式 <code class="docutils literal notranslate"><span class="pre">PYTORCH_INDEX_URL</span></code>）安装对应后端 wheel。不再在 sync 后用 <code class="docutils literal notranslate"><span class="pre">install_torch.py</span></code> 做 pip overlay。</p></li>
+<li><p>镜像内运行 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">check</span></code> 验证包元数据依赖一致性，再运行 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">tools/docker_smoke.py</span> <span class="pre">--target</span> <span class="pre">&lt;target&gt;</span> <span class="pre">--python-version</span> <span class="pre">&lt;version&gt;</span></code> 验证后端、模块 import 和非 editable 安装位置。</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">CHINA_MIRROR=aliyun</span></code> 对 <code class="docutils literal notranslate"><span class="pre">cu128</span></code> 不会静默换成普通 CPU wheel：未给 <code class="docutils literal notranslate"><span class="pre">PYTORCH_INDEX_URL</span></code> 时会明确失败退出，防止构建出“GPU 名字、CPU torch”的镜像。</p>
+</section>
+</section>
+<section id="id3">
+<h2>运行与入口检查<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tools/docker_entrypoint.sh</span></code> 只在调用方没有设置 <code class="docutils literal notranslate"><span class="pre">GENESIS_BACKEND</span></code> 时，从 <code class="docutils literal notranslate"><span class="pre">/etc/crs-genesis-env</span></code> 注入 target 默认 backend。显式 <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span> <span class="pre">-e</span> <span class="pre">GENESIS_BACKEND=...</span></code> 或 K8s manifest 中的 env 优先。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 默认 CMD 只运行目标 smoke 检查，不执行 gs.init、不需要 GPU</span>
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>genesis-cloud-sim:cpu
+
+<span class="c1"># 自定义命令</span>
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>genesis-cloud-sim:cpu<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import torch, redis, boto3; print(torch.__version__, torch.version.cuda)"</span>
+</pre></div>
+</div>
+<p>容器以非 root 用户（默认 <code class="docutils literal notranslate"><span class="pre">dev</span></code>，UID/GID 1000）运行。K8s worker manifest 使用 <code class="docutils literal notranslate"><span class="pre">readOnlyRootFilesystem:</span> <span class="pre">true</span></code>，Genesis 缓存写到挂载的 <code class="docutils literal notranslate"><span class="pre">/home/dev/.cache</span></code>，记录写到 <code class="docutils literal notranslate"><span class="pre">/tmp/records</span></code>。大结果写 S3/COS/MinIO（见 <a class="reference internal" href="kubernetes.html"><span class="std std-doc">Kubernetes 部署指南</span></a>），不写 pod 本地盘。</p>
+</section>
+<section id="id4">
+<h2>常用环境变量<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>变量</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GENESIS_BACKEND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code> 或 <code class="docutils literal notranslate"><span class="pre">cuda</span></code>；entrypoint 的 target 默认值可被显式覆盖</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code></p></td>
+<td><p>worker 用 Redis URL，生产经 Secret 注入；worker 日志只输出脱敏后的 scheme/host/port/path</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CRS_ARTIFACT_STORE</span></code></p></td>
+<td><p>非 K8s 本地默认 <code class="docutils literal notranslate"><span class="pre">local</span></code>；K8s 必须显式设为 <code class="docutils literal notranslate"><span class="pre">s3</span></code> 或自行配置共享 <code class="docutils literal notranslate"><span class="pre">local</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CRS_ARTIFACT_DIR</span></code></p></td>
+<td><p>仅 <code class="docutils literal notranslate"><span class="pre">local</span></code> backend 的目录</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CRS_S3_BUCKET</span></code> / <code class="docutils literal notranslate"><span class="pre">CRS_S3_PREFIX</span></code> / <code class="docutils literal notranslate"><span class="pre">CRS_S3_ENDPOINT_URL</span></code> / <code class="docutils literal notranslate"><span class="pre">CRS_S3_REGION</span></code> / <code class="docutils literal notranslate"><span class="pre">CRS_S3_ADDRESSING_STYLE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">s3</span></code> backend 配置</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2>故障排查<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="python">
+<h3>构建时提示 Python 不存在<a class="headerlink" href="#python" title="Link to this heading"></a></h3>
+<p>不要只把旧基础镜像（Ubuntu 22.04）的 apt <code class="docutils literal notranslate"><span class="pre">PYTHON_VERSION</span></code> 改为 3.12；当前 Dockerfile 使用 uv managed Python，覆盖 Ubuntu 22.04 与 24.04。若公司内部镜像无法访问 Python 构建镜像下载源，需要预先在基础镜像缓存对应 uv Python，或给 uv 配置内部 Python 分发源。</p>
+</section>
+<section id="uv-pip-check-smoke">
+<h3><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">check</span></code> 或 smoke 失败<a class="headerlink" href="#uv-pip-check-smoke" title="Link to this heading"></a></h3>
+<p>构建日志会指出具体 target、缺失模块或 torch CUDA 版本。不要删除检查步骤来通过构建；先检查 <code class="docutils literal notranslate"><span class="pre">BUILD_TARGET</span></code>、<code class="docutils literal notranslate"><span class="pre">BASE_IMAGE</span></code> 和 <code class="docutils literal notranslate"><span class="pre">PYTORCH_INDEX_URL</span></code> 是否一致。</p>
+</section>
+<section id="libcuda-so-1-gpu">
+<h3><code class="docutils literal notranslate"><span class="pre">libcuda.so.1</span></code> 或 GPU 不可用<a class="headerlink" href="#libcuda-so-1-gpu" title="Link to this heading"></a></h3>
+<p>确认宿主机 NVIDIA 驱动与 Container Toolkit 正常、<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span> <span class="pre">--gpus</span> <span class="pre">all</span></code> 或 compose <code class="docutils literal notranslate"><span class="pre">runtime:</span> <span class="pre">nvidia</span></code> 生效，且镜像内 torch 是 cu128 构建。仅安装 <code class="docutils literal notranslate"><span class="pre">libcuda</span></code> 不替代正确的用户态 CUDA wheel 依赖。</p>
+</section>
+<section id="id6">
+<h3>缓存与权限<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>Genesis/Quadrants 首次编译 kernel 较慢，可挂载持久卷到 <code class="docutils literal notranslate"><span class="pre">/home/dev/.cache</span></code>。非 root 运行出现权限问题时检查挂载卷的 UID/GID 与 <code class="docutils literal notranslate"><span class="pre">--build-arg</span> <span class="pre">USER_UID</span></code> / <code class="docutils literal notranslate"><span class="pre">USER_GID</span></code>。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Cloud Robotics Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

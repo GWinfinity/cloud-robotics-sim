@@ -1,0 +1,510 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>排障与工程记录 &mdash; Cloud Robotics Simulation Platform 2.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://gwinfinity.github.io/cloud-robotics-sim/troubleshooting.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=51b770b3"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Cloud Robotics Simulation Platform
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="README.html">README</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/quickstart.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/asset_generation_apis.html">3D 资产生成 API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/testing.html">Testing Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/overview.html">Architecture Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/core.html">Core Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/runtime.html">Runtime Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/learning.html">Learning Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/world-authoring-edge-cloud-plan.html">可交互世界构建与端云协同实施计划</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efe/README.html">EFE Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/core.html">Core API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Cloud Robotics Simulation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">排障与工程记录</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/troubleshooting.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>排障与工程记录<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本文保存从 <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> 移出的历史排障、性能测量和版本适配记录。路径均相对于仓库根目录；具体实现以当前代码为准。</p>
+<section id="genesis-1-4-0">
+<h2>Genesis 1.4.0<a class="headerlink" href="#genesis-1-4-0" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>后端 wrapper 暴露 <code class="docutils literal notranslate"><span class="pre">set_dofs_gains</span></code>，不暴露 <code class="docutils literal notranslate"><span class="pre">set_dofs_kp/kv</span></code>。实体在 spawn 时尚未 build，PD gains 和资产默认 qpos 必须在首次 <code class="docutils literal notranslate"><span class="pre">reset()</span></code> 时设置，不能在 <code class="docutils literal notranslate"><span class="pre">spawn()</span></code> 时设置。</p></li>
+<li><p>OMPL <code class="docutils literal notranslate"><span class="pre">plan_path</span></code> 在 RRT 静默失败时可能返回全零轨迹，使用 <code class="docutils literal notranslate"><span class="pre">plan_with_fallback</span></code> 防护。</p></li>
+<li><p>GPU 场景的 <code class="docutils literal notranslate"><span class="pre">get_pos/get_quat</span></code> 返回 CUDA tensor，通过 <code class="docutils literal notranslate"><span class="pre">backends/genesis_backend.py</span></code> 的 <code class="docutils literal notranslate"><span class="pre">_to_numpy_f64</span></code> 转换。</p></li>
+<li><p>Genesis build 时会合并 fixed-joint 链。Panda 的 <code class="docutils literal notranslate"><span class="pre">panda_hand</span></code> 会消失，EE link 是 <code class="docutils literal notranslate"><span class="pre">panda_link7</span></code>；合并后的手指碰撞体延伸到 link7 原点下方数厘米，descend goal 需要额外间隙。</p></li>
+<li><p>Rigid body 使用 <code class="docutils literal notranslate"><span class="pre">control_dofs_force([Fx,Fy,Fz,Tx,Ty,Tz])</span></code>（世界坐标系）；外力通过兼容层的 <code class="docutils literal notranslate"><span class="pre">apply_entity_force</span></code>，底层是 <code class="docutils literal notranslate"><span class="pre">RigidLink.apply_external_force/apply_external_wrench</span></code>。<code class="docutils literal notranslate"><span class="pre">gs.materials.Rigid</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">rho=</span></code> 而非 <code class="docutils literal notranslate"><span class="pre">density=</span></code>，camera 必须在 <code class="docutils literal notranslate"><span class="pre">scene.build()</span></code> 前添加。</p></li>
+<li><p>网格刚体质量来自凸分解后的碰撞体积；非水密扫描且 <code class="docutils literal notranslate"><span class="pre">collision=False</span></code> 时来自凸包。Wright Flyer 扫描曾因此从 340 kg 膨胀到 8.4–17.4 t，需在 <code class="docutils literal notranslate"><span class="pre">scene.build()</span></code> 后调用 <code class="docutils literal notranslate"><span class="pre">entity.set_mass()</span></code>，其惯性张量会按相同比例缩放。</p></li>
+<li><p>297k-face Flyer STL 的 CoACD 分解约需 2.5 分钟，之后缓存于 <code class="docutils literal notranslate"><span class="pre">~/.cache/genesis/cvx/</span></code>。</p></li>
+<li><p>角速度使用 <code class="docutils literal notranslate"><span class="pre">entity.get_ang()</span></code>（世界坐标系）；<code class="docutils literal notranslate"><span class="pre">get_angular_velocity()</span></code> 不存在。对该方法做 <code class="docutils literal notranslate"><span class="pre">hasattr</span></code> 防护会静默禁用依赖它的阻尼。</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>向量化吞吐与性能测量<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3>实现注意事项<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">core/vec_tasks.py::FrankaPickCubeVecTask</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">core/vectorized.py</span></code> 的 batched-scene 路径。关键约束：</p>
+<ul class="simple">
+<li><p>PD gains 和资产默认 qpos 在首次 <code class="docutils literal notranslate"><span class="pre">reset()</span></code> 设置。</p></li>
+<li><p>原始 Genesis entity 暴露 <code class="docutils literal notranslate"><span class="pre">set_dofs_kp/set_dofs_kv</span></code>，项目后端 wrapper 则暴露 <code class="docutils literal notranslate"><span class="pre">set_dofs_gains</span></code>，注意所在层级。</p></li>
+<li><p>Batched getter 可能返回 subset-width tensor，reshape 使用 <code class="docutils literal notranslate"><span class="pre">-1</span></code>，不要直接用 <code class="docutils literal notranslate"><span class="pre">num_envs</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gs.init(backend=cuda)</span></code> 会把 torch 默认设备进程级设为 CUDA；CPU generator 的 <code class="docutils literal notranslate"><span class="pre">torch.rand/randn</span></code> 必须显式指定 <code class="docutils literal notranslate"><span class="pre">device=&quot;cpu&quot;</span></code>。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>2026-10-02 基线<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>本机 GTX 1650 4GB，默认配置从 1 到 256 envs 约 50 steps/s（20 ms/step）。<code class="docutils literal notranslate"><span class="pre">scene.step()</span></code> 占约 17 ms，obs/control/reward tensor 操作合计约 1.1 ms。</p>
+<p>保持 solver rate 不变，将 dt 0.02×2 substeps 调为 0.01×1，并启用 <code class="docutils literal notranslate"><span class="pre">gs.init(performance_mode=True)</span></code>（<code class="docutils literal notranslate"><span class="pre">VecEnvConfig.performance_mode</span></code>），在 256 envs 达到约 187 steps/s、0.7 GB VRAM，约 3.7×。静态数组模式下无运行时场景编辑，确定性不受影响。</p>
+<p>测量工具为 <code class="docutils literal notranslate"><span class="pre">tools/bench_vec_throughput.py</span></code>，完整数据在 <code class="docutils literal notranslate"><span class="pre">outputs/benchmarks/vec_throughput_20261002/</span></code>。</p>
+</section>
+<section id="maniskill3">
+<h3>2026-10-04 ManiSkill3 对比<a class="headerlink" href="#maniskill3" title="Link to this heading"></a></h3>
+<p>同机 ManiSkill3 3.0.1 / SAPIEN 3.0.3 / PickCube-v1 为 13–24 steps/s；本项目 batched pick-cube 为 88–119 steps/s。ManiSkill3 从 1 到 256 envs 时单步耗时由 45 增至 77 ms。</p>
+<p>该机 Windows 环境下，ManiSkill3 sim+render 在 Vulkan GPU 和 CPU render backend 下均出现段错误。其公开 <code class="docutils literal notranslate"><span class="pre">peak_vram</span></code> 只统计 torch allocation，不含 PhysX/renderer pool，因此公开高端 GPU/Linux 指标不能直接外推到本机。数据位于 <code class="docutils literal notranslate"><span class="pre">outputs/benchmarks/ms3_rebench_20261004/</span></code>。</p>
+<p>仍存在的结构性差距：Genesis single-scene batching 是同质的，异构场景需要多进程 sharding；batched rendering 仍需 Madrona。</p>
+</section>
+<section id="profiler-a-b">
+<h3>2026-10-04 profiler 与 A/B<a class="headerlink" href="#profiler-a-b" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">torch.profiler</span></code> 显示该 GPU 上是 launch/host-bound：wall time 约 7–12 ms/step，CUDA busy 约 2 ms。项目当时默认 <code class="docutils literal notranslate"><span class="pre">noslip_iterations=5</span></code> 时，<code class="docutils literal notranslate"><span class="pre">kernel_noslip</span></code> 占 CUDA busy 约 80%，但 GPU 在 launch 间空闲，因此减少 kernel busy 对 wall-clock 帮助很小。</p>
+<p>将默认改为 Genesis 自身的 <code class="docutils literal notranslate"><span class="pre">noslip_iterations=0</span></code> 后，在 1/16/64/256 envs 的配对 A/B 中吞吐变化处于 ±10% 噪声范围；scene build/init 则提速 1.5–3.5×，因为每个进程需要 JIT 的 solver kernel 更少。</p>
+<p><code class="docutils literal notranslate"><span class="pre">Newton</span> <span class="pre">iterations=15</span></code>、<code class="docutils literal notranslate"><span class="pre">enable_self_collision=False</span></code>、<code class="docutils literal notranslate"><span class="pre">use_hibernation=True</span></code> 未带来可靠 wall-clock 收益，保留原默认值和可调参数。数据中心 GPU 可能转为 kernel-bound，需要重新测量。</p>
+<p>该桌面 GPU 相隔 30 分钟的批次可有 ±60% 漂移，只信任背靠背配对比较；跨天绝对值仅作数量级参考。数据位于 <code class="docutils literal notranslate"><span class="pre">outputs/benchmarks/vec_throughput_20261004_ab/</span></code> 和 <code class="docutils literal notranslate"><span class="pre">outputs/benchmarks/profile_vec_step_20261004/</span></code>。</p>
+</section>
+</section>
+<section id="cuda-overlay">
+<h2>本机 CUDA overlay<a class="headerlink" href="#cuda-overlay" title="Link to this heading"></a></h2>
+<p>本机执行 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> 或未加 <code class="docutils literal notranslate"><span class="pre">--no-sync</span></code> 的 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> 后，需要重新应用 CUDA wheel overlay，否则 lockfile 中的 CPU torch 会覆盖 CUDA 版本。</p>
+<p>当前可用方式是直接安装 Aliyun wheel URL：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"https://mirrors.aliyun.com/pytorch-wheels/cu128/torch-2.11.0%2Bcu128-cp313-cp313-win_amd64.whl"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"https://mirrors.aliyun.com/pytorch-wheels/cu128/torchvision-0.26.0%2Bcu128-cp313-cp313-win_amd64.whl"</span>
+</pre></div>
+</div>
+<p>该 mirror 的 cu128 index 没有 torch 2.13.0，按 index 解析会回落到 <code class="docutils literal notranslate"><span class="pre">+cpu</span></code>。<code class="docutils literal notranslate"><span class="pre">tools/install_torch.py</span></code> 在该 venv 上受无 pip module 和依赖混淆保护影响而不可用。安装后用 <code class="docutils literal notranslate"><span class="pre">torch.cuda.is_available()</span></code> 验证。</p>
+<p>xuvdb 自 1.3.3 起直接从 PyPI 安装，不再需要 editable <code class="docutils literal notranslate"><span class="pre">../xuvdb</span></code> overlay。</p>
+</section>
+<section id="wfc">
+<h2>WFC 场景<a class="headerlink" href="#wfc" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>坐标旋转必须一致：tile 的 <code class="docutils literal notranslate"><span class="pre">rotated_sockets</span></code> / <code class="docutils literal notranslate"><span class="pre">ROT_ARROWS</span></code> 为顺时针，<code class="docutils literal notranslate"><span class="pre">PrimBuilder._to_world</span></code> 也必须顺时针。曾错误翻转后者，导致 rot 90/270 时家具与 socket 不对齐；per-tile fit tests 用于回归。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">counters_ok</span></code> 和 entry-flow presets 依赖 <code class="docutils literal notranslate"><span class="pre">neighbors_inside</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">(direction,</span> <span class="pre">cell)</span></code> pairs，修改时保持该契约。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">assets/furniture_cn.py::prim_mesh</span></code> 曾未应用 <code class="docutils literal notranslate"><span class="pre">prim.pos</span></code>，导致 GLB 和 <code class="docutils literal notranslate"><span class="pre">bake_layout</span></code> 的网格全部堆在原点；仅做数量测试无法发现。修复位置后同时覆盖 bake_layout 和 GLB。</p></li>
+<li><p>小尺寸 cell 重装扮时，低于 <code class="docutils literal notranslate"><span class="pre">TileSpec.min_edge</span></code> 应告警；未知 tile 应报错，不能静默接受。</p></li>
+</ul>
+</section>
+<section id="replicacad-maniskill">
+<h2>ReplicaCAD / ManiSkill<a class="headerlink" href="#replicacad-maniskill" title="Link to this heading"></a></h2>
+<section id="batching">
+<h3>Batching 与资源限制<a class="headerlink" href="#batching" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ReplicaCADEnv</span></code> 的 <code class="docutils literal notranslate"><span class="pre">num_envs=1</span></code> 是保守限制。<code class="docutils literal notranslate"><span class="pre">build()</span></code> 本身未使用 num_envs，entity 也无 <code class="docutils literal notranslate"><span class="pre">envs_idx</span></code>；batched scene 会复制整套公寓。32 个同质 env 曾在 4GB GPU 上 OOM，单个 apt_0 的凸分解构建曾超过 15 分钟。解除限制之外，还需要构建缓存和每 GPU env 数上限。</p>
+<p>Genesis single-scene batch 无法承载每个 env 不同的场景，异构需求使用多进程 sharding。插件 <code class="docutils literal notranslate"><span class="pre">datasets</span></code> 子包采用绝对导入，只在 <code class="docutils literal notranslate"><span class="pre">plugins/envs/maniskill/core</span></code> 加入 <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> 后可按顶层 <code class="docutils literal notranslate"><span class="pre">genesis_maniskill</span></code> 导入，因此 <code class="docutils literal notranslate"><span class="pre">scenes/replica_cad_scene.py</span></code> 使用延迟导入。</p>
+</section>
+<section id="sdf">
+<h3>SDF 模式<a class="headerlink" href="#sdf" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ReplicaCADSceneBuilder(config={...})</span></code> 支持 <code class="docutils literal notranslate"><span class="pre">static_mode=&quot;mesh&quot;|&quot;sdf&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">sdf_voxel_size</span></code>、<code class="docutils literal notranslate"><span class="pre">sdf_band</span></code>、<code class="docutils literal notranslate"><span class="pre">sdf_cache_dir</span></code>、<code class="docutils literal notranslate"><span class="pre">sdf_ground=&quot;box&quot;|&quot;none&quot;</span></code> 和 <code class="docutils literal notranslate"><span class="pre">sdf_visual</span></code>。</p>
+<p>SDF 模式中 stage 和 STATIC mesh 离开碰撞场景并 bake 到 query-only <code class="docutils literal notranslate"><span class="pre">builder.static_sdf</span></code>，绝不进入 Newton contact path；DYNAMIC 对象和关节家具不变。地面 box 是 30×30×0.1 m、顶面 z=0 的 slab，不能复现楼梯，楼梯任务必须使用 mesh 模式。示例为 <code class="docutils literal notranslate"><span class="pre">plugins/envs/maniskill/examples/replica_cad_scene_sdf.py</span></code>。</p>
+</section>
+<section id="id5">
+<h3>2026-10-16 验收<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>apt_0、CPU、dt=0.01×1 substep：</p>
+<ul class="simple">
+<li><p>Mesh 冷构建 1251.7 s，主要耗时为 stage/statics 的 CoACD。</p></li>
+<li><p>Mesh 热构建 96–99 s，使用 <code class="docutils literal notranslate"><span class="pre">~/.cache/genesis/cvx/</span></code> 缓存。</p></li>
+<li><p>SDF 构建 92.3 s，包含 0.05 m SDF bake，约 830k active voxels。</p></li>
+</ul>
+<p>当时 mesh 模式支撑异常：510 个 object-episodes 中 345 个穿过 non-convex stage 自由下落，final z 均值 −22.1，最差 −49.7。SDF 模式恢复到 slab 上的合理支撑，final z 均值 +0.16，5/510 次穿透。</p>
+</section>
+<section id="id6">
+<h3>2026-10-18 双重旋转根因<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>穿透不是缺 contact，而是坐标系双重旋转：</p>
+<ul class="simple">
+<li><p>Genesis glTF import 后的 mesh geometry 已经是 Z-up，GLB node transform 包含 habitat→Z-up 归一化。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">habitat_pose_to_genesis</span></code> 当时从 ManiSkill 移植了左乘 RotX(+90°)，即 <code class="docutils literal notranslate"><span class="pre">S⊗q</span></code>。</p></li>
+<li><p>该姿态与已旋转几何组合后，整套公寓再绕世界 x 轴倾斜 90°，13 m 轴变为竖直方向，3 m 高度轴变为水平方向。</p></li>
+<li><p>对象按共轭平移生成，却处于倾斜壳体内；重力沿水平 habitat 轴作用，对象从 stage 末端滑出。Broadphase AABB 不重叠，因此 literally 0 contacts；曾探到 box-bottom SDF 穿透 −5 cm 仍无 contact。</p></li>
+</ul>
+<p>修复：Genesis 加载实体使用共轭 <code class="docutils literal notranslate"><span class="pre">S⊗q⊗S⁻¹</span></code>，平移仍为 <code class="docutils literal notranslate"><span class="pre">S·t</span></code>。SDF bake 路径处理的是 RAW trimesh habitat-frame vertices，继续通过 <code class="docutils literal notranslate"><span class="pre">habitat_pose_to_bake</span></code> 左乘，原路径一直正确。</p>
+<p>修复后，box 从 apt_0 地板上方 0.3 m 落下，稳定于 z=0.030，有 4 个向上法向的稳定 contact。</p>
+</section>
+<section id="id7">
+<h3>修复后验收与残留问题<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>相同 harness，broad-phase <code class="docutils literal notranslate"><span class="pre">multiplier_collision_broad_phase=64</span></code>、<code class="docutils literal notranslate"><span class="pre">max_collision_pairs=1024</span></code>：</p>
+<ul class="simple">
+<li><p>Mesh &#64; substeps=1：两阶段分别 5/510、6/510 穿透，final z 均值 −0.21/−0.05。</p></li>
+<li><p>剩余 faller 是约 1 cm 厚的 <code class="docutils literal notranslate"><span class="pre">frl_apartment_choppingboard_02-54</span></code>。下落约 0.25 m 后以约 2 m/s 到达，每个 0.01 s step 走 2 cm；impact contacts 会触发（探到 8 contacts、penetration 约 1.5 cm、stored normal <code class="docutils literal notranslate"><span class="pre">[0,0,−1]</span></code>），但未使其减速。这是 impact-handling 边界情况，不是 missing-contact。</p></li>
+<li><p>新增 <code class="docutils literal notranslate"><span class="pre">ReplicaCADEnv(sim_substeps=N)</span></code>，不改变 control dt。</p></li>
+<li><p>Mesh &#64; substeps=4：两个阶段均 0/510 穿透，final z 均值 +0.36/+0.38，无 NaN/runaway。</p></li>
+<li><p>SDF &#64; substeps=4 曾在每回合约产生 1 对 spawn-overlap movable pair，导致 xy_runaways 5/5、z 最高 11 m；与坐标修复无关，SDF 模式保持 substeps=1。</p></li>
+<li><p>SDF 的 slab 语义与 mesh 的家具支撑语义不同，final z 不应直接视为等价。</p></li>
+</ul>
+<p>诊断脚本：<code class="docutils literal notranslate"><span class="pre">outputs/repro_v3.py</span></code>、<code class="docutils literal notranslate"><span class="pre">outputs/probe_board.py</span></code>、<code class="docutils literal notranslate"><span class="pre">outputs/probe_board_s4.py</span></code>、<code class="docutils literal notranslate"><span class="pre">outputs/which_fall.py</span></code>。约 120-entity 公寓会超过默认 broad/narrow phase 预算；全强度随机动作即使提高预算也会淹没 broad-phase buffer，扰动应保持温和。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PickPlaceTask</span></code> 指向 <code class="docutils literal notranslate"><span class="pre">env.objects[0]</span></code>，而该对象是 STATIC furniture，因此 ReplicaCAD 上其 success flag 无意义；抓取成功率仍需 OMPL/RL 策略评估。</p>
+</section>
+</section>
+<section id="sparse-vdb-xuvdb">
+<h2>Sparse VDB / xuvdb<a class="headerlink" href="#sparse-vdb-xuvdb" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>torch↔xuvdb 转换经过 dense numpy。xuvdb <code class="docutils literal notranslate"><span class="pre">to_dense</span></code> 返回 tight ACTIVE bbox <code class="docutils literal notranslate"><span class="pre">(dense,</span> <span class="pre">ijk_min)</span></code>，原点可能为负；<code class="docutils literal notranslate"><span class="pre">from_xuvdb</span></code> 将 torch domain 向上取整到 block 倍数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xuvdb.read_vdb</span></code> 返回 grid list，不是单个 grid。</p></li>
+<li><p>薄墙只有 1–2 voxel 厚时，trilinear sampling 可能把负内部插值掉；符号检查应 census leaf values，不能依赖随机线性采样。</p></li>
+<li><p>xuvdb host <code class="docutils literal notranslate"><span class="pre">VdbGrid.sample_linear/nearest/quadratic</span></code> 曾将 batched input 截断到第一个点。项目的 <code class="docutils literal notranslate"><span class="pre">XuvdbVolume.sample_*</span></code> 已改为 batch-aware：单点走 host path，批量走 kernel-side <code class="docutils literal notranslate"><span class="pre">GpuVolume.sample</span></code>，无法 pack 的 grid（例如 f64 ShapeKernel bridge）使用 per-point host fallback。不要直接用原始 host API 处理 batch。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RandomizedRoomSDF</span></code> 通过同一 kernel-side 路径查询；回归测试位于 <code class="docutils literal notranslate"><span class="pre">tests/vdb/test_xuvdb_interop.py</span></code>。</p></li>
+<li><p>ShapeKernel 在 mm world 中构造，union 后 <code class="docutils literal notranslate"><span class="pre">rescale_grid(1e-3)</span></code>；values、voxel_size、origin、background 均线性缩放。</p></li>
+<li><p>绳缆（<code class="docutils literal notranslate"><span class="pre">rope_xpbd.py</span></code>）：<code class="docutils literal notranslate"><span class="pre">XuvdbSdfField</span></code> 每子步经 numpy 进出 xuvdb kernel（host 往返）；碰撞 margin 应保持在窄带半宽（band×voxel）内，带外点法向为零向量、投影自动跳过。初始形状不得与场相交——深埋粒子会被单步投影猛烈弹出。</p></li>
+</ul>
+<section id="xpbd-2026-11-gtx-1650">
+<h3>XPBD 绳缆性能（2026-11，本机 GTX 1650）<a class="headerlink" href="#xpbd-2026-11-gtx-1650" title="Link to this heading"></a></h3>
+<p>50 粒子绳、8 substeps × 4 Jacobi 迭代、含逐步诊断采样：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>后端</p></th>
+<th class="head"><p>设备</p></th>
+<th class="head"><p>每步耗时</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>解析场</p></td>
+<td><p>CPU</p></td>
+<td><p>~11 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>解析场</p></td>
+<td><p>CUDA</p></td>
+<td><p>~45 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>xuvdb 烘场 (voxel 4mm, 1.3M active voxels)</p></td>
+<td><p>CPU + quadrants x64</p></td>
+<td><p>~19 ms</p></td>
+</tr>
+</tbody>
+</table>
+<p>CUDA 慢于 CPU 的原因：每步 ~700 个小 kernel 发射、GTX 1650 + WDDM 每次 ~60–100µs，launch 开销主导；xuvdb 采样本身在 host 侧（numpy API），CPU 绳零拷贝衔接。规模上 CUDA 的路径：批量绳（B×N 摊薄开销）或把整个子步循环融合成 quadrants kernel + kernel graph（genesis 1.4.x solver 的做法）。</p>
+</section>
+</section>
+<section id="grid-solver-cfd-nozzle">
+<h2>Grid solver / CFD / nozzle<a class="headerlink" href="#grid-solver-cfd-nozzle" title="Link to this heading"></a></h2>
+<section id="quadrants-1-3">
+<h3>Quadrants 1.3<a class="headerlink" href="#quadrants-1-3" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Kernel 内不接受 field alias，例如先 <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">self._field</span></code> 再 <code class="docutils literal notranslate"><span class="pre">x[i]</span></code>；直接引用 field。</p></li>
+<li><p>不能 autodiff host-precomputed constant fields，材料参数需 inline 到 kernel，参考 <code class="docutils literal notranslate"><span class="pre">joule_heating._heat_step_*</span></code>。</p></li>
+<li><p>Runtime <code class="docutils literal notranslate"><span class="pre">if</span></code> 中不要使用 return。</p></li>
+<li><p>Source-coupling backward path 仍受上游 quadrants AD 问题阻塞，见 <code class="docutils literal notranslate"><span class="pre">scripts/quadrants_issue_thermal_source_autodiff.md</span></code>。</p></li>
+</ul>
+</section>
+<section id="cfd-coupling">
+<h3>CFD coupling<a class="headerlink" href="#cfd-coupling" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>压力方程使用比压 <code class="docutils literal notranslate"><span class="pre">p/ρ</span></code>，压头是 <code class="docutils literal notranslate"><span class="pre">p/g</span></code>，不是 <code class="docutils literal notranslate"><span class="pre">p/(ρg)</span></code>。</p></li>
+<li><p>两个 backend 的 autodiff hooks 都是 no-op。</p></li>
+<li><p>Immersed obstacle 必须避开 <code class="docutils literal notranslate"><span class="pre">x=0/x=Lx</span></code> 面。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">add_obstacle(...,</span> <span class="pre">track=pose_fn)</span></code> 每个 substep 重新 rasterize，属于单向耦合。</p></li>
+<li><p>Genesis 测试保持每进程一次 <code class="docutils literal notranslate"><span class="pre">gs.init</span></code>；同一文件中的 Genesis 测试应放在同模块运行。</p></li>
+</ul>
+</section>
+<section id="nozzle-coupling">
+<h3>Nozzle coupling<a class="headerlink" href="#nozzle-coupling" title="Link to this heading"></a></h3>
+<p>准稳态 nozzle 在 <code class="docutils literal notranslate"><span class="pre">p_back&gt;=p_c</span></code> 时 mdot 可突降到零，接口必须双向 slew-limit：<code class="docutils literal notranslate"><span class="pre">backpressure_max_rate_pa_s</span></code> 和 <code class="docutils literal notranslate"><span class="pre">inlet_mdot_slew_kg_s2</span></code>，否则会在 blocked/choked 间 limit-cycle。</p>
+<p>高温超声速射流由动量主导且出口压力匹配，冷流或低压力比配置更容易产生明显 3D→1D backpressure 信号。3D step 受出口射流速度 CFL 限制，通常要求 <code class="docutils literal notranslate"><span class="pre">u_e*dt/h</span> <span class="pre">≲</span> <span class="pre">0.5</span></code>。</p>
+</section>
+</section>
+<section id="id8">
+<h2>模拟设备与资产<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>SharpaHand 的 vendored URDF 需要先将 <code class="docutils literal notranslate"><span class="pre">package://</span></code> mesh path 改写为绝对路径。</p></li>
+<li><p>Genesis 合并后，指尖 link 位于 <code class="docutils literal notranslate"><span class="pre">*_DP</span></code> distal-phalanx link，不再使用原独立 fingertip 名称。</p></li>
+<li><p>Articulation 自动标注中，低置信度、验证失败和 verifier 异常分别进入 review/quarantine，不能静默接受。Genesis 相邻 link 默认无 self-collision，因此镜像 hinge-side 错误需要显式几何穿透检查才能发现。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">result_to_urdf</span></code> 输出 placeholder masses，需在 <code class="docutils literal notranslate"><span class="pre">scene.build()</span></code> 后调用 <code class="docutils literal notranslate"><span class="pre">set_mass()</span></code>；要交付进对象库改用 <code class="docutils literal notranslate"><span class="pre">export_package</span></code>（凸包碰撞 + 凸包体积×密度的真实 COM/完整惯量 + 按关节类别有界的非零 effort/velocity，写盘前自检过核心 <code class="docutils literal notranslate"><span class="pre">read_urdf</span></code> 静态门）。</p></li>
+<li><p>CoACD（coacd 1.0.14）拿到非流形/非闭合网格会先 remesh（实测一个杯子被拆到 16 万三角形，跑数分钟不出结果且无超时参数）：调用前必须过 <code class="docutils literal notranslate"><span class="pre">check_mesh</span></code>，并经 <code class="docutils literal notranslate"><span class="pre">world_authoring.isolation.run_isolated</span></code> 放到子进程加墙钟硬超时（<code class="docutils literal notranslate"><span class="pre">decompose_convex</span></code> 默认 120 s，超时杀子进程并抛 <code class="docutils literal notranslate"><span class="pre">DecompositionError</span></code>）。</p></li>
+</ul>
+</section>
+<section id="mesh-2026-10-20">
+<h2>非凸 mesh 接触排查（2026-10-20）<a class="headerlink" href="#mesh-2026-10-20" title="Link to this heading"></a></h2>
+<p>探针 <code class="docutils literal notranslate"><span class="pre">outputs/probe_nonconvex_contact.py</span></code>（CPU、genesis-world 1.4.5）：box/sphere 落到 <code class="docutils literal notranslate"><span class="pre">convexify=False</span></code> 的支撑 mesh 上，追踪 z/速度/接触。结论：非凸接触在两类场景会”从底部穿出”，凸碰撞体（box primitive 拼装）对照全部正常。</p>
+<blockquote>
+<div><p>记录基于 genesis-world 1.4.5；1.4.6 changelog 提到「非凸碰撞检测提速」与多项接触修复
+（#3604 对称支撑面接触剪枝、#3612/#3539/#3541 MPR/GJK 接触放置），未重跑本探针，
+结论在 1.4.6 上可能变化。</p>
+</div></blockquote>
+<section id="tunneling">
+<h3>机制一：薄板 + 冲击步长 &gt; 板厚 → tunneling<a class="headerlink" href="#tunneling" title="Link to this heading"></a></h3>
+<p>box 以 v 落到厚度 T 的非凸薄板上，若 <code class="docutils literal notranslate"><span class="pre">v*dt</span> <span class="pre">&gt;</span> <span class="pre">T</span></code>，box 顶点一步从板上方跳到板下方外部，SDF 读数为正、接触永久丢失，直接穿透。2 cm 桌面、3 m/s、dt=0.01（每步 3 cm）必穿；4 cm 板同速度不穿；2 cm 板速度降到 2.1 m/s 不穿；<strong>substeps=4 修复</strong>（每步 0.75 cm）。凸 box-box 路径（EPA 形状级穿透）同条件能拉回。与 ReplicaCAD choppingboard 记录一致（1 cm 板、2 m/s、normal <code class="docutils literal notranslate"><span class="pre">[0,0,-1]</span></code> 不减速；substeps=4 后 0/510 穿透）。</p>
+</section>
+<section id="vertex-sdf-miss">
+<h3>机制二：vertex-SDF 采样 miss 窄支撑<a class="headerlink" href="#vertex-sdf-miss" title="Link to this heading"></a></h3>
+<p>非凸接触只生成”A 的顶点 vs B 的 SDF”，没有面-面/边-面路径。box 底面比支撑特征窄棱/薄壁顶/齿顶宽时，底面顶点全部悬空在支撑外 → 零向上接触 → 穿透（trace 里法向只剩刮侧棱的水平分量 <code class="docutils literal notranslate"><span class="pre">(+1,0,0)</span></code>）。壁厚扫描 2–10 cm 同样坠落；同样几何换 box primitive 拼装的凸碰撞体，box 稳定停在 2 cm 壁顶上。厚平板、坑底、凸台边缘、球在坑缘不受影响（顶点能命中支撑面）。</p>
+</section>
+<section id="concave-groove">
+<h3>稳定性问题：concave groove 内法向全水平<a class="headerlink" href="#concave-groove" title="Link to this heading"></a></h3>
+<p>box 卡入细齿谷（谷宽 4 cm）后 4 个接触法向 z 分量全为 0（两侧齿壁），垂直支撑完全靠摩擦，<code class="docutils literal notranslate"><span class="pre">|v|≈0.2</span></code> 持续振荡不衰减。粗 SDF（谷被糊平）反而稳定停在齿顶。</p>
+</section>
+<section id="id9">
+<h3>缓解<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>控制 <code class="docutils literal notranslate"><span class="pre">v*dt</span> <span class="pre">≲</span> <span class="pre">板厚/2</span></code>（加 substeps，与 ReplicaCAD <code class="docutils literal notranslate"><span class="pre">sim_substeps=4</span></code> 一致）；</p></li>
+<li><p>薄板/窄棱场景不要用非凸 mesh 做碰撞体（凸分解、加厚，或改用凸 primitive 拼装）；</p></li>
+<li><p>避免让物体静止在凹谷/窄棱上（摩擦极限环抖动）。</p></li>
+</ul>
+</section>
+</section>
+<section id="am-bench-2026-11-26-genesis-world-1-5-0">
+<h2>AM-Bench 移植排障（2026-11-26，genesis-world 1.5.0）<a class="headerlink" href="#am-bench-2026-11-26-genesis-world-1-5-0" title="Link to this heading"></a></h2>
+<p>FA-Hexa（ambench hex_scorpion URDF）+ 全原语世界包移植中实测：</p>
+<ul class="simple">
+<li><p><strong>URDF 惯性三角不等式</strong>：上游 base_link <code class="docutils literal notranslate"><span class="pre">ixx=iyy=0.198,</span> <span class="pre">izz=0.46</span></code>
+违反 <code class="docutils literal notranslate"><span class="pre">A+B&gt;=C</span></code>，Genesis 编译直接拒绝（”use balanceinertia”）。
+底座运动学钉住时惯性无行为语义，镜像期 isotropic 修正即可
+（<code class="docutils literal notranslate"><span class="pre">tools/ambench_assets.py::_balance_base_inertia</span></code>）。</p></li>
+<li><p><strong>Genesis freejoint qpos 四元组 = wxyz</strong>（set/get 同序，
+<code class="docutils literal notranslate"><span class="pre">.tmp/probe_quat.py</span></code> 实测）：与 MuJoCo 文档序不同，写冻结 qpos 时
+四元组务必 <code class="docutils literal notranslate"><span class="pre">[w,x,y,z]</span></code>；<code class="docutils literal notranslate"><span class="pre">[0,0,0,1]</span></code> 会被读成 180° z 旋。</p></li>
+<li><p><strong>URDF 参考 FK 与 Genesis legacy 解析器约定不一致</strong>：同一组关节角，
+自实现 URDF FK（axis/origin 复合）与引擎实际 tcp 在 x 向差可达
+0.5 m（z 向一致）——推测轴符号/复合序差异，逐假设（翻转各轴符号
+全组合）拟合仍残差 0.8 m。<strong>对策</strong>：运行时在零位姿用引擎自身
+读数标定 6x4 雅可比（每关节 ±0.02 rad 扰动读 tcp），DLS 伺服
+完全绕开约定问题（<code class="docutils literal notranslate"><span class="pre">EfeAmbenchTask._calibrate_jacobian</span></code>）。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">float32</span></code> 关节位形存储</strong>：set_qpos(0.45) 读回 0.44999999，
+阈值判据需留 1e-6 余量，否则 <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> 边界永不满足。</p></li>
+<li><p><strong>世界实体缓冲就绪时序</strong>：reset 稳定化阶段（composer 前 10 步）内
+世界实体 get_qpos 可能返回空向量（bind 延后），逐步机构操作
+（钉住/附着/判据自由体读取）需长度守卫，首个 backend step 后恢复。</p></li>
+<li><p><strong>wrapped entity 能力差异</strong>：<code class="docutils literal notranslate"><span class="pre">GenesisEntityBackend</span></code> 无 <code class="docutils literal notranslate"><span class="pre">get_link</span></code>/
+<code class="docutils literal notranslate"><span class="pre">get_qvel</span></code>；判据读自由体走 qpos/qvel 切片（qvel 经原生实体
+<code class="docutils literal notranslate"><span class="pre">get_dofs_velocity</span></code> 回退），静态体（socket/wall）直接读 meta 冻结位姿。</p></li>
+</ul>
+</section>
+<section id="physxgenesis-2026-12-02-labutopia">
+<h2>PhysX↔Genesis 保真桥接手册（2026-12-02，LabUtopia 收官整理）<a class="headerlink" href="#physxgenesis-2026-12-02-labutopia" title="Link to this heading"></a></h2>
+<p>Isaac Sim/Lab 系套件（PhysX）迁 Genesis 的通用桥接知识。每条都有实测出处；
+新套件先查此表，避免重复交”首次发现税”。</p>
+<section id="physx-genesis-pd">
+<h3>驱动刚度拟合（PhysX 约束式驱动 → Genesis 软约束 PD）<a class="headerlink" href="#physx-genesis-pd" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>PhysX 关节驱动是约束式求解，<strong>有效刚度远高于标称 kp</strong>：同取 USD 标称
+kp400/kv80 时 Genesis 静态下垂 joint2 约 0.1 rad、TCP 偏 4 cm，oracle 抓取
+全落空。拟合值：臂 kp3000/kv200（FK 已与 NVIDIA franka.usd 逐点核对一致，
+拟合只针对跟踪刚度）。</p></li>
+<li><p><strong>手指不要随臂加硬</strong>：夹持力”刚度×宽度误差”语义是 oracle 抓取的一部分，
+保持 USD 标称 400/80。kp1200 实测在抓取瞬间把锥形瓶/烧杯挤出（锥面把
+法向力转成排出分量），比 400 更差。</p></li>
+<li><p>代价与边界：线性 PD 无法复现 PhysX”静态硬、受载柔”的非线性——kp3000 的
+臂拉动比 Isaac 暴力约一个量级，持续握持类任务（倾倒保持、抽屉/把手拉动）
+因此系统性偏难；这是该类失败的背景条件，不是判据/世界错误。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gravity_compensation</span></code> 挂在 material 上，而 <code class="docutils literal notranslate"><span class="pre">gs.morphs.URDF</span></code> 不收
+<code class="docutils literal notranslate"><span class="pre">material=</span></code>（1.5.0 实测拒绝）——URDF 机器人<strong>无法开重力补偿</strong>；需要
+“低 kp + 重力补偿”路线时只能换 MJCF 机器人。</p></li>
+</ul>
+</section>
+<section id="usd-meshcollisionapi-mjcf">
+<h3>碰撞近似映射（USD MeshCollisionAPI → MJCF）<a class="headerlink" href="#usd-meshcollisionapi-mjcf" title="Link to this heading"></a></h3>
+<p>按 USD 逐 mesh 忠实映射，不要一刀切：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">convexDecomposition</span></code> → coacd 分解。参数：threshold 0.05、max_hull 12、
+<code class="docutils literal notranslate"><span class="pre">preprocess_resolution=25</span></code>（默认 50 会把薄壁玻璃器重网格化成 14 万三角形、
+MCTS 跑死），先合并重复顶点（STL 逐面存顶点且非水密）。烧杯 3408 面约
+2.5 min/个，结果按 <code class="docutils literal notranslate"><span class="pre">__col*.stl</span></code> 缓存。<strong>单凸包会填平烧杯杯口</strong>，夹爪无法
+钩住杯沿、保持段沿斜面滑脱（shake 实测）——可抓取凹腔体必须分解。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">convexHull</span></code>/缺省 → 单凸包。</p></li>
+<li><p><strong>无 <code class="docutils literal notranslate"><span class="pre">CollisionAPI</span></code> → 视觉专用</strong>（contype=0），不是”默认碰撞”。Isaac 资产
+大量外壳板（instrument 8 块、DryingBox 面板、lab_015 楼壳 698 网格、
+lab_003 桌子 108/109 块）都是纯视觉；给它们碰撞会把按钮/烧杯顶飞（press
+实测）。提取器需逐 mesh 记录该标志（<code class="docutils literal notranslate"><span class="pre">mesh_collides</span></code>）。</p></li>
+<li><p>薄板静态件（厚度 &lt;1 mm）凸包退化：用薄盒近似。注意 trimesh 5.2.0
+<code class="docutils literal notranslate"><span class="pre">creation.box(extents=...)</span></code>——<code class="docutils literal notranslate"><span class="pre">extent=</span></code> 被静默吞掉返回 1 m³ 单位盒
+（曾造出 33 个幻影碰撞盒，顶 0.82 m 罩住工作区）。</p></li>
+<li><p>环境外壳（整栋楼/房间壳）即使 USD 有碰撞也列视觉专用，凸包化会填实
+工作区（<code class="docutils literal notranslate"><span class="pre">_VISUAL_ONLY_STATICS</span></code>）。</p></li>
+</ul>
+</section>
+<section id="id10">
+<h3>接触模型：已知引擎极限<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Genesis 刚体接触=点接触+<strong>无扭转摩擦</strong>（geom friction 扭转分量 0.05→0.1
+轨迹逐字节不变）+默认软 solref（约 20 ms 时间常数）；PhysX=多点流形+
+扭转摩擦+约束刚性。</p></li>
+<li><p>失败模式：<strong>持续握持在重力矩下旋转滑脱</strong>。20 g 烧杯倾倒 124° 后保持段，
+6 个触点仍在约 20 步内从指间旋出（turned 124°→160° 后跌落）；抽屉把手
+拉动中滑脱（手达把手 1.2 cm 仍 moved=0）。静力学估算摩擦裕量充足但
+接触微弹跳使摩擦间歇失效——软接触+刚性臂的组合固有。</p></li>
+<li><p>已证无效：指尖 kp↑（抓取瞬间弹出锥面物体）、扭转摩擦系数（不实现）、
+质量钳制（与 authored 质量无关）、solref 0.004 硬化（仅多撑约 100 步）。</p></li>
+<li><p><strong>分诊规则</strong>：判据要求 &gt;1 s 持续握持且负载有重力矩/拉动分量时，预期
+引擎极限，早记录 partial（AM-Bench 3/9、LabUtopia 6/9 先例），不要在
+增益/摩擦参数上消耗超过一轮对照实验。</p></li>
+</ul>
+</section>
+<section id="usd">
+<h3>USD 离线解析陷阱<a class="headerlink" href="#usd" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>payload 引用离线不可解析</strong>（omniverse-content-production S3）时
+<code class="docutils literal notranslate"><span class="pre">ComputeLocalToWorldTransform</span></code> 退化为单位阵，但本地 xform ops 仍在——
+用本地 ops 逐 op 组合（<code class="docutils literal notranslate"><span class="pre">_compose_local_ops</span></code>）；Cabinet 曾因此落在
+11.5 m 外（delta 数学混了两种”authored”约定）。</p></li>
+<li><p>Gf 矩阵行主序、平移在第 3 行；提取器统一转置为列向量约定，手写读取时
+极易拿错（<code class="docutils literal notranslate"><span class="pre">m[3][:3]</span></code> vs <code class="docutils literal notranslate"><span class="pre">m[:3,3]</span></code>）。</p></li>
+<li><p>刚性子树下的孤儿网格（heat_device 的 plat、按钮底座的 Cube、DryingBox
+的 panel）不随 body 走，要逐 prim 补静态件，否则按钮悬空跌落。</p></li>
+<li><p>摆放写自由关节时：Genesis freejoint qpos=<strong>质心（CoM）位姿</strong>，
+<code class="docutils literal notranslate"><span class="pre">get_links_pos</span></code>=body 原点（xpos），两者差 <code class="docutils literal notranslate"><span class="pre">R&#64;com_body</span></code>；写 prim 原点
+必须加 CoM 偏移，否则物体弹飞。</p></li>
+<li><p>URDF fixed 连杆被合并（panda_hand/link8 并入 panda_link7）：判据 bbox
+需补 merged body 条目；TCP=link7+0.2104（0.107 link8+0.1034 tool_center）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gs.init</span></code> 每进程一次；slow 测试一进程一套件、多 load_task 共进程可行
+（后端逐个 destroy）。</p></li>
+</ul>
+</section>
+<section id="oracle">
+<h3>oracle 失败分诊流程（按序排查，每层都有实测签名）<a class="headerlink" href="#oracle" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>尽早跑 oracle 门</strong>（世界糙也要跑），先把失败分类：系统性 bug vs
+引擎极限；后者直接记录，不进入参数试验。</p></li>
+<li><p>逐 family 探针：回放 oracle 行，每 N 步打印 tcp/物体位姿/规则值
+（<code class="docutils literal notranslate"><span class="pre">.tmp/probe_labutopia_replay.py</span></code> 模式）。</p></li>
+<li><p>按序定位：摆放位姿 → 碰撞几何（幻影/缺失/近似错误）→ 控制跟踪
+（TCP vs FK）→ 接触保持（<code class="docutils literal notranslate"><span class="pre">entity.get_contacts()</span></code> dump 触点/法向）→
+判据语义（与上游逐字核对）。</p></li>
+<li><p>签名速查：<strong>settle 期弹飞</strong>=穿透弹出（碰撞重叠）；<strong>缓慢旋出/滑脱</strong>=
+接触保持极限；<strong>从未到达</strong>=控制/摆放；<strong>到达但 verdict 不变</strong>=判据语义
+或阈值（含 float32 存储余量，见 AM-Bench 节）。</p></li>
+<li><p>pytest <code class="docutils literal notranslate"><span class="pre">-q</span></code> 会捕获 print（失败才回吐）；管道 <code class="docutils literal notranslate"><span class="pre">|</span> <span class="pre">tail</span></code> 的退出码是 tail
+的——判结果看退出码要用 <code class="docutils literal notranslate"><span class="pre">${PIPESTATUS[0]}</span></code> 或直接写日志文件。Genesis
+在 Windows 关闭时的 logging error 是噪声，不是测试失败。</p></li>
+</ol>
+</section>
+<section id="id11">
+<h3>工具链陷阱<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>coacd 前必须合并重复顶点；薄壁非流形网格在 res 50 下病态耗时。</p></li>
+<li><p>大资产在 E: 盘（junction 透明）；<code class="docutils literal notranslate"><span class="pre">.usdvenv</span></code>（usd-core）被清理后需重建：
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">venv</span> <span class="pre">.usdvenv</span> <span class="pre">&amp;&amp;</span> <span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-p</span> <span class="pre">.usdvenv/Scripts/python.exe</span> <span class="pre">usd-core</span> <span class="pre">trimesh</span> <span class="pre">scipy</span></code>。</p></li>
+<li><p>并行会话可能重构目录（tools→packages/efe-import）：动手前先
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>+确认文件真实位置；shim 文件（如 tools/labutopia_worlds.py）
+只是入口，真身在 packages。</p></li>
+</ul>
+</section>
+</section>
+<section id="quadrants-1-4-0-2026-12-03-sparse-mpm">
+<h2>quadrants 1.4.0 每场景内存累积（2026-12-03，sparse_mpm 测试分目录的起因）<a class="headerlink" href="#quadrants-1-4-0-2026-12-03-sparse-mpm" title="Link to this heading"></a></h2>
+<p>症状：win32 上同一进程内反复 <code class="docutils literal notranslate"><span class="pre">gs.Scene()</span></code> + <code class="docutils literal notranslate"><span class="pre">build()</span></code> + <code class="docutils literal notranslate"><span class="pre">destroy()</span></code> 后，
+pyglet 建窗在 <code class="docutils literal notranslate"><span class="pre">CreateWindowExW</span></code> 里访问违例 / 0xc000001d，崩溃点不固定
+（14~35 个场景不等）。探针（psutil RSS + GetGuiResources）显示 GDI/USER
+句柄为 0，RSS 随场景数单调上涨不回落——不是 GL 句柄泄漏，是内存耗尽
+导致窗口创建失败。</p>
+<p>实测（GTX 1650 机，CPU 后端，f64）：</p>
+<ul class="simple">
+<li><p>裸 <code class="docutils literal notranslate"><span class="pre">gs.Scene</span></code>（无实体）create/destroy 循环：RSS 平稳（约 +0 MB/场景）。</p></li>
+<li><p>genesis 自带 rigid 实体场景：平稳；genesis 密集 MPM 场景：约 +10 MB/场景。</p></li>
+<li><p>thermal 插件（data_oriented 方法 kernel，kernel 较小）：约 +5 MB/场景。</p></li>
+<li><p>sparse_mpm 插件（21 个含 SVD 内联的大型 data_oriented 方法 kernel）：
+约 +85 MB/场景，与 <code class="docutils literal notranslate"><span class="pre">max_leaves_per_env</span></code> 无关（叶池 14.7 MB 降到 3.7 MB
+泄漏不变）；<code class="docutils literal notranslate"><span class="pre">fastcache=True</span></code> 不能跨 solver 实例去重。</p></li>
+<li><p>纯 <code class="docutils literal notranslate"><span class="pre">qd.field</span></code> 分配（无场景）：<code class="docutils literal notranslate"><span class="pre">del</span></code> + <code class="docutils literal notranslate"><span class="pre">gc.collect()</span></code> 后 RSS 仍按字段
+字节数精确上涨——quadrants 1.4.0 的字段内存不随对象回收。</p></li>
+</ul>
+<p>结论：每场景编译/字段内存在进程内累积，体量随 kernel 规模 × 实例数
+增长；genesis 的模块级 kernel + 冻结结构体参数（MPMState/MPMInfo）能跨
+实例共享编译产物，data_oriented 方法 kernel 不能。崩溃阈值约为进程 RSS
+2.5 GB 量级（随机器余量漂移）。</p>
+<p>应对（sparse_mpm 测试即按此组织）：</p>
+<ul class="simple">
+<li><p>每个测试目录的场景总数压到 ~15 个稀疏场景以下（RSS 预算 ~2 GB）；
+场景数多的套件拆成多个白名单目录，分进程运行
+（tests / tests_parity / tests_grad）。</p></li>
+<li><p>同一测试内的多次前向 rollout 复用同一场景（set_state -&gt; step -&gt; 读），
+不要每次新建场景。</p></li>
+<li><p>测试场景的求解器字段按需取小（叶池、网格密度、MPMOptions 域收紧），
+但注意这对 kernel 编译内存无效，只省字段部分。</p></li>
+<li><p>根治方向：sparse_mpm 的 kernel 迁移为 genesis MPM 的模块级 + 冻结
+结构体参数架构（未做，见插件 README Roadmap）。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Cloud Robotics Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

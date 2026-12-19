@@ -1,0 +1,376 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>已知缺口与漂移 &mdash; Cloud Robotics Simulation Platform 2.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://gwinfinity.github.io/cloud-robotics-sim/efe/known-gaps.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=51b770b3"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cloud Robotics Simulation Platform
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">README</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/quickstart.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/asset_generation_apis.html">3D 资产生成 API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/testing.html">Testing Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/overview.html">Architecture Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/core.html">Core Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/runtime.html">Runtime Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/learning.html">Learning Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/world-authoring-edge-cloud-plan.html">可交互世界构建与端云协同实施计划</a></li>
+<li class="toctree-l1"><a class="reference internal" href="README.html">EFE Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/core.html">Core API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cloud Robotics Simulation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">已知缺口与漂移</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/efe/known-gaps.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>已知缺口与漂移<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本文记录“已经编译但还不是最终形态”的部分：nop-safe 套件、pending 任务、引擎/保真度阻塞、登记册与文档漂移，以及本轮清理的孤立配置。目标是把缺口说清楚，而不是用近似判据掩盖。</p>
+<section id="id2">
+<h2>1. 判据状态快照<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>状态</p></th>
+<th class="head text-right"><p>套件</p></th>
+<th class="head text-right"><p>任务</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>真判据（进程内）</p></td>
+<td class="text-right"><p>19</p></td>
+<td class="text-right"><p>556</p></td>
+<td><p>YAML DSL / 套件 condition / 原生 judge / vendor judge</p></td>
+</tr>
+<tr class="row-odd"><td><p>子进程桥</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>108</p></td>
+<td><p>Olympics-Fun 79 + DexHand 29；需要 <code class="docutils literal notranslate"><span class="pre">CLOUD_ROBOTICS_SIM_EFE_JUDGE=1</span></code> 和本机可选 venv（<code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code> / <code class="docutils literal notranslate"><span class="pre">.dhxvenv</span></code>，缺失时回退 nop-safe，可按 <code class="docutils literal notranslate"><span class="pre">environments.md</span></code> 重建）</p></td>
+</tr>
+<tr class="row-even"><td><p>nop-safe 占位</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>249</p></td>
+<td><p>世界/配置已就绪，判据恒 <code class="docutils literal notranslate"><span class="pre">False</span></code>，等 Phase 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>合计</p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>913</p></td>
+<td><p>与 <code class="docutils literal notranslate"><span class="pre">data/suites/efe_*.yaml</span></code> 的 913 条引用一致（2026-12-03）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="nop-safe-249">
+<h2>2. nop-safe 套件（249）<a class="headerlink" href="#nop-safe-249" title="Link to this heading"></a></h2>
+<p>nop-safe 的含义是：任务能编译、能过 nop 门、能过引擎冒烟，但上游判据还没桥接，运行时 <code class="docutils literal notranslate"><span class="pre">&lt;suite&gt;_verdict_pass</span></code> 恒 <code class="docutils literal notranslate"><span class="pre">False</span></code>。这不是“静默跳过”，而是显式状态；桥接后同一个字段自然变成真判据。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>套件</p></th>
+<th class="head text-right"><p>任务</p></th>
+<th class="head"><p>为什么还是 nop</p></th>
+<th class="head"><p>解锁条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AutoBio</p></td>
+<td class="text-right"><p>9</p></td>
+<td><p>上游 <code class="docutils literal notranslate"><span class="pre">check()</span></code> 未桥接；mjlab 插件物理回调在 Windows 是近似</p></td>
+<td><p>逐 family 转写 <code class="docutils literal notranslate"><span class="pre">check()</span></code>，或桥接上游判据</p></td>
+</tr>
+<tr class="row-odd"><td><p>BiGym 2.0</p></td>
+<td class="text-right"><p>13</p></td>
+<td><p>上游 <code class="docutils literal notranslate"><span class="pre">bigym.loco.eval.is_success</span></code> 未桥接</p></td>
+<td><p>移植成功判据/阶段状态机</p></td>
+</tr>
+<tr class="row-even"><td><p>ESE</p></td>
+<td class="text-right"><p>72</p></td>
+<td><p>裁判读工具调用记录，不读关节行；运行时等 ESE-skill agent 说工具协议</p></td>
+<td><p>实现 agent 工具协议；官方 verdict 在 Debian 外 replay hash 会 invalid，可用 semantic 判据</p></td>
+</tr>
+<tr class="row-odd"><td><p>EmbodiedSWE</p></td>
+<td class="text-right"><p>13</p></td>
+<td><p>24 个 robobench grader 未逐字移植（程序判分套件，无 oracle 轨迹）</p></td>
+<td><p>移植 grader 到 <code class="docutils literal notranslate"><span class="pre">runtime/embodiedswe_judge</span></code> + program-grading 运行器</p></td>
+</tr>
+<tr class="row-even"><td><p>KinDER</p></td>
+<td class="text-right"><p>5</p></td>
+<td><p>kindergarden task-family 谓词未桥接</p></td>
+<td><p>逐 family 转写谓词</p></td>
+</tr>
+<tr class="row-odd"><td><p>MoLMoSpaces</p></td>
+<td class="text-right"><p>8</p></td>
+<td><p>上游 <code class="docutils literal notranslate"><span class="pre">judge_success()</span></code> 未桥接</p></td>
+<td><p>移植 judge_success</p></td>
+</tr>
+<tr class="row-even"><td><p>Olympics-Match</p></td>
+<td class="text-right"><p>14</p></td>
+<td><p>对抗裁判/脚本对手未桥接</p></td>
+<td><p>移植 tennis/badminton/soccer 等裁判</p></td>
+</tr>
+<tr class="row-odd"><td><p>PandaDyn</p></td>
+<td class="text-right"><p>25</p></td>
+<td><p>分阶段事件账本未桥接</p></td>
+<td><p>移植 per-phase predicate</p></td>
+</tr>
+<tr class="row-even"><td><p>RoboPaint</p></td>
+<td class="text-right"><p>43</p></td>
+<td><p>画笔介质物理 + 目标图评分未桥接</p></td>
+<td><p>实现介质/图像评分</p></td>
+</tr>
+<tr class="row-odd"><td><p>RoboTwin-2</p></td>
+<td class="text-right"><p>47</p></td>
+<td><p>上游成功子句未桥接</p></td>
+<td><p>逐任务转写 success clause</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>ESE 的 72 条在运行时保持 nop-safe；<code class="docutils literal notranslate"><span class="pre">.esevenv</span></code> 只用于 <code class="docutils literal notranslate"><span class="pre">judge_strategy</span></code> / <code class="docutils literal notranslate"><span class="pre">verify_record</span></code> 工具和测试，删掉它不会改变这 72 条的状态。</p>
+</div></blockquote>
+</section>
+<section id="pending-11">
+<h2>3. Pending 任务（11）<a class="headerlink" href="#pending-11" title="Link to this heading"></a></h2>
+<p>pending 是“有意不编译”：任务配置不存在，或存在于上游清单但不进入 <code class="docutils literal notranslate"><span class="pre">data/suites/efe_*.yaml</span></code>。原因记录在 <code class="docutils literal notranslate"><span class="pre">data/efe/compile/&lt;suite&gt;.yaml</span></code> 的 <code class="docutils literal notranslate"><span class="pre">pending_reasons</span></code>。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>套件</p></th>
+<th class="head text-right"><p>数量</p></th>
+<th class="head"><p>原因</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RoboARC</p></td>
+<td class="text-right"><p>8</p></td>
+<td><p>IKEA 套件独立工具链（<code class="docutils literal notranslate"><span class="pre">rcb_ikea.py</span></code>），另行排期</p></td>
+</tr>
+<tr class="row-odd"><td><p>VLABench</p></td>
+<td class="text-right"><p>2</p></td>
+<td><p>上游冻结实例缺陷（2026-12-03 公式级核实：上游 <code class="docutils literal notranslate"><span class="pre">contain()</span></code> = keypoint AABB，select-drink 的 juice 初始即在 bbox 外 9 cm，nop 即成功；非我方映射问题），待上报上游</p></td>
+</tr>
+<tr class="row-even"><td><p>MetaWorld+</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">button-press-topdown</span></code> 滑轨全行程距目标恒 3.4 cm &gt; 2.4 cm 阈值，按 EFE 判据物理不可达（见 <code class="docutils literal notranslate"><span class="pre">docs/EFE_MWPLUS_BUTTON_PRESS_TOPDOWN_NOTES.md</span></code>）</p></td>
+</tr>
+</tbody>
+</table>
+<section id="id3">
+<h3>已决策永久排除（2026-12-03 用户决策）<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>以下任务/套件不再是 pending，而是<strong>永久排除</strong>；任务保留在 compile KB 的 <code class="docutils literal notranslate"><span class="pre">pending_tasks</span></code> 仅为论文对账，决策以本节与 resolver 文案为准：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>对象</p></th>
+<th class="head text-right"><p>数量</p></th>
+<th class="head"><p>决策</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RoboARC 软体/引擎族</p></td>
+<td class="text-right"><p>44</p></td>
+<td><p><strong>不做 flex/软体 solver</strong>：28 flex（blanket 13 + knot/rope 15）+ cord 1 + fiber-bundling 10 + slotted-post-ring 5（后两族为 Newton 复位稳定化 NaN 的引擎侧问题）</p></td>
+</tr>
+<tr class="row-odd"><td><p>DexHand paper-half-fold</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p>同上：flex equality（genesis 1.5.0 <code class="docutils literal notranslate"><span class="pre">EQUALITY_TYPE</span></code> 无 FLEX），世界包已导出</p></td>
+</tr>
+<tr class="row-even"><td><p>RoboWits BlenderKit 族</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p><strong>不购买 BlenderKit</strong>（~$9.9/月或加密研究包）；已编译 3 族（dominos/stand_pages/stack_cubes）不受影响</p></td>
+</tr>
+<tr class="row-odd"><td><p>BEHAVIOR-1K（套件）</p></td>
+<td class="text-right"><p>100</p></td>
+<td><p><strong>不拉取 OmniGibson</strong>：32GB 数据集 + 许可门；ManiGuard 的类别近似原语因此成为终态（见 §4）</p></td>
+</tr>
+<tr class="row-even"><td><p>iSpatialGym（套件）</p></td>
+<td class="text-right"><p>12</p></td>
+<td><p>同上（依赖 BEHAVIOR-1K 数据集与 OmniGibson 场景；BlenderKit 模型亦不购买）</p></td>
+</tr>
+</tbody>
+</table>
+<p>2026-12-03 翻案出库 3 条：RoboCasa 水槽 2 任务（上游夹具 model.xml 实有 <code class="docutils literal notranslate"><span class="pre">int_p*</span></code> 站点，冻结管线丢失；resolver 新增 <code class="docutils literal notranslate"><span class="pre">_model_int_regions</span></code> 回退从镜像 model.xml 注入 region）与 RoboCasa365 <code class="docutils literal notranslate"><span class="pre">turn-on-toaster-oven</span></code>（<code class="docutils literal notranslate"><span class="pre">get_state()[&quot;time&quot;]</span></code> 即 <code class="docutils literal notranslate"><span class="pre">knob_time_joint</span></code> 归一化值，移植为 <code class="docutils literal notranslate"><span class="pre">rc_joint_state</span> <span class="pre">≥</span> <span class="pre">0.1</span></code>）。</p>
+</section>
+</section>
+<section id="id4">
+<h2>4. 引擎 / 保真度阻塞<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>这些不是 pending，但会影响“能不能完全像上游一样跑”：</p>
+<ul class="simple">
+<li><p><strong>RoboDojo 的 3 个 pour 任务</strong>：<code class="docutils literal notranslate"><span class="pre">pour-by-language</span></code>、<code class="docutils literal notranslate"><span class="pre">pour-liquid-into-cup</span></code>、<code class="docutils literal notranslate"><span class="pre">pour-liquid-into-cup-random</span></code> 在 PBD 液体 + 动态薄壳耦合下，reset 会间歇性出现 <code class="docutils literal notranslate"><span class="pre">Invalid</span> <span class="pre">constraint</span> <span class="pre">forces</span></code> / NaN；CUDA reduction 的非确定性会翻转临界配置。<code class="docutils literal notranslate"><span class="pre">tests/efe/test_robodojo_smoke.py</span></code> 把这三个记为已知 blocker，其余任务必须干净通过。修复方向是引擎耦合，不是放宽判据。</p></li>
+<li><p><strong>AM-Bench oracle 回放 3/9</strong>：<code class="docutils literal notranslate"><span class="pre">open_door</span></code>（55 行）、<code class="docutils literal notranslate"><span class="pre">press_button</span></code>（768）、<code class="docutils literal notranslate"><span class="pre">ndt</span></code>（1228）能判过；slider/valve/lever/peg/cabinet/lemon 是接触富交互的跨控制器保真度缺口（单步 DLS 位形选择 + 工具垫 0.14/0.19 标定不确定）。布局/判据/资产都已就位，解锁靠伺服保真度或逐家族接触策略。</p></li>
+<li><p><strong>LabUtopia oracle 回放 6/9</strong>（2026-12-02 引擎冒烟）：<code class="docutils literal notranslate"><span class="pre">heat_liquid</span></code>、<code class="docutils literal notranslate"><span class="pre">open_door</span></code>、<code class="docutils literal notranslate"><span class="pre">pick</span></code>、<code class="docutils literal notranslate"><span class="pre">place</span></code>、<code class="docutils literal notranslate"><span class="pre">press</span></code>、<code class="docutils literal notranslate"><span class="pre">shake</span></code> 能在预算内翻转 verdict；<code class="docutils literal notranslate"><span class="pre">open_close</span></code>（1341 行）、<code class="docutils literal notranslate"><span class="pre">open_drawer</span></code>（641 行）、<code class="docutils literal notranslate"><span class="pre">pour</span></code>（985 行）回放完仍为 False，属关节门/抽屉与倒液的接触保真度缺口。nop 门与整场冒烟仍通过；修复方向是驱动/接触标定，不是放宽判据。</p></li>
+<li><p><strong>RoboLab Robotiq 被动关节漂移</strong>：左内连杆被动关节在冻结态约漂移 1.5 rad；判据只读任务相关关节/接触，当前不受影响，但属于资产保真度项。</p></li>
+<li><p><strong>RoboCasa365 toaster 定时器无衰减</strong>：上游 <code class="docutils literal notranslate"><span class="pre">TurnOnToasterOven</span></code> 在 <code class="docutils literal notranslate"><span class="pre">time&gt;0</span></code> 后按 1/3000 每秒衰减 <code class="docutils literal notranslate"><span class="pre">knob_time_joint</span></code>（realtime 计时器）；本运行时关节保持，判据 <code class="docutils literal notranslate"><span class="pre">rc_joint_state</span> <span class="pre">≥</span> <span class="pre">0.1</span></code> 的偏差上界 = 回合秒数/3000（9000 步约 0.15）。判据口径本身逐字（归一化关节 ≥ 0.1）。</p></li>
+<li><p><strong>EmbodiedSWE 世界关节零点是冻结位</strong>：P1b 世界构建把关节冻结偏移烘进 body 位姿（如 tool_packing 抽屉），MJCF 关节 qpos=0 即冻结态；判据移植（P2 后续）读关节行时需按 meta 注明该零点口径，勿直接对照上游关节绝对值。</p></li>
+<li><p><strong>YAMLab 世界暂无执行器</strong>：世界/判据/冒烟已通，但还没有策略动作通路（执行器）——下一阶段事项。</p></li>
+<li><p><strong>ManiGuard 物体几何是类别近似</strong>：BEHAVIOR-1K 的 32 GB 许可数据集未取；2026-12-03 用户决策不拉取 OmniGibson，64 类尺寸表 spec 级原语成为终态。</p></li>
+<li><p><strong>PandaDyn / RoboTwin-2 是结构保真</strong>：PhysX-CPU 状态哈希跨构建/主机不稳定，<code class="docutils literal notranslate"><span class="pre">initial_sha</span></code> 不会位精确匹配；meta 记录了 frozen-vs-rebuilt 偏差，判据不依赖该哈希。</p></li>
+<li><p><strong>RoboDojo / RoboWits 等 spec 级资产</strong>：质量/摩擦/惯量按冻结 layout 或 bbox 近似，Room/Background 视觉不重建；这些都在 suite note / meta 里标注。</p></li>
+</ul>
+</section>
+<section id="id5">
+<h2>5. 登记册与文档漂移<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>以下漂移已确认，但本轮只归档、不擅自改策划状态：</p>
+<ul class="simple">
+<li><p><strong>LabUtopia</strong>：<code class="docutils literal notranslate"><span class="pre">data/efe/suites/labutopia.yaml</span></code> 与 <code class="docutils literal notranslate"><span class="pre">data/efe/registry.json</span></code> 仍是 <code class="docutils literal notranslate"><span class="pre">status:</span> <span class="pre">planned</span></code>，但实际已 9/9 编译、有 <code class="docutils literal notranslate"><span class="pre">runtime/labutopia_judge</span></code> 原生判据、<code class="docutils literal notranslate"><span class="pre">test_labutopia_nop/smoke/oracle</span></code>。应以实际产物为准，后续把状态改为 <code class="docutils literal notranslate"><span class="pre">partial</span></code> 并重跑 <code class="docutils literal notranslate"><span class="pre">tools/build_efe_registry.py</span></code>。</p></li>
+<li><p><strong>RoboDojo suite note 过期</strong>：<code class="docutils literal notranslate"><span class="pre">data/efe/suites/robodojo.yaml</span></code> 仍写“49/54 已编译，Garment 2 / Fluid 3 待 Phase 3”，但 <code class="docutils literal notranslate"><span class="pre">data/efe/compile/robodojo.yaml</span></code> 已是 54/54、判据已 vendor 并桥接。当前事实以 compile/registry 为准；Fluid 3 的 reset NaN 仍在，但任务已编译。</p></li>
+<li><p><strong>Playground 四足排除描述过期</strong>：<code class="docutils literal notranslate"><span class="pre">docs/EFE_MIGRATION_PLAN.md</span></code> 仍有“四足永久排除”的旧段落，<code class="docutils literal notranslate"><span class="pre">tools/check_efe_execution_scope.py</span></code> 的模块 docstring 也保留旧描述。权威决定是 <code class="docutils literal notranslate"><span class="pre">data/efe/exclusions.yaml</span></code>：用户 2026-11-20 指令“Playground 27 全迁”，四足已进入 <code class="docutils literal notranslate"><span class="pre">efe_pg</span></code>，只有 MyoSuite 整套排除。</p></li>
+<li><p><strong>README 统计已更新</strong>：<code class="docutils literal notranslate"><span class="pre">docs/efe/README.md</span></code> 的世界包引用从删除前的 2,980 改为当前 897 条配置对应的 <strong>2,913</strong> 个唯一引用。</p></li>
+<li><p><strong>RoboDojo 目录数 warning</strong>：<code class="docutils literal notranslate"><span class="pre">build_efe_registry.py</span> <span class="pre">--check</span></code> 会打印 <code class="docutils literal notranslate"><span class="pre">paper</span> <span class="pre">tests=102,</span> <span class="pre">inventory</span> <span class="pre">dirs=108</span></code>；这是 54 任务 × 2 模式（standard/privileged）与论文测试数的差异，工具按 warning 处理、exit 0，不影响登记门。</p></li>
+</ul>
+</section>
+<section id="id6">
+<h2>6. 本轮清理：8 条孤立配置<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>历史生成目录里有 8 条属于 pending 任务、但不在任何 <code class="docutils literal notranslate"><span class="pre">data/suites/efe_*.yaml</span></code> 汇总里的任务配置。它们会让人误以为任务已编译，且 <code class="docutils literal notranslate"><span class="pre">compile</span> <span class="pre">--check</span></code> 会把“多余文件”当失败；确认均为 git 跟踪文件后删除：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">configs/tasks/efe/roboarc/roboarc-slotted-post-ring-01-i01.yaml</span></code> … <code class="docutils literal notranslate"><span class="pre">-05-i01.yaml</span></code>（5 条，slotted-post-ring 整族 pending）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">configs/tasks/efe/vlabench/vlabench-select-drink-i00.yaml</span></code>（pending：nop 门拦截）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">configs/tasks/efe/vlabench/vlabench-take-out-cool-drink-i00.yaml</span></code>（pending：nop 门拦截）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">configs/tasks/efe/metaworldplus/metaworldplus-button-press-topdown-i00.yaml</span></code>（pending：结构性不可达）</p></li>
+</ul>
+<p>清理后的对账：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>项</p></th>
+<th class="head text-right"><p>数值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>已编译套件</p></td>
+<td class="text-right"><p>30</p></td>
+</tr>
+<tr class="row-odd"><td><p>suite 引用的任务配置</p></td>
+<td class="text-right"><p>897</p></td>
+</tr>
+<tr class="row-even"><td><p>实际任务配置</p></td>
+<td class="text-right"><p>897</p></td>
+</tr>
+<tr class="row-odd"><td><p>未被引用的配置</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>suite 引用但缺失的配置</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>唯一世界包文件引用</p></td>
+<td class="text-right"><p>2,913</p></td>
+</tr>
+<tr class="row-even"><td><p>缺失世界包文件</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+</tbody>
+</table>
+<p>2,913 的唯一引用拆分为：750 个 MJCF、711 个 qpos、702 个 qvel、750 个 meta。qpos/qvel 数量少于 MJCF，是因为 MetaWorld+ / VLABench 等表 top 任务只声明原语资产，不需要冻结状态文件。</p>
+</section>
+<section id="id7">
+<h2>7. 验证记录<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>2026-12-03（长尾翻案 + EmbodiedSWE 运行时）已跑：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">compile_efe_suite.py</span> <span class="pre">--suite</span> <span class="pre">robocasa</span> <span class="pre">--resolve</span> <span class="pre">&amp;&amp;</span> <span class="pre">--check</span></code>：29 任务 <code class="docutils literal notranslate"><span class="pre">files=30</span> <span class="pre">errors=0</span></code>；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compile_efe_suite.py</span> <span class="pre">--suite</span> <span class="pre">robocasa365</span> <span class="pre">--resolve</span> <span class="pre">&amp;&amp;</span> <span class="pre">--check</span></code>：50 任务 <code class="docutils literal notranslate"><span class="pre">files=51</span> <span class="pre">errors=0</span></code>；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compile_efe_suite.py</span> <span class="pre">--suite</span> <span class="pre">embodiedswe</span> <span class="pre">--resolve</span> <span class="pre">&amp;&amp;</span> <span class="pre">--check</span></code>：13 任务 <code class="docutils literal notranslate"><span class="pre">files=14</span> <span class="pre">errors=0</span></code>；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">tests/efe</span> <span class="pre">-m</span> <span class="pre">'not</span> <span class="pre">slow'</span> <span class="pre">-q</span></code>：全部通过（含新 <code class="docutils literal notranslate"><span class="pre">test_embodiedswe_nop</span></code> 2 条）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">tests/efe/test_embodiedswe_smoke.py</span> <span class="pre">-m</span> <span class="pre">slow</span></code>：13 任务引擎冒烟通过（冻结基座/关节复位 + OSC 标定 + 32 子步零动作保持 + nop）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">tests/core/test_embodiment.py</span> <span class="pre">test_composer.py</span> <span class="pre">test_success.py</span> <span class="pre">test_task_loader.py</span></code>：全部通过；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">build_efe_registry.py</span> <span class="pre">--check</span></code> / <code class="docutils literal notranslate"><span class="pre">audit_efe_embodiments.py</span> <span class="pre">--check</span></code> / <code class="docutils literal notranslate"><span class="pre">check_efe_execution_scope.py</span> <span class="pre">--check</span></code>：exit 0；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tools/efe_census.py</span> <span class="pre">--check</span></code>：31 套件 / 913 任务 / 0 errors（新增度量衡门，含 suite-matrix 数字对账）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ruff</span> <span class="pre">check</span></code> / <code class="docutils literal notranslate"><span class="pre">black</span> <span class="pre">--check</span></code> / <code class="docutils literal notranslate"><span class="pre">mypy</span> <span class="pre">src/cloud_robotics_sim</span></code>：干净。</p></li>
+</ul>
+<p>2026-11-27 清理后已跑：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">compile_efe_suite.py</span> <span class="pre">--suite</span> <span class="pre">roboarc</span> <span class="pre">--check</span></code>：<code class="docutils literal notranslate"><span class="pre">files=55</span> <span class="pre">errors=0</span></code>；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compile_efe_suite.py</span> <span class="pre">--suite</span> <span class="pre">vlabench</span> <span class="pre">--check</span></code>：<code class="docutils literal notranslate"><span class="pre">files=35</span> <span class="pre">errors=0</span></code>；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compile_efe_suite.py</span> <span class="pre">--suite</span> <span class="pre">metaworldplus</span> <span class="pre">--check</span></code>：<code class="docutils literal notranslate"><span class="pre">files=50</span> <span class="pre">errors=0</span></code>；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">tests/efe</span> <span class="pre">-m</span> <span class="pre">'not</span> <span class="pre">slow'</span> <span class="pre">-q</span></code>：146 个测试通过（exit 0）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">build_efe_registry.py</span> <span class="pre">--check</span></code>：36 套 / 1,211 任务 / 2,398 测试，exit 0；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">audit_efe_embodiments.py</span> <span class="pre">--check</span></code>：exit 0；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_efe_execution_scope.py</span> <span class="pre">--check</span></code>：exit 0。</p></li>
+</ul>
+<p>本文的计数来自对 30 个 suite 与 897 个配置的直接解析；验证命令只读，不修改生成物。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Cloud Robotics Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

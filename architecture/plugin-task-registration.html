@@ -1,0 +1,242 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>插件化 task 注册路径调研（freefall_genesis 评测套件落点决策） &mdash; Cloud Robotics Simulation Platform 2.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://gwinfinity.github.io/cloud-robotics-sim/architecture/plugin-task-registration.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=51b770b3"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cloud Robotics Simulation Platform
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">README</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/quickstart.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/asset_generation_apis.html">3D 资产生成 API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/testing.html">Testing Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Architecture Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core.html">Core Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="runtime.html">Runtime Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="learning.html">Learning Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="world-authoring-edge-cloud-plan.html">可交互世界构建与端云协同实施计划</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../efe/README.html">EFE Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/core.html">Core API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cloud Robotics Simulation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">插件化 task 注册路径调研（freefall_genesis 评测套件落点决策）</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/architecture/plugin-task-registration.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="task-freefall-genesis">
+<h1>插件化 task 注册路径调研（freefall_genesis 评测套件落点决策）<a class="headerlink" href="#task-freefall-genesis" title="Link to this heading"></a></h1>
+<p>调研日期：2026-12-16。问题：plugins/ 下的套件怎么挂注册表？freefall_genesis
+评测套件（efe_freefall）该落 src 还是插件？结论与证据如下。</p>
+<section id="id1">
+<h2>结论（先说答案）<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><strong>efe_freefall 落在 <code class="docutils literal notranslate"><span class="pre">src/cloud_robotics_sim/runtime/efe.py</span></code> 是唯一与现有机制
+自洽的选择（P2 已如此落地）。</strong> 当前仓库里 <strong>task 注册路径只有一条在真正
+使用</strong>：<code class="docutils literal notranslate"><span class="pre">core.registry</span></code> 装饰器 + 模块导入副作用，全部集中在 src。plugins/
+下没有任何套件挂 default_registry——插件是另一种物种（自包含 env 包，
+exports 是元数据不是注册）。</p>
+</section>
+<section id="id2">
+<h2>注册路径全貌<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="a-src-task-scene-robot">
+<h3>路径 A：src 装饰器路径（唯一实际在用的 task/scene/robot 注册）<a class="headerlink" href="#a-src-task-scene-robot" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cloud_robotics_sim.core.registry
+  ├─ default_registry()          # 模块级单例 AssetRegistry（惰性创建）
+  ├─ @register_scene(name)       # 装饰器工厂：default_registry().scenes.register
+  ├─ @register_robot(name)
+  └─ @register_task(name)
+        │
+        ▼  "导入即注册"（import side-effect）
+runtime/main.py:25   from . import efe as _efe_registrations  # noqa: F401
+        │            └─ efe.py 里 20+ EFE 套件工厂全部挂上：
+        │               efe_static / efe_robodojo / efe_maniguard / efe_ese /
+        │               efe_abc / efe_djx / ... efe_freefall（P2 新增）
+        ▼
+task_loader.load_task(configs/tasks/**.yaml)
+  └─ build_task_components(): _create_from(reg.tasks, spec.task_name, ...)
+     # task.type / scene / robot 字段 = default_registry 里的注册名
+</pre></div>
+</div>
+<p>关键证据：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src/cloud_robotics_sim/core/registry.py:125</span></code> <code class="docutils literal notranslate"><span class="pre">default_registry()</span></code> 单例；
+<code class="docutils literal notranslate"><span class="pre">register_task</span></code> 在 <code class="docutils literal notranslate"><span class="pre">:155</span></code> 只是装饰器，副作用完全取决于模块是否被 import。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/cloud_robotics_sim/runtime/main.py:25</span></code> 是 EFE 家族注册的唯一触发点
+（<code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">cloud_robotics_sim.runtime.main</span></code> → 全部 <code class="docutils literal notranslate"><span class="pre">&#64;register_task</span></code> 生效）。
+所有 EFE 冒烟测试第一步都是这个 import。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/cloud_robotics_sim/core/task_loader.py</span></code> <strong>零 plugin 引用</strong>
+（<code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-n</span> <span class="pre">plugin</span></code> 无命中），<code class="docutils literal notranslate"><span class="pre">:859</span></code> 只解析 <code class="docutils literal notranslate"><span class="pre">default_registry()</span></code>。</p></li>
+<li><p>因此 <code class="docutils literal notranslate"><span class="pre">configs/tasks/efe/*/xxx.yaml</span></code> 的 <code class="docutils literal notranslate"><span class="pre">task.type:</span> <span class="pre">efe_*</span></code> 能解析，靠的就是
+运行时先 import 过 runtime.main。</p></li>
+</ul>
+</section>
+<section id="b-plugins-env">
+<h3>路径 B：plugins 路径（自包含 env 包，不挂注册表）<a class="headerlink" href="#b-plugins-env" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">plugins/envs/*</span></code>（maniskill / badminton / table_tennis / humanoid_falling /
+sky）的形态：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">plugin.yaml</span></code> 的 <code class="docutils literal notranslate"><span class="pre">exports:</span></code> 是<strong>类名清单元数据</strong>（如 KitchenEnv、
+TableTopEnv、PickPlaceTask），<strong>不是注册动作</strong>——没有任何代码消费它去
+调 <code class="docutils literal notranslate"><span class="pre">register_task</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plugins/</span></code> 全仓库 <strong><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">register_task</span></code> 零命中</strong>（插件代码不 import
+core.registry）。</p></li>
+<li><p>加载机制（<code class="docutils literal notranslate"><span class="pre">core/plugin_manager.py:106</span></code> <code class="docutils literal notranslate"><span class="pre">load_plugin</span></code>）：
+<code class="docutils literal notranslate"><span class="pre">sys.path.insert(0,</span> <span class="pre">plugin目录)</span></code> + <code class="docutils literal notranslate"><span class="pre">importlib.import_module(name)</span></code>——
+纯 Python 模块加载，与 default_registry 无关。</p></li>
+<li><p>实际调用方只有两处 CLI 入口：<code class="docutils literal notranslate"><span class="pre">src/cloud_robotics_sim/__main__.py</span></code>、
+<code class="docutils literal notranslate"><span class="pre">tools/match_runtime.py</span></code>。<strong>task_loader / load_task 从不调 load_plugin</strong>。</p></li>
+<li><p>插件测试走 <code class="docutils literal notranslate"><span class="pre">scripts/check_plugin_tests.sh</span></code> 白名单 +
+各自 conftest 的 <code class="docutils literal notranslate"><span class="pre">sys.path.insert(core_dir)</span></code>（如
+plugins/agents/uni_robot/tests/conftest.py），与注册表、与主测试树的
+task 组合体系完全隔离。</p></li>
+</ul>
+<p>一句话：<strong>路径 A 是”平台核心资产注册表”（src 内聚、import 触发、
+yaml 配置消费）；路径 B 是”外挂工具包”（按需 import、类级 API 直用）。</strong>
+两套体系目前没有交汇点。</p>
+</section>
+</section>
+<section id="efe-freefall-src">
+<h2>落点决策：efe_freefall 为什么在 src<a class="headerlink" href="#efe-freefall-src" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>考量</p></th>
+<th class="head"><p>落 src/runtime/efe.py</p></th>
+<th class="head"><p>落 plugins/agents/freefall_genesis</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>先例</p></td>
+<td><p>20+ EFE 家族全在此（efe_static/robodojo/maniguard/ese…）</p></td>
+<td><p>插件无任何 register_task 先例</p></td>
+</tr>
+<tr class="row-odd"><td><p>机制</p></td>
+<td><p>import runtime.main 即注册，load_task 直接可用</p></td>
+<td><p>load_task 前无人调 load_plugin，注册不会发生</p></td>
+</tr>
+<tr class="row-even"><td><p>台账</p></td>
+<td><p>census/suite-matrix/compile 链围绕 <code class="docutils literal notranslate"><span class="pre">task.type</span></code> 注册名</p></td>
+<td><p>需新 wiring + census 扫描插件</p></td>
+</tr>
+<tr class="row-odd"><td><p>双向 import</p></td>
+<td><p>判据函数被任务与 tools harness 共享，src 内任意 import</p></td>
+<td><p>任务(src)→插件 的反向依赖破坏分层</p></td>
+</tr>
+<tr class="row-even"><td><p>语义</p></td>
+<td><p>评测协议面（task/judge/config）属平台核心</p></td>
+<td><p>agent 实现（loop/gate/provider）属插件</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>当前分层本来就是对的</strong>：agent 侧（BrainLoop/SafetyGate/provider/
+GenesisArmSink/EpisodeHost）在 <code class="docutils literal notranslate"><span class="pre">plugins/agents/freefall_genesis/</span></code>；
+评测协议面（EfeFreefallTask + freefall_pick_place_verdict 判据 +
+configs/tasks/efe/freefall/ + data/suites 登记）在 src。harness
+（tools/run_freefall_vlm_eval.py）是两者的粘合剂，两侧都不 import 它。</p>
+</section>
+<section id="task">
+<h2>如果未来要”插件化 task”（改造清单）<a class="headerlink" href="#task" title="Link to this heading"></a></h2>
+<p>若某个套件确实需要以插件形态提供 task（如第三方闭源迁移），需要补的
+wiring（当前全部缺失）：</p>
+<ol class="arabic simple">
+<li><p><strong>import 时机</strong>：load_task 前按配置加载插件（如 task yaml 增加
+<code class="docutils literal notranslate"><span class="pre">plugin:</span> <span class="pre">&lt;category&gt;/&lt;name&gt;</span></code> 字段，compose_task 先 <code class="docutils literal notranslate"><span class="pre">load_plugin</span></code>）。</p></li>
+<li><p><strong>依赖纪律</strong>：插件 import src（core.registry）是允许的（单向）；
+src 不得 import 插件模块。</p></li>
+<li><p><strong>测试与门禁</strong>：插件 task 的 nop/smoke 测试目录登记进
+<code class="docutils literal notranslate"><span class="pre">scripts/plugin_test_dirs.txt</span></code>；census 是否扫描插件套件需决策
+（当前只扫 <code class="docutils literal notranslate"><span class="pre">configs/tasks/efe/*/</span> <span class="pre">+</span> <span class="pre">data/suites/efe_*.yaml</span></code>）。</p></li>
+<li><p><strong>命名空间</strong>：插件注册名建议加前缀（如 <code class="docutils literal notranslate"><span class="pre">plg_&lt;name&gt;</span></code>）避免与 src
+注册名冲突。</p></li>
+</ol>
+<p>无上述 wiring 之前，任何写在插件里的 <code class="docutils literal notranslate"><span class="pre">&#64;register_task</span></code> 都是死代码——
+这是本次调研最重要的一条事实。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Cloud Robotics Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

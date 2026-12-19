@@ -1,0 +1,453 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>探针环境归档 &mdash; Cloud Robotics Simulation Platform 2.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://gwinfinity.github.io/cloud-robotics-sim/efe/environments.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=51b770b3"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cloud Robotics Simulation Platform
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">README</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/quickstart.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/asset_generation_apis.html">3D 资产生成 API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/testing.html">Testing Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/overview.html">Architecture Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/core.html">Core Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/runtime.html">Runtime Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/learning.html">Learning Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/world-authoring-edge-cloud-plan.html">可交互世界构建与端云协同实施计划</a></li>
+<li class="toctree-l1"><a class="reference internal" href="README.html">EFE Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/core.html">Core API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cloud Robotics Simulation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">探针环境归档</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/efe/environments.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>探针环境归档<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本文归档 EFE 迁移期间使用的 Python 环境：每个 venv 的用途、关键版本、使用它的工具、现在是否还需要、以及如何从上游镜像重建。这里只记录<strong>关键 pin 和重建入口</strong>，不做 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">freeze</span></code>；完整传递依赖以镜像 <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> / 轮包为准。</p>
+<blockquote>
+<div><p><strong>2026-11-27 已执行清理</strong>：删除 11 个纯导出探针（abc/ab/bg/djx/hb/kg/lmx/ms/pd/rw/usd），回收 <strong>8.17 GB</strong>。当前保留 <code class="docutils literal notranslate"><span class="pre">.venv</span></code>、<code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code>、<code class="docutils literal notranslate"><span class="pre">.dhxvenv</span></code>、<code class="docutils literal notranslate"><span class="pre">.esevenv</span></code> 和与 EFE 无关的 <code class="docutils literal notranslate"><span class="pre">.pdfvenv</span></code>。下表保留删除前的归档信息，供以后按需重建。</p>
+</div></blockquote>
+<section id="id2">
+<h2>1. 总览<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>仓库里有两类环境：</p>
+<ul class="simple">
+<li><p>运行时/构建环境：<code class="docutils literal notranslate"><span class="pre">.venv</span></code>，Python 3.13，<code class="docutils literal notranslate"><span class="pre">genesis-world==1.6.0</span></code>、<code class="docutils literal notranslate"><span class="pre">quadrants==1.5.0</span></code>、<code class="docutils literal notranslate"><span class="pre">mujoco==3.10.0</span></code>。这是唯一需要长期保留的项目环境。</p></li>
+<li><p>迁移探针环境：14 个，合计约 <strong>10.5 GB</strong>。它们在编译期复现上游栈、导出世界包，或在 Phase 2 跑官方裁判；运行编译后的任务不需要它们。</p></li>
+</ul>
+<p>另有 <code class="docutils literal notranslate"><span class="pre">.pdfvenv</span></code>（约 0.10 GB，文档 PDF 构建，和 EFE 无关）。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>venv</p></th>
+<th class="head text-right"><p>Python</p></th>
+<th class="head text-right"><p>大小</p></th>
+<th class="head"><p>关键 pin</p></th>
+<th class="head"><p>用途</p></th>
+<th class="head"><p>现在是否必需</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.venv</span></code></p></td>
+<td class="text-right"><p>3.13</p></td>
+<td class="text-right"><p>—</p></td>
+<td><p>genesis-world 1.6.0 / quadrants 1.5.0 / mujoco 3.10.0</p></td>
+<td><p>项目运行时、测试、编译工具</p></td>
+<td><p><strong>必需</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.abcvenv</span></code></p></td>
+<td class="text-right"><p>3.12</p></td>
+<td class="text-right"><p>0.08 GB</p></td>
+<td><p>mujoco 3.6.0 / numpy 2.5.5 / trimesh 5.2.1</p></td>
+<td><p>通用 MuJoCo 探针：ABC probe、RoboWits/RoboARC/Playground/DexToolBench 世界导出</p></td>
+<td><p>仅重导世界时</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.abvenv</span></code></p></td>
+<td class="text-right"><p>3.11</p></td>
+<td class="text-right"><p>0.70 GB</p></td>
+<td><p>mujoco 3.3.0 / numpy 2.4.6 / scipy 1.17.1 / trimesh 5.1.1</p></td>
+<td><p>AutoBio 世界导出</p></td>
+<td><p>仅重导世界时</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.bgvenv</span></code></p></td>
+<td class="text-right"><p>3.12</p></td>
+<td class="text-right"><p>0.24 GB</p></td>
+<td><p>mujoco 3.8.1 / numpy 2.2.6 / scipy 1.17.1 / onnxruntime 1.28</p></td>
+<td><p>BiGym 2.0 世界导出</p></td>
+<td><p>仅重导世界时</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.dhxvenv</span></code></p></td>
+<td class="text-right"><p>3.12</p></td>
+<td class="text-right"><p>0.18 GB</p></td>
+<td><p>mujoco 3.4.0 / numpy 2.3.5 / scipy 1.16.3</p></td>
+<td><p>DexHand 世界导出 + <strong>Phase 2 官方裁判</strong></p></td>
+<td><p><strong>可选</strong>：仅官方裁判/重导时需要（29 条真判据；缺失回退 nop-safe）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.djxvenv</span></code></p></td>
+<td class="text-right"><p>3.12</p></td>
+<td class="text-right"><p>0.44 GB</p></td>
+<td><p>mujoco 3.4.0 / numpy 1.26.4 / gymnasium 1.4.0</p></td>
+<td><p>DexJoCo 世界导出</p></td>
+<td><p>仅重导世界时</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.esevenv</span></code></p></td>
+<td class="text-right"><p>3.12</p></td>
+<td class="text-right"><p>0.76 GB</p></td>
+<td><p>mujoco 3.8.1 / numpy 2.2.6 / embodied_safety_exam 0.5.6</p></td>
+<td><p>ESE 世界导出 + 工具/测试侧官方裁判</p></td>
+<td><p><strong>可选</strong>：仅用 ESE 工具桥时</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.hbvenv</span></code></p></td>
+<td class="text-right"><p>3.11</p></td>
+<td class="text-right"><p>0.42 GB</p></td>
+<td><p>mujoco 3.3.7 / dm_control 1.0.34 / humanoid_bench 0.2 / numpy 1.26.4 / gymnasium 0.29.1</p></td>
+<td><p>HumanoidBench 世界导出</p></td>
+<td><p>仅重导世界时</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.kgvenv</span></code></p></td>
+<td class="text-right"><p>3.12</p></td>
+<td class="text-right"><p>0.49 GB</p></td>
+<td><p>mujoco 3.3.7 / numpy 1.26.4 / gymnasium / opencv-headless</p></td>
+<td><p>KinDER 世界导出</p></td>
+<td><p>仅重导世界时</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.lmxvenv</span></code></p></td>
+<td class="text-right"><p>3.10</p></td>
+<td class="text-right"><p>1.19 GB</p></td>
+<td><p>mujoco 3.2.6 / robosuite 1.4.0 / numpy 1.22.4 / scipy 1.10.1 / gym 0.25.2</p></td>
+<td><p>LIBERO-MAX 编译期 BDDL/初态探针</p></td>
+<td><p>仅重跑 probe 时</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.msvenv</span></code></p></td>
+<td class="text-right"><p>3.11</p></td>
+<td class="text-right"><p>1.35 GB</p></td>
+<td><p>mujoco 3.5.0 / torch 2.15.0 / numpy 2.4.6</p></td>
+<td><p>MoLMoSpaces 世界导出</p></td>
+<td><p>仅重导世界时</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code></p></td>
+<td class="text-right"><p>3.12</p></td>
+<td class="text-right"><p>1.32 GB</p></td>
+<td><p>mujoco 3.3.7 / torch 2.8.0 / numpy 2.2.6</p></td>
+<td><p>Olympics-Fun 世界导出 + <strong>Phase 2 官方裁判</strong></p></td>
+<td><p><strong>可选</strong>：仅官方裁判/重导时需要（79 条真判据；缺失回退 nop-safe）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.pdvenv</span></code></p></td>
+<td class="text-right"><p>3.12</p></td>
+<td class="text-right"><p>1.72 GB</p></td>
+<td><p>mani_skill 3.0.1 / sapien 3.0.3 / mujoco 3.5.0 / torch 2.15.0 / numpy 2.0.2</p></td>
+<td><p>PandaDyn 场景转储</p></td>
+<td><p>仅重导世界时</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.rwvenv</span></code></p></td>
+<td class="text-right"><p>3.11</p></td>
+<td class="text-right"><p>1.31 GB</p></td>
+<td><p>sapien 3.0.0b1 / torch 2.15.0 / numpy 2.0.2</p></td>
+<td><p>RoboTwin-2 场景转储</p></td>
+<td><p>仅重导世界时</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.usdvenv</span></code></p></td>
+<td class="text-right"><p>3.12</p></td>
+<td class="text-right"><p>0.25 GB</p></td>
+<td><p>usd-core 26.11 / numpy 2.5.5 / scipy 1.18.1 / trimesh 5.2.2</p></td>
+<td><p>USD 解析：LabUtopia / ManiGuard / RoboLab / RoboDojo / YAMLab</p></td>
+<td><p>仅重导世界/补 USD 资产时</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="mujoco">
+<h2>2. 为什么每个环境里几乎都有 MuJoCo<a class="headerlink" href="#mujoco" title="Link to this heading"></a></h2>
+<p>不是“每个环境都有”，而是“每个 <strong>MuJoCo 系上游探针</strong>都有”：</p>
+<ul class="simple">
+<li><p>12 个迁移 venv 带 <code class="docutils literal notranslate"><span class="pre">mujoco</span></code>，版本从 3.2.6 到 3.8.1 不等；<code class="docutils literal notranslate"><span class="pre">.rwvenv</span></code>、<code class="docutils literal notranslate"><span class="pre">.usdvenv</span></code> 没有 MuJoCo（前者是 SAPIEN，后者只做 USD）。</p></li>
+<li><p>主 <code class="docutils literal notranslate"><span class="pre">.venv</span></code> 的 <code class="docutils literal notranslate"><span class="pre">mujoco==3.10.0</span></code> 是 <code class="docutils literal notranslate"><span class="pre">genesis-world==1.6.0</span></code> 的依赖，和探针版本不是一回事，不能删。</p></li>
+<li><p>上游套件把 MuJoCo 版本当作事实源的一部分：状态哈希、<code class="docutils literal notranslate"><span class="pre">MjModel</span></code> 数组布局、执行器参数、<code class="docutils literal notranslate"><span class="pre">MjSpec</span></code> 行为都会随版本变化。探针 venv 的目的就是“用上游当时的 MuJoCo 复现上游当时的模型”。</p></li>
+<li><p>MuJoCo 轮本身不是主要磁盘开销；大的是 <code class="docutils literal notranslate"><span class="pre">torch</span></code>、SAPIEN、USD、onnxruntime。<code class="docutils literal notranslate"><span class="pre">.abcvenv</span></code> 只有 80 MB，<code class="docutils literal notranslate"><span class="pre">.pdvenv</span></code>/<code class="docutils literal notranslate"><span class="pre">.rwvenv</span></code> 才是 1.3–1.7 GB。</p></li>
+</ul>
+<p>版本分布如下，这也直接解释了为什么不能合并成一个环境：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>MuJoCo</p></th>
+<th class="head"><p>venv</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>3.2.6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.lmxvenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>3.3.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.abvenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>3.3.7</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.hbvenv</span></code>、<code class="docutils literal notranslate"><span class="pre">.kgvenv</span></code>、<code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>3.4.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.dhxvenv</span></code>、<code class="docutils literal notranslate"><span class="pre">.djxvenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>3.5.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.msvenv</span></code>、<code class="docutils literal notranslate"><span class="pre">.pdvenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>3.6.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.abcvenv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>3.8.1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.bgvenv</span></code>、<code class="docutils literal notranslate"><span class="pre">.esevenv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>3.10.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.venv</span></code>（genesis-world 依赖）</p></td>
+</tr>
+<tr class="row-even"><td><p>无</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.rwvenv</span></code>、<code class="docutils literal notranslate"><span class="pre">.usdvenv</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2>3. 能不能合成一个环境<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p><strong>不能把 14 个探针合成一个可用的上游复现环境。</strong> 不是磁盘或安装量的问题，而是硬冲突：</p>
+<ul class="simple">
+<li><p><strong>Python</strong>：<code class="docutils literal notranslate"><span class="pre">.lmxvenv</span></code> 是 3.10（robosuite 1.4.0 / LIBERO-PRO 的上游栈），<code class="docutils literal notranslate"><span class="pre">.abvenv</span></code>/<code class="docutils literal notranslate"><span class="pre">.hbvenv</span></code>/<code class="docutils literal notranslate"><span class="pre">.msvenv</span></code>/<code class="docutils literal notranslate"><span class="pre">.rwvenv</span></code> 是 3.11，其余是 3.12。一个 venv 只能有一个 Python 小版本。</p></li>
+<li><p><strong>MuJoCo</strong>：7 个探针版本 + 主环境的 3.10；上游状态哈希和模型数组按版本计算，不能拿 3.8 去复现 3.2 的冻结实例。</p></li>
+<li><p><strong>NumPy ABI</strong>：1.22.4 / 1.26.4 / 2.0.2 / 2.2.6 / 2.3.5 / 2.4.6 / 2.5.5 混用；带编译扩展的包（onnxruntime、opencv、torch、SAPIEN）对 NumPy ABI 很敏感。</p></li>
+<li><p><strong>SAPIEN</strong>：<code class="docutils literal notranslate"><span class="pre">.rwvenv</span></code> 必须用 3.0.0b1（与镜像同版），<code class="docutils literal notranslate"><span class="pre">.pdvenv</span></code> 用 3.0.3；Windows 轮不能在同一环境里并存。</p></li>
+<li><p><strong>Gym / Gymnasium</strong>：HumanoidBench 固定 <code class="docutils literal notranslate"><span class="pre">gymnasium==0.29.1</span></code>，BiGym/KinDER 用 1.x；API 和 reset 语义不同。</p></li>
+<li><p><strong>robosuite</strong>：<code class="docutils literal notranslate"><span class="pre">.lmxvenv</span></code> 的 robosuite 1.4.0 需要就地改 <code class="docutils literal notranslate"><span class="pre">macros.py</span></code>（<code class="docutils literal notranslate"><span class="pre">MUJOCO_GPU_RENDERING=False</span></code>）和复制 <code class="docutils literal notranslate"><span class="pre">mujoco.dll</span></code>，这部分不能靠 hardlink 共享。</p></li>
+</ul>
+<p>即使按 Python 版本分组也合不干净：3.11 组里 <code class="docutils literal notranslate"><span class="pre">.abvenv</span></code>（mujoco 3.3.0 / numpy 2.4.6）、<code class="docutils literal notranslate"><span class="pre">.hbvenv</span></code>（mujoco 3.3.7 / numpy 1.26.4 / gym 0.29）、<code class="docutils literal notranslate"><span class="pre">.msvenv</span></code>（mujoco 3.5 / torch 2.15）、<code class="docutils literal notranslate"><span class="pre">.rwvenv</span></code>（SAPIEN 3.0.0b1）仍然互相冲突；3.12 组里 MuJoCo 3.3.7/3.4/3.5/3.6/3.8 与 NumPy 1.26/2.0/2.2/2.3/2.5 也无法统一。</p>
+<section id="id4">
+<h3>正确的心智模型<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>运行编译后的 EFE 任务</strong>：只需要 <code class="docutils literal notranslate"><span class="pre">.venv</span></code>。世界包已经是 MJCF + qpos/qvel + meta，运行时不需要任何上游探针。</p></li>
+<li><p><strong>重导世界 / 重跑上游 probe</strong>：按套件临时建一个 pin 住的探针 venv，导出完就删；这是“构建工具”，不是“运行依赖”。</p></li>
+<li><p><strong>想要官方裁判</strong>：按需保留或重建 <code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code> / <code class="docutils literal notranslate"><span class="pre">.dhxvenv</span></code>（可选）；这两个是运行时会由 <code class="docutils literal notranslate"><span class="pre">runtime/efe_judge.py</span></code> 拉起的 venv。<code class="docutils literal notranslate"><span class="pre">.esevenv</span></code> 只服务 ESE 工具/测试侧，不影响运行时任务。</p></li>
+</ul>
+<p>如果只是嫌目录多，推荐保留：</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.venv</span></code>（唯一必需）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code> + <code class="docutils literal notranslate"><span class="pre">.dhxvenv</span></code>（<strong>可选</strong>：仅当需要 108 条 Phase 2 官方 verdict 时保留；删除后任务自动回退 nop-safe False 并在每进程首次 reset 告警一次，不会报错，需要时按 §4 重建）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.esevenv</span></code>（<strong>可选</strong>：仅 ESE 工具/测试桥需要）；</p></li>
+<li><p>其余纯导出探针（含 <code class="docutils literal notranslate"><span class="pre">.usdvenv</span></code>）按需重建，不长期保留。</p></li>
+</ol>
+<p>2026-11-27 已删除 11 个纯导出探针；2026-12-16 起 <code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code> / <code class="docutils literal notranslate"><span class="pre">.dhxvenv</span></code> 也明确降为可选：<code class="docutils literal notranslate"><span class="pre">tests/efe/test_judge_phase2.py</span></code> 按套件独立 skip（互不连带），缺失回退由 <code class="docutils literal notranslate"><span class="pre">tests/efe/test_frozen_state_unit.py</span></code> 锁定。</p>
+<p><code class="docutils literal notranslate"><span class="pre">.esevenv</span></code> 只影响 ESE 工具/测试侧（<code class="docutils literal notranslate"><span class="pre">judge_strategy</span></code> / <code class="docutils literal notranslate"><span class="pre">verify_record</span></code>），不影响运行时 72 条 ESE 任务——它们本来就是 nop-safe。若不做 ESE 工具桥，可以一并删除。</p>
+</section>
+<section id="id5">
+<h3>可回收空间<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方案</p></th>
+<th class="head"><p>删除</p></th>
+<th class="head text-right"><p>回收</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>只保留运行时</p></td>
+<td><p>14 个迁移 venv</p></td>
+<td class="text-right"><p>约 10.5 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>保留官方裁判 / ESE 工具</p></td>
+<td><p>11 个纯导出探针（abc/ab/bg/djx/hb/kg/lmx/ms/pd/rw/usd；不含 <code class="docutils literal notranslate"><span class="pre">.esevenv</span></code>）</p></td>
+<td class="text-right"><p>约 8.2 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>只清理文档 PDF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.pdfvenv</span></code></p></td>
+<td class="text-right"><p>约 0.10 GB</p></td>
+</tr>
+</tbody>
+</table>
+<p>上表第二行已于 2026-11-27 执行，实测回收 8.17 GB；<code class="docutils literal notranslate"><span class="pre">.pdfvenv</span></code> 未动。</p>
+<p>实际删除前建议先确认没有正在跑的导出/裁判任务；删除后世界包仍在 <code class="docutils literal notranslate"><span class="pre">assets/</span></code>，不会影响已编译任务的 nop/smoke 测试（它们只依赖资产，不依赖探针 venv）。</p>
+</section>
+</section>
+<section id="id6">
+<h2>4. 重建入口<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>通用做法：</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">uv</span> <span class="n">venv</span> <span class="p">-</span><span class="n">-python</span> <span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="p">.</span><span class="n">abcvenv</span>
+<span class="n">uv</span> <span class="n">pip</span> <span class="n">install</span> <span class="p">-</span><span class="n">-python</span> <span class="p">.</span><span class="n">abcvenv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">mujoco</span><span class="p">==</span><span class="n">3</span><span class="p">.</span><span class="n">6</span><span class="p">.</span><span class="n">0</span> <span class="n">numpy</span><span class="p">==</span><span class="n">2</span><span class="p">.</span><span class="n">5</span><span class="p">.</span><span class="n">5</span> <span class="n">trimesh</span><span class="p">==</span><span class="n">5</span><span class="p">.</span><span class="n">2</span><span class="p">.</span><span class="n">1</span>
+<span class="p">.\</span><span class="n">abcvenv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">tools</span><span class="p">\</span><span class="n">abc_probe</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-all</span>
+</pre></div>
+</div>
+<p>每个探针的重建事实源如下。<strong>优先使用镜像里的 <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> 和对应工具头注释</strong>；下表只列关键 pin 和入口，不复制完整依赖树。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>venv</p></th>
+<th class="head"><p>上游事实源</p></th>
+<th class="head"><p>重建 / 使用入口</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.abcvenv</span></code></p></td>
+<td><p>ABC Sim 镜像 + <code class="docutils literal notranslate"><span class="pre">tools/abc_probe.py</span></code> 头注释</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/abc_probe.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tools/rw_worlds.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tools/ra_worlds.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tools/pg_worlds.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tools/dtb_worlds.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.abvenv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">images/autobio/requirements.txt</span></code> + AutoBio 检出</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/autobio_worlds.py</span> <span class="pre">--all</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.bgvenv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">images/bigym2/requirements.txt</span></code> + <code class="docutils literal notranslate"><span class="pre">img_parts_bigym2-*</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/bigym2_worlds.py</span> <span class="pre">--all</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.dhxvenv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">images/dexhand/requirements.txt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/dexhand_worlds.py</span> <span class="pre">--all</span></code>；<code class="docutils literal notranslate"><span class="pre">tools/efe_judge/dexhand_server.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.djxvenv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">images/dexjoco/requirements.txt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/djx_worlds.py</span> <span class="pre">--all</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.esevenv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">images/ese/requirements.txt</span></code> + 镜像内 <code class="docutils literal notranslate"><span class="pre">embodied_safety_exam-0.5.6</span></code> 轮</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/ese_worlds.py</span> <span class="pre">--all</span></code>；<code class="docutils literal notranslate"><span class="pre">tools/efe_judge/ese_server.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.hbvenv</span></code></p></td>
+<td><p>patched <code class="docutils literal notranslate"><span class="pre">humanoid-bench-git</span></code> + <code class="docutils literal notranslate"><span class="pre">mujoco/dm_control</span></code> pin</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/hb_worlds.py</span> <span class="pre">--all</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.kgvenv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">img_parts_kinder-0.1.6</span></code> / <code class="docutils literal notranslate"><span class="pre">kinder_base_root</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/kinder_worlds.py</span> <span class="pre">--all</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.lmxvenv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">images/libero-max/requirements.txt</span></code> + <code class="docutils literal notranslate"><span class="pre">tools/setup_lmx_probe_venv.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">venv</span> <span class="pre">--python</span> <span class="pre">3.10</span> <span class="pre">.lmxvenv</span></code> → <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-r</span> <span class="pre">...</span></code> → <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">tools/setup_lmx_probe_venv.py</span></code> → <code class="docutils literal notranslate"><span class="pre">tools/liberomax_probe.py</span> <span class="pre">--all</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.msvenv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">img_parts_molmospaces-0.2.5</span></code> + molmo-spaces 0.2.9</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/molmospaces_worlds.py</span> <span class="pre">--all</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">images/embodied-olympics-fun/requirements.txt</span></code> + 两个 olympics 镜像根</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/olympics_worlds.py</span> <span class="pre">--all</span></code>；<code class="docutils literal notranslate"><span class="pre">tools/efe_judge/olympics_server.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.pdvenv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">img_parts_pandadyn-0.2.0</span></code> + ManiSkill 3.0.1 / SAPIEN 3.0.3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/pandadyn_worlds.py</span> <span class="pre">--all</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.rwvenv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">img_parts_robotwin-0.1.2</span></code> + SAPIEN 3.0.0b1 + <code class="docutils literal notranslate"><span class="pre">tools/robotwin2_stubs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/robotwin2_worlds.py</span> <span class="pre">--all</span></code>；运行前设 <code class="docutils literal notranslate"><span class="pre">VR_PATHREG_OVERRIDE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.usdvenv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">usd-core==26.11</span></code> + numpy/scipy/trimesh/fast_simplification</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tools/labutopia_worlds.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tools/maniguard_robot.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tools/robolab_worlds.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tools/robodojo_worlds.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tools/yamlab_worlds.py</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id7">
+<h3>重建注意事项<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>不要把 <code class="docutils literal notranslate"><span class="pre">uv</span></code> 缓存放在 C 盘</strong>。默认缓存目录会导致跨盘复制；建议：</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:UV_CACHE_DIR</span> <span class="p">=</span> <span class="s1">'D:\uv-cache'</span>
+<span class="nv">$env:UV_LINK_MODE</span> <span class="p">=</span> <span class="s1">'hardlink'</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">.lmxvenv</span></code> 例外：<code class="docutils literal notranslate"><span class="pre">tools/setup_lmx_probe_venv.py</span></code> 会就地改 <code class="docutils literal notranslate"><span class="pre">robosuite/macros.py</span></code>，共享 hardlink 会污染缓存，保留 copy 模式。</p>
+</li>
+<li><p><strong>SAPIEN 导出前设 <code class="docutils literal notranslate"><span class="pre">VR_PATHREG_OVERRIDE</span></code></strong>（<code class="docutils literal notranslate"><span class="pre">tools/robotwin2_worlds.py:boot()</span></code> 已内建）。svulkan2 静态链接 OpenVR，<code class="docutils literal notranslate"><span class="pre">SapienRenderer()</span></code> 会经 SteamVR 路径注册表拉起 <code class="docutils literal notranslate"><span class="pre">vrserver</span></code>/<code class="docutils literal notranslate"><span class="pre">vrmonitor</span></code>，批量任务会被看门狗弹窗打断。</p></li>
+<li><p><strong>裁判子进程要清掉 <code class="docutils literal notranslate"><span class="pre">PYTHONHOME</span></code>/<code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code></strong>。<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> 会把项目解释器的变量导出给子进程，跨 Python 版本会报 <code class="docutils literal notranslate"><span class="pre">SRE</span> <span class="pre">module</span> <span class="pre">mismatch</span></code>；<code class="docutils literal notranslate"><span class="pre">runtime/efe_judge.py</span></code> 已在 spawn 时清理。</p></li>
+<li><p><strong>重建后先跑 <code class="docutils literal notranslate"><span class="pre">--check-assets</span></code></strong>（有该子命令的导出器），再跑对应 <code class="docutils literal notranslate"><span class="pre">tests/efe/test_&lt;suite&gt;_nop.py</span></code>，确认导出没有丢文件。</p></li>
+</ul>
+</section>
+</section>
+<section id="id8">
+<h2>5. 归档结论<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>迁移已完成：<strong>运行侧只需要 <code class="docutils literal notranslate"><span class="pre">.venv</span></code></strong>，探针 venv 不再是完成任务的必要条件。</p></li>
+<li><p>Phase 2 官方 verdict 所需的 <code class="docutils literal notranslate"><span class="pre">.ofovenv</span></code>（79）和 <code class="docutils literal notranslate"><span class="pre">.dhxvenv</span></code>（29）也是<strong>可选环境</strong>：需要官方裁判时保留或按 §4 重建，不需要时可删除（运行时自动回退 nop-safe）；<code class="docutils literal notranslate"><span class="pre">.esevenv</span></code> 只服务工具/测试侧。</p></li>
+<li><p>其余 11 个纯导出探针可以删除，约回收 8.2 GB；世界包已经在 <code class="docutils literal notranslate"><span class="pre">assets/</span></code>，nop/smoke 不依赖它们。</p></li>
+<li><p>不建议合并成一个环境；如果未来需要重导某个套件，按本文的 pin 和入口临时重建，导出完再删。</p></li>
+<li><p>删除后已复跑 <code class="docutils literal notranslate"><span class="pre">tests/efe</span> <span class="pre">-m</span> <span class="pre">'not</span> <span class="pre">slow'</span></code>：146 个测试通过；<code class="docutils literal notranslate"><span class="pre">.venv</span></code> 的 genesis-world 1.5.0 / mujoco 3.10.0 导入正常。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Cloud Robotics Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

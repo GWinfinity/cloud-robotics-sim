@@ -1,0 +1,554 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plugin Migration Status &mdash; Cloud Robotics Simulation Platform 2.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://gwinfinity.github.io/cloud-robotics-sim/migration/MIGRATION_STATUS.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=51b770b3"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cloud Robotics Simulation Platform
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">README</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/quickstart.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/configuration.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/asset_generation_apis.html">3D 资产生成 API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/testing.html">Testing Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/overview.html">Architecture Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/core.html">Core Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/runtime.html">Runtime Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/learning.html">Learning Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture/world-authoring-edge-cloud-plan.html">可交互世界构建与端云协同实施计划</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../efe/README.html">EFE Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/core.html">Core API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cloud Robotics Simulation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Plugin Migration Status</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/migration/MIGRATION_STATUS.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="plugin-migration-status">
+<h1>Plugin Migration Status<a class="headerlink" href="#plugin-migration-status" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>已迁移项目 (3/13)<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>项目</p></th>
+<th class="head"><p>来源</p></th>
+<th class="head"><p>Plugin 位置</p></th>
+<th class="head"><p>类别</p></th>
+<th class="head"><p>状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><strong>mpc_wbc</strong></p></td>
+<td><p>openloong-dyn-control</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plugins/controllers/mpc_wbc/</span></code></p></td>
+<td><p>controllers</p></td>
+<td><p>✅ 完成</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><strong>badminton</strong></p></td>
+<td><p>genesis-humanoid-badminton</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plugins/envs/badminton/</span></code></p></td>
+<td><p>envs</p></td>
+<td><p>✅ 完成</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><strong>residual_rl</strong></p></td>
+<td><p>genesis-residual-rl</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plugins/controllers/residual_rl/</span></code></p></td>
+<td><p>controllers</p></td>
+<td><p>✅ 完成</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>待迁移项目 (10个)<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="p0">
+<h3>高优先级 (P0) - 建议先迁移<a class="headerlink" href="#p0" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>项目</p></th>
+<th class="head"><p>类别</p></th>
+<th class="head"><p>核心功能</p></th>
+<th class="head"><p>预计工作量</p></th>
+<th class="head"><p>依赖</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>4</p></td>
+<td><p><strong>table_tennis</strong></p></td>
+<td><p>envs</p></td>
+<td><p>乒乓球环境 + 双预测器架构</p></td>
+<td><p>中等</p></td>
+<td><p>类似 badminton</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p><strong>hugwbc</strong></p></td>
+<td><p>controllers</p></td>
+<td><p>HugWBC 全身控制器</p></td>
+<td><p>中等</p></td>
+<td><p>类似 mpc_wbc</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p><strong>sim2real_dexterous</strong></p></td>
+<td><p>sim2real</p></td>
+<td><p>Sim2Real 灵巧操作</p></td>
+<td><p>大</p></td>
+<td><p>通用奖励函数</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="p1">
+<h3>中优先级 (P1)<a class="headerlink" href="#p1" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>项目</p></th>
+<th class="head"><p>类别</p></th>
+<th class="head"><p>核心功能</p></th>
+<th class="head"><p>预计工作量</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><strong>humanoid_falling</strong></p></td>
+<td><p>envs</p></td>
+<td><p>跌倒保护策略</p></td>
+<td><p>小</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><strong>maniskill</strong></p></td>
+<td><p>envs</p></td>
+<td><p>操作环境框架</p></td>
+<td><p>大</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><strong>slac</strong></p></td>
+<td><p>algorithms</p></td>
+<td><p>潜在动作空间</p></td>
+<td><p>中等</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><strong>bfm_zero</strong></p></td>
+<td><p>algorithms</p></td>
+<td><p>BFM-Zero 行为基础模型</p></td>
+<td><p>大</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="p2">
+<h3>低优先级 (P2)<a class="headerlink" href="#p2" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>项目</p></th>
+<th class="head"><p>类别</p></th>
+<th class="head"><p>核心功能</p></th>
+<th class="head"><p>预计工作量</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>11</p></td>
+<td><p><strong>wbm_embrace</strong></p></td>
+<td><p>envs</p></td>
+<td><p>全身操作拥抱</p></td>
+<td><p>中等</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p><strong>scene_language</strong></p></td>
+<td><p>envs</p></td>
+<td><p>场景语言 (CVPR)</p></td>
+<td><p>大</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h3>不需要迁移<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>项目</p></th>
+<th class="head"><p>原因</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>genesis-cloud-sim</p></td>
+<td><p>目标项目本身</p></td>
+</tr>
+<tr class="row-odd"><td><p>genesis-sky</p></td>
+<td><p>Genesis 引擎官方仓库，作为依赖使用</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>项目依赖关系<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                  genesis-sky (引擎)
+                       ↑
+        ┌──────────────┼──────────────┐
+        │              │              │
+   controllers      envs          algorithms
+        │              │              │
+   ┌────┴────┐    ┌───┴───┐      ┌───┴───┐
+   │         │    │       │      │       │
+ mpc_wbc  hugwbc  │   badminton  │  residual_rl  bfm_zero
+   │         │    │   table_tennis│   slac
+   └────┬────┘    │   maniskill  │
+        │         │   humanoid_* │
+        │         │   scene_lang │
+        │         │   wbm_embrace│
+        │         │              │
+        └─────────┴──────────────┘
+                      ↑
+                 sim2real
+                      │
+              sim2real_dexterous
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="id5">
+<h2>推荐迁移顺序<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="phase-1-week-1-2">
+<h3>Phase 1: 核心能力完善 (Week 1-2)<a class="headerlink" href="#phase-1-week-1-2" title="Link to this heading"></a></h3>
+<p>目标: 完善控制器和环境能力</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mf">1.</span> <span class="n">table_tennis</span> <span class="p">(</span><span class="n">envs</span><span class="p">)</span>
+   <span class="o">-</span> <span class="n">来源</span><span class="p">:</span> <span class="n">genesis</span><span class="o">-</span><span class="n">table</span><span class="o">-</span><span class="n">tennis</span>
+   <span class="o">-</span> <span class="n">核心</span><span class="p">:</span> <span class="n">乒乓球</span> <span class="o">+</span> <span class="n">双预测器</span>
+   <span class="o">-</span> <span class="n">收益</span><span class="p">:</span> <span class="n">球类运动能力</span> <span class="o">+</span> <span class="n">预测器架构</span>
+
+<span class="mf">2.</span> <span class="n">hugwbc</span> <span class="p">(</span><span class="n">controllers</span><span class="p">)</span>
+   <span class="o">-</span> <span class="n">来源</span><span class="p">:</span> <span class="n">hugwbc</span><span class="o">-</span><span class="n">genesis</span>
+   <span class="o">-</span> <span class="n">核心</span><span class="p">:</span> <span class="n">人形全身控制</span>
+   <span class="o">-</span> <span class="n">收益</span><span class="p">:</span> <span class="n">与</span> <span class="n">mpc_wbc</span> <span class="n">互补</span>
+</pre></div>
+</div>
+</section>
+<section id="phase-2-sim2real-week-3-4">
+<h3>Phase 2: Sim2Real 能力 (Week 3-4)<a class="headerlink" href="#phase-2-sim2real-week-3-4" title="Link to this heading"></a></h3>
+<p>目标: 建立 Sim2Real 管道</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mf">3.</span> <span class="n">sim2real_dexterous</span> <span class="p">(</span><span class="n">sim2real</span><span class="p">)</span>
+   <span class="o">-</span> <span class="n">来源</span><span class="p">:</span> <span class="n">genesis</span><span class="o">-</span><span class="n">sim2real</span><span class="o">-</span><span class="n">dexterous</span>
+   <span class="o">-</span> <span class="n">核心</span><span class="p">:</span> <span class="n">域随机化</span> <span class="o">+</span> <span class="n">Real2Sim</span>
+   <span class="o">-</span> <span class="n">收益</span><span class="p">:</span> <span class="n">Sim</span><span class="o">-</span><span class="n">to</span><span class="o">-</span><span class="n">Real</span> <span class="n">迁移能力</span>
+
+<span class="mf">4.</span> <span class="n">humanoid_falling</span> <span class="p">(</span><span class="n">envs</span><span class="p">)</span>
+   <span class="o">-</span> <span class="n">来源</span><span class="p">:</span> <span class="n">genesis</span><span class="o">-</span><span class="n">humanoid</span><span class="o">-</span><span class="n">falling</span>
+   <span class="o">-</span> <span class="n">核心</span><span class="p">:</span> <span class="n">跌倒保护</span>
+   <span class="o">-</span> <span class="n">收益</span><span class="p">:</span> <span class="n">安全性</span> <span class="o">+</span> <span class="n">课程学习</span>
+</pre></div>
+</div>
+</section>
+<section id="phase-3-week-5-6">
+<h3>Phase 3: 高级算法 (Week 5-6)<a class="headerlink" href="#phase-3-week-5-6" title="Link to this heading"></a></h3>
+<p>目标: 前沿算法实现</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mf">5.</span> <span class="n">slac</span> <span class="p">(</span><span class="n">algorithms</span><span class="p">)</span>
+   <span class="o">-</span> <span class="n">来源</span><span class="p">:</span> <span class="n">genesis</span><span class="o">-</span><span class="n">slac</span>
+   <span class="o">-</span> <span class="n">核心</span><span class="p">:</span> <span class="n">潜在动作空间</span>
+   <span class="o">-</span> <span class="n">收益</span><span class="p">:</span> <span class="n">高效探索</span>
+
+<span class="mf">6.</span> <span class="n">bfm_zero</span> <span class="p">(</span><span class="n">algorithms</span><span class="p">)</span>
+   <span class="o">-</span> <span class="n">来源</span><span class="p">:</span> <span class="n">genesis</span><span class="o">-</span><span class="n">bfm</span><span class="o">-</span><span class="n">zero</span>
+   <span class="o">-</span> <span class="n">核心</span><span class="p">:</span> <span class="n">行为基础模型</span>
+   <span class="o">-</span> <span class="n">收益</span><span class="p">:</span> <span class="n">Zero</span><span class="o">-</span><span class="n">shot</span> <span class="n">能力</span>
+</pre></div>
+</div>
+</section>
+<section id="phase-4-week-7">
+<h3>Phase 4: 扩展 (Week 7+)<a class="headerlink" href="#phase-4-week-7" title="Link to this heading"></a></h3>
+<p>目标: 多样化任务</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mf">7.</span> <span class="n">maniskill</span> <span class="p">(</span><span class="n">envs</span><span class="p">)</span>
+   <span class="o">-</span> <span class="n">来源</span><span class="p">:</span> <span class="n">genesis</span><span class="o">-</span><span class="n">maniskill</span>
+   <span class="o">-</span> <span class="n">核心</span><span class="p">:</span> <span class="n">操作环境框架</span>
+   <span class="o">-</span> <span class="n">收益</span><span class="p">:</span> <span class="n">丰富操作任务</span>
+
+<span class="mf">8.</span> <span class="n">wbm_embrace</span> <span class="p">(</span><span class="n">envs</span><span class="p">)</span>
+   <span class="o">-</span> <span class="n">来源</span><span class="p">:</span> <span class="n">genesis</span><span class="o">-</span><span class="n">wbm</span><span class="o">-</span><span class="n">embrace</span>
+   <span class="o">-</span> <span class="n">核心</span><span class="p">:</span> <span class="n">全身操作</span>
+   <span class="o">-</span> <span class="n">收益</span><span class="p">:</span> <span class="n">复杂交互</span>
+
+<span class="mf">9.</span> <span class="n">scene_language</span> <span class="p">(</span><span class="n">envs</span><span class="p">)</span>
+   <span class="o">-</span> <span class="n">来源</span><span class="p">:</span> <span class="n">genesis</span><span class="o">-</span><span class="n">scene</span><span class="o">-</span><span class="n">language</span>
+   <span class="o">-</span> <span class="n">核心</span><span class="p">:</span> <span class="n">场景语言</span> <span class="p">(</span><span class="n">CVPR</span><span class="p">)</span>
+   <span class="o">-</span> <span class="n">收益</span><span class="p">:</span> <span class="n">语言</span><span class="o">-</span><span class="n">场景理解</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id6">
+<h2>每个项目的核心可沉淀知识<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="table-tennis">
+<h3>1. table_tennis ⭐ 推荐优先<a class="headerlink" href="#table-tennis" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">核心实现</span><span class="p">:</span>
+<span class="o">-</span> <span class="n">双预测器架构</span> <span class="p">(</span><span class="n">学习</span> <span class="o">+</span> <span class="n">物理</span><span class="p">)</span>
+<span class="o">-</span> <span class="n">乒乓球物理模型</span> <span class="p">(</span><span class="n">马格努斯效应</span><span class="p">)</span>
+<span class="o">-</span> <span class="n">EKF</span> <span class="n">轨迹预测</span>
+<span class="o">-</span> <span class="n">全身协调控制</span>
+
+<span class="n">沉淀价值</span><span class="p">:</span>
+<span class="o">-</span> <span class="n">高速运动预测框架</span>
+<span class="o">-</span> <span class="n">双预测器设计模式</span>
+<span class="o">-</span> <span class="n">球类运动通用组件</span>
+</pre></div>
+</div>
+</section>
+<section id="hugwbc">
+<h3>2. hugwbc ⭐ 推荐优先<a class="headerlink" href="#hugwbc" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">核心实现</span><span class="p">:</span>
+<span class="o">-</span> <span class="n">HugWBC</span> <span class="n">控制器</span>
+<span class="o">-</span> <span class="n">RSL</span><span class="o">-</span><span class="n">RL</span> <span class="n">风格</span> <span class="n">PPO</span>
+<span class="o">-</span> <span class="n">非对称</span> <span class="n">Actor</span><span class="o">-</span><span class="n">Critic</span>
+<span class="o">-</span> <span class="n">命令跟踪</span>
+
+<span class="n">沉淀价值</span><span class="p">:</span>
+<span class="o">-</span> <span class="n">另一种全身控制方案</span>
+<span class="o">-</span> <span class="n">RSL</span><span class="o">-</span><span class="n">RL</span> <span class="n">集成模式</span>
+<span class="o">-</span> <span class="n">步态控制策略</span>
+</pre></div>
+</div>
+</section>
+<section id="sim2real-dexterous">
+<h3>3. sim2real_dexterous ⭐ 推荐优先<a class="headerlink" href="#sim2real-dexterous" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">核心实现</span><span class="p">:</span>
+<span class="o">-</span> <span class="n">通用奖励函数</span> <span class="p">(</span><span class="n">接触</span> <span class="o">+</span> <span class="n">目标</span><span class="p">)</span>
+<span class="o">-</span> <span class="n">Real2Sim</span> <span class="n">自动调参</span>
+<span class="o">-</span> <span class="n">域随机化</span>
+<span class="o">-</span> <span class="n">策略蒸馏</span>
+
+<span class="n">沉淀价值</span><span class="p">:</span>
+<span class="o">-</span> <span class="n">Sim</span><span class="o">-</span><span class="n">to</span><span class="o">-</span><span class="n">Real</span> <span class="n">最佳实践</span>
+<span class="o">-</span> <span class="n">通用奖励设计模式</span>
+<span class="o">-</span> <span class="n">自动调参工具</span>
+</pre></div>
+</div>
+</section>
+<section id="slac">
+<h3>4. slac<a class="headerlink" href="#slac" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">核心实现</span><span class="p">:</span>
+<span class="o">-</span> <span class="n">潜在动作空间</span>
+<span class="o">-</span> <span class="n">DIAYN</span> <span class="n">风格技能发现</span>
+<span class="o">-</span> <span class="n">低保真预训练</span>
+
+<span class="n">沉淀价值</span><span class="p">:</span>
+<span class="o">-</span> <span class="n">潜在表示学习</span>
+<span class="o">-</span> <span class="n">技能发现框架</span>
+</pre></div>
+</div>
+</section>
+<section id="bfm-zero">
+<h3>5. bfm_zero<a class="headerlink" href="#bfm-zero" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">核心实现</span><span class="p">:</span>
+<span class="o">-</span> <span class="n">Forward</span><span class="o">-</span><span class="n">Backward</span> <span class="n">模型</span>
+<span class="o">-</span> <span class="n">无监督预训练</span>
+<span class="o">-</span> <span class="n">Zero</span><span class="o">-</span><span class="n">shot</span> <span class="n">任务适应</span>
+
+<span class="n">沉淀价值</span><span class="p">:</span>
+<span class="o">-</span> <span class="n">基础模型架构</span>
+<span class="o">-</span> <span class="n">Zero</span><span class="o">-</span><span class="n">shot</span> <span class="n">迁移模式</span>
+</pre></div>
+</div>
+</section>
+<section id="maniskill">
+<h3>6. maniskill<a class="headerlink" href="#maniskill" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">核心实现</span><span class="p">:</span>
+<span class="o">-</span> <span class="n">ManiSkill</span> <span class="n">API</span> <span class="n">适配</span>
+<span class="o">-</span> <span class="n">数据集转换器</span>
+<span class="o">-</span> <span class="n">多种机器人支持</span>
+
+<span class="n">沉淀价值</span><span class="p">:</span>
+<span class="o">-</span> <span class="n">操作环境框架</span>
+<span class="o">-</span> <span class="n">数据集格式转换</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id7">
+<h2>迁移工作量估算<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>项目</p></th>
+<th class="head"><p>核心文件数</p></th>
+<th class="head"><p>预计工作量</p></th>
+<th class="head"><p>难度</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>table_tennis</p></td>
+<td><p>5-6</p></td>
+<td><p>1天</p></td>
+<td><p>⭐⭐</p></td>
+</tr>
+<tr class="row-odd"><td><p>hugwbc</p></td>
+<td><p>4-5</p></td>
+<td><p>1天</p></td>
+<td><p>⭐⭐</p></td>
+</tr>
+<tr class="row-even"><td><p>sim2real_dexterous</p></td>
+<td><p>6-8</p></td>
+<td><p>2天</p></td>
+<td><p>⭐⭐⭐</p></td>
+</tr>
+<tr class="row-odd"><td><p>humanoid_falling</p></td>
+<td><p>3-4</p></td>
+<td><p>0.5天</p></td>
+<td><p>⭐</p></td>
+</tr>
+<tr class="row-even"><td><p>slac</p></td>
+<td><p>4-5</p></td>
+<td><p>1天</p></td>
+<td><p>⭐⭐</p></td>
+</tr>
+<tr class="row-odd"><td><p>bfm_zero</p></td>
+<td><p>6-8</p></td>
+<td><p>2天</p></td>
+<td><p>⭐⭐⭐</p></td>
+</tr>
+<tr class="row-even"><td><p>maniskill</p></td>
+<td><p>8-10</p></td>
+<td><p>2天</p></td>
+<td><p>⭐⭐⭐</p></td>
+</tr>
+<tr class="row-odd"><td><p>wbm_embrace</p></td>
+<td><p>4-5</p></td>
+<td><p>1天</p></td>
+<td><p>⭐⭐</p></td>
+</tr>
+<tr class="row-even"><td><p>scene_language</p></td>
+<td><p>10+</p></td>
+<td><p>3天</p></td>
+<td><p>⭐⭐⭐⭐</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>总计: 约 14 天工作量 (按优先级逐步完成)</strong></p>
+</section>
+<hr class="docutils" />
+<section id="id8">
+<h2>下一步建议<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<section id="id9">
+<h3>立即可做<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 迁移 table_tennis (与 badminton 相似)</span>
+python<span class="w"> </span>plugins/migrate_project.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--source<span class="w"> </span>../../genesis-table-tennis<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--name<span class="w"> </span>table_tennis<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--category<span class="w"> </span>envs
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>本周完成<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>[ ] table_tennis (envs) - 双预测器架构</p></li>
+<li><p>[ ] hugwbc (controllers) - 全身控制</p></li>
+</ul>
+</section>
+<section id="id11">
+<h3>下周完成<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>[ ] sim2real_dexterous (sim2real) - Sim2Real 管道</p></li>
+<li><p>[ ] humanoid_falling (envs) - 跌倒保护</p></li>
+</ul>
+<hr class="docutils" />
+<p><em>当前进度: 3/13 (23%)</em>
+<em>下一目标: 6/13 (46%)</em></p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Cloud Robotics Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
