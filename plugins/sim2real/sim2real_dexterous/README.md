@@ -43,80 +43,37 @@ reward = w_contact * r_contact +      # 接触奖励
 
 ## 快速开始
 
+以下组件位于本插件自己的子包 `plugins.sim2real.sim2real_dexterous.core` 下；父级目录 `plugins.sim2real` 是没有 `__init__.py` 的命名空间目录，不能直接导出这些类。旧版示例里的 `TaskType` 在当前实现源码中不存在，不要据此导入。
+
 ### 基础使用
 
 ```python
-from cloud_robotics_sim.plugins.sim2real import (
-    DexterousManipulationEnv, TaskType
+from plugins.sim2real.sim2real_dexterous.core.envs.dexterous_env import (
+    DexterousManipulationEnv,
 )
 
-# 创建环境
-env = DexterousManipulationEnv(
-    config=config,
-    task_name='grasp_and_reach',
-    num_envs=1,
-    headless=False
-)
-
-# 重置环境
-obs = env.reset()
-
-# 运行回合
-for step in range(500):
-    # 随机动作或使用策略
-    action = policy(obs)  # 54维动作
-    
-    # 执行动作
-    obs, reward, done, info = env.step(action)
-    
-    if done:
-        obs = env.reset()
+# 构造参数与 observation / action 结构请核对 dexterous_env.py 当前实现。
+env_class = DexterousManipulationEnv
 ```
 
 ### Real-to-Sim 调优
 
 ```python
-from cloud_robotics_sim.plugins.sim2real import Real2SimTuner
-
-# 创建调优器
-tuner = Real2SimTuner(
-    env=env,
-    real_trajectories=real_data
+from plugins.sim2real.sim2real_dexterous.core.algorithms.real2sim_tuning import (
+    Real2SimTuner,
 )
 
-# 自动调优仿真参数
-optimized_params = tuner.tune(
-    parameters=['friction', 'mass', 'damping'],
-    method='bayesian_optimization',
-    iterations=100
-)
+tuner_class = Real2SimTuner
 ```
 
 ### 策略蒸馏
 
 ```python
-from cloud_robotics_sim.plugins.sim2real import PolicyDistillation
-
-# 加载单任务专家
-experts = {
-    'grasp_and_reach': torch.load('expert_grasp.pt', weights_only=True),
-    'box_lift': torch.load('expert_lift.pt', weights_only=True),
-    'bimanual_handover': torch.load('expert_handover.pt', weights_only=True)
-}
-
-# 创建蒸馏器
-distillation = PolicyDistillation(
-    student_policy=multi_task_policy,
-    teacher_policies=experts
+from plugins.sim2real.sim2real_dexterous.core.models.policy_distillation import (
+    PolicyDistillation,
 )
 
-# 蒸馏训练
-distillation.train(
-    env=env,
-    iterations=100000,
-    temperature=4.0,
-    alpha=0.5  # 蒸馏损失权重
-)
+distillation_class = PolicyDistillation
 ```
 
 ## 算法原理

@@ -37,7 +37,7 @@ Genesis 集成了多种物理求解器：
 ### 基础场景
 
 ```python
-from cloud_robotics_sim.plugins.envs.sky import Scene
+from plugins.envs.sky import Scene
 
 # 创建场景
 scene = Scene()

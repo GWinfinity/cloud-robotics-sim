@@ -27,6 +27,9 @@ from __future__ import annotations
 import json
 import logging
 import os
+from collections.abc import Callable
+from copy import deepcopy
+from dataclasses import dataclass
 from typing import Any
 
 from .skills import SkillError, SkillRegistry, TaskExecutor, default_skill_registry
@@ -49,78 +52,27 @@ class SimHub:
 
     @property
     def registry(self) -> SkillRegistry:
+        """Return the hub's skill registry."""
         return self.executor.registry
+
+
+@dataclass(frozen=True)
+class _ToolSpec:
+    name: str
+    description: str
+    input_schema: dict[str, Any]
+    make_wrapper: Callable[[SimHub], Callable[..., str]]
 
 
 def list_tools(hub: SimHub) -> list[dict[str, Any]]:
     """Return MCP tool descriptors for the hub."""
     return [
         {
-            "name": "sim.skills.list",
-            "description": "List all agent-callable simulation skills.",
-            "inputSchema": {"type": "object", "properties": {}},
-        },
-        {
-            "name": "sim.skill.describe",
-            "description": "Show the full parameter schema of one skill.",
-            "inputSchema": {
-                "type": "object",
-                "properties": {"name": {"type": "string"}},
-                "required": ["name"],
-            },
-        },
-        {
-            "name": "sim.skill.run",
-            "description": "Run a simulation skill with the given parameters.",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "name": {"type": "string"},
-                    "params": {"type": "object"},
-                },
-                "required": ["name"],
-            },
-        },
-        {
-            "name": "sim.goal.run",
-            "description": (
-                "Resolve a natural-language goal to the best-matching skill "
-                "and run it (deterministic token matching; no LLM required)."
-            ),
-            "inputSchema": {
-                "type": "object",
-                "properties": {"goal": {"type": "string"}},
-                "required": ["goal"],
-            },
-        },
-        {
-            "name": "sim.replay.list",
-            "description": "List recorded skill executions (the replay buffer).",
-            "inputSchema": {"type": "object", "properties": {}},
-        },
-        {
-            "name": "sim.components.list",
-            "description": "List registered scenes, robots, or tasks.",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "kind": {"type": "string", "enum": ["scenes", "robots", "tasks"]}
-                },
-                "required": ["kind"],
-            },
-        },
-        {
-            "name": "sim.queue.length",
-            "description": (
-                "Pending task count on a Redis queue (Kubernetes/KEDA "
-                "deployment; requires the 'redis' package and REDIS_URL)."
-            ),
-            "inputSchema": {
-                "type": "object",
-                "properties": {"queue": {"type": "string"}},
-                "required": ["queue"],
-            },
-        },
+            "name": spec.name,
+            "description": spec.description,
+            "inputSchema": deepcopy(spec.input_schema),
+        }
+        for spec in _TOOL_SPECS
     ]
 
 
@@ -153,7 +105,7 @@ def _dispatch(hub: SimHub, name: str, args: dict[str, Any]) -> Any:
         }
     if name == "sim.skill.run":
         skill_name = str(args["name"])
-        hub.registry.get(skill_name)  # unknown skill -> isError envelope
+        hub.registry.get(skill_name)
         record = hub.executor.execute(skill_name, dict(args.get("params") or {}))
         return record.to_dict()
     if name == "sim.goal.run":
@@ -179,7 +131,136 @@ def _dispatch(hub: SimHub, name: str, args: dict[str, Any]) -> Any:
     raise SkillError(f"unknown tool {name!r}")
 
 
-def _mcp_server_cls():
+def _json_wrapper(hub: SimHub, name: str, args: dict[str, Any]) -> str:
+    return json.dumps(_dispatch(hub, name, args), ensure_ascii=False)
+
+
+def _skills_list_wrapper(hub: SimHub) -> Callable[[], str]:
+    def wrapper() -> str:
+        return _json_wrapper(hub, "sim.skills.list", {})
+
+    return wrapper
+
+
+def _skill_describe_wrapper(hub: SimHub) -> Callable[..., str]:
+    def wrapper(name: str) -> str:
+        return _json_wrapper(hub, "sim.skill.describe", {"name": name})
+
+    return wrapper
+
+
+def _skill_run_wrapper(hub: SimHub) -> Callable[..., str]:
+    def wrapper(name: str, params: dict[str, Any] | None = None) -> str:
+        return _json_wrapper(
+            hub, "sim.skill.run", {"name": name, "params": params or {}}
+        )
+
+    return wrapper
+
+
+def _goal_run_wrapper(hub: SimHub) -> Callable[..., str]:
+    def wrapper(goal: str) -> str:
+        return _json_wrapper(hub, "sim.goal.run", {"goal": goal})
+
+    return wrapper
+
+
+def _replay_list_wrapper(hub: SimHub) -> Callable[[], str]:
+    def wrapper() -> str:
+        return _json_wrapper(hub, "sim.replay.list", {})
+
+    return wrapper
+
+
+def _components_list_wrapper(hub: SimHub) -> Callable[..., str]:
+    def wrapper(kind: str) -> str:
+        return _json_wrapper(hub, "sim.components.list", {"kind": kind})
+
+    return wrapper
+
+
+def _queue_length_wrapper(hub: SimHub) -> Callable[..., str]:
+    def wrapper(queue: str) -> str:
+        return _json_wrapper(hub, "sim.queue.length", {"queue": queue})
+
+    return wrapper
+
+
+_TOOL_SPECS = (
+    _ToolSpec(
+        "sim.skills.list",
+        "List all agent-callable simulation skills.",
+        {"type": "object", "properties": {}},
+        _skills_list_wrapper,
+    ),
+    _ToolSpec(
+        "sim.skill.describe",
+        "Show the full parameter schema of one skill.",
+        {
+            "type": "object",
+            "properties": {"name": {"type": "string"}},
+            "required": ["name"],
+        },
+        _skill_describe_wrapper,
+    ),
+    _ToolSpec(
+        "sim.skill.run",
+        "Run a simulation skill with the given parameters.",
+        {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string"},
+                "params": {"type": "object"},
+            },
+            "required": ["name"],
+        },
+        _skill_run_wrapper,
+    ),
+    _ToolSpec(
+        "sim.goal.run",
+        "Resolve a natural-language goal to the best-matching skill and run it (deterministic token matching; no LLM required).",
+        {
+            "type": "object",
+            "properties": {"goal": {"type": "string"}},
+            "required": ["goal"],
+        },
+        _goal_run_wrapper,
+    ),
+    _ToolSpec(
+        "sim.replay.list",
+        "List recorded skill executions (the replay buffer).",
+        {"type": "object", "properties": {}},
+        _replay_list_wrapper,
+    ),
+    _ToolSpec(
+        "sim.components.list",
+        "List registered scenes, robots, or tasks.",
+        {
+            "type": "object",
+            "properties": {
+                "kind": {
+                    "type": "string",
+                    "enum": ["scenes", "robots", "tasks"],
+                }
+            },
+            "required": ["kind"],
+        },
+        _components_list_wrapper,
+    ),
+    _ToolSpec(
+        "sim.queue.length",
+        "Pending task count on a Redis queue (Kubernetes/KEDA deployment; requires the 'redis' package and REDIS_URL).",
+        {
+            "type": "object",
+            "properties": {"queue": {"type": "string"}},
+            "required": ["queue"],
+        },
+        _queue_length_wrapper,
+    ),
+)
+
+
+def _mcp_server_cls() -> Any:
     """Resolve the MCP server class across mcp 1.x/2.x.
 
     mcp 2.x renamed ``mcp.server.fastmcp.FastMCP`` to
@@ -197,9 +278,10 @@ def _mcp_server_cls():
         try:
             module = importlib.import_module("mcp.server.fastmcp")
             return module.FastMCP
-        except ImportError as exc:  # pragma: no cover - optional dependency
+        except ImportError as exc:
             raise RuntimeError(
-                "serve_stdio requires the 'mcp' package (uv add mcp). "
+                "serve_stdio requires the 'mcp' package "
+                "(pip install 'cloud-robotics-sim[mcp]' or uv sync --extra mcp). "
                 "The list_tools/call_tool adapter works without it."
             ) from exc
 
@@ -207,34 +289,18 @@ def _mcp_server_cls():
 def serve_stdio(hub: SimHub) -> None:
     r"""Serve the hub over MCP stdio (requires the optional ``mcp`` package).
 
-    Install with ``uv add mcp`` and run::
+    Install with ``uv sync --extra mcp`` and run::
 
         python -m cloud_robotics_sim.runtime.agent_hub
 
     """
     server_cls = _mcp_server_cls()
     server = server_cls("genesis-cloud-sim")
-
-    @server.tool(name="sim.skills.list", description="List simulation skills.")
-    def _skills_list() -> str:  # pragma: no cover
-        return json.dumps(_dispatch(hub, "sim.skills.list", {}), ensure_ascii=False)
-
-    @server.tool(name="sim.skill.run", description="Run a simulation skill.")
-    def _skill_run(
-        name: str, params: dict[str, Any] | None = None
-    ) -> str:  # pragma: no cover
-        return json.dumps(
-            _dispatch(hub, "sim.skill.run", {"name": name, "params": params or {}}),
-            ensure_ascii=False,
+    for spec in _TOOL_SPECS:
+        server.tool(name=spec.name, description=spec.description)(
+            spec.make_wrapper(hub)
         )
-
-    @server.tool(name="sim.goal.run", description="Run a natural-language goal.")
-    def _goal_run(goal: str) -> str:  # pragma: no cover
-        return json.dumps(
-            _dispatch(hub, "sim.goal.run", {"goal": goal}), ensure_ascii=False
-        )
-
-    server.run()  # pragma: no cover
+    server.run()
 
 
 if __name__ == "__main__":  # pragma: no cover

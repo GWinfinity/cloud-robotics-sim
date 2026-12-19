@@ -13,17 +13,18 @@ The ART Scenes plugin enables creation of richly decorated indoor environments w
 
 ### Prerequisites
 
+Run from the repository root so the project's locked Genesis 1.6.0 and core dependencies are used:
+
 ```bash
-pip install genesis-world>=1.4.0
-pip install trimesh>=3.0.0
+uv sync --extra dev
 ```
 
 ### Plugin Installation
 
-The plugin is automatically available when genesis-cloud-sim is installed.
+The `plugins/` namespace is available from a source checkout run at the repository root. It is not part of the wheel's `where = ["src"]` package discovery, so do not expect this import to work in an arbitrary directory after a plain pip install.
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes import SpringFestivalScene
+from plugins.scenes.art_scenes import SpringFestivalScene
 ```
 
 ## Quick Start
@@ -31,7 +32,7 @@ from genesis_cloud_sim.plugins.scenes.art_scenes import SpringFestivalScene
 ### Basic Usage
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes import SpringFestivalScene
+from plugins.scenes.art_scenes import SpringFestivalScene
 
 # Create and build scene
 scene = SpringFestivalScene()
@@ -44,7 +45,7 @@ scene.run(steps=1000)
 ### Custom Configuration
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes import SpringFestivalScene, RoomConfig
+from plugins.scenes.art_scenes import SpringFestivalScene, RoomConfig
 
 # Custom room size
 room_config = RoomConfig(
@@ -65,12 +66,12 @@ genesis_scene = scene.build(headless=False)
 ### Using Individual Components
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes import (
+from plugins.scenes.art_scenes import (
     SceneBuilder,
     RoomConfig,
     LightingConfig,
 )
-from genesis_cloud_sim.plugins.scenes.art_scenes.assets.furniture import (
+from plugins.scenes.art_scenes.assets.furniture import (
     Sofa, CoffeeTable, TVSet
 )
 
@@ -100,7 +101,7 @@ sofa_parts = sofa.create_l_shaped_sofa(
 ### Room Structure
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes import RoomConfig
+from plugins.scenes.art_scenes import RoomConfig
 
 config = RoomConfig(
     width=20.0,        # Room width
@@ -121,7 +122,7 @@ config = RoomConfig(
 #### Sofa
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes.assets.furniture import Sofa
+from plugins.scenes.art_scenes.assets.furniture import Sofa
 
 sofa = Sofa(scene)
 parts = sofa.create_l_shaped_sofa(
@@ -137,7 +138,7 @@ parts = sofa.create_l_shaped_sofa(
 #### Coffee Table
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes.assets.furniture import CoffeeTable
+from plugins.scenes.art_scenes.assets.furniture import CoffeeTable
 
 table = CoffeeTable(scene)
 parts = table.create_table(
@@ -153,7 +154,7 @@ parts = table.create_table(
 #### TV Set
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes.assets.furniture import TVSet
+from plugins.scenes.art_scenes.assets.furniture import TVSet
 
 tv = TVSet(scene)
 parts = tv.create_tv_set(
@@ -167,7 +168,7 @@ parts = tv.create_tv_set(
 #### Carpet
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes.assets.furniture import Carpet
+from plugins.scenes.art_scenes.assets.furniture import Carpet
 
 carpet = Carpet(scene)
 entity = carpet.create_carpet(
@@ -183,7 +184,7 @@ entity = carpet.create_carpet(
 #### Lanterns
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes.spring_festival import Lantern
+from plugins.scenes.art_scenes.spring_festival import Lantern
 
 lantern = Lantern(scene)
 
@@ -206,7 +207,7 @@ parts = lantern.create_lantern_string(
 #### Fu Character (福字)
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes.spring_festival import FuCharacter
+from plugins.scenes.art_scenes.spring_festival import FuCharacter
 
 fu = FuCharacter(scene)
 parts = fu.create_fu(
@@ -219,7 +220,7 @@ parts = fu.create_fu(
 #### Chinese Knot (中国结)
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes.spring_festival import ChineseKnot
+from plugins.scenes.art_scenes.spring_festival import ChineseKnot
 
 knot = ChineseKnot(scene)
 parts = knot.create_knot(
@@ -284,8 +285,8 @@ The ART Scenes plugin works seamlessly with:
 Example:
 
 ```python
-from genesis_cloud_sim.plugins.scenes.art_scenes import SpringFestivalScene
-from genesis_cloud_sim.plugins.datasets.dreamdojo import GenesisSimulator
+from plugins.scenes.art_scenes import SpringFestivalScene
+from plugins.datasets.dreamdojo import GenesisSimulator
 
 # Create scene
 scene = SpringFestivalScene()

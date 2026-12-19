@@ -42,68 +42,29 @@ Motion Prior VAE
 
 ## 快速开始
 
-### 预训练运动先验
+### 当前模型组件
+
+运动先验类的实际名称是 `MotionPriorVAE`（不是 `MotionPrior`）；教师与学生模型分别是 `TeacherPolicy` 和 `StudentPolicy`，训练流程由 `WBMTrainer` 组织，不存在名为 `TeacherStudentPolicy` 的导出类。各构造参数请对照 `core/models/` 源文件。
 
 ```python
-from cloud_robotics_sim.plugins.controllers.wbm_embrace import MotionPrior
-
-# 创建运动先验模型
-motion_prior = MotionPrior(
-    human_pose_dim=72,
-    robot_pose_dim=29,
-    latent_dim=32
+from plugins.controllers.wbm_embrace import (
+    EmbraceEnv,
+    MotionPriorVAE,
+    NSDF,
+    StudentPolicy,
+    TeacherPolicy,
+    WBMTrainer,
 )
 
-# 在人类运动数据上预训练
-for batch in human_motion_dataloader:
-    human_pose = batch['pose']
-    
-    # 重建损失
-    reconstructed = motion_prior(human_pose)
-    loss = mse_loss(reconstructed, human_pose)
-    
-    loss.backward()
-    optimizer.step()
-
-# 保存
-motion_prior.save('checkpoints/motion_prior.pt')
-```
-
-### 训练拥抱策略
-
-```python
-from cloud_robotics_sim.plugins.controllers.wbm_embrace import (
-    EmbraceEnv, TeacherStudentPolicy, NSDF
+model_components = (
+    MotionPriorVAE,
+    TeacherPolicy,
+    StudentPolicy,
+    NSDF,
+    WBMTrainer,
+    EmbraceEnv,
 )
-
-# 创建环境
-env = EmbraceEnv(
-    object_type='box',
-    object_size=[0.5, 0.3, 0.4],
-    num_envs=64
-)
-
-# 创建NSDF表示
-nsdf = NSDF(object_mesh='box.obj')
-
-# 创建策略
-policy = TeacherStudentPolicy(
-    motion_prior_path='checkpoints/motion_prior.pt',
-    use_nsdf=True
-)
-
-# 训练循环
-for episode in range(10000):
-    obs = env.reset()
-    for step in range(500):
-        # NSDF提供几何感知
-        distance_field = nsdf.query(env.robot_pose)
-        
-        # 策略输出动作
-        action = policy(obs, distance_field)
-        
-        # 执行
-        obs, reward, done, info = env.step(action)
+assert len(model_components) == 6
 ```
 
 ## 算法原理

@@ -14,55 +14,49 @@ __version__ = "2.0.0"
 __author__ = "Cloud Robotics Team"
 __license__ = "Apache-2.0"
 
-# Core components - optional import to allow utils to be used without genesis
-try:
-    from cloud_robotics_sim.core.composer import (
-        ComposedEnvironment,
-        ComposerConfig,
-        EnvironmentComposer,
-        EnvironmentVariantGenerator,
-    )
-    from cloud_robotics_sim.core.embodiment import (
-        EmbodimentConfig,
-        FrankaPanda,
-        RobotEmbodiment,
-        SensorConfig,
-        UniversalRobotUR5,
-    )
-    from cloud_robotics_sim.core.registry import (
-        AssetRegistry,
-        RobotRegistry,
-        SceneRegistry,
-        TaskRegistry,
-        default_registry,
-        register_robot,
-        register_scene,
-        register_task,
-    )
-    from cloud_robotics_sim.core.scene import (
-        ObjectLibrary,
-        ObjectSpawn,
-        Scene,
-        SceneConfig,
-    )
-    from cloud_robotics_sim.core.task import (
-        NavigationTask,
-        PickPlaceTask,
-        Task,
-        TaskConfig,
-    )
+from cloud_robotics_sim.core.composer import (
+    ComposedEnvironment,
+    ComposerConfig,
+    EnvironmentComposer,
+    EnvironmentVariantGenerator,
+)
+from cloud_robotics_sim.core.embodiment import (
+    EmbodimentConfig,
+    FrankaPanda,
+    RobotEmbodiment,
+    SensorConfig,
+    UniversalRobotUR5,
+)
+from cloud_robotics_sim.core.registry import (
+    AssetRegistry,
+    RobotRegistry,
+    SceneRegistry,
+    TaskRegistry,
+    default_registry,
+    register_robot,
+    register_scene,
+    register_task,
+)
+from cloud_robotics_sim.core.scene import (
+    ObjectLibrary,
+    ObjectSpawn,
+    Scene,
+    SceneConfig,
+)
+from cloud_robotics_sim.core.task import (
+    NavigationTask,
+    PickPlaceTask,
+    Task,
+    TaskConfig,
+)
+from cloud_robotics_sim.core.vectorized import (
+    GenesisVectorizedEnv,
+    VecEnvConfig,
+    VecTask,
+    VectorizedEnvironment,
+)
 
-    # Vectorized environments
-    from cloud_robotics_sim.core.vectorized import (
-        GenesisVectorizedEnv,
-        VecEnvConfig,
-        VecTask,
-        VectorizedEnvironment,
-    )
-
-    _CORE_AVAILABLE = True
-except ImportError:
-    _CORE_AVAILABLE = False
+_CORE_AVAILABLE = True
 
 # Classic patent simulations (optional import)
 try:
@@ -78,8 +72,10 @@ try:
     )
 
     _PATENTS_AVAILABLE = True
-except ImportError:
+    _PATENTS_IMPORT_ERROR: str | None = None
+except ImportError as exc:  # Optional patent simulations.
     _PATENTS_AVAILABLE = False
+    _PATENTS_IMPORT_ERROR = f"{type(exc).__name__}: {exc}"
 
 __all__ = [
     # Version

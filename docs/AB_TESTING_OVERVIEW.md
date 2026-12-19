@@ -158,7 +158,7 @@ cat ab_test_results/mpc_wbc/ab_test_report_*.txt
 ```python
 # gradual_rollout.py
 from cloud_robotics_sim.core.ab_test_framework import GradualMigration
-from cloud_robotics_sim.plugins.controllers.mpc_wbc import MPCWBCController
+from plugins.controllers.mpc_wbc import MPCWBCController
 
 # 导入旧版 (从原项目)
 import sys

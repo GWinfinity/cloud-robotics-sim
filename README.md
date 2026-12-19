@@ -36,23 +36,61 @@ uv sync --extra dev
 ### 基本用法
 
 ```python
+import math
+from pathlib import Path
+
+import genesis as gs
+import numpy as np
+
 from cloud_robotics_sim import (
-    EnvironmentComposer,
     ComposerConfig,
-    SceneConfig,
-    ObjectLibrary,
+    EmbodimentConfig,
+    EnvironmentComposer,
+    FrankaPanda,
+    ObjectSpawn,
+    PickPlaceTask,
+)
+from cloud_robotics_sim.core.scenes.predefined import EmptyRoom
+
+# 创建最小场景、机器人和任务，并组合为可运行环境（CPU、无窗口）。
+scene = EmptyRoom(size=(4.0, 4.0, 3.0))
+scene.add_object(
+    ObjectSpawn(
+        name="target_object",
+        shape_type="box",
+        size=(0.04, 0.04, 0.04),
+        position=(0.45, 0.0, 0.05),
+        static=False,
+    )
+)
+# 直接使用 Genesis 安装包自带的模型路径，不触发外部机器人仓库下载。
+panda_xml = (
+    Path(gs.__file__).resolve().parent
+    / "assets/xml/franka_emika_panda/panda.xml"
+)
+assert panda_xml.is_file(), f"Genesis panda.xml 不存在: {panda_xml}"
+robot = FrankaPanda(EmbodimentConfig(urdf_path=str(panda_xml)))
+task = PickPlaceTask(object_name="target_object")
+composer = EnvironmentComposer(
+    ComposerConfig(headless=True, device="cpu", substeps=4)
+)
+env = composer.compose(
+    scene, robot, task, spawn_position=(0.0, 0.0, 0.0)
 )
 
-# 创建一个简单的抓取放置环境
-composer = EnvironmentComposer(ComposerConfig(headless=False))
+# ComposedEnvironment.action_space 是描述字典，这里直接给出保持初始姿态的 8 维动作。
+obs, info = env.reset(seed=0)
+action = np.array(
+    [0.0, -math.pi / 4, 0.0, -3 * math.pi / 4, 0.0, math.pi / 2, math.pi / 4, 0.04],
+    dtype=np.float32,
+)
+for _ in range(10):
+    obs, reward, terminated, truncated, info = env.step(action)
+    if terminated or truncated:
+        break
 
-# 组合并运行
-obs, info = env.reset()
-for _ in range(100):
-    action = env.action_space.sample()
-    obs, reward, done, trunc, info = env.step(action)
-    if done or trunc:
-        obs, info = env.reset()
+print("step:", info["step"], "joint_position_dim:", len(obs["joint_position"]))
+env.close()
 ```
 
 ### 命令行工具
@@ -162,7 +200,7 @@ cloud-robotics-sim/
 
 ## 多物理场场求解器
 
-`plugins/solvers/` 提供三个结构一致的网格场求解器插件，在 `scene.build()` 前
+`plugins/solvers/` 提供四个结构一致的网格场求解器插件，在 `scene.build()` 前
 `install()` 注入、随仿真循环一起积分（[plugins/solvers/README.md](plugins/solvers/README.md)）：
 
 | 求解器 | 物理 | 数值方法 | 亮点 |
@@ -207,7 +245,7 @@ print(mic.spl(dt=4e-6))  # 整体声压级 (dB)
 ## 环境要求
 
 - Python >=3.12,<3.15
-- Genesis World 1.4.7
+- Genesis World 1.6.0
 - PyTorch（CUDA 版本由项目 `pytorch-cu128` 索引解析）
 - 可选 `rl` extra：rsl-rl PPO 训练与评估（`uv sync --extra rl`）
 - 可选 `cad` extra：OpenCASCADE（cadquery），用于 cfd_coupling 障碍物管线的 STEP 装配体直解析（`pip install cloud-robotics-sim[cad]`；不装则 STL 网格路径照常可用，STEP 会提示安装）

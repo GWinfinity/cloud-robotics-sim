@@ -2,12 +2,21 @@
 
 from __future__ import annotations
 
+import asyncio
+import inspect
 import json
 
 import pytest
 
-from cloud_robotics_sim.runtime.agent_hub import SimHub, call_tool, list_tools
+from cloud_robotics_sim.runtime import agent_hub
+from cloud_robotics_sim.runtime.agent_hub import (
+    SimHub,
+    call_tool,
+    list_tools,
+    serve_stdio,
+)
 from cloud_robotics_sim.runtime.skills import SkillRegistry, TaskExecutor
+from tests.optional_deps import mcp_only, redis_only
 
 
 @pytest.fixture()
@@ -105,10 +114,10 @@ class TestCallTool:
         assert result["isError"] is True
         assert "no skill matches" in result["content"][0]["text"]
 
+    @redis_only
     def test_queue_length_requires_redis_or_connection(
         self, hub: SimHub, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        pytest.importorskip("redis")
         import redis as redis_pkg
 
         class FakeClient:
@@ -127,3 +136,138 @@ class TestCallTool:
         assert result["isError"] is False
         payload = json.loads(result["content"][0]["text"])
         assert payload == {"queue": "sim-tasks-cpu", "length": 7}
+
+
+class TestStdioRegistration:
+    """Registration stays aligned without requiring the optional mcp package."""
+
+    def test_declared_tools_equal_registered_tools(
+        self, hub: SimHub, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """All list_tools entries are registered and invoke the shared dispatcher."""
+        servers = []
+
+        class FakeServer:
+            def __init__(self, name: str) -> None:
+                self.name = name
+                self.tools = {}
+                self.descriptions = {}
+                self.ran = False
+                servers.append(self)
+
+            def tool(self, *, name: str, description: str):
+                def decorator(fn):
+                    self.tools[name] = fn
+                    self.descriptions[name] = description
+                    return fn
+
+                return decorator
+
+            def run(self) -> None:
+                self.ran = True
+
+        calls = []
+
+        def fake_dispatch(hub_arg, name: str, args: dict) -> dict:
+            calls.append((hub_arg, name, args))
+            return {"tool": name, "args": args}
+
+        monkeypatch.setattr(agent_hub, "_mcp_server_cls", lambda: FakeServer)
+        monkeypatch.setattr(agent_hub, "_dispatch", fake_dispatch)
+
+        serve_stdio(hub)
+
+        assert len(servers) == 1
+        server = servers[0]
+        assert server.ran is True
+        declared = {item["name"]: item for item in list_tools(hub)}
+        assert set(server.tools) == set(declared)
+        for name, fn in server.tools.items():
+            assert server.descriptions[name] == declared[name]["description"]
+
+        arguments_by_tool = {
+            "sim.skills.list": {},
+            "sim.skill.describe": {"name": "ping"},
+            "sim.skill.run": {"name": "ping", "params": {}},
+            "sim.goal.run": {"goal": "ping"},
+            "sim.replay.list": {},
+            "sim.components.list": {"kind": "scenes"},
+            "sim.queue.length": {"queue": "sim-tasks-cpu"},
+        }
+        for name, args in arguments_by_tool.items():
+            payload = json.loads(server.tools[name](**args))
+            assert payload == {"tool": name, "args": args}
+        assert [call[1] for call in calls] == list(arguments_by_tool)
+        assert all(call[0] is hub for call in calls)
+
+    def test_list_tools_returns_independent_schema_copies(self, hub: SimHub) -> None:
+        """Mutating one returned schema does not alter future declarations."""
+        first = list_tools(hub)
+        first[1]["inputSchema"]["required"].append("other")
+        assert list_tools(hub)[1]["inputSchema"]["required"] == ["name"]
+
+    @mcp_only
+    def test_real_mcp_server_accepts_all_declared_wrappers(
+        self, hub: SimHub, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Actual MCP list_tools and call_tool work locally without opening stdio."""
+        server_cls = agent_hub._mcp_server_cls()
+        instances = []
+        original_init = server_cls.__init__
+
+        def tracking_init(self, *args, **kwargs) -> None:
+            original_init(self, *args, **kwargs)
+            instances.append(self)
+
+        def fake_dispatch(hub_arg, name: str, args: dict) -> dict:
+            return {"tool": name, "args": args, "same_hub": hub_arg is hub}
+
+        monkeypatch.setattr(server_cls, "__init__", tracking_init)
+        monkeypatch.setattr(server_cls, "run", lambda self, *args, **kwargs: None)
+        monkeypatch.setattr(agent_hub, "_dispatch", fake_dispatch)
+
+        serve_stdio(hub)
+        assert len(instances) == 1
+        server = instances[0]
+        declared = {item["name"]: item for item in list_tools(hub)}
+
+        async def verify_roundtrip() -> None:
+            tools_value = server.list_tools()
+            tools = (
+                await tools_value if inspect.isawaitable(tools_value) else tools_value
+            )
+            assert {tool.name for tool in tools} == set(declared)
+            for tool in tools:
+                schema = getattr(tool, "inputSchema", None) or getattr(
+                    tool, "input_schema", {}
+                )
+                expected = declared[tool.name]["inputSchema"]
+                assert set(schema.get("required", [])) == set(
+                    expected.get("required", [])
+                )
+
+            arguments_by_tool = {
+                "sim.skills.list": {},
+                "sim.skill.describe": {"name": "ping"},
+                "sim.skill.run": {"name": "ping", "params": {}},
+                "sim.goal.run": {"goal": "ping"},
+                "sim.replay.list": {},
+                "sim.components.list": {"kind": "scenes"},
+                "sim.queue.length": {"queue": "sim-tasks-cpu"},
+            }
+            for name, arguments in arguments_by_tool.items():
+                result_value = server.call_tool(name, arguments)
+                result = (
+                    await result_value
+                    if inspect.isawaitable(result_value)
+                    else result_value
+                )
+                assert result.is_error is False
+                payload = json.loads(result.content[0].text)
+                assert payload == {
+                    "tool": name,
+                    "args": arguments,
+                    "same_hub": True,
+                }
+
+        asyncio.run(verify_roundtrip())

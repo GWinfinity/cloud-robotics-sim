@@ -47,7 +47,7 @@ new_task_embedding = model.adapt(
 ### 预训练 (无监督)
 
 ```python
-from cloud_robotics_sim.plugins.predictors.bfm_zero import FBTrainer, HumanoidEnv
+from plugins.predictors.bfm_zero import FBTrainer, HumanoidEnv
 
 # 创建环境
 env = HumanoidEnv(num_envs=256)
@@ -74,7 +74,7 @@ for iteration in range(100000):
 ### Zero-shot 推理
 
 ```python
-from cloud_robotics_sim.plugins.predictors.bfm_zero import (
+from plugins.predictors.bfm_zero import (
     FBModel, MotionTrackingTask, GoalReachingTask
 )
 
@@ -98,7 +98,7 @@ for obs in env:
 
 ```python
 # 新任务: 爬坡
-from cloud_robotics_sim.plugins.predictors.bfm_zero import RewardOptimizationTask
+from plugins.predictors.bfm_zero import RewardOptimizationTask
 
 # 定义新奖励函数
 def uphill_reward(obs, action):

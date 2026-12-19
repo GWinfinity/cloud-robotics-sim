@@ -37,7 +37,7 @@
 ### 1. 直接使用
 
 ```python
-from cloud_robotics_sim.plugins.envs.badminton import BadmintonEnv
+from plugins.envs.badminton import BadmintonEnv
 
 env = BadmintonEnv(curriculum_stage=1)
 obs = env.reset()
@@ -82,9 +82,9 @@ env.set_curriculum_stage(3)
 ### EKF 轨迹预测
 
 ```python
-from cloud_robotics_sim.plugins.envs.badminton import EKFPredictor
+from plugins.envs.badminton import ShuttlecockEKF
 
-predictor = EKFPredictor()
+predictor = ShuttlecockEKF()
 predictor.update(ball_position)
 landing = predictor.predict_landing()
 ```
@@ -95,7 +95,7 @@ landing = predictor.predict_landing()
 
 | 特性 | 旧版 (genesis-humanoid-badminton) | Plugin 版 |
 |-----|----------------------------------|-----------|
-| 导入 | `from envs.badminton_env import *` | `from cloud_robotics_sim.plugins.envs.badminton import *` |
+| 导入 | `from envs.badminton_env import *` | `from plugins.envs.badminton import *` |
 | 结构 | 独立项目 | 统一 Plugin 结构 |
 | 文档 | 分散 | 集中 README.md |
 | 配置 | 硬编码 | YAML 配置文件 |

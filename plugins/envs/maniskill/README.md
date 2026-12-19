@@ -34,7 +34,7 @@
 ### 4. 统一资产管理
 支持从标准格式直接加载任意机器人：
 ```python
-from cloud_robotics_sim.plugins.envs.maniskill import RobotLoader
+from plugins.envs.maniskill import RobotLoader
 
 # 从 URDF 加载
 robot = RobotLoader.from_urdf(scene, "urdf/my_robot.urdf")
@@ -48,7 +48,7 @@ robot = RobotLoader.from_preset(scene, "franka")
 ### 基础使用
 
 ```python
-from cloud_robotics_sim.plugins.envs.maniskill import KitchenEnv
+from plugins.envs.maniskill import KitchenEnv
 
 # 创建厨房环境
 env = KitchenEnv(
@@ -69,7 +69,7 @@ for _ in range(100):
 ### 桌面操作
 
 ```python
-from cloud_robotics_sim.plugins.envs.maniskill import TableTopEnv
+from plugins.envs.maniskill import TableTopEnv
 
 # 创建桌面环境
 env = TableTopEnv(
@@ -135,7 +135,7 @@ python plugins/envs/maniskill/examples/replica_cad_scene.py --scene apt_0 --huma
 ### 自定义任务
 
 ```python
-from cloud_robotics_sim.plugins.envs.maniskill import PickPlaceTask
+from plugins.envs.maniskill import PickPlaceTask
 
 # 创建自定义拾取放置任务
 task = PickPlaceTask(
@@ -278,7 +278,7 @@ objects:
 ### RoboCasa 数据集转换
 
 ```bash
-python -m cloud_robotics_sim.plugins.envs.maniskill.scripts.convert_robocasa \
+python -m plugins.envs.maniskill.scripts.convert_robocasa \
     --source /path/to/robocasa_dataset.hdf5 \
     --target /path/to/output
 ```
@@ -286,7 +286,7 @@ python -m cloud_robotics_sim.plugins.envs.maniskill.scripts.convert_robocasa \
 ### ManiSkill 数据集转换
 
 ```bash
-python -m cloud_robotics_sim.plugins.envs.maniskill.scripts.convert_maniskill \
+python -m plugins.envs.maniskill.scripts.convert_maniskill \
     --source /path/to/maniskill_data \
     --target /path/to/output
 ```
@@ -294,7 +294,7 @@ python -m cloud_robotics_sim.plugins.envs.maniskill.scripts.convert_maniskill \
 ### 使用转换后的数据
 
 ```python
-from cloud_robotics_sim.plugins.envs.maniskill import TrajectoryDataset
+from plugins.envs.maniskill import TrajectoryDataset
 
 # 加载转换后的数据集
 dataset = TrajectoryDataset.load("/path/to/converted_dataset")
@@ -325,7 +325,7 @@ from robocasa.environments import KitchenEnv
 env = KitchenEnv(layout_id=0, style_id=0)
 
 # Genesis ManiSkill (新)
-from cloud_robotics_sim.plugins.envs.maniskill import KitchenEnv
+from plugins.envs.maniskill import KitchenEnv
 env = KitchenEnv(scene_type="kitchen", layout_id=0, style_id=0)
 ```
 
@@ -337,7 +337,7 @@ import gymnasium as gym
 env = gym.make("PickCube-v1", num_envs=16)
 
 # Genesis ManiSkill (新)
-from cloud_robotics_sim.plugins.envs.maniskill import TableTopEnv
+from plugins.envs.maniskill import TableTopEnv
 env = TableTopEnv(task="pick_cube", num_envs=16)
 ```
 

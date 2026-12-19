@@ -27,7 +27,7 @@ pip install gymnasium>=0.28.0
 ### Basic Usage
 
 ```python
-from genesis_cloud_sim.plugins.controllers.openloong import (
+from plugins.controllers.openloong import (
     WalkingParameters,
     evaluate_walking,
 )
@@ -47,7 +47,7 @@ print(f"Stability: {result.stability_score:.3f}")
 ### Using Presets
 
 ```python
-from genesis_cloud_sim.plugins.controllers.openloong import get_preset
+from plugins.controllers.openloong import get_preset
 
 # Available presets: 'default', 'stable_walk', 'fast_walk', 'cautious_walk'
 params = get_preset('stable_walk')
@@ -89,7 +89,7 @@ params.desired_velocity = 0.2  # Target speed (m/s)
 ## Gymnasium Environment
 
 ```python
-from genesis_cloud_sim.plugins.controllers.openloong import make_env
+from plugins.controllers.openloong import make_env
 
 # Create environment
 env = make_env(use_genesis=False)
@@ -128,7 +128,7 @@ env.close()
 Fast evaluation without physics simulation:
 
 ```python
-from genesis_cloud_sim.plugins.controllers.openloong import WalkingEvaluator
+from plugins.controllers.openloong import WalkingEvaluator
 
 evaluator = WalkingEvaluator(use_genesis=False)
 result = evaluator.evaluate(params)
@@ -169,7 +169,7 @@ mutated_params = params.mutate(
 ### Compare Parameters
 
 ```python
-from genesis_cloud_sim.plugins.controllers.openloong import compare_parameters
+from plugins.controllers.openloong import compare_parameters
 
 comparison = compare_parameters(params1, params2, use_genesis=False)
 

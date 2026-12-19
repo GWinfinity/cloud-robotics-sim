@@ -42,7 +42,7 @@
 ### 基础使用
 
 ```python
-from cloud_robotics_sim.plugins.envs.humanoid_falling import HumanoidFallingEnv
+from plugins.envs.humanoid_falling import HumanoidFallingEnv
 
 # 创建环境
 env = HumanoidFallingEnv(
@@ -72,36 +72,25 @@ for step in range(500):
 
 ### 使用课程学习
 
+当前实现提供 `CurriculumManager` / `AdaptiveCurriculumManager`，类名是 `CurriculumManager`，不是旧文档中的 `FallingCurriculum`。构造参数以 `core/envs/curriculum.py` 的签名为准。
+
 ```python
-from cloud_robotics_sim.plugins.envs.humanoid_falling import (
-    HumanoidFallingEnv, FallingCurriculum
+from plugins.envs.humanoid_falling import (
+    AdaptiveCurriculumManager,
+    CurriculumManager,
+    HumanoidFallingEnv,
 )
 
-# 创建环境和课程
-env = HumanoidFallingEnv(config, num_envs=1)
-curriculum = FallingCurriculum(
-    env=env,
-    stages=[
-        {'push_force': [50, 100], 'direction_range': 0},
-        {'push_force': [100, 200], 'direction_range': 30},
-        {'push_force': [200, 300], 'direction_range': 60},
-        {'push_force': [300, 500], 'direction_range': 180},
-    ]
-)
-
-# 训练循环
-for episode in range(10000):
-    # 根据进度调整课程难度
-    curriculum.update(episode)
-    
-    obs = env.reset()
-    # ... 训练代码
+# 默认 curriculum 配置来自 CurriculumManager._load_config(None)。
+curriculum = CurriculumManager(config_path=None)
+# 进阶训练器使用 AdaptiveCurriculumManager；具体训练循环由训练脚本调用其状态更新接口。
+_ = (CurriculumManager, AdaptiveCurriculumManager, HumanoidFallingEnv, curriculum)
 ```
 
 ### 训练策略
 
 ```python
-from cloud_robotics_sim.plugins.envs.humanoid_falling import PPO
+from plugins.envs.humanoid_falling import PPO
 
 # 创建PPO算法
 ppo = PPO(

@@ -579,6 +579,7 @@ all = [
     { name = "black" },
     { name = "cadquery" },
     { name = "manifold3d" },
+    { name = "mcp" },
     { name = "mypy" },
     { name = "myst-parser" },
     { name = "onnx" },
@@ -627,6 +628,9 @@ fracture = [
 k8s = [
     { name = "redis" },
 ]
+mcp = [
+    { name = "mcp" },
+]
 rl = [
     { name = "rsl-rl-lib" },
 ]
@@ -644,13 +648,14 @@ xuvdb = [
 requires-dist = [
     { name = "black", marker = "extra == 'dev'", specifier = ">=24.0.0" },
     { name = "cadquery", marker = "extra == 'cad'", specifier = ">=2.4" },
-    { name = "cloud-robotics-sim", extras = ["dev", "docs", "k8s", "cad", "xuvdb", "fracture", "deploy", "agent"], marker = "extra == 'all'" },
+    { name = "cloud-robotics-sim", extras = ["dev", "docs", "k8s", "mcp", "cad", "xuvdb", "fracture", "deploy", "agent"], marker = "extra == 'all'" },
     { name = "genesis-world", specifier = "==1.6.0" },
     { name = "gymnasium", specifier = ">=1.0.0" },
     { name = "h5py", specifier = ">=3.8" },
     { name = "imageio-ffmpeg", specifier = ">=0.4.9" },
     { name = "manifold3d", marker = "extra == 'fracture'", specifier = ">=3.0,<4" },
     { name = "matplotlib", specifier = ">=3.8.0" },
+    { name = "mcp", marker = "extra == 'mcp'", specifier = ">=2.0,<3" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.9.0" },
     { name = "myst-parser", marker = "extra == 'docs'", specifier = ">=2.0.0" },
     { name = "networkx", specifier = ">=3.0" },
@@ -688,7 +693,7 @@ requires-dist = [
     { name = "xuvdb", marker = "extra == 'xuvdb'", specifier = ">=1.4.0,<1.5", index = "https://pypi.org/simple" },
     { name = "zarr", marker = "extra == 'dev'", specifier = ">=3.2.1" },
 ]
-provides-extras = ["dev", "robomat", "docs", "k8s", "cad", "xuvdb", "fracture", "shapekernel", "rl", "deploy", "agent", "all"]
+provides-extras = ["dev", "robomat", "docs", "k8s", "mcp", "cad", "xuvdb", "fracture", "shapekernel", "rl", "deploy", "agent", "all"]
 
 [[package]]
 name = "cloudpickle"

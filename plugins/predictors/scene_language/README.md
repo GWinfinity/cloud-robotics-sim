@@ -1,285 +1,67 @@
 # scene_language Plugin
 
-来源: [genesis-scene-language](../../genesis-scene-language)
+> **状态：`plugin-experimental`（源码 checkout 可用，但封装入口未集成）**。上游脚本与 prompt 文件位于本目录的 `core/` 下；根包当前不导出 `SceneGenerator`、`ProgramExecutor` 或渲染器包装类，也不提供现成的 `export_to_genesis` 方法。
 
-Scene Language: Representing Scenes with Programs, Words, and Embeddings (CVPR 2025)
+来源：[genesis-scene-language](https://github.com/zzyunzhi/scene-language)
 
-使用大语言模型（LLM）将文本描述转换为3D场景的程序化生成框架。
+Scene Language: Representing Scenes with Programs, Words, and Embeddings (CVPR 2025)。上游方案让 LLM 生成描述场景的程序，再由若干后端执行或渲染。本目录保存了该方案的脚本移植，但**尚未提供与 Genesis 任务平台打通的根级生成器 API**。
 
-## 核心功能
+## 当前可导入内容
 
-### 1. 文本到3D生成
-将自然语言描述转换为3D场景：
+在仓库根目录运行（`plugins/` 不随核心 wheel 分发）：
+
 ```python
-from cloud_robotics_sim.plugins.predictors.scene_language import SceneGenerator
+from plugins.predictors.scene_language import __paper__, __source__, __version__
 
-# 创建场景生成器
-generator = SceneGenerator(
-    renderer='mitsuba',  # 或 'minecraft'
-    lm_model='claude-3-sonnet'
+assert __version__ == "0.1.0"
+assert __source__ == "genesis-scene-language"
+assert __paper__ == "CVPR 2025"
+```
+
+根包的 `__all__` 为空。访问 `SceneGenerator` 等未落地封装名会抛出带说明的 `NotImplementedError`（避免 Python 的 `from ... import ...` 将 `AttributeError` 改写成泛化导入错误），不会静默退化成空模块。
+
+`core/scripts/prompts/type_utils.py` 是不依赖渲染器的纯类型定义，可按以下方式读取 `Box` 数据类型：
+
+```python
+import sys
+from pathlib import Path
+
+prompts_dir = (
+    Path("plugins/predictors/scene_language/core/scripts/prompts").resolve()
 )
+sys.path.insert(0, str(prompts_dir))
+from type_utils import Box
 
-# 生成场景
-scene = generator.generate(
-    description="a chessboard with a full set of chess pieces"
-)
-
-# 渲染
-scene.render(output_path='chessboard.gif')
+box = Box(center=(0, 0, 0), size=(1, 2, 3))
+assert box.center == (0, 0, 0)
+assert box.size == (1, 2, 3)
 ```
 
-### 2. 程序合成
-LLM生成Python代码来程序化创建场景：
-```python
-# LLM生成的代码示例
-def create_chessboard():
-    board = Chessboard(size=8, cell_size=1.0)
-    for piece_type, position in INITIAL_SETUP:
-        piece = ChessPiece(type=piece_type, color='white' if position[1] < 4 else 'black')
-        board.place_piece(piece, position)
-    return board
-```
+## 上游脚本位置与运行条件
 
-### 3. 多种渲染器支持
-| 渲染器 | 特点 | 适用场景 |
-|--------|------|----------|
-| Mitsuba | 物理渲染，高质量光照 | 真实感渲染 |
-| Minecraft | 体素风格，程序化建筑 | 游戏场景 |
-| 3DGS | 神经渲染 (即将支持) | 新视角合成 |
+| 路径 | 作用 | 当前限制 |
+|---|---|---|
+| `core/scripts/run.py` | 文本、图片、动画、编辑条件生成入口，参数见 `--help` | 使用 `from engine...` 等上游路径布局；需要设置对应 `PYTHONPATH`，并安装 Mitsuba、渲染与模型 provider 依赖 |
+| `core/scripts/run_self_reflect_with_moe.py` | 自反思与多专家提案入口 | 会调用外部模型服务，并写入指定日志目录 |
+| `core/scripts/run_unconstrained.py` | 多深度迭代生成实验脚本 | 依赖上游环境变量、`engine` 导入布局和可选 `tu` 工具 |
+| `core/scripts/experimental/simulate_genesis.py` | 实验性 Genesis 程序执行脚本 | 依赖 `pyquaternion`、`transforms3d`、Mitsuba 相关导入和上游资源路径，不能视为已集成的 Genesis 导出 API |
+| `core/scripts/postprocess/` | 渲染与导出后处理脚本 | 依赖对应上游渲染器和外部工具 |
 
-### 4. 层次化场景表示
-场景被表示为层次化的结构：
-```
-Scene
-├── Level 0: 整体场景
-│   └── 城市
-├── Level 1: 主要组件
-│   ├── 建筑物A
-│   ├── 建筑物B
-│   └── 道路
-└── Level 2: 细节组件
-    ├── 窗户
-    ├── 门
-    └── 车辆
-```
+`core/engine/constants.py` 在导入时会初始化 Mitsuba，并从可选的 `core/engine/key.py` 读取上游 provider 密钥配置。没有安装这些可选依赖的环境无法直接运行 `run.py --help`；CI 当前只对根包和纯类型定义做离线检查。上游脚本本身也不在当前 Python 包顶层的 `cloud_robotics_sim.plugins...` 命名空间下。
 
-## 快速开始
+## 测试与 CI
 
-### 基础使用
-
-```python
-from cloud_robotics_sim.plugins.predictors.scene_language import SceneGenerator
-
-# 配置API密钥 (在engine/key.py中设置)
-# ANTHROPIC_API_KEY = 'your-key'
-
-# 创建生成器
-generator = SceneGenerator(renderer='mitsuba')
-
-# 文本生成
-tasks = [
-    "a detailed cylindrical medieval tower",
-    "a witch's house in Halloween",
-    "a Roman Colosseum",
-]
-
-for task in tasks:
-    scene = generator.generate(task)
-    scene.render(f"outputs/{task}.gif")
-```
-
-### 图像条件生成
-
-```python
-# 基于参考图像生成3D场景
-scene = generator.generate(
-    description="similar 3D scene",
-    condition_image="reference.png",
-    temperature=0.8
-)
-```
-
-### Minecraft渲染
-
-```python
-# 使用Minecraft风格渲染
-generator = SceneGenerator(renderer='minecraft')
-scene = generator.generate("a Greek temple")
-
-# 导出为Minecraft JSON
-scene.export('greek_temple.json')
-
-# 在浏览器中查看
-# python viewers/minecraft/run.py
-# 打开 http://127.0.0.1:5001
-```
-
-### 导出到Genesis
-
-```python
-# 生成场景
-scene = generator.generate("a detailed model of robot arm")
-
-# 导出为Genesis格式
-scene.export_to_genesis('robot_arm_genesis.py')
-
-# 在Genesis中加载
-import genesis as gs
-from robot_arm_genesis import load_scene
-
-scene = load_scene()
-```
-
-## 算法原理
-
-### 场景语言表示
-
-```
-文本描述
-    ↓ (LLM理解)
-场景程序 (Python代码)
-    ├── 几何定义 (形状、尺寸)
-    ├── 材质属性 (颜色、纹理)
-    ├── 空间布局 (位置、姿态)
-    └── 层次结构 (父子关系)
-    ↓ (执行)
-3D场景表示
-    ↓ (渲染)
-图像/视频输出
-```
-
-### LLM程序合成
-
-```
-系统提示: 你是一个3D场景生成专家...
-
-用户输入: "a chessboard with pieces"
-
-LLM输出Python代码:
-```python
-def create_chessboard():
-    # 创建棋盘
-    board = Cube(size=[8, 1, 8])
-    board.material = CheckerboardPattern(colors=['white', 'black'])
-    
-    # 添加棋子
-    for i in range(8):
-        for j in range(8):
-            if (i + j) % 2 == 0:
-                piece = create_piece(type='pawn', color='white')
-                board.add_child(piece, position=[i, 1, j])
-    
-    return board
-```
-```
-
-### 层次化分解
-
-复杂场景被分解为层次化的组件：
-```python
-# 自动层次化
-city = Scene()
-city.add_level('districts', [district1, district2, ...])
-city.add_level('buildings', [building1, building2, ...])
-city.add_level('rooms', [room1, room2, ...])
-city.add_level('furniture', [table, chair, ...])
-```
-
-## 配置参数
-
-### LLM配置
-
-```yaml
-# constants.yaml
-language_model:
-  default: claude-3-sonnet
-  
-  models:
-    claude-3-sonnet:
-      provider: anthropic
-      model_id: claude-3-sonnet-20240229
-      temperature: 0.7
-      max_tokens: 4096
-    
-    gpt-4:
-      provider: openai
-      model_id: gpt-4-turbo-preview
-      temperature: 0.7
-      max_tokens: 4096
-    
-    llama-2-70b:
-      provider: local
-      model_path: models/llama-2-70b
-      temperature: 0.8
-```
-
-### 渲染配置
-
-```yaml
-# renderer_config.yaml
-mitsuba:
-  integrator: path
-  samples_per_pixel: 128
-  resolution: [512, 512]
-  
-minecraft:
-  block_size: 1.0
-  max_blocks: 10000
-  color_palette: default
-```
-
-## API密钥设置
-
-在 `engine/key.py` 中设置API密钥：
-
-```python
-# Anthropic API key (for Claude models)
-ANTHROPIC_API_KEY = 'YOUR_ANTHROPIC_API_KEY'
-
-# OpenAI API key (for GPT models)
-OPENAI_API_KEY = 'YOUR_OPENAI_API_KEY'
-
-# Aliyun Qwen API key
-ALIYUN_QWEN_API_KEY = 'YOUR_ALIYUN_QWEN_API_KEY'
-```
-
-## 示例
-
-见 [examples/](examples/) 目录：
-
-- `basic_usage.py` - 基础使用示例
-- `ab_test.py` - A/B 测试框架
-
-## 高级功能
-
-### 自反思与MoE
+测试位于 `tests/`：
 
 ```bash
-# 使用自反思和多专家(MoE)生成更复杂的场景
-python scripts/run_self_reflect_with_moe.py --tasks "a large-scale city"
+uv run pytest plugins/predictors/scene_language/tests -q -m "not slow"
 ```
 
-### 层次化导出
+该测试目录已加入 `scripts/plugin_test_dirs.txt`，按仓库规则以独立进程运行 `-m "not slow"`。测试覆盖元数据、未集成符号的显式报错和纯 `type_utils` 类型；不会把项目内文件缺失当成可选依赖跳过。上游需要 Mitsuba、外部模型或大型资产的完整生成链路未宣称通过本插件 CI。`examples/` 下另有个别早期教程演示脚本仍含旧包装类名，不作为当前可运行入口；请以本 README 列出的真实文件和导入边界为准。
 
-```bash
-# 导出场景的层次化部分
-python scripts/postprocess/export.py --exp-patterns "run_*/*/0"
-```
+## 安全与密钥
 
-### 物理仿真
-
-```bash
-# 导出到物理仿真器
-python scripts/experimental/simulate_pybullet.py
-```
-
-## 与其他方法对比
-
-| 方法 | 输入 | 输出 | 可控性 | 质量 |
-|------|------|------|--------|------|
-| 传统建模 | 手动 | 3D模型 | 高 | 依赖技能 |
-| 生成模型 | 文本/图像 | 3D表示 | 低 | 中高 |
-| Scene Language | 文本 | 程序化场景 | 高 | 高 |
+不要把真实密钥提交到仓库。上游兼容的 `core/engine/key.py` 仅适合作为本地显式配置方式；在修改上游 provider 配置时优先使用环境变量或受控 Secret，日志和结果归档需脱敏。LLM 生成的程序属于不可信代码，不应在持有凭据或生产权限的主进程中直接执行。
 
 ## 引用
 
@@ -295,10 +77,5 @@ python scripts/experimental/simulate_pybullet.py
 ## 相关链接
 
 - [论文](https://arxiv.org/abs/2410.16770)
+- [上游项目](https://github.com/zzyunzhi/scene-language)
 - [项目页面](https://ai.stanford.edu/~yzzhang/projects/scene-language/)
-- [Colab Notebook](https://colab.research.google.com/github/zzyunzhi/scene-language/blob/main/colab/text_to_scene.ipynb)
-
-## Changelog
-
-- **2026-03-13**: 从 genesis-scene-language 迁移到 genesis-cloud-sim plugins
-- **2025**: CVPR 2025 发表论文

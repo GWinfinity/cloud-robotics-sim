@@ -24,7 +24,7 @@ MPC (Model Predictive Control) + WBC (Whole-Body Control) 组合控制器，用�
 ## 快速开始
 
 ```python
-from cloud_robotics_sim.plugins.controllers.mpc_wbc import MPCWBCController
+from plugins.controllers.mpc_wbc import MPCWBCController
 
 # 创建控制器
 controller = MPCWBCController(

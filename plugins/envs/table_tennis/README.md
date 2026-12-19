@@ -36,7 +36,7 @@
 ### 基础使用
 
 ```python
-from cloud_robotics_sim.plugins.envs.table_tennis import TableTennisEnv
+from plugins.envs.table_tennis import TableTennisEnv
 import yaml
 
 # 加载配置
@@ -65,17 +65,17 @@ for step in range(1000):
         obs = env.reset()
 ```
 
-### 训练
+### 训练组件
+
+根包导出 `RolloutBuffer` 而不导出旧教程中的 `PPO`；训练器实际名为 `PPOTrainer`，定义在 `core/algorithms/ppo.py`，其构造需要 policy、value network、可选 predictor 和训练配置。
 
 ```python
-from cloud_robotics_sim.plugins.envs.table_tennis import PPO, TableTennisEnv
+from plugins.envs.table_tennis import RolloutBuffer, TableTennisEnv, UnifiedPolicy
+from plugins.envs.table_tennis.core.algorithms.ppo import PPOTrainer
 
-# 创建环境和算法
-env = TableTennisEnv(config)
-ppo = PPO(env, config)
-
-# 训练
-ppo.train(total_timesteps=10_000_000)
+# 构造实例前请核对各组件当前签名；以下为真实导出符号检查。
+_components = (TableTennisEnv, UnifiedPolicy, RolloutBuffer, PPOTrainer)
+assert len(_components) == 4
 ```
 
 ## 算法原理

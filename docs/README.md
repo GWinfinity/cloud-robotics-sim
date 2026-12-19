@@ -15,6 +15,7 @@ Welcome to the Cloud Robotics Simulation Platform documentation.
 - [Core Components](architecture/core.md)
 - [Runtime System](architecture/runtime.md)
 - [Learning Framework](architecture/learning.md)
+- [可交互世界构建与端云协同实施计划](architecture/world-authoring-edge-cloud-plan.md)
 
 ## EFE Migration
 

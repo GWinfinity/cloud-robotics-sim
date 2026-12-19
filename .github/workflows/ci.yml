@@ -27,6 +27,9 @@ jobs:
       - name: Format check
         run: black --check src/ tests/
 
+      - name: Documentation import check
+        run: python tools/check_doc_imports.py
+
   test:
     name: Test Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest

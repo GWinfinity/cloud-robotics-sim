@@ -29,7 +29,7 @@ Stage 3: 全身协调 (Coordination)
 ## 快速开始
 
 ```python
-from cloud_robotics_sim.plugins.envs.badminton import BadmintonEnv
+from plugins.envs.badminton import BadmintonEnv
 
 # 创建环境 (Stage 1: 步法训练)
 env = BadmintonEnv(
@@ -161,7 +161,7 @@ badminton/
 ### 三阶段训练
 
 ```python
-from cloud_robotics_sim.plugins.envs.badminton import BadmintonEnv
+from plugins.envs.badminton import BadmintonEnv
 
 # Stage 1: 步法训练 (1000 episodes)
 env = BadmintonEnv(curriculum_stage=1)
@@ -179,18 +179,16 @@ train(env, episodes=2000)
 ### EKF 预测
 
 ```python
-from cloud_robotics_sim.plugins.envs.badminton import EKFPredictor
+import numpy as np
+from plugins.envs.badminton import ShuttlecockEKF
 
-predictor = EKFPredictor(dt=0.01)
-
-# 更新观测
+predictor = ShuttlecockEKF(dt=0.01)
+predictor.reset(initial_position=np.asarray(ball_position, dtype=float))
 predictor.update(ball_position)
 
-# 预测未来轨迹
-predicted_pos, predicted_vel = predictor.predict(steps=10)
-
-# 预测落点
-landing_point = predictor.predict_landing()
+# 预测未来轨迹和落点；落点不可观测时 get_impact_point 返回 None
+predicted_trajectory = predictor.predict_trajectory(horizon=0.5)
+impact = predictor.get_impact_point()
 ```
 
 ## 关键实现

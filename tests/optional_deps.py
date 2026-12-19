@@ -36,6 +36,8 @@ HAS_ONNXRUNTIME = has_module("onnxruntime")
 HAS_ONNXCONVERTER_COMMON = has_module("onnxconverter_common")
 HAS_UNI_ROBOT_AGENT = has_module("uni_robot_agent")
 
+mcp_only = pytest.mark.skipif(not HAS_MCP, reason="mcp extra not installed")
+redis_only = pytest.mark.skipif(not HAS_REDIS, reason="k8s extra not installed (redis)")
 genesis_only = pytest.mark.skipif(not HAS_GENESIS, reason="genesis-world not installed")
 torch_only = pytest.mark.skipif(not HAS_TORCH, reason="torch not installed")
 xuvdb_only = pytest.mark.skipif(not HAS_XUVDB, reason="xuvdb not installed")

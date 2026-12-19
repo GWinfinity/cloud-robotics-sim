@@ -6,7 +6,7 @@
 
 ```python
 # 方式1: 直接导入
-from cloud_robotics_sim.plugins.controllers.mpc_wbc import MPCWBCController
+from plugins.controllers.mpc_wbc import MPCWBCController
 
 controller = MPCWBCController(config_path="configs/default.yaml")
 

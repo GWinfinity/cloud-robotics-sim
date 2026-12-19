@@ -60,7 +60,7 @@ BC策略 (冻结):
 ## 快速使用
 
 ```python
-from cloud_robotics_sim.plugins.controllers.residual_rl import (
+from plugins.controllers.residual_rl import (
     ResidualNetwork, CombinedPolicy, ResidualSAC, BCPolicy
 )
 

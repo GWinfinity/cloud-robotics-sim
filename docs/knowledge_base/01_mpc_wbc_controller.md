@@ -120,12 +120,14 @@ min Σ||X_t - Xd_t||²_Q + Σ||U_t||²_R
 
 ## 3. 代码示例
 
-### 3.1 最小可运行示例
+### 3.1 组合接口示意（非可直接运行脚本）
+
+以下代码说明控制器之间的数据关系；轨迹生成、足端位置和状态量转换函数需按具体机器人与模型配置补齐。
 
 ```python
 import numpy as np
 import genesis as gs
-from cloud_robotics_sim.controllers import MPCController, WBCController
+from plugins.controllers.mpc_wbc import MPCController, WBCController, GaitScheduler
 
 # ==================== 初始化 ====================
 gs.init(backend=gs.cuda)

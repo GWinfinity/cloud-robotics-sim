@@ -34,7 +34,7 @@ manager.load_plugin("datasets/dreamdojo")
 ### Basic Usage
 
 ```python
-from genesis_cloud_sim.plugins.datasets.dreamdojo import (
+from plugins.datasets.dreamdojo import (
     GenesisSimulator,
     GenesisSimulatorConfig,
     GenesisRobotType,
@@ -65,7 +65,7 @@ print(sample["action"].shape)  # [T, action_dim]
 ### Generating Synthetic Data
 
 ```python
-from genesis_cloud_sim.plugins.datasets.dreamdojo import GenesisDatasetWrapper
+from plugins.datasets.dreamdojo import GenesisDatasetWrapper
 
 # Create wrapper
 wrapper = GenesisDatasetWrapper(
@@ -219,7 +219,7 @@ class GenesisDatasetWrapper:
 The DreamDojo plugin is compatible with ManiSkill's data converters:
 
 ```python
-from genesis_cloud_sim.plugins.envs.maniskill.core.genesis_maniskill.datasets import (
+from plugins.envs.maniskill.core.genesis_maniskill.datasets import (
     ManiSkillConverter,
 )
 
@@ -268,7 +268,7 @@ from genesis_dreams.genesis_simulator import GenesisSimulator
 from genesis_dreams.data.dataset_genesis import GenesisDataset
 
 # New (genesis-cloud-sim)
-from genesis_cloud_sim.plugins.datasets.dreamdojo import (
+from plugins.datasets.dreamdojo import (
     GenesisSimulator,
     GenesisDataset,
 )

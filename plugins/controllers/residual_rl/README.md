@@ -31,7 +31,7 @@ BC策略 (冻结):
 ### 基础使用
 
 ```python
-from cloud_robotics_sim.plugins.controllers.residual_rl import (
+from plugins.controllers.residual_rl import (
     ResidualNetwork, CombinedPolicy, ResidualSAC, BCPolicy
 )
 
@@ -61,7 +61,7 @@ action = policy(obs)['action']  # BC动作 + 残差
 ### 训练残差策略
 
 ```python
-from cloud_robotics_sim.plugins.controllers.residual_rl import ResidualSAC
+from plugins.controllers.residual_rl import ResidualSAC
 
 # 创建训练器
 trainer = ResidualSAC(

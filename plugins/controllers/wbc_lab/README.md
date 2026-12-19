@@ -46,8 +46,8 @@ wbc_lab/
 ### Basic Environment
 
 ```python
-from cloud_robotics_sim.plugins.controllers.wbc_lab import WbcGenesisEnv
-from cloud_robotics_sim.plugins.controllers.wbc_lab.core.envs.wbc_env import WbcEnvConfig
+from plugins.controllers.wbc_lab import WbcGenesisEnv
+from plugins.controllers.wbc_lab.core.envs.wbc_env import WbcEnvConfig
 
 env = WbcGenesisEnv(WbcEnvConfig(headless=True))
 obs, info = env.reset()
@@ -64,9 +64,9 @@ env.close()
 ### With Motion Tracking
 
 ```python
-from cloud_robotics_sim.plugins.controllers.wbc_lab import WbcGenesisEnv
-from cloud_robotics_sim.plugins.controllers.wbc_lab.core.envs.wbc_env import WbcEnvConfig
-from cloud_robotics_sim.plugins.controllers.wbc_lab.core.motion import MotionCommandCfg
+from plugins.controllers.wbc_lab import WbcGenesisEnv
+from plugins.controllers.wbc_lab.core.envs.wbc_env import WbcEnvConfig
+from plugins.controllers.wbc_lab.core.motion.motion_command import MotionCommandCfg
 
 cfg = WbcEnvConfig(
     motion_cfg=MotionCommandCfg(motion_path="data/g1/samples"),
@@ -78,7 +78,7 @@ env = WbcGenesisEnv(cfg)
 ### Standalone Reward Computation
 
 ```python
-from cloud_robotics_sim.plugins.controllers.wbc_lab import RewardComputer
+from plugins.controllers.wbc_lab import RewardComputer
 
 calc = RewardComputer(num_envs=4)
 rewards, terms = calc.compute_all(

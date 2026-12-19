@@ -41,7 +41,7 @@ Critic (价值网络)
 ### 基础使用
 
 ```python
-from cloud_robotics_sim.plugins.controllers.hugwbc import HugWBCEnv, TaskType
+from plugins.controllers.hugwbc import HugWBCEnv, TaskType
 
 # 创建环境
 env = HugWBCEnv(
@@ -72,7 +72,7 @@ for step in range(1000):
 ### 训练策略
 
 ```python
-from cloud_robotics_sim.plugins.controllers.hugwbc import HugWBCEnv, PPO
+from plugins.controllers.hugwbc import HugWBCEnv, PPO
 
 # 创建环境
 env = HugWBCEnv(task="h1_loco", num_envs=4096, headless=True)
@@ -216,7 +216,7 @@ training:
 ## 任务类型
 
 ```python
-from cloud_robotics_sim.plugins.controllers.hugwbc import TaskType
+from plugins.controllers.hugwbc import TaskType
 
 # 可用任务
 TaskType.LOCO        # 平地行走

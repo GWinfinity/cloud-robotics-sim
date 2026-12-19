@@ -33,81 +33,31 @@
 - 在潜在空间学习具体任务
 - < 1小时真实世界交互
 
-## 快速开始
+## 当前组件导入
 
-### 阶段1: 预训练潜在动作空间 (仿真)
+源码中的潜在动作 VAE 类名为 `LatentActionSpace`，技能发现与下游策略分别位于 `core/models/` 子模块，根包不导出旧教程中的 `LatentActionVAE` / `SkillDiscovery` / `DownstreamPolicy`。构造参数请核对对应源文件。
+
+- 根包的 `SLACPretrainer.pretrain` 当前是 `pass` 占位，不能作为已实现的预训练器宣称可用。
+- `LatentActionSpace` 的参数名是 `primitive_dim` / `latent_dim` 等，见 `core/models/latent_action.py`。
+- `SkillDiscovery` 定义在 `core/models/skill_discovery.py`；`DownstreamPolicy` 定义在 `core/models/downstream_policy.py`。
 
 ```python
-from cloud_robotics_sim.plugins.controllers.slac import (
-    SLACPretrainer, LatentActionVAE, SkillDiscovery
-)
+from plugins.controllers.slac import LatentActionSpace, MobileManipulatorEnv
+from plugins.controllers.slac.core.models.skill_discovery import SkillDiscovery
+from plugins.controllers.slac.core.models.downstream_policy import DownstreamPolicy
 
-# 创建环境
-env = MobileManipulatorEnv(num_envs=256)
-
-# 创建模型
-latent_action_vae = LatentActionVAE(
-    action_dim=env.action_dim,  # 50-100维
-    latent_dim=8,               # 压缩到8维
-    obs_dim=env.obs_dim
-)
-
-skill_discovery = SkillDiscovery(
-    latent_dim=8,
-    num_skills=16
-)
-
-# 预训练
-pretrainer = SLACPretrainer(
-    latent_action_model=latent_action_vae,
-    skill_discovery=skill_discovery,
-    config=config
-)
-
-pretrainer.pretrain(env, num_iterations=100000)
-
-# 保存预训练模型
-torch.save(latent_action_vae.state_dict(), 'slac_pretrained.pt')
+components = (LatentActionSpace, MobileManipulatorEnv, SkillDiscovery, DownstreamPolicy)
+assert len(components) == 4
 ```
 
-### 阶段2: 真实世界下游任务学习
+### 潜在动作控制接口
 
 ```python
-from cloud_robotics_sim.plugins.controllers.slac import (
-    DownstreamPolicy, LatentActionController
-)
+from plugins.controllers.slac import LatentActionController, LatentActionSpace
+from plugins.controllers.slac.core.models.downstream_policy import DownstreamPolicy
 
-# 加载预训练的潜在动作VAE
-latent_action_vae = LatentActionVAE(action_dim=50, latent_dim=8)
-latent_action_vae.load_state_dict(torch.load('slac_pretrained.pt', weights_only=True))
-
-# 创建下游策略 (在潜在空间学习)
-downstream_policy = DownstreamPolicy(
-    obs_dim=env.obs_dim,
-    latent_action_dim=8  # 使用潜在动作!
-)
-
-# 创建控制器
-controller = LatentActionController(
-    latent_action_vae=latent_action_vae,
-    downstream_policy=downstream_policy
-)
-
-# 真实世界训练
-for episode in range(100):
-    obs = real_world_env.reset()
-    for step in range(100):
-        # 下游策略输出潜在动作
-        latent_action = downstream_policy.get_action(obs)
-        
-        # VAE解码为原始动作
-        action = controller.get_action(obs, latent_action)
-        
-        # 执行动作
-        next_obs, reward, done, info = real_world_env.step(action)
-        
-        # 更新策略 (使用真实世界数据)
-        downstream_policy.update(obs, latent_action, reward, next_obs)
+controller_classes = (LatentActionSpace, DownstreamPolicy, LatentActionController)
+assert all(isinstance(cls.__name__, str) for cls in controller_classes)
 ```
 
 ## 算法原理

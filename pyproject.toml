@@ -100,6 +100,11 @@ k8s = [
     "redis>=5.0",
 ]
 
+# MCP server transport for cloud_robotics_sim.runtime.agent_hub.
+mcp = [
+    "mcp>=2.0,<3",
+]
+
 # OpenCASCADE (cadquery) for direct STEP assembly parsing in the
 # cfd_coupling obstacle pipeline (plugins/solvers/cfd_coupling/core/obstacles.py).
 cad = [
@@ -159,7 +164,7 @@ agent = [
 ]
 
 all = [
-    "cloud-robotics-sim[dev,docs,k8s,cad,xuvdb,fracture,deploy,agent]",
+    "cloud-robotics-sim[dev,docs,k8s,mcp,cad,xuvdb,fracture,deploy,agent]",
 ]
 
 [[tool.uv.index]]

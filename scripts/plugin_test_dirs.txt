@@ -17,6 +17,7 @@ plugins/solvers/cfd_coupling/tests
 plugins/solvers/nozzle_coupling/tests
 plugins/agents/uni_robot/tests
 plugins/predictors/articulation_gen/tests
+plugins/predictors/scene_language/tests
 plugins/scenes/wfc_scenes/tests
 plugins/scenes/art_scenes/tests
 plugins/solvers/qd_rbd/tests
